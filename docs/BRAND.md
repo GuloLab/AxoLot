@@ -1,11 +1,11 @@
 # Charte graphique : AxoKit
 
-Version 2.1 · 17 décembre 2026 · [Ouvrir la charte illustrée](brand/brand-book.html)
+Version 2.2 · 17 décembre 2026 · [Ouvrir la charte illustrée](brand/brand-book.html)
 
-La version 1 est conservée dans [brand/archive-v1](brand/archive-v1/).
+Versions précédentes : [v1](brand/archive-v1/), [v2](brand/archive-v2/).
 
 ## 1. Idée
-L'axolotl régénère ses membres : c'est la promesse d'AxoKit, remettre les choses en état ([PRD §1](PRD.md)). Le visage est calme et bienveillant. Les branchies sont dessinées d'après l'animal.
+L'axolotl régénère ses membres : c'est la promesse d'AxoKit, remettre les choses en état ([PRD §1](PRD.md)). Le visage est calme et bienveillant. Les branchies à plumes viennent de l'animal, réduites à quelques lobes réguliers.
 
 **Signature :** Entretenir. Comprendre. Revenir en arrière.
 
@@ -25,9 +25,15 @@ Image de partage : [axokit-partage.png](brand/logos/axokit-partage.png), 1280 ×
 |---|---|---|
 | 48 px et plus | `*-icon.svg` | Complet |
 | 20 à 40 px | `*-icon-small.svg` | Branchies pleines, yeux sans reflet |
-| 16 px | `*-icon-16.svg` | Un seul signe : yeux, croix ou pouls |
+| 16 px | `*-icon-16.svg` | Dessin sur la grille de pixels, un seul signe : visage, croix ou pouls |
 
 Les `.ico` contiennent le bon dessin pour 16, 20, 24, 32, 40, 48, 64, 128 et 256 px.
+
+### Construction
+- Une moitié est dessinée, l'autre est son reflet.
+- Vide constant entre la tête et les branchies.
+- Sourire et tracé de pouls : même épaisseur. Croix : 20 % de plus, pour peser autant à l'œil.
+- Angles du nom légèrement arrondis, comme les bouts du symbole.
 
 ### Règles
 - Zone de protection : la largeur d'un œil, de chaque côté.
