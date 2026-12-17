@@ -27,7 +27,7 @@ public sealed class SafetyEngine
     /// <summary>Mode simulation : aperçu complet, mais aucune modification, annulation ni purge.</summary>
     public Func<bool> Simulated { get; init; } = () => false;
 
-    public static string SimulationNotice(int count) => $"Mode simulation : {count} action(s) prévue(s), rien n'a été modifié.";
+    public static string SimulationNotice(int count) => string.Format(Messages.Simulated, count);
 
     public Plan Preview(IEnumerable<ActionRequest> requests) => Preview(_handlers, requests);
 
@@ -37,9 +37,12 @@ public sealed class SafetyEngine
         return new Plan([.. requests.Select(request =>
         {
             if (!handlers.TryGetValue(request.Kind, out var handler))
-                return new PlannedAction(request, Reversibility.None, null, "Type d'action non autorisé.");
+                return new PlannedAction(request, Reversibility.None, null, Messages.ActionForbidden);
             if (!seen.Add((request.Kind, request.Target.ToUpperInvariant())))
-                return new PlannedAction(request, handler.Reversibility, null, "Cible en double.");
+                return new PlannedAction(request, handler.Reversibility, null, Messages.TargetTwice);
+            // Windows s'arrête de lire au caractère nul : le nom contrôlé ne serait pas le nom utilisé.
+            if (request.Target.Contains('\0') || request.Argument?.Contains('\0') == true)
+                return new PlannedAction(request, handler.Reversibility, null, Messages.TargetForbidden);
             try
             {
                 return new PlannedAction(request, handler.Reversibility, handler.Capture(request), null);
@@ -83,7 +86,7 @@ public sealed class SafetyEngine
             var error = Try(() => handler.Undo(entry));
             return handler.Inspect(entry) == ActualState.Before
                 ? entry with { State = ActionState.Undone, Error = null }
-                : entry with { State = ActionState.Verified, Error = error ?? "L'état d'origine n'a pas pu être confirmé." };
+                : entry with { State = ActionState.Verified, Error = error ?? Messages.UndoUnconfirmed };
         });
 
     /// <summary>Supprime définitivement des éléments en quarantaine.</summary>
@@ -92,7 +95,7 @@ public sealed class SafetyEngine
         {
             var error = Try(() => handler.Purge(entry));
             return handler.Inspect(entry) == ActualState.After
-                ? entry with { State = ActionState.Verified, Error = error ?? "La purge n'a pas abouti." }
+                ? entry with { State = ActionState.Verified, Error = error ?? Messages.PurgeIncomplete }
                 : entry with { State = error is null ? ActionState.Purged : ActionState.Conflict, Error = error };
         });
 
@@ -115,11 +118,11 @@ public sealed class SafetyEngine
             results.Add((entry.State, actual) switch
             {
                 (ActionState.Prepared, ActualState.Before) =>
-                    entry with { State = ActionState.Abandoned, Error = "Interrompue avant toute modification." },
+                    entry with { State = ActionState.Abandoned, Error = Messages.InterruptedBefore },
                 (ActionState.Undoing, ActualState.Before) => entry with { State = ActionState.Undone, Error = null },
                 (_, ActualState.After) => entry with { State = ActionState.Verified, Error = null },
                 (ActionState.Purging, _) => entry with { State = ActionState.Purged, Error = null },
-                _ => entry with { State = ActionState.Conflict, Error = "Interrompue, puis la cible a changé." },
+                _ => entry with { State = ActionState.Conflict, Error = Messages.InterruptedChanged },
             });
         }
         if (results.Count > 0) Journal.SetState(results);
@@ -136,7 +139,7 @@ public sealed class SafetyEngine
         {
             var handler = _handlers[item.Request.Kind];
             if (handler.Capture(item.Request).Before != item.Snapshot.Before)
-                throw new SafetyException("La cible a changé depuis l'analyse.");
+                throw new SafetyException(Messages.TargetChanged);
             backup = handler.Prepare(entry.Id, item.Request);
         });
         return error is null
@@ -151,7 +154,7 @@ public sealed class SafetyEngine
         var actual = Inspect(handler, entry);
         if (error is null && actual == ActualState.After) return entry with { State = ActionState.Verified };
 
-        error ??= "Le résultat n'a pas pu être confirmé.";
+        error ??= Messages.ResultUnconfirmed;
         if (actual == ActualState.After)
         {
             Try(() => handler.Undo(entry));
@@ -229,7 +232,7 @@ public sealed class SafetyEngine
         }
         catch (IOException)
         {
-            throw new SafetyException("Une autre fenêtre AxoLot travaille déjà. Réessaie dans un instant.");
+            throw new SafetyException(Messages.Busy);
         }
     }
 

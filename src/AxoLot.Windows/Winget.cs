@@ -69,7 +69,7 @@ public static partial class Winget
         try { process = Process.Start(start); }
         catch (Win32Exception)
         {
-            throw new SafetyException("winget est introuvable. Installe « Programme d'installation d'application » depuis le Microsoft Store.");
+            throw new SafetyException(Messages.WingetMissing);
         }
         using (process)
         {
@@ -77,7 +77,7 @@ public static partial class Winget
             var output = process!.StandardOutput.ReadToEnd();
             process.WaitForExit();
             if (process.ExitCode != 0 && !accepted.Contains(process.ExitCode))
-                throw new SafetyException($"winget a échoué (code 0x{process.ExitCode:X8}).");
+                throw new SafetyException(string.Format(Messages.WingetFailed, process.ExitCode));
             return output;
         }
     }
@@ -92,8 +92,8 @@ internal sealed partial class UpgradeHandler : IActionHandler
     public Snapshot Capture(ActionRequest request)
     {
         if (!Id().IsMatch(request.Target) || request.Argument is null || !Version().IsMatch(request.Argument))
-            throw new SafetyException("Paquet invalide.");
-        return new(Winget.Installed(request.Target) ?? throw new SafetyException("Ce programme n'est plus installé."), 0);
+            throw new SafetyException(Messages.PackageInvalid);
+        return new(Winget.Installed(request.Target) ?? throw new SafetyException(Messages.ProgramGone), 0);
     }
 
     public string? Prepare(string id, ActionRequest request) => null;
@@ -101,9 +101,9 @@ internal sealed partial class UpgradeHandler : IActionHandler
     public void Execute(JournalEntry entry) => Winget.Run(
         ["upgrade", "--id", entry.Request.Target, "--exact", "--version", entry.Request.Argument!, "--silent", "--accept-package-agreements"]);
 
-    public void Undo(JournalEntry entry) => throw new SafetyException("Une mise à jour ne s'annule pas.");
+    public void Undo(JournalEntry entry) => throw new SafetyException(Messages.UpdateNoUndo);
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
     /// <summary>Certains programmes annoncent leur nouvelle version sous une autre forme : tout changement compte.</summary>
     public ActualState Inspect(JournalEntry entry) => Winget.Installed(entry.Request.Target) is not { } version ? ActualState.Unknown

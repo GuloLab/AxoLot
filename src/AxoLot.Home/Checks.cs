@@ -104,7 +104,7 @@ public static class Checks
             yield return new(CheckState.Ok, Strings.CheckStartupOk,
                 CareText.Format(Strings.CheckStartupProof, active.Count, active.Count(p => p.Signature != SignatureState.Valid)), Destination.Startup);
 
-        static string Names(List<StartupProgram> list) => string.Join("\n", list.Select(p => $"{p.Name} : {p.File}"));
+        static string Names(List<StartupProgram> list) => string.Join("\n", list.Select(p => $"{p.Name}{Strings.Colon}{p.File}"));
     }
 
     internal static Check Cleaning(int files, long size)

@@ -27,7 +27,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
     public Snapshot Capture(ActionRequest request)
     {
         var state = Read(request.Target);
-        if (Same(state.Value, Wanted(request))) throw new SafetyException("Déjà dans l'état demandé.");
+        if (Same(state.Value, Wanted(request))) throw new SafetyException(Messages.AlreadyDone);
         return new(JsonSerializer.Serialize(state), 0);
     }
 
@@ -38,7 +38,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
     public void Undo(JournalEntry entry)
     {
         if (Inspect(entry) != ActualState.After)
-            throw new SafetyException("La valeur a été modifiée depuis. Elle est laissée telle quelle.");
+            throw new SafetyException(Messages.ValueChanged);
         var before = Before(entry);
         Write(entry.Request.Target, before.Value);
         if (before.KeyExists) return;
@@ -50,7 +50,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
         root.DeleteSubKey(path, throwOnMissingSubKey: false);
     }
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
     public ActualState Inspect(JournalEntry entry)
     {
@@ -73,7 +73,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
         }
         catch (Exception e) when (e is JsonException or FormatException or OverflowException or IndexOutOfRangeException or NullReferenceException)
         {
-            throw new SafetyException("Valeur de registre invalide.");
+            throw new SafetyException(Messages.ValueInvalid);
         }
     }
 
@@ -108,7 +108,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
         var bar = target.IndexOf('|');
         var key = bar < 0 ? target : target[..bar];
         if (bar < 0 || (!allowedKeys.Contains(key, StringComparer.OrdinalIgnoreCase) && !allowedKeys.Contains(target, StringComparer.OrdinalIgnoreCase)))
-            throw new SafetyException($"Clé de registre non autorisée : {key}");
+            throw new SafetyException(string.Format(Messages.KeyForbidden, key));
         var hive = key.StartsWith(@"HKLM\", StringComparison.OrdinalIgnoreCase) ? RegistryHive.LocalMachine : RegistryHive.CurrentUser;
         return (RegistryKey.OpenBaseKey(hive, RegistryView.Registry64), key[5..], target[(bar + 1)..]);
     }
@@ -120,7 +120,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
         string text => [text],
         int number => [number.ToString(CultureInfo.InvariantCulture)],
         long number => [number.ToString(CultureInfo.InvariantCulture)],
-        _ => throw new SafetyException("Type de valeur de registre non pris en charge."),
+        _ => throw new SafetyException(Messages.ValueType),
     });
 
     private static object ToRaw(RegistryData data) => data.Kind switch
@@ -130,6 +130,6 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
         RegistryValueKind.String or RegistryValueKind.ExpandString => data.Data[0],
         RegistryValueKind.DWord => int.Parse(data.Data[0], CultureInfo.InvariantCulture),
         RegistryValueKind.QWord => long.Parse(data.Data[0], CultureInfo.InvariantCulture),
-        _ => throw new SafetyException("Type de valeur de registre non pris en charge."),
+        _ => throw new SafetyException(Messages.ValueType),
     };
 }

@@ -81,7 +81,7 @@ public sealed class AdvancedTests : IDisposable
         Assert.Equal(ActualState.Before, handler.Inspect(entry));
         File.WriteAllText(entry.Backup!, "Vérification 12 %");
         Assert.Equal(ActualState.Unknown, handler.Inspect(entry));
-        File.WriteAllText(entry.Backup!, "Fin.\r\nAxoLot : terminé\r\n");
+        File.WriteAllText(entry.Backup!, "Fin.\r\nAxoLot: OK\r\n");
         Assert.Equal(ActualState.After, handler.Inspect(entry));
     }
 

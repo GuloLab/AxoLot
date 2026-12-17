@@ -49,7 +49,7 @@ public sealed class UpdatesView : ActionView
         string? message = null;
         var results = await ApplyAsync([.. updates.Select(u => new ActionRequest(ActionKind.UpgradePackage, u.Id, u.Available,
                 CareText.Format(Strings.UpdatesAction, u.Name, u.Version, u.Available), Risk.Medium, Winget.Source))], admin: false,
-            CareText.Format(Strings.UpdatesConfirm, string.Join("\n", updates.Select(u => $"• {u.Name} : {u.Version} → {u.Available}"))), text => message = text);
+            CareText.Format(Strings.UpdatesConfirm, string.Join("\n", updates.Select(u => $"• {u.Name}{Strings.Colon}{u.Version} → {u.Available}"))), text => message = text);
         var done = results?.Where(r => r.State == ActionState.Verified).Select(r => r.Request.Target).ToHashSet() ?? [];
         _updates = _updates!.Where(u => !done.Contains(u.Id)).ToList();
         return message;

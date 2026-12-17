@@ -39,11 +39,11 @@ internal static class NativeFile
         {
             var attributes = Read(handle).Attributes;
             if (attributes.HasFlag(FileAttributes.ReparsePoint))
-                throw new SafetyException($"Lien ou fichier en ligne refusé : {path}");
+                throw new SafetyException(string.Format(Messages.PathLink, path));
             if (attributes.HasFlag(FileAttributes.Directory) != directory)
-                throw new SafetyException(directory ? $"Dossier attendu : {path}" : $"Fichier attendu : {path}");
+                throw new SafetyException(directory ? string.Format(Messages.PathNotFolder, path) : string.Format(Messages.PathNotFile, path));
             if (!string.Equals(FinalPath(handle), path, StringComparison.OrdinalIgnoreCase))
-                throw new SafetyException($"Chemin refusé, il passe par un lien ou un nom abrégé : {path}");
+                throw new SafetyException(string.Format(Messages.PathIndirect, path));
             return handle;
         }
         catch
@@ -110,7 +110,7 @@ internal static class NativeFile
         if (path.Length < 4 || !char.IsAsciiLetter(path[0]) || path[1] != ':' || path[2] != '\\' ||
             path.IndexOf(':', 2) >= 0 || path.AsSpan().IndexOfAny("*?\"<>|\0") >= 0 ||
             !string.Equals(Path.GetFullPath(path), path, StringComparison.Ordinal))
-            throw new SafetyException($"Chemin refusé : {path}");
+            throw new SafetyException(string.Format(Messages.PathRefused, path));
     }
 
     private static string FinalPath(SafeFileHandle handle)
@@ -120,17 +120,17 @@ internal static class NativeFile
         if (length == 0 || length >= buffer.Length) throw new Win32Exception(Marshal.GetLastPInvokeError());
         var path = new string(buffer, 0, (int)length);
         if (!path.StartsWith(@"\\?\", StringComparison.Ordinal) || path.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase))
-            throw new SafetyException("Les emplacements réseau sont refusés.");
+            throw new SafetyException(Messages.PathNetwork);
         return path[4..];
     }
 
     private static Exception Failure(int code, string path) => code switch
     {
-        2 or 3 => new SafetyException($"Introuvable : {path}"),
-        5 => new SafetyException($"Accès refusé : {path}"),
-        17 => new SafetyException("Déplacement impossible vers un autre volume."),
-        32 or 33 => new SafetyException($"Utilisé par un autre programme : {path}"),
-        80 or 183 => new SafetyException($"Un fichier existe déjà à cet emplacement : {path}"),
+        2 or 3 => new SafetyException(string.Format(Messages.PathMissing, path)),
+        5 => new SafetyException(string.Format(Messages.PathDenied, path)),
+        17 => new SafetyException(Messages.PathVolume),
+        32 or 33 => new SafetyException(string.Format(Messages.PathInUse, path)),
+        80 or 183 => new SafetyException(string.Format(Messages.PathExists, path)),
         _ => new Win32Exception(code),
     };
 

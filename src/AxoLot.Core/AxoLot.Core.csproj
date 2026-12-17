@@ -4,5 +4,12 @@
     <InternalsVisibleTo Include="AxoLot.Windows" />
     <InternalsVisibleTo Include="AxoLot.Tests" />
     <InternalsVisibleTo Include="AxoLot.Harness" />
+    <EmbeddedResource Update="Messages.resx">
+      <Generator>MSBuild:Compile</Generator>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>AxoLot.Core</StronglyTypedNamespace>
+      <StronglyTypedClassName>Messages</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Messages.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
   </ItemGroup>
 </Project>

@@ -28,7 +28,7 @@ internal static partial class HealthReport
     public static string Build(IReadOnlyList<ReportSection> sections, DateTimeOffset now, Func<string, string> mask)
     {
         string Text(string text) => WebUtility.HtmlEncode(mask(text)).Replace("\n", "<br>", StringComparison.Ordinal);
-        var html = new StringBuilder("<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">")
+        var html = new StringBuilder("<!DOCTYPE html><html lang=\"" + Language.Current + "\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">")
             .Append("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">")
             .Append("<title>").Append(Text(Strings.ReportTitle)).Append("</title><style>").Append(Style).Append("</style></head><body><main><h1>").Append(Text(Strings.ReportTitle))
             .Append("</h1><p>").Append(Text(CareText.Format(Strings.ReportDate, now.LocalDateTime))).Append("</p>");
@@ -131,7 +131,7 @@ public sealed class HealthReportView : ActionView
     {
         var file = await TopLevel.GetTopLevel(this)!.StorageProvider.SaveFilePickerAsync(new()
         {
-            SuggestedFileName = $"AxoLot-carnet-{DateTime.Now:yyyy-MM-dd}.html", DefaultExtension = "html",
+            SuggestedFileName = CareText.Format(Strings.ReportFile, DateTime.Now) + ".html", DefaultExtension = "html",
             FileTypeChoices = [new FilePickerFileType("HTML") { Patterns = ["*.html"] }],
         });
         if (file is null) return null;

@@ -61,16 +61,16 @@ public static class SecurityStatus
 
     internal static (SecurityState, string?) Support(WindowsSupport windows, DateOnly today) => windows.End is not { } end
         ? (SecurityState.Unknown, null)
-        : (today <= end ? SecurityState.Good : SecurityState.Bad, $"{windows.Name} : {French(end.ToDateTime(default))}");
+        : (today <= end ? SecurityState.Good : SecurityState.Bad, string.Format(Messages.WindowsUntil, windows.Name, Long(end.ToDateTime(default))));
 
     private static (SecurityState, string?) Updates() => Com("Microsoft.Update.AutoUpdate", auto => auto.Results.LastInstallationSuccessDate is DateTime date
         ? Dated(DateTime.SpecifyKind(date, DateTimeKind.Utc).ToLocalTime(), 45) // au moins une mise à jour mensuelle
         : (SecurityState.Unknown, null));
 
     private static (SecurityState, string?) Dated(DateTime date, int maxDays) =>
-        (date > DateTime.Now.AddDays(-maxDays) ? SecurityState.Good : SecurityState.Bad, French(date));
+        (date > DateTime.Now.AddDays(-maxDays) ? SecurityState.Good : SecurityState.Bad, Long(date));
 
-    private static string French(DateTime date) => date.ToString("d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
+    private static string Long(DateTime date) => string.Format(Messages.DateLong, date);
 
     /// <summary>1, 3 et 5 : disque chiffré ou en cours de chiffrement. La lecture complète de BitLocker exige des droits admin.</summary>
     private static (SecurityState, string?) Encryption() => Com("Shell.Application", shell =>

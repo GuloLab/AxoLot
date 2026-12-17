@@ -166,7 +166,7 @@ public sealed class SensorsView : Grid
         public string Max => Extra(sensor?.Stats.Max);
 
         /// <summary>Lu par les lecteurs d'écran.</summary>
-        public override string ToString() => sensor is null ? title : $"{Name} : {Current}";
+        public override string ToString() => sensor is null ? title : $"{Name}{Strings.Colon}{Current}";
 
         public void Update()
         {

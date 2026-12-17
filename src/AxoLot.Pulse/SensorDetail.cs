@@ -114,7 +114,7 @@ internal sealed class SensorDetail : DockPanel
     }
 
     private void Title() => _title.Text =
-        $"{SensorText.Name(_sensor!.Reading.Hardware)} · {SensorText.Name(_sensor.Reading.Name)} : {SensorText.Value(_sensor.Reading.Unit, _sensor.Reading.Value)}";
+        $"{SensorText.Name(_sensor!.Reading.Hardware)} · {SensorText.Name(_sensor.Reading.Name)}{Strings.Colon}{SensorText.Value(_sensor.Reading.Unit, _sensor.Reading.Value)}";
 
     private void Fill()
     {

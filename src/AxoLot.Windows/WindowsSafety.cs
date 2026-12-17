@@ -65,6 +65,12 @@ public static class WindowsSafety
     {
         UseWindowsSqlite();
         SecureAdminData(AdminData);
+        LockAdminFile(Path.Combine(AdminData, "engine.lock"));
+        // DISM et d'autres outils lancent des fichiers depuis TEMP : pas depuis celui de l'utilisateur, modifiable par ses programmes.
+        var temp = Path.Combine(AdminData, "temp");
+        Directory.CreateDirectory(temp);
+        Environment.SetEnvironmentVariable("TEMP", temp);
+        Environment.SetEnvironmentVariable("TMP", temp);
         return new(AdminData,
         [
             new QuarantineHandler(
@@ -80,6 +86,17 @@ public static class WindowsSafety
         UseWindowsSqlite();
         var path = Path.Combine(AdminData, "journal.db");
         return File.Exists(path) ? new Journal(path, readOnly: true) : null;
+    }
+
+    /// <summary>Verrou illisible pour les autres comptes : en le tenant ouvert, ils bloqueraient toute action.</summary>
+    private static void LockAdminFile(string path)
+    {
+        var security = new FileSecurity();
+        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+        foreach (var sid in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
+            security.AddAccessRule(new(new SecurityIdentifier(sid, null), FileSystemRights.FullControl, AccessControlType.Allow));
+        using (File.Open(path, FileMode.OpenOrCreate, FileAccess.Read, FileShare.ReadWrite)) { }
+        new FileInfo(path).SetAccessControl(security);
     }
 
     /// <summary>
@@ -108,6 +125,6 @@ public static class WindowsSafety
         var owner = actual.GetOwner(typeof(SecurityIdentifier));
         if (directory.Attributes.HasFlag(FileAttributes.ReparsePoint) || (!admins.Equals(owner) && !system.Equals(owner))
             || !actual.AreAccessRulesProtected)
-            throw new SafetyException($"Le dossier {path} n'a pas été créé par AxoLot. Par sécurité, il n'est pas utilisé.");
+            throw new SafetyException(string.Format(Messages.FolderNotOurs, path));
     }
 }

@@ -95,7 +95,7 @@ public sealed class SensorChart : Control
         for (var i = 0; i <= 4; i++)
         {
             var time = _from + (_to - _from) * (i / 4d);
-            var label = Label(time.LocalDateTime.ToString(format, CultureInfo.GetCultureInfo("fr-FR")), secondary);
+            var label = Label(time.LocalDateTime.ToString(format), secondary);
             context.DrawText(label, new(Math.Clamp(X(time) - label.Width / 2, Left, right - label.Width), Bounds.Height - Bottom + 6));
         }
 
@@ -146,7 +146,7 @@ public sealed class SensorChart : Control
     private void Tooltip(DrawingContext context, SeriesPoint p, Point at, double right)
     {
         var value = Label(SensorText.Value(_unit, p.Average), AxoTheme.Brush("AxoTextPrimary"), 15, FontWeight.SemiBold);
-        var time = p.Time.LocalDateTime.ToString(_to - _from > TimeSpan.FromDays(1) ? "d MMM HH:mm" : "HH:mm:ss", CultureInfo.GetCultureInfo("fr-FR"));
+        var time = p.Time.LocalDateTime.ToString(_to - _from > TimeSpan.FromDays(1) ? "d MMM HH:mm" : "HH:mm:ss");
         var detail = Label(p.Min == p.Max ? time
             : SensorText.Format(Strings.PulseTooltipRange, time, SensorText.Value(_unit, p.Min), SensorText.Value(_unit, p.Max)), AxoTheme.Brush("AxoTextSecondary"));
         var size = new Size(Math.Max(value.Width, detail.Width) + 20, value.Height + detail.Height + 14);
@@ -184,7 +184,7 @@ public sealed class SensorChart : Control
     }
 
     private static FormattedText Label(string text, IBrush brush, double size = 12, FontWeight weight = FontWeight.Normal) =>
-        new(text, CultureInfo.GetCultureInfo("fr-FR"), FlowDirection.LeftToRight, new Typeface(AxoTheme.Font, FontStyle.Normal, weight), size, brush);
+        new(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(AxoTheme.Font, FontStyle.Normal, weight), size, brush);
 
     private static void Draw(DrawingContext context, string text, IBrush brush, Point at) => context.DrawText(Label(text, brush), at);
 }

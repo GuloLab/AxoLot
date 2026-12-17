@@ -83,7 +83,7 @@ public sealed class Plan
     public Plan Expecting(IReadOnlyList<string> before) => new([.. Items.Zip(before, (item, expected) =>
         item.Snapshot is null || item.Snapshot.Before == expected
             ? item
-            : item with { Snapshot = null, Refusal = "La cible a changé depuis l'analyse." })]);
+            : item with { Snapshot = null, Refusal = Messages.TargetChanged })]);
 
     /// <summary>À appeler uniquement après l'accord explicite de l'utilisateur.</summary>
     public ConfirmedPlan Confirm() => new(Items);

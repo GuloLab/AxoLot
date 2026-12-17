@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using AxoLot.Core;
@@ -18,6 +19,7 @@ public sealed class ProgramsView : ActionView
     private ProgramsView(Button refresh) : base(Strings.ProgramsTitle, Strings.ProgramsIntro, refresh)
     {
         refresh.Click += (_, _) => Run();
+        AutomationProperties.SetName(_search, Strings.ProgramsSearch);
         _search.TextChanged += (_, _) => Show();
         SetDock(_search, Dock.Top);
         Children.Add(_search);

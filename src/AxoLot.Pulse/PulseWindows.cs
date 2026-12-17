@@ -39,6 +39,6 @@ internal sealed class MiniWindow : Window
     private void Refresh()
     {
         _lines.Children.Clear();
-        foreach (var (title, _, value) in _monitor.Summary()) _lines.Children.Add(AxoTheme.Text($"{title} : {value}", 13));
+        foreach (var (title, _, value) in _monitor.Summary()) _lines.Children.Add(AxoTheme.Text($"{title}{Strings.Colon}{value}", 13));
     }
 }

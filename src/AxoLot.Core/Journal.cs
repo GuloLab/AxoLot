@@ -27,7 +27,7 @@ public sealed class Journal
         using var db = Open();
         var version = Convert.ToInt32(Scalar(db, "PRAGMA user_version"), CultureInfo.InvariantCulture);
         if (version > SchemaVersion)
-            throw new SafetyException("Le journal vient d'une version plus récente d'AxoLot.");
+            throw new SafetyException(Messages.JournalNewer);
         if (version == 0 && !readOnly)
             Run(db, $"""
                 BEGIN IMMEDIATE;
@@ -81,7 +81,7 @@ public sealed class Journal
             cmd.Parameters.AddWithValue("$state", e.State.ToString());
             cmd.Parameters.AddWithValue("$error", (object?)e.Error ?? DBNull.Value);
             cmd.Parameters.AddWithValue("$id", e.Id);
-            if (cmd.ExecuteNonQuery() != 1) throw new SafetyException("Action absente du journal.");
+            if (cmd.ExecuteNonQuery() != 1) throw new SafetyException(Messages.JournalMissing);
         }
         tx.Commit();
     }

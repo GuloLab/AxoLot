@@ -1,4 +1,5 @@
 using AxoLot.Care;
+using AxoLot.Core;
 using AxoLot.UI;
 using AxoLot.Windows;
 
@@ -10,7 +11,8 @@ internal static class Program
     private static int Main(string[] args)
     {
         if (ElevatedServer.TryRun(args, actions: true, sensors: false, out var exitCode)) return exitCode;
+        Language.Use();
         CareSettings.ShowNotice();
-        return AxoApp.Run(args, "AxoCare", [.. CareModule.Pages, AboutView.Page(CareSettings.Simulation)]);
+        return AxoApp.Run(args, "AxoCare", [.. CareModule.Pages, AboutView.Page(CareSettings.Simulation, AboutView.Language)]);
     }
 }

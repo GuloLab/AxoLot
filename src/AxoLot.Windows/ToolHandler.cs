@@ -18,7 +18,7 @@ public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, Disk
 /// </summary>
 internal sealed class ToolHandler(string data) : IActionHandler
 {
-    private const string Done = "AxoLot : terminé", Failure = "AxoLot : erreur";
+    private const string Done = "AxoLot: OK", Failure = "AxoLot: not OK";
     private const long DriverSpace = 10L * 1024 * 1024 * 1024;
 
     public ActionKind Kind => ActionKind.RunTool;
@@ -29,9 +29,9 @@ internal sealed class ToolHandler(string data) : IActionHandler
         switch (Parse(request.Target).Tool)
         {
             case RepairTool.TcpIp when FixedAddresses() is { Length: > 0 } names:
-                throw new SafetyException($"Adresse IP fixe ou carte virtuelle : {string.Join(", ", names)}. Cette configuration serait perdue, l'outil n'est donc pas lancé.");
+                throw new SafetyException(string.Format(Messages.FixedAddress, string.Join(", ", names)));
             case RepairTool.ExportDrivers when new DriveInfo(data[..1]).AvailableFreeSpace < DriverSpace:
-                throw new SafetyException("Il faut au moins 10 Go libres pour copier les pilotes.");
+                throw new SafetyException(Messages.DriverSpace);
         }
         return new("", 0);
     }
@@ -56,11 +56,11 @@ internal sealed class ToolHandler(string data) : IActionHandler
         if (error is not null) throw new SafetyException(error);
     }
 
-    public void Undo(JournalEntry entry) => throw new SafetyException("Cet outil ne s'annule pas.");
+    public void Undo(JournalEntry entry) => throw new SafetyException(Messages.ToolNoUndo);
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
-    /// <summary>Sans dernière ligne « terminé », l'outil a signalé une erreur ou a été coupé : son effet exact est inconnu.</summary>
+    /// <summary>Sans dernière ligne « OK », l'outil a signalé une erreur ou a été coupé : son effet exact est inconnu.</summary>
     public ActualState Inspect(JournalEntry entry)
     {
         var path = Report(entry.Id);
@@ -79,13 +79,13 @@ internal sealed class ToolHandler(string data) : IActionHandler
     internal static (RepairTool Tool, string Drive) Parse(string target)
     {
         var parts = target.Split(' ');
-        if (!Enum.TryParse<RepairTool>(parts[0], out var tool) || tool.ToString() != parts[0]) throw new SafetyException("Outil non autorisé.");
+        if (!Enum.TryParse<RepairTool>(parts[0], out var tool) || tool.ToString() != parts[0]) throw new SafetyException(Messages.ToolForbidden);
         var needsDrive = tool is RepairTool.DiskScan or RepairTool.DiskFix;
-        if (parts.Length != (needsDrive ? 2 : 1)) throw new SafetyException("Outil non autorisé.");
+        if (parts.Length != (needsDrive ? 2 : 1)) throw new SafetyException(Messages.ToolForbidden);
         if (!needsDrive) return (tool, "");
-        if (parts[1] is not [>= 'A' and <= 'Z', ':']) throw new SafetyException("Lecteur invalide.");
+        if (parts[1] is not [>= 'A' and <= 'Z', ':']) throw new SafetyException(Messages.DriveInvalid);
         var drive = new DriveInfo(parts[1]);
-        if (drive.DriveType != DriveType.Fixed || !drive.IsReady || drive.DriveFormat != "NTFS") throw new SafetyException("Cet outil ne traite que les disques internes au format NTFS.");
+        if (drive.DriveType != DriveType.Fixed || !drive.IsReady || drive.DriveFormat != "NTFS") throw new SafetyException(Messages.DriveUnsupported);
         return (tool, parts[1]);
     }
 
@@ -98,42 +98,42 @@ internal sealed class ToolHandler(string data) : IActionHandler
                 return Launch(report, "Dism.exe", "/Online", "/Cleanup-Image", "/RestoreHealth") switch
                 {
                     0 => null,
-                    3010 => Say(report, "Un redémarrage est nécessaire pour terminer."),
-                    var code => $"DISM a signalé l'erreur 0x{code:X8}. Le rapport donne le détail.",
+                    3010 => Say(report, Messages.RestartToFinish),
+                    var code => string.Format(Messages.DismFailed, code),
                 };
             case RepairTool.SystemFiles:
                 // Les codes de sortie de SFC ne sont pas documentés : son message, dans le rapport, fait foi.
                 return Launch(report, "sfc.exe", "/scannow") is var sfc and not 0
-                    ? $"SFC n'a pas tout vérifié ou réparé (code {sfc}). Lis le rapport, puis relance-le après « Image de Windows »." : null;
+                    ? string.Format(Messages.SfcFailed, sfc) : null;
             case RepairTool.DiskScan:
                 return Launch(report, "chkdsk.exe", drive, "/scan") switch
                 {
                     0 or 1 => null,
-                    2 => Say(report, "Aucune erreur. Un simple entretien est possible."),
-                    var code => $"CHKDSK a trouvé des erreurs sur {drive} ou n'a pas pu le vérifier (code {code}). « Réparer au redémarrage » peut les corriger.",
+                    2 => Say(report, Messages.ChkdskClean),
+                    var code => string.Format(Messages.ChkdskFailed, drive, code),
                 };
             case RepairTool.DiskFix:
                 return ScheduleDisk(drive) switch
                 {
-                    0 => Say(report, $"{drive} a été vérifié et réparé."),
-                    1 => Say(report, $"{drive} sera vérifié au prochain démarrage. Pour y renoncer avant : chkntfs /x {drive}"),
-                    var code => $"Windows n'a pas programmé la vérification (code {code}).",
+                    0 => Say(report, string.Format(Messages.DiskFixed, drive)),
+                    1 => Say(report, string.Format(Messages.DiskPlanned, drive, drive)),
+                    var code => string.Format(Messages.DiskNotPlanned, code),
                 };
             case RepairTool.Winsock:
                 var winsock = Launch(report, "netsh.exe", "winsock", "reset");
                 var dns = Launch(report, "ipconfig.exe", "/flushdns");
-                return winsock + dns == 0 ? Say(report, "Redémarre le PC pour terminer.") : "Une partie de la réinitialisation a échoué. Le rapport donne le détail.";
+                return winsock + dns == 0 ? Say(report, Messages.RestartPc) : Messages.ResetPartial;
             case RepairTool.TcpIp:
                 return Launch(report, "netsh.exe", "int", "ip", "reset") == 0
-                    ? Say(report, "Redémarre le PC pour terminer.")
-                    : "Réinitialisation faite, sauf des réglages que Windows a refusé de toucher : le rapport les montre. Redémarre le PC, puis vérifie ta connexion.";
+                    ? Say(report, Messages.RestartPc)
+                    : Messages.TcpIpPartial;
             case RepairTool.ExportDrivers:
                 var folder = Path.Combine(data, "drivers", id);
                 Directory.CreateDirectory(folder);
-                if (Launch(report, "pnputil.exe", "/export-driver", "*", folder) is var export and not 0) return $"La copie des pilotes a échoué (code {export}).";
-                return Say(report, $"Copie dans {folder}\nPour la réinstaller, en administrateur : pnputil /add-driver \"{folder}\\*.inf\" /subdirs /install");
+                if (Launch(report, "pnputil.exe", "/export-driver", "*", folder) is var export and not 0) return string.Format(Messages.DriversFailed, export);
+                return Say(report, string.Format(Messages.DriversCopied, folder, folder));
             case RepairTool.RestorePoint: return RestorePoint(report);
-            default: throw new SafetyException("Outil non autorisé.");
+            default: throw new SafetyException(Messages.ToolForbidden);
         }
     }
 
@@ -147,7 +147,7 @@ internal sealed class ToolHandler(string data) : IActionHandler
     {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         // Relevé sur Windows 10 et 11 : SFC écrit en UTF-16, PnPUtil en ANSI, CHKDSK aussi mais seulement sous Windows 11, les autres en OEM ou en UTF-8.
-        var culture = CultureInfo.CurrentCulture.TextInfo;
+        var culture = Language.Region.TextInfo;
         var fallback = Encoding.GetEncoding(tool == "pnputil.exe" || (tool == "chkdsk.exe" && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000)) ? culture.ANSICodePage : culture.OEMCodePage);
         var encoding = tool == "sfc.exe" ? Encoding.Unicode : Encoding.Latin1; // Latin1 garde chaque octet, décodé ensuite
         report.WriteLine();
@@ -193,7 +193,7 @@ internal sealed class ToolHandler(string data) : IActionHandler
     private static uint ScheduleDisk(string drive)
     {
         using var volumes = new ManagementObjectSearcher($"SELECT * FROM Win32_Volume WHERE DriveLetter = '{drive}'");
-        using var volume = volumes.Get().Cast<ManagementObject>().SingleOrDefault() ?? throw new SafetyException("Lecteur introuvable.");
+        using var volume = volumes.Get().Cast<ManagementObject>().SingleOrDefault() ?? throw new SafetyException(Messages.DriveMissing);
         return Manage(() => (uint)volume.InvokeMethod("Chkdsk", [true, true, false, false, false, true]));
     }
 
@@ -207,13 +207,13 @@ internal sealed class ToolHandler(string data) : IActionHandler
             try { return Convert.ToUInt32(restore.InvokeMethod("CreateRestorePoint", ["AxoLot", 12u, 100u]), CultureInfo.InvariantCulture); }
             catch (COMException e) when ((uint)e.HResult == 0x80070422) { return 1058u; } // même refus, sous une autre forme
         });
-        if (code == 1058) return "La protection du système est désactivée sur ce PC : aucun point de restauration n'a été créé.";
-        if (code != 0) return $"Windows n'a pas créé de point de restauration (code {code}).";
+        if (code == 1058) return Messages.RestoreOff;
+        if (code != 0) return string.Format(Messages.RestoreFailed, code);
         // Windows ne liste le nouveau point qu'après quelques secondes.
         for (var i = 0; i < 20 && Manage(Last) <= before; i++) Thread.Sleep(1000);
         return Manage(Last) > before
-            ? Say(report, "Point de restauration créé.")
-            : "Windows n'a pas créé de nouveau point : il en garde déjà un de moins de 24 heures.";
+            ? Say(report, Messages.RestoreDone)
+            : Messages.RestoreRecent;
     }
 
     /// <summary>Cartes dont les réglages seraient effacés. Les adresses fixes des machines virtuelles comptent aussi.</summary>
@@ -225,8 +225,8 @@ internal sealed class ToolHandler(string data) : IActionHandler
     internal static T Manage<T>(Func<T> action)
     {
         try { return action(); }
-        catch (ManagementException e) { throw new SafetyException($"Windows a refusé la demande : {e.Message.Trim()}"); }
-        catch (COMException e) { throw new SafetyException($"Windows a refusé la demande (0x{e.HResult:X8}). {e.Message}".Trim()); }
+        catch (ManagementException e) { throw new SafetyException(string.Format(Messages.WindowsRefused, e.Message.Trim())); }
+        catch (COMException e) { throw new SafetyException(string.Format(Messages.WindowsRefusedCode, e.HResult, e.Message).Trim()); }
     }
 }
 
@@ -242,9 +242,9 @@ internal sealed class UpdateCacheHandler : IActionHandler
 
     public Snapshot Capture(ActionRequest request)
     {
-        if (request.Target != Target) throw new SafetyException("Cible non autorisée.");
+        if (request.Target != Target) throw new SafetyException(Messages.TargetForbidden);
         var folder = new DirectoryInfo(Cache);
-        if (!folder.Exists || folder.Attributes.HasFlag(FileAttributes.ReparsePoint)) throw new SafetyException("Le cache de Windows Update est introuvable.");
+        if (!folder.Exists || folder.Attributes.HasFlag(FileAttributes.ReparsePoint)) throw new SafetyException(Messages.UpdateCacheMissing);
         return new(Cache, CleaningScanner.Files(Cache).Sum(f => f.Size));
     }
 
@@ -254,7 +254,7 @@ internal sealed class UpdateCacheHandler : IActionHandler
 
     public void Undo(JournalEntry entry) => WithoutServices(() =>
     {
-        if (!Directory.Exists(Backup(entry.Id))) throw new SafetyException("La purge a commencé : l'ancien cache n'est plus complet.");
+        if (!Directory.Exists(Backup(entry.Id))) throw new SafetyException(Messages.UpdateCachePurged);
         var replaced = Backup(entry.Id) + "-remplace";
         if (Directory.Exists(Cache)) Move(Cache, replaced);
         try { Move(Backup(entry.Id), Cache); }

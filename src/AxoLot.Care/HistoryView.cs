@@ -132,7 +132,7 @@ public sealed class HistoryView : DockPanel
         if (summary.Undoable > 1)
         {
             var all = AxoTheme.Button(CareText.Format(Strings.UndoSession, summary.Undoable), Icons.Undo);
-            AutomationProperties.SetName(all, CareText.Format(Strings.UndoSessionOf, date.ToString("f", CultureInfo.GetCultureInfo("fr-FR"))));
+            AutomationProperties.SetName(all, CareText.Format(Strings.UndoSessionOf, date.ToString("f")));
             all.Click += (_, _) => Run(() => UndoSessionAsync(session));
             SetDock(all, Dock.Right);
             head.Children.Add(all);
@@ -158,7 +158,7 @@ public sealed class HistoryView : DockPanel
         if (entry.Request.Kind == ActionKind.RunTool && File.Exists(entry.Backup))
         {
             var report = new Button { Content = Strings.OpenReport, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
-            AutomationProperties.SetName(report, $"{Strings.OpenReport} : {entry.Request.Description}");
+            AutomationProperties.SetName(report, $"{Strings.OpenReport}{Strings.Colon}{entry.Request.Description}");
             report.Click += (_, _) => Process.Start(new ProcessStartInfo(entry.Backup!) { UseShellExecute = true })?.Dispose();
             SetDock(report, Dock.Right);
             panel.Children.Add(report);

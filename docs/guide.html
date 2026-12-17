@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>AxoLot : guide d’utilisation</title>
+<style>
+body{margin:0;background:#fff;color:#1b1f24;font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:21px;margin:40px 0 8px;border-bottom:2px solid #c2402f;padding-bottom:4px}
+h3{font-size:17px;margin:24px 0 4px}
+p,ul,ol{margin:8px 0}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #d8dee5}
+code{font-family:Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}
+a{color:#a33023}
+@media print{h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>AxoLot : guide d’utilisation</h1>
+<p>Version 1.0, pour Windows 10 et Windows 11</p>
+
+<p>AxoLot entretient ton PC, surveille son état et explique ses pannes. Il montre toujours ce qu’il va faire avant de le faire, et garde de quoi revenir en arrière quand c’est possible.</p>
+
+<nav aria-label="Sommaire">
+<ul>
+<li><a href="#installer">Installer AxoLot</a></li>
+<li><a href="#place">Libérer de la place</a></li>
+<li><a href="#annuler">Annuler une action</a></li>
+<li><a href="#entretien">Démarrage, programmes et mises à jour</a></li>
+<li><a href="#reparer">Réparer Windows</a></li>
+<li><a href="#capteurs">Surveiller les températures</a></li>
+<li><a href="#pannes">Comprendre une panne</a></li>
+<li><a href="#reglages">Réglages utiles</a></li>
+<li><a href="#questions">Questions fréquentes</a></li>
+</ul>
+</nav>
+
+<h2 id="installer">Installer AxoLot</h2>
+<p>Deux versions font la même chose :</p>
+<table>
+<tr><th scope="row">Installateur</th><td>À préférer. Les fichiers sont placés dans <code>Program Files</code>, où un programme malveillant ne peut pas les modifier sans autorisation.</td></tr>
+<tr><th scope="row">Version portable</th><td>Décompresse le dossier où tu veux. Garde tous les fichiers ensemble : les trois programmes en ont besoin.</td></tr>
+</table>
+<p>Windows peut afficher « Windows a protégé votre ordinateur », car AxoLot n’a pas de signature payante. Avant de cliquer sur « Informations complémentaires », puis « Exécuter quand même », vérifie que le fichier est le bon. Ouvre PowerShell dans son dossier et lance :</p>
+<p><code>Get-FileHash .\AxoLot-1.0.0-installation.exe</code></p>
+<p>Le résultat doit être identique à celui du fichier <code>SHA256SUMS.txt</code> fourni avec la version.</p>
+
+<h3>Trois programmes</h3>
+<table>
+<tr><th scope="row">AxoLot</th><td>Tout dans une seule fenêtre. Commence par lui.</td></tr>
+<tr><th scope="row">AxoCare</th><td>L’entretien seul.</td></tr>
+<tr><th scope="row">AxoPulse</th><td>Les températures et les autres mesures seules.</td></tr>
+</table>
+<p>À l’ouverture, AxoLot contrôle ton PC sans rien modifier. L’accueil classe les points à regarder, et chacun montre la mesure qui le justifie.</p>
+
+<h2 id="place">Libérer de la place</h2>
+<ol>
+<li>Ouvre <strong>Nettoyage</strong>, puis clique sur <strong>Analyser</strong>.</li>
+<li>Choisis ce que tu veux nettoyer. « Fichiers et source » montre chaque fichier concerné.</li>
+<li>Si AxoLot te demande de fermer un programme, ferme-le et relance l’analyse.</li>
+<li>Clique sur <strong>Mettre en quarantaine</strong> et confirme.</li>
+<li>Utilise ton PC quelques jours. Si tout va bien, ouvre <strong>Historique</strong> et clique sur <strong>Purger la quarantaine</strong>.</li>
+</ol>
+<p><strong>La place n’est libérée qu’à la purge.</strong> Avant, les fichiers sont seulement mis de côté et tu peux les remettre. Après, ils sont perdus.</p>
+<p>Pour savoir ce qui remplit le disque, ouvre <strong>Espace disque</strong> et clique sur <strong>Mesurer</strong>. Cet écran ne supprime rien.</p>
+
+<h2 id="annuler">Annuler une action</h2>
+<p>Ouvre <strong>Historique</strong>. Chaque action réversible a un bouton <strong>Annuler</strong>, et <strong>Tout annuler</strong> revient sur une opération entière.</p>
+<table>
+<tr><th scope="col">Action</th><th scope="col">Annulable ?</th></tr>
+<tr><td>Nettoyage, avant la purge</td><td>Oui</td></tr>
+<tr><td>Programme désactivé au démarrage</td><td>Oui</td></tr>
+<tr><td>Réglage de confidentialité, service, tâche planifiée</td><td>Oui</td></tr>
+<tr><td>Purge de la quarantaine</td><td>Non</td></tr>
+<tr><td>Désinstallation ou mise à jour d’un programme</td><td>Non</td></tr>
+<tr><td>Outils de réparation de Windows</td><td>Non, sauf la remise à neuf du cache de Windows Update</td></tr>
+</table>
+<p>Si un fichier ou un réglage a changé entre-temps, AxoLot le laisse tel quel et indique « À vérifier ».</p>
+
+<h2 id="entretien">Démarrage, programmes et mises à jour</h2>
+<ul>
+<li><strong>Démarrage</strong> : l’interrupteur empêche un programme de se lancer tout seul. Il reste installé.</li>
+<li><strong>Programmes</strong> : AxoLot lance le désinstalleur de l’éditeur, puis montre les dossiers restants. Ne les mets en quarantaine que si tu ne comptes pas réinstaller le programme.</li>
+<li><strong>Mises à jour</strong> : la recherche passe par winget, la source de Microsoft. Ferme les programmes concernés avant de les mettre à jour.</li>
+<li><strong>Sécurité</strong> : cet écran montre l’état de l’antivirus, du pare-feu et du chiffrement. Il ne modifie rien.</li>
+<li><strong>Confidentialité</strong> : chaque interrupteur allumé réduit les données envoyées à Microsoft.</li>
+<li><strong>Système</strong> : réservé à ceux qui savent ce qu’ils changent. Les services indispensables sont verrouillés.</li>
+</ul>
+
+<h2 id="reparer">Réparer Windows</h2>
+<p>N’utilise la page <strong>Réparation</strong> que si tu as un problème. Procède dans cet ordre :</p>
+<ol>
+<li><strong>Créer un point de restauration</strong>.</li>
+<li><strong>Image de Windows</strong>, qui demande une connexion Internet.</li>
+<li><strong>Fichiers système</strong>.</li>
+<li><strong>Vérifier les disques</strong>, si des fichiers sont abîmés ou si Windows est très lent.</li>
+</ol>
+<p>N’éteins pas le PC pendant ces opérations. Le rapport complet reste dans l’historique.</p>
+<p>Les outils réseau coupent la connexion quelques instants et demandent un redémarrage. <strong>Réinitialiser TCP/IP</strong> est le dernier recours.</p>
+
+<h2 id="capteurs">Surveiller les températures</h2>
+<p>Sans autorisation particulière, AxoLot montre la charge du processeur, la mémoire, les disques et la carte graphique. Les températures du processeur et les tensions demandent les <strong>relevés complets</strong> :</p>
+<ol>
+<li>Ouvre <strong>Performance</strong> et clique sur <strong>Activer les relevés complets</strong>.</li>
+<li>La première fois, accepte l’installation de PawnIO. Ce pilote signé permet de lire les capteurs.</li>
+<li>Accepte la demande d’autorisation de Windows.</li>
+</ol>
+<p>Un capteur que ton PC ne fournit pas s’affiche « Non disponible ». Beaucoup de portables ne communiquent pas la vitesse de leurs ventilateurs.</p>
+<p>Dans <strong>Capteurs</strong>, clique sur une ligne pour voir sa courbe et régler une alerte. AxoLot ne commande pas les ventilateurs.</p>
+
+<h2 id="pannes">Comprendre une panne</h2>
+<ol>
+<li>Après un écran bleu ou un arrêt brutal, ouvre <strong>Pannes</strong>.</li>
+<li>Clique sur <strong>Lire les rapports de Windows</strong>. Avec ton autorisation, AxoLot peut souvent nommer le pilote en cause.</li>
+<li>Regarde le niveau de confiance. « Faible » signifie que les traces ne suffisent pas pour conclure.</li>
+<li>Suis les conseils dans l’ordre, du plus simple au plus lourd.</li>
+</ol>
+<p><strong>Chronologie</strong> montre ce qui a changé avant la panne. Deux faits proches ne prouvent pas que l’un a causé l’autre.</p>
+<p>Si le PC s’éteint souvent sans explication, active la <strong>boîte noire</strong> dans les réglages et laisse AxoLot ouvert, même réduit. Elle garde les dix dernières minutes de mesures avant l’arrêt.</p>
+<p>Pour demander de l’aide, <strong>Carnet de santé</strong> crée un fichier à transmettre. Laisse « Masquer les données personnelles » coché, puis relis le fichier avant de l’envoyer : les noms des programmes installés y restent.</p>
+
+<h2 id="reglages">Réglages utiles</h2>
+<ul>
+<li><strong>Mode simulation</strong> : tout fonctionne, mais rien n’est modifié. Idéal pour découvrir AxoLot.</li>
+<li><strong>Analyse planifiée</strong> : refait les contrôles et te prévient. Elle ne nettoie jamais rien.</li>
+<li><strong>Langue</strong> : français, anglais ou comme Windows. Le changement s’applique à la prochaine ouverture.</li>
+</ul>
+
+<h2 id="questions">Questions fréquentes</h2>
+<h3>Pourquoi Windows me demande-t-il une autorisation ?</h3>
+<p>Certaines actions touchent tout le PC. AxoLot l’annonce avant, et la demande porte toujours son nom. Refuse une demande que tu n’as pas provoquée.</p>
+
+<h3>AxoLot envoie-t-il des données ?</h3>
+<p>Non. Il n’a ni compte ni télémétrie. Il n’utilise Internet que pour les mises à jour, l’installation de PawnIO et la réparation de Windows, quand tu les lances.</p>
+
+<h3>Où sont mes données ?</h3>
+<p>Dans <code>%LOCALAPPDATA%\AxoLot</code> et <code>C:\ProgramData\AxoLot</code>, même avec la version portable.</p>
+
+<h3>Comment désinstaller AxoLot ?</h3>
+<ol>
+<li>Dans <strong>Historique</strong>, annule les actions que tu veux défaire, puis purge la quarantaine.</li>
+<li>Si tu as activé l’analyse planifiée avec la version portable, remets-la sur « Jamais ».</li>
+<li>Désinstalle AxoLot depuis les Paramètres de Windows, ou supprime le dossier portable.</li>
+<li>Si tu n’en as plus besoin, désinstalle PawnIO depuis les Paramètres de Windows.</li>
+</ol>
+<p>Les deux dossiers de données restent en place. Tu peux ensuite les supprimer : l’historique disparaît avec eux.</p>
+
+<h3>Puis-je utiliser AxoLot avec Windows 10 ?</h3>
+<p>Oui, avec la version 22H2, testée. Mais Microsoft ne la prend plus en charge, et .NET, sur lequel repose AxoLot, n’y est plus garanti.</p>
+
+<h3>AxoLot rendra-t-il mon PC plus rapide ?</h3>
+<p>Il ne le promet pas. Libérer un disque presque plein ou désactiver des programmes au démarrage peut aider. Après un changement, <strong>Avant/après</strong> compare de vraies mesures.</p>
+
+<h3>Est-ce que rien ne peut casser ?</h3>
+<p>Aucun logiciel ne peut le garantir. Garde une sauvegarde de tes documents sur un autre disque : AxoLot ne la remplace pas.</p>
+</main>
+</body>
+</html>

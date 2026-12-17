@@ -11,18 +11,16 @@ namespace AxoLot.Care;
 /// <summary>Textes et petits gestes communs aux écrans de maintenance.</summary>
 public static class CareText
 {
-    private static readonly CultureInfo French = CultureInfo.GetCultureInfo("fr-FR");
+    public static string Format(string format, params object[] values) => string.Format(format, values);
 
-    public static string Format(string format, params object[] values) => string.Format(French, format, values);
-
-    public static string Get(string key) => Strings.ResourceManager.GetString(key, French) ?? key;
+    public static string Get(string key) => Strings.ResourceManager.GetString(key) ?? key;
 
     public static string Size(long bytes) => bytes switch
     {
         < 1024 => Format(Strings.Bytes, bytes),
-        < 1024 * 1024 => Format("{0:0.#} Ko", bytes / 1024d),
-        < 1024L * 1024 * 1024 => Format("{0:0.#} Mo", bytes / 1048576d),
-        _ => Format("{0:0.##} Go", bytes / 1073741824d),
+        < 1024 * 1024 => Format("{0:0.#} {1}", bytes / 1024d, Strings.SymKb),
+        < 1024L * 1024 * 1024 => Format("{0:0.#} {1}", bytes / 1048576d, Strings.SymMb),
+        _ => Format("{0:0.##} {1}", bytes / 1073741824d, Strings.SymGb),
     };
 
     public static bool IsExpected(Exception e) =>

@@ -10,7 +10,7 @@ internal sealed class PackageHandler : IActionHandler
     public Reversibility Reversibility => Reversibility.Partial;
 
     public Snapshot Capture(ActionRequest request) =>
-        IsInstalled(request.Target) ? throw new SafetyException("Déjà installé.") : new("absent", 0);
+        IsInstalled(request.Target) ? throw new SafetyException(Messages.AlreadyInstalled) : new("absent", 0);
 
     public string? Prepare(string id, ActionRequest request) => null;
 
@@ -18,14 +18,14 @@ internal sealed class PackageHandler : IActionHandler
 
     public void Undo(JournalEntry entry) => Winget("uninstall", entry.Request.Target);
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
     public ActualState Inspect(JournalEntry entry) =>
         IsInstalled(entry.Request.Target) ? ActualState.After : ActualState.Before;
 
     internal static bool IsInstalled(string package)
     {
-        if (package != SensorReader.PawnIoPackage) throw new SafetyException($"Paquet non autorisé : {package}");
+        if (package != SensorReader.PawnIoPackage) throw new SafetyException(string.Format(Messages.PackageForbidden, package));
         using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
         using var key = machine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO");
         return key is not null;

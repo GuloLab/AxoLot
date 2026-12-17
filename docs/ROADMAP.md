@@ -11,9 +11,11 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **0.3** | Care | Nettoyage, démarrage, analyse du disque | 3 |
 | **0.4** | Réunion | Lanceur, version portable, installateur | 4 |
 | **0.4.1** | Visage | Interface organisée comme KUDU, mesures de HWMonitor | 4 bis |
-| **0.6** | Atelier | Réparation, mises à jour, pilotes, confidentialité | 5 |
-| **0.8** | Enquêteur | Chronologie, boîte noire, traducteur de pannes, carnet de santé | 6 |
+| **0.5** | Atelier | Réparation, mises à jour, pilotes, confidentialité | 5 |
+| **0.6** | Enquêteur | Chronologie, boîte noire, traducteur de pannes, carnet de santé | 6 |
 | **1.0** | Axolotl | Windows 10 et 11, stabilisé et documenté | 7 |
+
+Numéros alignés au lot 7 sur les versions réellement construites.
 
 ## Après la 1.0
 
@@ -37,7 +39,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 
 | Sujet | Déclencheur |
 |---|---|
-| Diffusion publique, licence, signature, vérification juridique du nom | Après la 1.0 |
+| Diffusion publique, licence, signature, vérification juridique du nom, lanceur natif qui vide l'environnement avant l'UAC | Après la 1.0 |
 | Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
 | Contrôle des ventilateurs | Seulement sur demande, avec une étude de risque dédiée |
 

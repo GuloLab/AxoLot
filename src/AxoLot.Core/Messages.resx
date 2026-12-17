@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="FixedAddress" xml:space="preserve"><value>Adresse IP fixe ou carte virtuelle : {0}. Cette configuration serait perdue, l’outil n’est donc pas lancé.</value></data>
+  <data name="TargetChanged" xml:space="preserve"><value>La cible a changé depuis l’analyse.</value></data>
+  <data name="JournalNewer" xml:space="preserve"><value>Le journal vient d’une version plus récente d’AxoLot.</value></data>
+  <data name="JournalMissing" xml:space="preserve"><value>Action absente du journal.</value></data>
+  <data name="Simulated" xml:space="preserve"><value>Mode simulation : {0} action(s) prévue(s), rien n’a été modifié.</value></data>
+  <data name="ActionForbidden" xml:space="preserve"><value>Type d’action non autorisé.</value></data>
+  <data name="UndoUnconfirmed" xml:space="preserve"><value>L’état d’origine n’a pas pu être confirmé.</value></data>
+  <data name="PurgeIncomplete" xml:space="preserve"><value>La purge n’a pas abouti.</value></data>
+  <data name="InterruptedChanged" xml:space="preserve"><value>Interrompue, puis la cible a changé.</value></data>
+  <data name="ResultUnconfirmed" xml:space="preserve"><value>Le résultat n’a pas pu être confirmé.</value></data>
+  <data name="Busy" xml:space="preserve"><value>Une autre fenêtre AxoLot travaille déjà. Réessaie dans un instant.</value></data>
+  <data name="TooManyActions" xml:space="preserve"><value>Trop d’actions en une seule fois.</value></data>
+  <data name="CommandRefused" xml:space="preserve"><value>Commande refusée.</value></data>
+  <data name="ReplyInvalid" xml:space="preserve"><value>Réponse invalide.</value></data>
+  <data name="AdminNotStarted" xml:space="preserve"><value>Windows n’a pas lancé le processus administrateur.</value></data>
+  <data name="AdminRefusedNothing" xml:space="preserve"><value>Autorisation administrateur refusée. Rien n’a été modifié.</value></data>
+  <data name="SensorsStopped" xml:space="preserve"><value>La lecture complète des capteurs s’est arrêtée.</value></data>
+  <data name="AdminSilent" xml:space="preserve"><value>Le processus administrateur n’a pas répondu.</value></data>
+  <data name="AdminUnknown" xml:space="preserve"><value>Le processus administrateur n’a pas pu être identifié.</value></data>
+  <data name="AdminStopped" xml:space="preserve"><value>Le processus administrateur s’est arrêté. Consulte l’historique pour voir ce qui a été fait.</value></data>
+  <data name="PathLink" xml:space="preserve"><value>Lien ou fichier en ligne refusé : {0}</value></data>
+  <data name="PathNotFolder" xml:space="preserve"><value>Dossier attendu : {0}</value></data>
+  <data name="PathNotFile" xml:space="preserve"><value>Fichier attendu : {0}</value></data>
+  <data name="PathIndirect" xml:space="preserve"><value>Chemin refusé, il passe par un lien ou un nom abrégé : {0}</value></data>
+  <data name="PathRefused" xml:space="preserve"><value>Chemin refusé : {0}</value></data>
+  <data name="PathNetwork" xml:space="preserve"><value>Les emplacements réseau sont refusés.</value></data>
+  <data name="PathDenied" xml:space="preserve"><value>Accès refusé : {0}</value></data>
+  <data name="PathVolume" xml:space="preserve"><value>Déplacement impossible vers un autre volume.</value></data>
+  <data name="PathInUse" xml:space="preserve"><value>Utilisé par un autre programme : {0}</value></data>
+  <data name="PathExists" xml:space="preserve"><value>Un fichier existe déjà à cet emplacement : {0}</value></data>
+  <data name="AlreadyInstalled" xml:space="preserve"><value>Déjà installé.</value></data>
+  <data name="NothingToPurge" xml:space="preserve"><value>Rien à purger.</value></data>
+  <data name="PackageForbidden" xml:space="preserve"><value>Paquet non autorisé : {0}</value></data>
+  <data name="ProgramInvalid" xml:space="preserve"><value>Programme invalide.</value></data>
+  <data name="ProgramGone" xml:space="preserve"><value>Ce programme n’est plus installé.</value></data>
+  <data name="ProgramRunning" xml:space="preserve"><value>Ce programme est en train de servir. Ferme-le, puis désinstalle-le depuis les Paramètres de Windows.</value></data>
+  <data name="UninstallerMissing" xml:space="preserve"><value>Le désinstalleur est introuvable : {0}</value></data>
+  <data name="AdminRefused" xml:space="preserve"><value>Autorisation administrateur refusée.</value></data>
+  <data name="StillInstalled" xml:space="preserve"><value>Le programme est toujours installé : désinstallation annulée ou inachevée.</value></data>
+  <data name="UninstallNoUndo" xml:space="preserve"><value>Une désinstallation ne s’annule pas.</value></data>
+  <data name="UninstallUnclear" xml:space="preserve"><value>Commande de désinstallation non comprise : {0}</value></data>
+  <data name="QuarantineDrive" xml:space="preserve"><value>Ce lecteur n’est pas encore pris en charge par la quarantaine.</value></data>
+  <data name="QuarantineFormat" xml:space="preserve"><value>Quarantaine impossible : le format de ce lecteur ne permet pas d’identifier les fichiers.</value></data>
+  <data name="FileChanged" xml:space="preserve"><value>Le fichier a changé depuis l’analyse.</value></data>
+  <data name="BackupChanged" xml:space="preserve"><value>La sauvegarde n’est plus celle d’origine.</value></data>
+  <data name="BackupPlace" xml:space="preserve"><value>Emplacement de sauvegarde inattendu.</value></data>
+  <data name="OutsideZones" xml:space="preserve"><value>Hors des zones autorisées : {0}</value></data>
+  <data name="ProtectedPlace" xml:space="preserve"><value>Emplacement protégé : {0}</value></data>
+  <data name="AlreadyDone" xml:space="preserve"><value>Déjà dans l’état demandé.</value></data>
+  <data name="ValueChanged" xml:space="preserve"><value>La valeur a été modifiée depuis. Elle est laissée telle quelle.</value></data>
+  <data name="ValueInvalid" xml:space="preserve"><value>Valeur de registre invalide.</value></data>
+  <data name="KeyForbidden" xml:space="preserve"><value>Clé de registre non autorisée : {0}</value></data>
+  <data name="ValueType" xml:space="preserve"><value>Type de valeur de registre non pris en charge.</value></data>
+  <data name="SchedulerRefused" xml:space="preserve"><value>Le Planificateur de tâches a refusé : {0}</value></data>
+  <data name="StateInvalid" xml:space="preserve"><value>État demandé invalide.</value></data>
+  <data name="TaskOfWindows" xml:space="preserve"><value>Tâche de Windows, jamais modifiée : {0}</value></data>
+  <data name="TaskForbidden" xml:space="preserve"><value>Tâche non autorisée.</value></data>
+  <data name="FrequencyInvalid" xml:space="preserve"><value>Fréquence invalide.</value></data>
+  <data name="ServiceVital" xml:space="preserve"><value>Service indispensable, jamais modifié : {0}</value></data>
+  <data name="ServiceChanged" xml:space="preserve"><value>Le service a été modifié depuis. Il est laissé tel quel.</value></data>
+  <data name="StartInvalid" xml:space="preserve"><value>Type de démarrage invalide.</value></data>
+  <data name="ServiceDriver" xml:space="preserve"><value>Les pilotes ne sont pas modifiables ici.</value></data>
+  <data name="DriverSpace" xml:space="preserve"><value>Il faut au moins 10 Go libres pour copier les pilotes.</value></data>
+  <data name="ToolNoUndo" xml:space="preserve"><value>Cet outil ne s’annule pas.</value></data>
+  <data name="ToolForbidden" xml:space="preserve"><value>Outil non autorisé.</value></data>
+  <data name="DriveInvalid" xml:space="preserve"><value>Lecteur invalide.</value></data>
+  <data name="DriveMissing" xml:space="preserve"><value>Lecteur introuvable.</value></data>
+  <data name="DriveUnsupported" xml:space="preserve"><value>Cet outil ne traite que les disques internes au format NTFS.</value></data>
+  <data name="RestartToFinish" xml:space="preserve"><value>Un redémarrage est nécessaire pour terminer.</value></data>
+  <data name="DismFailed" xml:space="preserve"><value>DISM a signalé l’erreur 0x{0:X8}. Le rapport donne le détail.</value></data>
+  <data name="SfcFailed" xml:space="preserve"><value>SFC n’a pas tout vérifié ou réparé (code {0}). Lis le rapport, puis relance-le après « Image de Windows ».</value></data>
+  <data name="ChkdskClean" xml:space="preserve"><value>Aucune erreur. Un simple entretien est possible.</value></data>
+  <data name="ChkdskFailed" xml:space="preserve"><value>CHKDSK a trouvé des erreurs sur {0} ou n’a pas pu le vérifier (code {1}). « Réparer au redémarrage » peut les corriger.</value></data>
+  <data name="DiskFixed" xml:space="preserve"><value>{0} a été vérifié et réparé.</value></data>
+  <data name="DiskPlanned" xml:space="preserve"><value>{0} sera vérifié au prochain démarrage. Pour y renoncer avant : chkntfs /x {1}</value></data>
+  <data name="DiskNotPlanned" xml:space="preserve"><value>Windows n’a pas programmé la vérification (code {0}).</value></data>
+  <data name="RestartPc" xml:space="preserve"><value>Redémarre le PC pour terminer.</value></data>
+  <data name="ResetPartial" xml:space="preserve"><value>Une partie de la réinitialisation a échoué. Le rapport donne le détail.</value></data>
+  <data name="TcpIpPartial" xml:space="preserve"><value>Réinitialisation faite, sauf des réglages que Windows a refusé de toucher : le rapport les montre. Redémarre le PC, puis vérifie ta connexion.</value></data>
+  <data name="DriversFailed" xml:space="preserve"><value>La copie des pilotes a échoué (code {0}).</value></data>
+  <data name="DriversCopied" xml:space="preserve"><value>Copie dans {0}
+Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdirs /install</value></data>
+  <data name="RestoreOff" xml:space="preserve"><value>La protection du système est désactivée sur ce PC : aucun point de restauration n’a été créé.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Windows n’a pas créé de point de restauration (code {0}).</value></data>
+  <data name="RestoreDone" xml:space="preserve"><value>Point de restauration créé.</value></data>
+  <data name="RestoreRecent" xml:space="preserve"><value>Windows n’a pas créé de nouveau point : il en garde déjà un de moins de 24 heures.</value></data>
+  <data name="WindowsRefused" xml:space="preserve"><value>Windows a refusé la demande : {0}</value></data>
+  <data name="WindowsRefusedCode" xml:space="preserve"><value>Windows a refusé la demande (0x{0:X8}). {1}</value></data>
+  <data name="TargetForbidden" xml:space="preserve"><value>Cible non autorisée.</value></data>
+  <data name="UpdateCacheMissing" xml:space="preserve"><value>Le cache de Windows Update est introuvable.</value></data>
+  <data name="UpdateCachePurged" xml:space="preserve"><value>La purge a commencé : l’ancien cache n’est plus complet.</value></data>
+  <data name="FolderNotOurs" xml:space="preserve"><value>Le dossier {0} n’a pas été créé par AxoLot. Par sécurité, il n’est pas utilisé.</value></data>
+  <data name="WingetMissing" xml:space="preserve"><value>winget est introuvable. Installe « Programme d’installation d’application » depuis le Microsoft Store.</value></data>
+  <data name="WingetFailed" xml:space="preserve"><value>winget a échoué (code 0x{0:X8}).</value></data>
+  <data name="PackageInvalid" xml:space="preserve"><value>Paquet invalide.</value></data>
+  <data name="UpdateNoUndo" xml:space="preserve"><value>Une mise à jour ne s’annule pas.</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Introuvable : {0}</value></data>
+  <data name="DateLong" xml:space="preserve"><value>{0:d MMMM yyyy}</value></data>
+  <data name="TargetTwice" xml:space="preserve"><value>Cible en double.</value></data>
+  <data name="EnvironmentUnsafe" xml:space="preserve"><value>Rien n’a été lancé : la variable d’environnement {0} de ton compte peut faire charger un autre programme avec les droits administrateur. Si tu ne l’as pas créée, fais analyser ce PC par ton antivirus. Sinon, supprime-la puis réessaie.</value></data>
+  <data name="InterruptedBefore" xml:space="preserve"><value>Interrompue avant toute modification.</value></data>
+  <data name="WindowsUntil" xml:space="preserve"><value>{0} : {1}</value></data>
+</root>

@@ -75,7 +75,7 @@ public abstract class ActionView : DockPanel
             report(plan.Items.Count == 0 ? Strings.AlreadyDone : plan.Items[0].Refusal!);
             return null;
         }
-        var refused = string.Concat(plan.Items.Where(i => i.Refusal is not null).Select(i => $"\n• {i.Request.Description} : {i.Refusal}"));
+        var refused = string.Concat(plan.Items.Where(i => i.Refusal is not null).Select(i => $"\n• {i.Request.Description}{Strings.Colon}{i.Refusal}"));
         var question = details + "\n\n" + CareText.Format(Strings.ActionFacts, CareText.Get("Risk" + ready.Max(i => i.Request.Risk)),
                 CareText.Get("Reversibility" + ready.Max(i => i.Reversibility)), string.Join("\n", ready.Select(i => i.Request.Source).Distinct()))
             + (refused.Length > 0 ? "\n\n" + Strings.ActionRefused + refused : "") + (admin ? Strings.AdminNotice : "");
@@ -88,7 +88,7 @@ public abstract class ActionView : DockPanel
         var failed = results.Where(r => r.State != ActionState.Verified && r.Error is not null).ToList();
         var summary = CareText.Report(results, results.Count, ActionState.Verified);
         report(failed.Count == 0 ? summary : results.Count == 1 ? failed[0].Error!
-            : summary + "\n" + string.Join("\n", failed.Select(f => $"{f.Request.Description} : {f.Error}")));
+            : summary + "\n" + string.Join("\n", failed.Select(f => $"{f.Request.Description}{Strings.Colon}{f.Error}")));
         return results;
     }
 
@@ -127,7 +127,7 @@ public abstract class ActionView : DockPanel
     protected static Button Action(string text, string target, Action run)
     {
         var button = new Button { Content = text };
-        AutomationProperties.SetName(button, $"{text} : {target}");
+        AutomationProperties.SetName(button, $"{text}{Strings.Colon}{target}");
         button.Click += (_, _) => run();
         return button;
     }

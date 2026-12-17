@@ -26,6 +26,7 @@ public sealed class TimelineView : ActionView
         AutomationProperties.SetName(_kind, Strings.TimelineKind);
         _period.SelectionChanged += (_, _) => Show();
         _kind.SelectionChanged += (_, _) => Show();
+        AutomationProperties.SetName(_search, Strings.TimelineSearch);
         _search.TextChanged += (_, _) => Show();
         var filters = new WrapPanel { ItemSpacing = 12, LineSpacing = 8, Margin = new(0, 0, 0, 12), Children = { _period, _kind, _search } };
         SetDock(filters, Dock.Top);
@@ -54,7 +55,7 @@ public sealed class TimelineView : ActionView
         else List.Children.Add(AxoTheme.Text(CareText.Format(rows.Count > MaxRows ? Strings.TimelineLimit : Strings.TimelineCount, rows.Count, MaxRows), 13, secondary: true));
         foreach (var day in rows.Take(MaxRows).GroupBy(r => r.Event.Time.LocalDateTime.Date))
         {
-            List.Children.Add(Section(CareText.Format("{0:dddd d MMMM yyyy}", day.Key)));
+            List.Children.Add(Section(CareText.Format(Strings.DayLong, day.Key)));
             foreach (var (e, count) in day) List.Children.Add(FactRow(e, count));
         }
     }
@@ -62,7 +63,7 @@ public sealed class TimelineView : ActionView
     private static Border FactRow(PcEvent e, int count)
     {
         var (icon, color) = Look(e.Kind);
-        string?[] facts = [e.DayOnly ? null : CareText.Format("{0:HH:mm}", e.Time.LocalDateTime), FactText.Detail(e), CareText.Format(Strings.TimelineProof, e.Proof)];
+        string?[] facts = [e.DayOnly ? null : CareText.Format("{0:HH:mm}", e.Time.LocalDateTime), FactText.Detail(e), CareText.Format(Strings.TimelineProof, FactText.Proof(e))];
         var right = new List<Control> { AxoTheme.Badge(FactText.Kind(e.Kind) + (count > 1 ? $" ×{count}" : ""), color) };
         if (e.Kind == EventKind.Crash) right.Add(Action(Strings.TimelineExplain, FactText.Title(e), () => CrashView.Show(e)));
         else if (e.IsChange) right.Add(Action(Strings.CompareTab, FactText.Title(e), () => CompareView.Show(e)));

@@ -4,7 +4,7 @@ namespace AxoLot.Care;
 
 public static class CareModule
 {
-    public static Page[] Pages { get; } =
+    public static Page[] Pages =>
     [
         new(Strings.CleanTab, Icons.Clean, Strings.Care, () => new CleaningView()),
         new(Strings.StartupTab, Icons.Startup, Strings.Care, () => new StartupView()),

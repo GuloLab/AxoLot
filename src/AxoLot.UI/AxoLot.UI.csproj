@@ -8,8 +8,8 @@
     <AvaloniaXaml Include="../../docs/brand/AxoBrandTokens.axaml" Link="AxoBrandTokens.axaml" />
     <AvaloniaXaml Include="AxoStyles.axaml" />
     <AvaloniaResource Include="Icons/*.ico" />
-    <AvaloniaResource Include="Fonts/*" />
-    <AvaloniaResource Include="Icons/*.txt" />
+    <AvaloniaResource Include="Fonts/*.ttf" />
+    <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />
     <EmbeddedResource Update="Strings.resx">
       <Generator>MSBuild:Compile</Generator>
       <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>

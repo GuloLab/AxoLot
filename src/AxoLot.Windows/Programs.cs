@@ -48,7 +48,7 @@ public static partial class InstalledPrograms
 
     internal static RegistryKey? OpenKey(string key)
     {
-        if (key.Split('|', 2) is not [var place, { Length: > 0 } name] || name.Contains('\\')) throw new SafetyException("Programme invalide.");
+        if (key.Split('|', 2) is not [var place, { Length: > 0 } name] || name.Contains('\\')) throw new SafetyException(Messages.ProgramInvalid);
         using var root = Root(place);
         return root.OpenSubKey($@"{Path}\{name}");
     }
@@ -64,7 +64,7 @@ public static partial class InstalledPrograms
         "HKLM64" => RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64),
         "HKLM32" => RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32),
         "HKCU" => RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry64),
-        _ => throw new SafetyException("Programme invalide."),
+        _ => throw new SafetyException(Messages.ProgramInvalid),
     };
 }
 
@@ -79,9 +79,9 @@ internal sealed class UninstallHandler : IActionHandler
 
     public Snapshot Capture(ActionRequest request)
     {
-        var program = InstalledPrograms.Find(request.Target) ?? throw new SafetyException("Ce programme n'est plus installé.");
+        var program = InstalledPrograms.Find(request.Target) ?? throw new SafetyException(Messages.ProgramGone);
         if (program.Folder is { } folder && Environment.ProcessPath!.StartsWith(folder + '\\', StringComparison.OrdinalIgnoreCase))
-            throw new SafetyException("Ce programme est en train de servir. Ferme-le, puis désinstalle-le depuis les Paramètres de Windows.");
+            throw new SafetyException(Messages.ProgramRunning);
         return new($"{program.Name} {program.Version}\n{program.Command}", program.Size);
     }
 
@@ -89,27 +89,27 @@ internal sealed class UninstallHandler : IActionHandler
 
     public void Execute(JournalEntry entry)
     {
-        var program = InstalledPrograms.Find(entry.Request.Target) ?? throw new SafetyException("Ce programme n'est plus installé.");
+        var program = InstalledPrograms.Find(entry.Request.Target) ?? throw new SafetyException(Messages.ProgramGone);
         var (file, arguments) = Split(program.Command, File.Exists);
         if (file.Equals("msiexec.exe", StringComparison.OrdinalIgnoreCase)) file = Path.Combine(Environment.SystemDirectory, "msiexec.exe");
-        if (!Path.IsPathFullyQualified(file) || !File.Exists(file)) throw new SafetyException($"Le désinstalleur est introuvable : {file}");
+        if (!Path.IsPathFullyQualified(file) || !File.Exists(file)) throw new SafetyException(string.Format(Messages.UninstallerMissing, file));
         try
         {
             using var process = Process.Start(new ProcessStartInfo(file, arguments) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(file) });
             process?.WaitForExit();
         }
-        catch (Win32Exception e) when (e.NativeErrorCode == 1223) { throw new SafetyException("Autorisation administrateur refusée."); }
+        catch (Win32Exception e) when (e.NativeErrorCode == 1223) { throw new SafetyException(Messages.AdminRefused); }
 
         // Le désinstalleur peut finir dans une copie de lui-même : on l'attend, puis on laisse le registre se mettre à jour.
         for (var quiet = 0; quiet < 5 && InstalledPrograms.Find(entry.Request.Target) is not null; quiet = IsHelperRunning() ? 0 : quiet + 1)
             Thread.Sleep(1000);
         if (InstalledPrograms.Find(entry.Request.Target) is not null)
-            throw new SafetyException("Le programme est toujours installé : désinstallation annulée ou inachevée.");
+            throw new SafetyException(Messages.StillInstalled);
     }
 
-    public void Undo(JournalEntry entry) => throw new SafetyException("Une désinstallation ne s'annule pas.");
+    public void Undo(JournalEntry entry) => throw new SafetyException(Messages.UninstallNoUndo);
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
     public ActualState Inspect(JournalEntry entry) =>
         InstalledPrograms.Find(entry.Request.Target) is null ? ActualState.After : ActualState.Before;
@@ -117,7 +117,7 @@ internal sealed class UninstallHandler : IActionHandler
     internal static (string File, string Arguments) Split(string command, Func<string, bool> exists)
     {
         var text = Environment.ExpandEnvironmentVariables(command).Trim();
-        var file = StartupPrograms.Executable(text, exists) ?? throw new SafetyException($"Commande de désinstallation non comprise : {command}");
+        var file = StartupPrograms.Executable(text, exists) ?? throw new SafetyException(string.Format(Messages.UninstallUnclear, command));
         var rest = text.StartsWith('"') ? file.Length + 2 : Math.Min(file.Length, text.Length);
         return (file, text[rest..].Trim());
     }

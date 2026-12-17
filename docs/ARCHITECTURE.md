@@ -133,22 +133,24 @@ L'interface n'est jamais élevée. Pour une action qui l'exige, l'exe relance un
 
 - **Liste fermée** : par exemple `SetServiceStartMode` ou `RunSfc`, avec paramètres typés. Aucune commande libre.
 - **Canal privé** : nom aléatoire, accès limité à l'utilisateur, une connexion, identité du processus client contrôlée.
-- **Nouvelle validation** côté élevé. Les données de l'interface ne sont pas considérées comme fiables.
+- **Nouvelle validation** côté élevé. Les données de l'interface ne sont pas considérées comme fiables. Un nom contenant un caractère nul est refusé : Windows ne lirait que son début.
+- **Dossier temporaire** : les outils lancés en administrateur utilisent `ProgramData\AxoLot\temp`, réservé aux administrateurs, jamais celui de l'utilisateur.
+- **Recréation d'un dossier** à l'annulation : un niveau à la fois, le niveau supérieur tenu ouvert, pour qu'aucun ne soit remplacé par un lien.
 - **Outils système** lancés par chemin absolu, sans interpréteur de commandes.
 - **Bibliothèques natives** : livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
 - **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe avant la demande UAC. La version installée dans `Program Files` réduit ce risque.
+- **Limite connue, variables d'environnement** : .NET charge une bibliothèque nommée par `CORECLR_PROFILER` ou `DOTNET_GCPath` avant la première ligne de code, donc avec les droits admin. Vérifié par un essai hors élévation. AxoLot refuse de demander l'UAC si le compte contient une de ces variables, mais un programme hostile peut les poser juste après. Le remède complet est un petit lanceur natif qui vide l'environnement : il exige les outils C++ de Microsoft, à décider avant une diffusion publique.
 - **Durée de vie** : arrêt à la fin des actions ou à la fermeture de l'interface.
 
 ### Capteurs
-La lecture complète exige des droits élevés. Trois modes :
+La lecture complète exige des droits élevés. Deux modes :
 
 | Mode | Fonctionnement |
 |---|---|
 | Limité | Aucun droit ni pilote ; données fournies par Windows et les API accessibles |
-| Complet, portable | Une demande UAC par lancement |
-| Complet, installé | En option : tâche planifiée élevée à l'ouverture de session, créée avec accord. L'exe est dans `Program Files`, non modifiable sans droits admin |
+| Complet | Une demande UAC par lancement |
 
-Au lot 2, les deux premiers modes existent. Le troisième reste prévu au lot 7, avec l'installateur définitif.
+**Abandonné au lot 7 :** une tâche planifiée élevée à l'ouverture de session, qui aurait évité la demande UAC. Avec la limite ci-dessus, elle donnerait les droits admin sans aucun accord à un programme malveillant.
 
 - **Processus de lecture** : il envoie un relevé toutes les 2 s et n'accepte aucune commande. Il s'arrête avec l'interface.
 - **Valeurs impossibles** : écartées à la lecture et affichées « Non disponible ». Exemple réel : le pilote NVIDIA annonce 593 W au réveil d'une puce limitée à 130 W. Le plafond retenu est le double de la limite donnée par le pilote.
@@ -221,7 +223,18 @@ Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque 
 - **PawnIO** (GPL-2.0 avec exception) : non inclus dans AxoLot. Installé depuis winget après accord.
 - **LibreHardwareMonitor** (MPL-2.0) : utilisé sans modification, mention requise.
 - **Règles KUDU** (MIT) : attribution obligatoire.
+- **Autres composants** : liste et textes complets dans `docs/LICENCES.txt`, livré à côté des exe et ouvert depuis « À propos ». `MonoPosixHelper`, qui ne sert à LibreHardwareMonitor que sous Linux, n'est plus livré.
 - **Licence d'AxoLot** : à choisir avant toute diffusion.
+
+## 9 bis. Langues
+Français et anglais. Les textes sont dans `Strings.resx` (interface) et `Messages.resx` (moteur et Windows), avec leur version `.en.resx`. Un test vérifie que les deux langues ont les mêmes clés et les mêmes paramètres.
+
+- **Choix** : réglage « Langue », sinon la langue d'affichage de Windows. Toute autre langue que le français donne l'anglais.
+- **Formats** : ceux de Windows si leur langue est celle choisie, sinon `fr-FR` ou `en-US`. L'export CSV et le décodage des outils système gardent toujours les formats régionaux de Windows.
+- **Processus élevé** : il reçoit la langue de l'interface en argument, contrôlé (`fr` ou `en`), et ne lit pas le réglage de l'utilisateur.
+- **Noms des capteurs** : traduits en français, laissés tels que fournis par le matériel en anglais.
+- **Historique** : chaque action garde le texte de sa langue d'origine.
+- **Guide d'utilisation** : en français seulement.
 
 ## 10. Stratégie de test
 

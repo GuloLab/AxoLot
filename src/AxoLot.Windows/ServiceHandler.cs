@@ -27,10 +27,10 @@ internal sealed class ServiceHandler : IActionHandler
     public Snapshot Capture(ActionRequest request)
     {
         if (IsProtected(request.Target))
-            throw new SafetyException($"Service indispensable, jamais modifié : {request.Target}");
+            throw new SafetyException(string.Format(Messages.ServiceVital, request.Target));
         var wanted = Parse(request.Argument);
         var current = Read(request.Target);
-        if (current == wanted) throw new SafetyException("Déjà dans l'état demandé.");
+        if (current == wanted) throw new SafetyException(Messages.AlreadyDone);
         return new(current.ToString(), 0);
     }
 
@@ -41,11 +41,11 @@ internal sealed class ServiceHandler : IActionHandler
     public void Undo(JournalEntry entry)
     {
         if (Inspect(entry) != ActualState.After)
-            throw new SafetyException("Le service a été modifié depuis. Il est laissé tel quel.");
+            throw new SafetyException(Messages.ServiceChanged);
         Write(entry.Request.Target, Parse(entry.Before));
     }
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
     public ActualState Inspect(JournalEntry entry)
     {
@@ -58,7 +58,7 @@ internal sealed class ServiceHandler : IActionHandler
     private static ServiceStart Parse(string? text) =>
         Enum.TryParse<ServiceStart>(text, out var mode) && Enum.IsDefined(mode)
             ? mode
-            : throw new SafetyException("Type de démarrage invalide.");
+            : throw new SafetyException(Messages.StartInvalid);
 
     internal static ServiceStart Read(string name) => With(name, 0x1, service =>
     {
@@ -68,7 +68,7 @@ internal sealed class ServiceHandler : IActionHandler
         {
             if (!QueryServiceConfigW(service, buffer, size, out _)) throw new Win32Exception(Marshal.GetLastPInvokeError());
             // QUERY_SERVICE_CONFIG commence par le type de service puis le type de démarrage.
-            if ((Marshal.ReadInt32(buffer) & 0x30) == 0) throw new SafetyException("Les pilotes ne sont pas modifiables ici.");
+            if ((Marshal.ReadInt32(buffer) & 0x30) == 0) throw new SafetyException(Messages.ServiceDriver);
             var start = Marshal.ReadInt32(buffer, 4);
             if (start != 2) return (ServiceStart)start;
         }

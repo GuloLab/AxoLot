@@ -4,6 +4,9 @@
     <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
     <StaticResource x:Key="ExpanderHeaderBackground" ResourceKey="AxoBgSurface" />
     <StaticResource x:Key="ExpanderContentBackground" ResourceKey="AxoBgSurface" />
+    <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="AxoTextSecondary" />
+    <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="AxoTextSecondary" />
+    <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="AxoTextSecondary" />
     <SolidColorBrush x:Key="AxoHover" Color="#FFFFFF" Opacity="0.06" />
     <SolidColorBrush x:Key="AxoPressed" Color="#FFFFFF" Opacity="0.1" />
   </Styles.Resources>

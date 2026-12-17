@@ -111,6 +111,11 @@ public static class FactText
         _ => e.Title.Length > 0 ? e.Title : Strings.FactNoName,
     };
 
+    /// <summary>La preuve est gardée telle que relevée. Seule celle du registre est une phrase.</summary>
+    public static string Proof(PcEvent e) => FromRegistry(e) ? Strings.ProofRegistry : e.Proof;
+
+    private static bool FromRegistry(PcEvent e) => e.Proof.StartsWith("Reg", StringComparison.Ordinal);
+
     public static string Kind(EventKind kind) => CareText.Get("Fact" + kind);
 
     public static string Detail(PcEvent e) => e.Kind switch
@@ -119,7 +124,7 @@ public static class FactText
         EventKind.Heat => CareText.Format(Strings.FactHeatDetail, e.Value!, e.Detail),
         EventKind.AppCrash => $"{Exception(e.Subject)} · {e.Detail}",
         EventKind.Hardware or EventKind.Disk => CareText.Format(Strings.FactHardwareDetail, CareText.Get("Fact_" + e.Detail), e.Value ?? 1) + (e.Subject.Length > 0 && e.Subject != e.Title ? " · " + e.Subject : ""),
-        EventKind.ProgramRemoved when e.Proof.StartsWith("Reg", StringComparison.Ordinal) => CareText.Format(Strings.FactRemovedDetail, e.Detail),
+        EventKind.ProgramRemoved when FromRegistry(e) => CareText.Format(Strings.FactRemovedDetail, e.Detail),
         _ => e.Detail,
     };
 
@@ -127,7 +132,7 @@ public static class FactText
     public static string CrashTime(PcEvent e)
     {
         var (from, to) = (e.Time.LocalDateTime, e.Crash!.BootedAt.LocalDateTime);
-        return e.Crash.Exact || from >= to ? CareText.Format("{0:dddd d MMMM yyyy, HH:mm:ss}", from)
+        return e.Crash.Exact || from >= to ? CareText.Format(Strings.CrashDate, from)
             : CareText.Format(from.Date == to.Date ? Strings.CrashBetween : Strings.CrashBetweenDays, from, to);
     }
 

@@ -1,9 +1,14 @@
 <Project>
   <Import Project="../../Directory.Build.targets" />
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../../docs/LICENCES.txt;$(MSBuildThisFileDirectory)../../docs/guide.html" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
   <!-- Symboles natifs de Skia et HarfBuzz : plus de 100 Mo inutiles à l'utilisateur -->
   <Target Name="RemovePdbFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
     <ItemGroup>
       <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+      <!-- Dépendance de LibreHardwareMonitor sous Linux seulement -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$([System.String]::new('%(Filename)').EndsWith('MonoPosixHelper'))" />
     </ItemGroup>
   </Target>
 </Project>

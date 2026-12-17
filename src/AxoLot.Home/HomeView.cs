@@ -228,7 +228,7 @@ public sealed class HomeView : DockPanel
             {
                 var open = new Button { Content = Label(check.Open), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
                 if (accent) open.Classes.Add("accent");
-                AutomationProperties.SetName(open, $"{open.Content} : {check.Title}");
+                AutomationProperties.SetName(open, $"{open.Content}{Strings.Colon}{check.Title}");
                 open.Click += (_, _) => Go(check.Open);
                 SetDock(open, Dock.Right);
                 row.Children.Add(open);

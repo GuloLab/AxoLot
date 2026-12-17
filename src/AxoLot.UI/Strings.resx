@@ -284,7 +284,7 @@ Source : {2}</value></data>
   <data name="PerformanceTab" xml:space="preserve"><value>Performance</value></data>
   <data name="SensorsTab" xml:space="preserve"><value>Capteurs</value></data>
   <data name="AboutTab" xml:space="preserve"><value>À propos</value></data>
-  <data name="AboutLicences" xml:space="preserve"><value>Textes des licences : police Outfit et icônes Lucide</value></data>
+  <data name="AboutLicences" xml:space="preserve"><value>Textes des licences</value></data>
   <data name="PerformanceParts" xml:space="preserve"><value>Composants</value></data>
   <data name="SensorsTitle" xml:space="preserve"><value>Tous les capteurs</value></data>
   <data name="SensorsSearch" xml:space="preserve"><value>Chercher un capteur</value></data>
@@ -303,7 +303,8 @@ Source : {2}</value></data>
   <data name="InfoUptime" xml:space="preserve"><value>Allumé depuis</value></data>
   <data name="InfoUptimeValue" xml:space="preserve"><value>{0} j {1} h {2} min</value></data>
   <data name="GaugeMemory" xml:space="preserve"><value>{0} sur {1}</value></data>
-  <data name="GaugeDisk" xml:space="preserve"><value>Lecture {0}&#10;Écriture {1}</value></data>
+  <data name="GaugeDisk" xml:space="preserve"><value>Lecture {0}
+Écriture {1}</value></data>
   <data name="SettingsTrayText" xml:space="preserve"><value>La fenêtre réduite laisse une icône près de l’horloge, et les alertes restent actives.</value></data>
   <data name="GroupTemperature" xml:space="preserve"><value>Températures</value></data>
   <data name="GroupLoad" xml:space="preserve"><value>Utilisation</value></data>
@@ -561,8 +562,8 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="CrashTab" xml:space="preserve"><value>Pannes</value></data>
   <data name="CompareTab" xml:space="preserve"><value>Avant/après</value></data>
   <data name="ReportTab" xml:space="preserve"><value>Carnet de santé</value></data>
-  <data name="TimelineTitle" xml:space="preserve"><value>Qu'est-ce qui a changé ?</value></data>
-  <data name="TimelineIntro" xml:space="preserve"><value>Installations, pilotes, mises à jour, pannes et surchauffes, dans l'ordre. Deux faits proches dans le temps ne prouvent pas que l'un a causé l'autre. Les définitions de Defender et les applications du Store ne sont pas listées.</value></data>
+  <data name="TimelineTitle" xml:space="preserve"><value>Qu’est-ce qui a changé ?</value></data>
+  <data name="TimelineIntro" xml:space="preserve"><value>Installations, pilotes, mises à jour, pannes et surchauffes, dans l’ordre. Deux faits proches dans le temps ne prouvent pas que l’un a causé l’autre. Les définitions de Defender et les applications du Store ne sont pas listées.</value></data>
   <data name="TimelinePeriod" xml:space="preserve"><value>Période</value></data>
   <data name="TimelineKind" xml:space="preserve"><value>Nature</value></data>
   <data name="TimelineSearch" xml:space="preserve"><value>Rechercher un nom, un fichier…</value></data>
@@ -576,8 +577,8 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="TimelineCount" xml:space="preserve"><value>{0} lignes.</value></data>
   <data name="TimelineLimit" xml:space="preserve"><value>{0} lignes, les {1} plus récentes sont affichées. La recherche parcourt tout.</value></data>
   <data name="TimelineEmpty" xml:space="preserve"><value>Rien à montrer</value></data>
-  <data name="TimelineEmptyText" xml:space="preserve"><value>Aucun fait sur cette période avec ces filtres. Avant l'installation d'AxoLot, la chronologie dépend de ce que Windows a gardé.</value></data>
-  <data name="TimelineUnread" xml:space="preserve"><value>Journaux que Windows a refusé d'ouvrir</value></data>
+  <data name="TimelineEmptyText" xml:space="preserve"><value>Aucun fait sur cette période avec ces filtres. Avant l’installation d’AxoLot, la chronologie dépend de ce que Windows a gardé.</value></data>
+  <data name="TimelineUnread" xml:space="preserve"><value>Journaux que Windows a refusé d’ouvrir</value></data>
   <data name="TimelineProof" xml:space="preserve"><value>Source : {0}</value></data>
   <data name="TimelineExplain" xml:space="preserve"><value>Comprendre</value></data>
   <data name="FactProgram" xml:space="preserve"><value>Installation</value></data>
@@ -597,34 +598,34 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="FactNoName" xml:space="preserve"><value>Composant non nommé</value></data>
   <data name="Fact_error" xml:space="preserve"><value>Erreur</value></data>
   <data name="Fact_corrected" xml:space="preserve"><value>Erreur signalée ou corrigée par Windows</value></data>
-  <data name="FactHeatDetail" xml:space="preserve"><value>jusqu'à {0:0.#} °C, pendant {1} min au-delà du seuil</value></data>
-  <data name="FactHardwareDetail" xml:space="preserve"><value>{0}, {1:0} fois dans l'heure</value></data>
+  <data name="FactHeatDetail" xml:space="preserve"><value>jusqu’à {0:0.#} °C, pendant {1} min au-delà du seuil</value></data>
+  <data name="FactHardwareDetail" xml:space="preserve"><value>{0}, {1:0} fois dans l’heure</value></data>
   <data name="FactRemovedDetail" xml:space="preserve"><value>version {0}, absence constatée ce jour-là</value></data>
-  <data name="MeaningHardware" xml:space="preserve"><value>Le processeur, la mémoire ou un périphérique a signalé une erreur. Corrigée, elle n'a rien interrompu, mais des répétitions peuvent annoncer une panne ou un mauvais contact.</value></data>
+  <data name="MeaningHardware" xml:space="preserve"><value>Le processeur, la mémoire ou un périphérique a signalé une erreur. Corrigée, elle n’a rien interrompu, mais des répétitions peuvent annoncer une panne ou un mauvais contact.</value></data>
   <data name="MeaningDisk" xml:space="preserve"><value>Un disque a mal répondu, ou une clé USB a été retirée pendant une écriture. Sur un disque interne, vérifie ta sauvegarde puis son état dans Capteurs.</value></data>
-  <data name="MeaningDisplay" xml:space="preserve"><value>Le pilote graphique ne répondait plus et Windows l'a relancé.</value></data>
-  <data name="MeaningHeat" xml:space="preserve"><value>La température est restée au-dessus du seuil d'alerte.</value></data>
+  <data name="MeaningDisplay" xml:space="preserve"><value>Le pilote graphique ne répondait plus et Windows l’a relancé.</value></data>
+  <data name="MeaningHeat" xml:space="preserve"><value>La température est restée au-dessus du seuil d’alerte.</value></data>
   <data name="CrashTitle" xml:space="preserve"><value>Traducteur de pannes</value></data>
-  <data name="CrashIntro" xml:space="preserve"><value>Chaque arrêt brutal est daté et expliqué, avec ses preuves et un niveau de confiance. Rien n'est modifié ici.</value></data>
+  <data name="CrashIntro" xml:space="preserve"><value>Chaque arrêt brutal est daté et expliqué, avec ses preuves et un niveau de confiance. Rien n’est modifié ici.</value></data>
   <data name="CrashReadReports" xml:space="preserve"><value>Lire les rapports de Windows</value></data>
-  <data name="CrashReportsRead" xml:space="preserve"><value>Rapports d'écran bleu lus : {0}. Démarrages mesurés : {1}.</value></data>
+  <data name="CrashReportsRead" xml:space="preserve"><value>Rapports d’écran bleu lus : {0}. Démarrages mesurés : {1}.</value></data>
   <data name="CrashCount" xml:space="preserve"><value>Arrêts brutaux trouvés : {0}</value></data>
-  <data name="CrashLimit" xml:space="preserve"><value>Les {0} plus récents sont expliqués. Les autres s'ouvrent depuis la chronologie.</value></data>
+  <data name="CrashLimit" xml:space="preserve"><value>Les {0} plus récents sont expliqués. Les autres s’ouvrent depuis la chronologie.</value></data>
   <data name="CrashNone" xml:space="preserve"><value>Aucun arrêt brutal trouvé</value></data>
   <data name="CrashNoneText" xml:space="preserve"><value>Ni écran bleu ni coupure dans les journaux que Windows a gardés.</value></data>
   <data name="CrashApps" xml:space="preserve"><value>Programmes plantés ou figés, 90 jours</value></data>
   <data name="CrashHardware" xml:space="preserve"><value>Alertes matérielles, 90 jours</value></data>
   <data name="CrashLast" xml:space="preserve"><value>Dernière fois : {0} · Source : {1}</value></data>
   <data name="CrashBlue" xml:space="preserve"><value>Écran bleu : {0}</value></data>
-  <data name="CrashPower" xml:space="preserve"><value>Arrêt brutal sans code d'erreur</value></data>
-  <data name="CrashButton" xml:space="preserve"><value>Arrêt forcé avec le bouton d'alimentation</value></data>
+  <data name="CrashPower" xml:space="preserve"><value>Arrêt brutal sans code d’erreur</value></data>
+  <data name="CrashButton" xml:space="preserve"><value>Arrêt forcé avec le bouton d’alimentation</value></data>
   <data name="CrashAsleep" xml:space="preserve"><value>Le PC entrait en veille ou en sortait.</value></data>
   <data name="CrashCode" xml:space="preserve"><value>{0}, {1}</value></data>
-  <data name="CrashCause" xml:space="preserve"><value>Ce qui s'est passé</value></data>
+  <data name="CrashCause" xml:space="preserve"><value>Ce qui s’est passé</value></data>
   <data name="CrashProofs" xml:space="preserve"><value>Preuves</value></data>
   <data name="CrashAdvice" xml:space="preserve"><value>À essayer</value></data>
   <data name="CrashNearby" xml:space="preserve"><value>Changements des 7 jours précédents</value></data>
-  <data name="CrashNearbyText" xml:space="preserve"><value>Proches dans le temps, ce n'est pas une preuve :</value></data>
+  <data name="CrashNearbyText" xml:space="preserve"><value>Proches dans le temps, ce n’est pas une preuve :</value></data>
   <data name="CrashNoNearby" xml:space="preserve"><value>Aucun changement relevé.</value></data>
   <data name="CrashNearbyMore" xml:space="preserve"><value>et {0} autres, dans la chronologie</value></data>
   <data name="CrashOfficial" xml:space="preserve"><value>Page officielle de Microsoft</value></data>
@@ -634,21 +635,21 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="TrustWhyHigh" xml:space="preserve"><value>Confiance élevée : une preuve directe désigne cette cause.</value></data>
   <data name="TrustWhyMedium" xml:space="preserve"><value>Confiance moyenne : le type de panne est connu, pas le coupable exact.</value></data>
   <data name="TrustWhyLow" xml:space="preserve"><value>Confiance faible : les traces ne suffisent pas pour désigner une cause.</value></data>
-  <data name="CauseNamed" xml:space="preserve"><value>L'erreur s'est produite dans le pilote {0}.</value></data>
-  <data name="CauseDriver" xml:space="preserve"><value>Un pilote a fait une opération interdite et Windows s'est arrêté pour protéger tes données. Les traces lues ne disent pas lequel.</value></data>
+  <data name="CauseNamed" xml:space="preserve"><value>L’erreur s’est produite dans le pilote {0}.</value></data>
+  <data name="CauseDriver" xml:space="preserve"><value>Un pilote a fait une opération interdite et Windows s’est arrêté pour protéger tes données. Les traces lues ne disent pas lequel.</value></data>
   <data name="CauseGraphics" xml:space="preserve"><value>La carte graphique ou son pilote a cessé de répondre.</value></data>
-  <data name="CauseHardware" xml:space="preserve"><value>Un composant du PC a signalé une erreur que Windows n'a pas pu corriger : processeur, mémoire, carte mère, alimentation ou surchauffe.</value></data>
+  <data name="CauseHardware" xml:space="preserve"><value>Un composant du PC a signalé une erreur que Windows n’a pas pu corriger : processeur, mémoire, carte mère, alimentation ou surchauffe.</value></data>
   <data name="CauseMemory" xml:space="preserve"><value>Une zone de mémoire de Windows a été abîmée. Un pilote défectueux ou une barrette de mémoire peuvent en être la cause.</value></data>
-  <data name="CauseDisk" xml:space="preserve"><value>Windows n'a pas réussi à lire des données indispensables sur le disque.</value></data>
-  <data name="CauseSystem" xml:space="preserve"><value>Un programme indispensable à Windows s'est arrêté. Des fichiers de Windows abîmés ou un disque défaillant peuvent en être la cause.</value></data>
+  <data name="CauseDisk" xml:space="preserve"><value>Windows n’a pas réussi à lire des données indispensables sur le disque.</value></data>
+  <data name="CauseSystem" xml:space="preserve"><value>Un programme indispensable à Windows s’est arrêté. Des fichiers de Windows abîmés ou un disque défaillant peuvent en être la cause.</value></data>
   <data name="CauseManual" xml:space="preserve"><value>Cet écran bleu a été provoqué volontairement, au clavier ou avec un outil de débogage.</value></data>
-  <data name="CausePowerButton" xml:space="preserve"><value>Le bouton d'alimentation a été maintenu jusqu'à l'extinction. Le PC était peut-être figé, mais rien ne l'enregistre.</value></data>
-  <data name="CausePower" xml:space="preserve"><value>Le PC s'est éteint ou a redémarré sans que Windows puisse noter pourquoi : coupure de courant, batterie vide, surchauffe, alimentation ou blocage complet.</value></data>
+  <data name="CausePowerButton" xml:space="preserve"><value>Le bouton d’alimentation a été maintenu jusqu’à l’extinction. Le PC était peut-être figé, mais rien ne l’enregistre.</value></data>
+  <data name="CausePower" xml:space="preserve"><value>Le PC s’est éteint ou a redémarré sans que Windows puisse noter pourquoi : coupure de courant, batterie vide, surchauffe, alimentation ou blocage complet.</value></data>
   <data name="CauseWithTrace" xml:space="preserve"><value>Une surchauffe ou une erreur matérielle a été relevée juste à ce moment.</value></data>
-  <data name="CauseUnknown" xml:space="preserve"><value>Windows s'est arrêté avec un code que cette version ne sait pas traduire.</value></data>
+  <data name="CauseUnknown" xml:space="preserve"><value>Windows s’est arrêté avec un code que cette version ne sait pas traduire.</value></data>
   <data name="AdviceDriver" xml:space="preserve"><value>1. Si le pilote a changé peu avant, reviens à la version précédente : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente.
 2. Sinon, mets-le à jour depuis Windows Update ou le site du fabricant du PC.
-3. Si un programme a installé ce pilote et que tu ne t'en sers plus, désinstalle-le.</value></data>
+3. Si un programme a installé ce pilote et que tu ne t’en sers plus, désinstalle-le.</value></data>
   <data name="AdviceGraphics" xml:space="preserve"><value>1. Mets à jour le pilote graphique depuis Windows Update ou le site du fabricant.
 2. Si le problème a commencé après une mise à jour, reviens à la version précédente.
 3. Retire tout surcadençage et surveille la température de la carte dans Capteurs.</value></data>
@@ -657,41 +658,41 @@ Réversible : oui, depuis l’historique</value></data>
 3. Lance le Diagnostic de mémoire Windows (mdsched).
 4. Si la panne revient, fais contrôler le PC.</value></data>
   <data name="AdviceMemory" xml:space="preserve"><value>1. Lance le Diagnostic de mémoire Windows (mdsched).
-2. Annule les derniers changements de pilotes ou d'antivirus.
+2. Annule les derniers changements de pilotes ou d’antivirus.
 3. Lance SFC puis DISM depuis la page Réparation.</value></data>
   <data name="AdviceDisk" xml:space="preserve"><value>1. Sauvegarde tes fichiers importants sans attendre.
-2. Vérifie l'état du disque dans Capteurs.
+2. Vérifie l’état du disque dans Capteurs.
 3. Lance la vérification du disque depuis la page Réparation.</value></data>
   <data name="AdviceSystem" xml:space="preserve"><value>1. Lance SFC puis DISM depuis la page Réparation.
-2. Vérifie l'état du disque dans Capteurs.
-3. Si une mise à jour vient d'être installée, désinstalle-la depuis Windows Update.</value></data>
-  <data name="AdviceManual" xml:space="preserve"><value>Rien à réparer si c'était voulu.</value></data>
-  <data name="AdvicePowerButton" xml:space="preserve"><value>Si le PC se fige souvent, garde la boîte noire active : elle montre les dernières mesures avant l'arrêt. Préfère toujours l'arrêt depuis le menu Démarrer quand il répond.</value></data>
+2. Vérifie l’état du disque dans Capteurs.
+3. Si une mise à jour vient d’être installée, désinstalle-la depuis Windows Update.</value></data>
+  <data name="AdviceManual" xml:space="preserve"><value>Rien à réparer si c’était voulu.</value></data>
+  <data name="AdvicePowerButton" xml:space="preserve"><value>Si le PC se fige souvent, garde la boîte noire active : elle montre les dernières mesures avant l’arrêt. Préfère toujours l’arrêt depuis le menu Démarrer quand il répond.</value></data>
   <data name="AdvicePower" xml:space="preserve"><value>1. Vérifie la prise, la multiprise, le chargeur ou la batterie.
 2. Regarde les températures dans Capteurs, surtout pendant un jeu ou un calcul long.
-3. Garde la boîte noire active : elle montre les dernières mesures avant l'arrêt.</value></data>
+3. Garde la boîte noire active : elle montre les dernières mesures avant l’arrêt.</value></data>
   <data name="AdviceUnknown" xml:space="preserve"><value>Ouvre la page officielle de Microsoft et cherche ce code dans la liste.</value></data>
-  <data name="ProofCode" xml:space="preserve"><value>Code d'arrêt enregistré par Windows : {0}, {1}. Paramètres : {2}.</value></data>
-  <data name="ProofDriver" xml:space="preserve"><value>Le rapport {1} place l'adresse de l'erreur dans {0}.</value></data>
-  <data name="ProofWindowsDriver" xml:space="preserve"><value>Le rapport {1} place l'adresse de l'erreur dans {0}, un composant de Windows. Windows a souvent détecté l'erreur d'un autre : cela ne désigne pas de coupable.</value></data>
+  <data name="ProofCode" xml:space="preserve"><value>Code d’arrêt enregistré par Windows : {0}, {1}. Paramètres : {2}.</value></data>
+  <data name="ProofDriver" xml:space="preserve"><value>Le rapport {1} place l’adresse de l’erreur dans {0}.</value></data>
+  <data name="ProofWindowsDriver" xml:space="preserve"><value>Le rapport {1} place l’adresse de l’erreur dans {0}, un composant de Windows. Windows a souvent détecté l’erreur d’un autre : cela ne désigne pas de coupable.</value></data>
   <data name="ProofDriverChanged" xml:space="preserve"><value>Ce pilote a été installé peu avant, le {0} : {1}.</value></data>
-  <data name="ProofNeedsAdmin" xml:space="preserve"><value>Le rapport détaillé n'est pas encore lu. « Lire les rapports de Windows » peut donner le nom du pilote, avec ton accord administrateur.</value></data>
-  <data name="ProofButton" xml:space="preserve"><value>Windows a enregistré un appui long sur le bouton d'alimentation, sans code d'arrêt.</value></data>
-  <data name="ProofNoCode" xml:space="preserve"><value>Windows n'a enregistré aucun code d'arrêt ni appui sur le bouton d'alimentation.</value></data>
+  <data name="ProofNeedsAdmin" xml:space="preserve"><value>Le rapport détaillé n’est pas encore lu. « Lire les rapports de Windows » peut donner le nom du pilote, avec ton accord administrateur.</value></data>
+  <data name="ProofButton" xml:space="preserve"><value>Windows a enregistré un appui long sur le bouton d’alimentation, sans code d’arrêt.</value></data>
+  <data name="ProofNoCode" xml:space="preserve"><value>Windows n’a enregistré aucun code d’arrêt ni appui sur le bouton d’alimentation.</value></data>
   <data name="ProofSource" xml:space="preserve"><value>Journaux : {0}. Redémarrage le {1}.</value></data>
-  <data name="DriverGone" xml:space="preserve"><value>{0} (fichier absent aujourd'hui)</value></data>
+  <data name="DriverGone" xml:space="preserve"><value>{0} (fichier absent aujourd’hui)</value></data>
   <data name="StopUnknown" xml:space="preserve"><value>code non répertorié</value></data>
   <data name="StopNoName" xml:space="preserve"><value>nom inconnu</value></data>
   <data name="BlackBoxTitle" xml:space="preserve"><value>Boîte noire</value></data>
   <data name="BlackBoxOffTitle" xml:space="preserve"><value>La boîte noire est arrêtée</value></data>
   <data name="BlackBoxOn" xml:space="preserve"><value>Activer</value></data>
-  <data name="BlackBoxEmpty" xml:space="preserve"><value>Aucune mesure pour cette panne. Il faut que la boîte noire soit active et qu'AxoLot tourne, même réduit près de l'horloge.</value></data>
+  <data name="BlackBoxEmpty" xml:space="preserve"><value>Aucune mesure pour cette panne. Il faut que la boîte noire soit active et qu’AxoLot tourne, même réduit près de l’horloge.</value></data>
   <data name="BlackBoxText" xml:space="preserve"><value>Dix dernières minutes enregistrées. Dernier relevé à {0:HH:mm:ss}.</value></data>
   <data name="BlackBoxLast" xml:space="preserve"><value>Dernière valeur : {0}</value></data>
   <data name="SettingsBlackBox" xml:space="preserve"><value>Boîte noire</value></data>
-  <data name="SettingsBlackBoxText" xml:space="preserve"><value>Garde les dix dernières minutes de mesures avant un arrêt brutal. Écriture sur le disque toutes les 5 secondes, seulement pendant qu'AxoLot ou AxoPulse tourne.</value></data>
+  <data name="SettingsBlackBoxText" xml:space="preserve"><value>Garde les dix dernières minutes de mesures avant un arrêt brutal. Écriture sur le disque toutes les 5 secondes, seulement pendant qu’AxoLot ou AxoPulse tourne.</value></data>
   <data name="CompareTitle" xml:space="preserve"><value>Avant/après</value></data>
-  <data name="CompareIntro" xml:space="preserve"><value>Mesures relevées avant et après un changement. Sans mesure des deux côtés, rien n'est estimé.</value></data>
+  <data name="CompareIntro" xml:space="preserve"><value>Mesures relevées avant et après un changement. Sans mesure des deux côtés, rien n’est estimé.</value></data>
   <data name="CompareReadBoots" xml:space="preserve"><value>Lire les durées de démarrage</value></data>
   <data name="CompareBootsRead" xml:space="preserve"><value>Démarrages mesurés par Windows : {0}.</value></data>
   <data name="CompareChange" xml:space="preserve"><value>Changement à étudier</value></data>
@@ -713,9 +714,9 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="CompareNoTemperature" xml:space="preserve"><value>Températures</value></data>
   <data name="CompareNoTemperatureText" xml:space="preserve"><value>Aucune mesure de température avec sa charge autour de cette date.</value></data>
   <data name="ReportTitle" xml:space="preserve"><value>Carnet de santé du PC</value></data>
-  <data name="ReportIntro" xml:space="preserve"><value>Un fichier HTML à garder, imprimer ou transmettre à la personne qui t'aide. Rien n'est envoyé.</value></data>
-  <data name="ReportContent" xml:space="preserve"><value>Ce qu'il contient</value></data>
-  <data name="ReportContentText" xml:space="preserve"><value>Le matériel, les constats de l'accueil, les capteurs, les dix dernières pannes expliquées et la chronologie de 30 jours.</value></data>
+  <data name="ReportIntro" xml:space="preserve"><value>Un fichier HTML à garder, imprimer ou transmettre à la personne qui t’aide. Rien n’est envoyé.</value></data>
+  <data name="ReportContent" xml:space="preserve"><value>Ce qu’il contient</value></data>
+  <data name="ReportContentText" xml:space="preserve"><value>Le matériel, les constats de l’accueil, les capteurs, les dix dernières pannes expliquées et la chronologie de 30 jours.</value></data>
   <data name="ReportMask" xml:space="preserve"><value>Masquer les données personnelles</value></data>
   <data name="ReportMaskText" xml:space="preserve"><value>Remplace le nom du compte, le nom du PC, le dossier personnel, les adresses e-mail, les identifiants de compte et les adresses du réseau local. Les noms des programmes installés restent visibles : relis le fichier avant de le transmettre.</value></data>
   <data name="ReportSave" xml:space="preserve"><value>Enregistrer le carnet</value></data>
@@ -727,7 +728,7 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="ReportChecks" xml:space="preserve"><value>Constats</value></data>
   <data name="ReportChecksText" xml:space="preserve"><value>Du plus important au plus rassurant, avec la mesure qui justifie chaque constat.</value></data>
   <data name="ReportSensors" xml:space="preserve"><value>Capteurs</value></data>
-  <data name="ReportRange" xml:space="preserve"><value>{0} (de {1} à {2} depuis l'ouverture)</value></data>
+  <data name="ReportRange" xml:space="preserve"><value>{0} (de {1} à {2} depuis l’ouverture)</value></data>
   <data name="ReportCrashes" xml:space="preserve"><value>Les dix plus récentes, avec leurs preuves.</value></data>
   <data name="ReportTimeline" xml:space="preserve"><value>Chronologie des 30 derniers jours</value></data>
   <data name="ReportImportant" xml:space="preserve"><value>Important</value></data>
@@ -744,15 +745,15 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="Stop_A" xml:space="preserve"><value>un pilote a utilisé une mauvaise adresse mémoire</value></data>
   <data name="Stop_19" xml:space="preserve"><value>une réserve de mémoire de Windows est abîmée</value></data>
   <data name="Stop_1A" xml:space="preserve"><value>erreur grave de gestion de la mémoire</value></data>
-  <data name="Stop_1E" xml:space="preserve"><value>une erreur du noyau n'a pas été traitée</value></data>
+  <data name="Stop_1E" xml:space="preserve"><value>une erreur du noyau n’a pas été traitée</value></data>
   <data name="Stop_24" xml:space="preserve"><value>problème avec le système de fichiers NTFS</value></data>
   <data name="Stop_3B" xml:space="preserve"><value>erreur pendant un appel à Windows</value></data>
   <data name="Stop_4E" xml:space="preserve"><value>liste des pages de mémoire abîmée</value></data>
   <data name="Stop_50" xml:space="preserve"><value>accès à une zone de mémoire inexistante</value></data>
-  <data name="Stop_77" xml:space="preserve"><value>lecture impossible dans le fichier d'échange</value></data>
+  <data name="Stop_77" xml:space="preserve"><value>lecture impossible dans le fichier d’échange</value></data>
   <data name="Stop_7A" xml:space="preserve"><value>lecture impossible de données du noyau</value></data>
   <data name="Stop_7B" xml:space="preserve"><value>disque de démarrage inaccessible</value></data>
-  <data name="Stop_7E" xml:space="preserve"><value>une erreur d'un composant système n'a pas été traitée</value></data>
+  <data name="Stop_7E" xml:space="preserve"><value>une erreur d’un composant système n’a pas été traitée</value></data>
   <data name="Stop_7F" xml:space="preserve"><value>le processeur a signalé une erreur inattendue</value></data>
   <data name="Stop_80" xml:space="preserve"><value>panne matérielle signalée</value></data>
   <data name="Stop_9C" xml:space="preserve"><value>erreur fatale signalée par le processeur</value></data>
@@ -762,40 +763,55 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="Stop_C5" xml:space="preserve"><value>un pilote a abîmé la mémoire de Windows</value></data>
   <data name="Stop_D1" xml:space="preserve"><value>un pilote a utilisé une zone mémoire interdite</value></data>
   <data name="Stop_E2" xml:space="preserve"><value>arrêt provoqué volontairement</value></data>
-  <data name="Stop_EF" xml:space="preserve"><value>un programme indispensable à Windows s'est arrêté</value></data>
-  <data name="Stop_F4" xml:space="preserve"><value>un élément indispensable à Windows s'est arrêté</value></data>
+  <data name="Stop_EF" xml:space="preserve"><value>un programme indispensable à Windows s’est arrêté</value></data>
+  <data name="Stop_F4" xml:space="preserve"><value>un élément indispensable à Windows s’est arrêté</value></data>
   <data name="Stop_F7" xml:space="preserve"><value>un pilote a débordé de sa zone de mémoire</value></data>
-  <data name="Stop_101" xml:space="preserve"><value>un cœur du processeur n'a pas répondu à temps</value></data>
+  <data name="Stop_101" xml:space="preserve"><value>un cœur du processeur n’a pas répondu à temps</value></data>
   <data name="Stop_109" xml:space="preserve"><value>le noyau de Windows a été modifié ou abîmé</value></data>
   <data name="Stop_10D" xml:space="preserve"><value>un pilote a enfreint une règle de Windows</value></data>
   <data name="Stop_10E" xml:space="preserve"><value>erreur dans la mémoire vidéo</value></data>
   <data name="Stop_113" xml:space="preserve"><value>erreur fatale du système graphique</value></data>
-  <data name="Stop_116" xml:space="preserve"><value>la carte graphique n'a pas pu être relancée</value></data>
-  <data name="Stop_117" xml:space="preserve"><value>la carte graphique n'a pas répondu à temps</value></data>
+  <data name="Stop_116" xml:space="preserve"><value>la carte graphique n’a pas pu être relancée</value></data>
+  <data name="Stop_117" xml:space="preserve"><value>la carte graphique n’a pas répondu à temps</value></data>
   <data name="Stop_119" xml:space="preserve"><value>erreur dans la file de tâches graphiques</value></data>
   <data name="Stop_124" xml:space="preserve"><value>erreur matérielle impossible à corriger</value></data>
   <data name="Stop_12B" xml:space="preserve"><value>page de mémoire abîmée par le matériel</value></data>
   <data name="Stop_133" xml:space="preserve"><value>un pilote a occupé le processeur trop longtemps</value></data>
   <data name="Stop_139" xml:space="preserve"><value>structure interne de Windows abîmée</value></data>
   <data name="Stop_13A" xml:space="preserve"><value>mémoire du noyau abîmée</value></data>
-  <data name="Stop_144" xml:space="preserve"><value>erreur d'un pilote USB 3</value></data>
+  <data name="Stop_144" xml:space="preserve"><value>erreur d’un pilote USB 3</value></data>
   <data name="Stop_154" xml:space="preserve"><value>erreur dans le stockage de la mémoire compressée</value></data>
-  <data name="Stop_1000007E" xml:space="preserve"><value>une erreur d'un composant système n'a pas été traitée</value></data>
-  <data name="Stop_C000021A" xml:space="preserve"><value>le programme d'ouverture de session s'est arrêté</value></data>
+  <data name="Stop_1000007E" xml:space="preserve"><value>une erreur d’un composant système n’a pas été traitée</value></data>
+  <data name="Stop_C000021A" xml:space="preserve"><value>le programme d’ouverture de session s’est arrêté</value></data>
   <data name="Exception_c0000005" xml:space="preserve"><value>Accès à une zone de mémoire interdite</value></data>
-  <data name="Exception_c0000006" xml:space="preserve"><value>Lecture impossible d'un fichier en cours d'utilisation</value></data>
+  <data name="Exception_c0000006" xml:space="preserve"><value>Lecture impossible d’un fichier en cours d’utilisation</value></data>
   <data name="Exception_c000001d" xml:space="preserve"><value>Instruction inconnue du processeur</value></data>
   <data name="Exception_c0000094" xml:space="preserve"><value>Division par zéro</value></data>
   <data name="Exception_c00000fd" xml:space="preserve"><value>Mémoire de pile épuisée</value></data>
   <data name="Exception_c0000135" xml:space="preserve"><value>Composant manquant</value></data>
-  <data name="Exception_c0000142" xml:space="preserve"><value>Échec du démarrage d'un composant</value></data>
+  <data name="Exception_c0000142" xml:space="preserve"><value>Échec du démarrage d’un composant</value></data>
   <data name="Exception_c0000374" xml:space="preserve"><value>Mémoire du programme abîmée</value></data>
   <data name="Exception_c0000409" xml:space="preserve"><value>Arrêt de protection du programme</value></data>
   <data name="Exception_40000015" xml:space="preserve"><value>Arrêt demandé par le programme après une erreur</value></data>
-  <data name="Exception_80000003" xml:space="preserve"><value>Point d'arrêt de débogage</value></data>
+  <data name="Exception_80000003" xml:space="preserve"><value>Point d’arrêt de débogage</value></data>
   <data name="Exception_e0434352" xml:space="preserve"><value>Erreur non traitée dans un programme .NET</value></data>
   <data name="Exception_e06d7363" xml:space="preserve"><value>Erreur non traitée dans un programme C++</value></data>
   <data name="CrashBetween" xml:space="preserve"><value>{0:dddd d MMMM yyyy}, entre {0:HH:mm:ss} et {1:HH:mm:ss}</value></data>
   <data name="CrashBetweenDays" xml:space="preserve"><value>entre le {0:d MMMM yyyy à HH:mm} et le {1:d MMMM yyyy à HH:mm}</value></data>
   <data name="ProofNoDriver" xml:space="preserve"><value>Le rapport détaillé a été lu : il ne désigne aucun pilote.</value></data>
+  <data name="Colon" xml:space="preserve"><value> : </value></data>
+  <data name="SymKb" xml:space="preserve"><value>Ko</value></data>
+  <data name="SymMb" xml:space="preserve"><value>Mo</value></data>
+  <data name="SymGb" xml:space="preserve"><value>Go</value></data>
+  <data name="SymFan" xml:space="preserve"><value>tr/min</value></data>
+  <data name="SymByte" xml:space="preserve"><value>o</value></data>
+  <data name="SymOps" xml:space="preserve"><value>op/s</value></data>
+  <data name="CrashDate" xml:space="preserve"><value>{0:dddd d MMMM yyyy, HH:mm:ss}</value></data>
+  <data name="ProofRegistry" xml:space="preserve"><value>Registre de Windows, liste des programmes</value></data>
+  <data name="ReportFile" xml:space="preserve"><value>AxoLot-carnet-{0:yyyy-MM-dd}</value></data>
+  <data name="LanguageTitle" xml:space="preserve"><value>Langue</value></data>
+  <data name="LanguageText" xml:space="preserve"><value>Le changement s’applique à la prochaine ouverture. Les actions déjà dans l’historique gardent leur texte d’origine.</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Comme Windows</value></data>
+  <data name="DayLong" xml:space="preserve"><value>{0:dddd d MMMM yyyy}</value></data>
+  <data name="AboutGuide" xml:space="preserve"><value>Guide d’utilisation</value></data>
 </root>

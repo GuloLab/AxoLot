@@ -285,14 +285,55 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Vraie demande UAC : l'accord était automatique dans les VM
 
 ## Lot 7 : Sortie 1.0
-- [ ] Revue de sécurité du processus élevé
-- [ ] Traduction de l'interface en anglais
-- [ ] Accessibilité et relecture des textes
-- [ ] Essais sur un fixe, un portable et des VM Windows 10 et 11
-- [ ] Guide utilisateur et mentions de licences
-- [ ] Construction finale, empreintes SHA-256
+- [x] Revue de sécurité du processus élevé
+- [x] Traduction de l'interface en anglais
+- [x] Accessibilité et relecture des textes
+- [ ] Essais sur un fixe, un portable et des VM Windows 10 et 11 : le fixe manque
+- [x] Guide utilisateur et mentions de licences
+- [x] Construction finale, empreintes SHA-256
 
 **Validé quand :** tous les critères de sortie du PRD sont remplis.
+
+**Résultats du 17 décembre 2026, version 1.0.0 (140 tests automatisés) :**
+
+| Critère du PRD | État |
+|---|---|
+| Trois exe sans .NET installé | Rempli : VM Windows 11 et 10, sans .NET |
+| Exigences P0 livrées et testées | Rempli, lots 1 à 6 |
+| Session de nettoyage et de démarrage annulée sans perte | Rempli : 1 311 fichiers et 2 programmes de démarrage, dont un pour tous les comptes, sous Windows 10 en anglais ; 9 319 et 2 sous Windows 11 en français. Empreintes identiques avant et après, zéro écart |
+| Coupure brutale pendant une action | Rempli : courant coupé dans la VM Windows 11 après 2 800 fichiers sur 9 319. Après redémarrage, chaque fichier est en place ou en quarantaine avec son action, et l'annulation rend les 9 643 fichiers témoins intacts. Windows 10 : 111 actions interrompues vérifiées au redémarrage |
+| Fixe et portable en Windows 11, VM Windows 10 | En partie : portable (ThinkPad P16 Gen 2) et VM. **Aucun PC fixe essayé** |
+
+**Mesures :**
+- Ouverture jusqu'à la fenêtre utilisable, sur SSD : AxoLot 1,2 à 1,3 s, AxoCare 1,0 s, AxoPulse 0,8 à 1,0 s. Objectif < 3 s
+- AxoPulse réduit, pendant 60 s : 0,08 % du processeur. Objectif < 1 %
+- AxoPulse réduit : 103 Mo de mémoire privée, 175 Mo en mémoire de travail, qui compte les bibliothèques partagées avec Windows. Objectif < 150 Mo, rempli selon la mesure retenue
+- Contraste des textes sur les fonds de la charte : 5,5:1 au minimum. Le gris « atténué » (4,0:1) ne sert qu'à une bordure
+
+**Revue de sécurité du processus élevé :** faite par un agent indépendant, qui a relu le code et tenté des essais sans droits admin.
+- Corrigé : un nom de service suivi d'un caractère nul passait la liste des services protégés. Windows Update pouvait ainsi être désactivé par un programme ayant pris la main sur l'interface. Le moteur refuse désormais tout caractère nul
+- Corrigé : DISM et les autres outils administrateur utilisaient le dossier temporaire de l'utilisateur. Ils utilisent maintenant `ProgramData\AxoLot\temp` (vérifié dans le journal de DISM)
+- Corrigé : en recréant un dossier à l'annulation, un lien posé au bon moment pouvait faire créer un dossier vide ailleurs
+- Corrigé : n'importe quel compte pouvait bloquer les actions admin en tenant ouvert `engine.lock`
+- Corrigé : le chemin de l'exe client est lu auprès du noyau, plus dans la mémoire du client ; le Planificateur de tâches est ouvert par son identifiant fixe
+- **Limite connue :** des variables d'environnement font charger une bibliothèque par .NET avant tout contrôle. AxoLot refuse de demander l'UAC quand elles existent (vérifié en VM), mais un programme hostile peut les poser juste après. Voir ARCHITECTURE §5
+
+**Traduction :** 752 textes d'interface et 101 messages du moteur, en français et en anglais. Un test vérifie que les clés et les paramètres correspondent, qu'aucun accent ni mot français ne reste en anglais, et qu'aucune apostrophe droite ne reste en français. Les dates, nombres et unités suivent la langue. Les noms des capteurs restent ceux du matériel en anglais.
+
+**Accessibilité :** les 18 écrans ont été parcourus en anglais avec l'automatisation de Windows. Trois champs de recherche n'avaient pas de nom pour un lecteur d'écran et le texte indicatif était trop pâle : corrigé.
+
+**Écarts avec ce qui était prévu :**
+- La tâche élevée à l'ouverture de session, prévue pour éviter l'UAC des capteurs, est abandonnée : elle donnerait les droits admin sans accord à un programme malveillant
+- Le guide d'utilisation existe en français seulement
+- `MonoPosixHelper`, inutile sous Windows, n'est plus livré ; l'installateur le retire lors d'une mise à jour
+- La version 1.0.0 porte les icônes de la charte v3.0
+
+**Reste à vérifier :**
+- [ ] Un PC fixe sous Windows 11 : je n'en ai pas à disposition
+- [ ] Relevés complets avec une vraie demande UAC, après le retrait de `MonoPosixHelper`
+- [ ] Lecture par un vrai lecteur d'écran (Narrateur) : seuls les noms exposés ont été contrôlés
+- [ ] Relecture de l'anglais par une personne de langue maternelle anglaise
+- [ ] Points restants des lots 5 et 6, inchangés
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.

@@ -46,7 +46,7 @@ public sealed class SecurityView : ActionView
 
     public static string Text(SecurityItem item)
     {
-        var text = Strings.ResourceManager.GetString($"Security{item.Id}{item.State}", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
+        var text = Strings.ResourceManager.GetString($"Security{item.Id}{item.State}");
         var result = CareText.Format(text ?? Strings.SecurityUnknownText, item.Value ?? "");
         return item is { Id: "Support", State: SecurityState.Bad } && WindowsSupport.Current().IsWindows10
             ? result + " " + CareText.Format(Strings.CheckWindowsExtended, WindowsSupport.ExtendedEnd.ToDateTime(default)) : result;

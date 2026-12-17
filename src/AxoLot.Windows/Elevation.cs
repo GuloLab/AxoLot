@@ -8,6 +8,7 @@ using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using AxoLot.Core;
 
 namespace AxoLot.Windows;
@@ -48,7 +49,7 @@ internal static class ElevatedProtocol
     public static async Task WriteAsync<T>(Stream stream, T message, CancellationToken cancel)
     {
         var body = JsonSerializer.SerializeToUtf8Bytes(message, Options);
-        if (body.Length > MaxMessage) throw new SafetyException("Trop d'actions en une seule fois.");
+        if (body.Length > MaxMessage) throw new SafetyException(Messages.TooManyActions);
         var header = new byte[4];
         BinaryPrimitives.WriteInt32LittleEndian(header, body.Length);
         await stream.WriteAsync(header, cancel);
@@ -83,14 +84,15 @@ public static class ElevatedServer
         if (!(args[0] == ActionsFlag ? actions : sensors)) return true;
         try
         {
-            if (args.Length != 4 || !Guid.TryParseExact(args[1], "N", out _) || !int.TryParse(args[2], out var pid)) return true;
+            if (args is not [_, _, _, _, "fr" or "en"] || !Guid.TryParseExact(args[1], "N", out _) || !int.TryParse(args[2], out var pid)) return true;
             var user = new SecurityIdentifier(args[3]);
             if (!Environment.IsPrivilegedProcess) return true;
+            Language.Use(args[4]);
 
             // Garder ce processus ouvert empêche Windows de réattribuer son numéro à un autre.
             using var client = Process.GetProcessById(pid);
             _ = client.SafeHandle;
-            if (!string.Equals(client.MainModule?.FileName, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase)) return true;
+            if (!string.Equals(ImageOf(client), Environment.ProcessPath, StringComparison.OrdinalIgnoreCase)) return true;
 
             using var stop = new CancellationTokenSource();
             _ = client.WaitForExitAsync(stop.Token).ContinueWith(_ => stop.Cancel(), TaskScheduler.Default);
@@ -107,9 +109,20 @@ public static class ElevatedServer
         return true;
     }
 
+    /// <summary>Chemin donné par le noyau. Celui de MainModule vient de la mémoire du client, qui peut mentir.</summary>
+    private static string ImageOf(Process process)
+    {
+        var size = 32768;
+        var path = new char[size];
+        return QueryFullProcessImageNameW(process.SafeHandle, 0, path, ref size) ? new(path, 0, size) : "";
+    }
+
+    [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool QueryFullProcessImageNameW(SafeHandle process, uint flags, [Out] char[] path, ref int size);
+
     internal static string[] Arguments(string flag, string pipe) =>
         [flag, pipe, Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            WindowsIdentity.GetCurrent().User!.Value];
+            WindowsIdentity.GetCurrent().User!.Value, Language.Current];
 
     /// <summary>Lecture seule : envoie les relevés et n'écoute aucune commande.</summary>
     internal static async Task ServeSensorsAsync(string pipe, int clientPid, SecurityIdentifier user, CancellationToken cancel)
@@ -173,7 +186,7 @@ public static class ElevatedServer
             catch (EndOfStreamException) { return; }
             catch (Exception e) when (e is JsonException or NotSupportedException or InvalidDataException)
             {
-                await ElevatedProtocol.WriteAsync(server, new ElevatedReply(null, "Commande refusée."), cancel);
+                await ElevatedProtocol.WriteAsync(server, new ElevatedReply(null, Messages.CommandRefused), cancel);
                 return; // un client qui sort du protocole n'a pas de deuxième chance
             }
             catch (Exception e) when (e is SafetyException or IOException or UnauthorizedAccessException or Win32Exception
@@ -203,7 +216,7 @@ public static class ElevatedServer
 }
 
 /// <summary>Côté interface : une demande UAC, une opération, puis arrêt du processus élevé.</summary>
-public static class ElevatedClient
+public static partial class ElevatedClient
 {
     public static Task<IReadOnlyList<JournalEntry>> ExecuteAsync(Plan plan) => SendAsync(new ExecuteCommand(
         [.. plan.Items.Where(i => i.Snapshot is not null).Select(i => new ElevatedAction(i.Request, i.Snapshot!.Before))]), plan.Items.Count(i => i.Snapshot is not null));
@@ -217,7 +230,7 @@ public static class ElevatedClient
     {
         var pipe = Guid.NewGuid().ToString("N");
         using var process = await LaunchAsync(ElevatedServer.ActionsFlag, pipe);
-        return (await ReplyAsync(pipe, process.Id, new ReportsCommand(), CancellationToken.None)).Reports ?? throw new SafetyException("Réponse invalide.");
+        return (await ReplyAsync(pipe, process.Id, new ReportsCommand(), CancellationToken.None)).Reports ?? throw new SafetyException(Messages.ReplyInvalid);
     }
 
     private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count)
@@ -230,18 +243,32 @@ public static class ElevatedClient
 
     private static async Task<Process> LaunchAsync(string flag, string pipe)
     {
+        // Ces variables font charger une bibliothèque par .NET avant la première ligne d'AxoLot, donc avec les droits admin.
+        // ponytail: vérification avant l'UAC, pas une barrière : un programme hostile peut les poser juste après.
+        // Remède complet : un petit lanceur natif qui vide l'environnement, à faire si AxoLot est diffusé.
+        if (new[] { "Environment", "Volatile Environment" }.SelectMany(VariablesIn).FirstOrDefault(v => LoadsCode().IsMatch(v)) is { } variable)
+            throw new SafetyException(string.Format(Messages.EnvironmentUnsafe, variable));
         var start = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = true, Verb = "runas" };
         foreach (var argument in ElevatedServer.Arguments(flag, pipe)) start.ArgumentList.Add(argument);
 
         try
         {
-            return await Task.Run(() => Process.Start(start)) ?? throw new SafetyException("Windows n'a pas lancé le processus administrateur.");
+            return await Task.Run(() => Process.Start(start)) ?? throw new SafetyException(Messages.AdminNotStarted);
         }
         catch (Win32Exception e) when (e.NativeErrorCode == 1223)
         {
-            throw new SafetyException("Autorisation administrateur refusée. Rien n'a été modifié.");
+            throw new SafetyException(Messages.AdminRefusedNothing);
         }
     }
+
+    private static string[] VariablesIn(string key)
+    {
+        using var variables = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(key);
+        return variables?.GetValueNames() ?? [];
+    }
+
+    [GeneratedRegex("^(CORECLR_|(DOTNET|COMPlus)_(GC|.*(Path|Name|Jit)))", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    internal static partial Regex LoadsCode();
 
     /// <summary>Relevés complets, jusqu'à l'annulation. Une demande UAC au départ.</summary>
     public static async IAsyncEnumerable<SensorFrame> ReadSensorsAsync([EnumeratorCancellation] CancellationToken cancel)
@@ -261,7 +288,7 @@ public static class ElevatedClient
             try { frame = await ElevatedProtocol.ReadAsync<SensorFrame>(client, cancel); }
             catch (Exception e) when (e is IOException or JsonException)
             {
-                throw new SafetyException("La lecture complète des capteurs s'est arrêtée.");
+                throw new SafetyException(Messages.SensorsStopped);
             }
             yield return frame;
         }
@@ -272,16 +299,16 @@ public static class ElevatedClient
         try { await client.ConnectAsync(TimeSpan.FromSeconds(20), cancel); }
         catch (Exception e) when (e is IOException or TimeoutException)
         {
-            throw new SafetyException("Le processus administrateur n'a pas répondu.");
+            throw new SafetyException(Messages.AdminSilent);
         }
         if (!GetNamedPipeServerProcessId(client.SafePipeHandle, out var actual) || actual != serverPid)
-            throw new SafetyException("Le processus administrateur n'a pas pu être identifié.");
+            throw new SafetyException(Messages.AdminUnknown);
     }
 
     internal static async Task<IReadOnlyList<JournalEntry>> ExchangeAsync(string pipe, int serverPid, ElevatedCommand command, CancellationToken cancel)
     {
         var reply = await ReplyAsync(pipe, serverPid, command, cancel);
-        return reply.Entries ?? throw new SafetyException("Réponse invalide.");
+        return reply.Entries ?? throw new SafetyException(Messages.ReplyInvalid);
     }
 
     /// <returns>Une réponse sans erreur.</returns>
@@ -298,7 +325,7 @@ public static class ElevatedClient
         }
         catch (Exception e) when (e is IOException or TimeoutException or JsonException)
         {
-            throw new SafetyException("Le processus administrateur s'est arrêté. Consulte l'historique pour voir ce qui a été fait.");
+            throw new SafetyException(Messages.AdminStopped);
         }
     }
 

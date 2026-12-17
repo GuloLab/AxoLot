@@ -56,7 +56,7 @@ public sealed class PerformanceView : DockPanel
         void Fact(string icon, string label, string? text) => Add(icon, label, AxoTheme.Text(text ?? Strings.Unavailable, 13, weight: FontWeight.SemiBold));
         Fact(Icons.Board, Strings.InfoModel, info.Model);
         Fact(Icons.Cpu, Strings.KindCpu, info.Processor is null ? null : SensorText.Format(Strings.InfoThreads, info.Processor, info.Threads));
-        Fact(Icons.Memory, Strings.KindMemory, info.Memory > 0 ? SensorText.Format("{0:0.#} Go", info.Memory / 1073741824d) : null);
+        Fact(Icons.Memory, Strings.KindMemory, info.Memory > 0 ? SensorText.Format("{0:0.#} {1}", info.Memory / 1073741824d, Strings.SymGb) : null);
         Fact(Icons.Windows, Strings.InfoWindows, info.Windows);
         Fact(Icons.File, Strings.InfoBios, info.Bios);
         Add(Icons.Clock, Strings.InfoUptime, _uptime);
@@ -134,7 +134,7 @@ public sealed class PerformanceView : DockPanel
             var value = load.Reading.Value;
             ring.Show(value / 100, value is { } v ? SensorText.Format("{0:0}", v) : "—", value is null ? "" : "%");
             sub.Text = value is null ? Strings.Unavailable : detail();
-            AutomationProperties.SetName(button, $"{name.Text}, {hardware.Text} : {SensorText.Value(load.Reading.Unit, value)}. {sub.Text}");
+            AutomationProperties.SetName(button, $"{name.Text}, {hardware.Text}{Strings.Colon}{SensorText.Value(load.Reading.Unit, value)}. {sub.Text}");
         });
         return button;
     }
@@ -183,7 +183,7 @@ public sealed class PerformanceView : DockPanel
         {
             var text = SensorText.Value(sensor.Reading.Unit, sensor.Reading.Value);
             value.Text = sensor.Alert.Active ? "⚠ " + text : text;
-            AutomationProperties.SetName(button, $"{SensorText.Name(sensor.Reading.Hardware)}, {name} : {text}");
+            AutomationProperties.SetName(button, $"{SensorText.Name(sensor.Reading.Hardware)}, {name}{Strings.Colon}{text}");
         });
         return button;
     }

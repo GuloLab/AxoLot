@@ -22,3 +22,5 @@ if (Test-Path $iscc) {
     if ($LASTEXITCODE) { throw "Installateur impossible" }
 } else { Write-Warning "Inno Setup 7 absent : installateur non construit." }
 Get-ChildItem "$root\artifacts" -File | Select-Object Name, @{ n = 'Mo'; e = { [math]::Round($_.Length / 1MB, 1) } }
+# Les empreintes, au format de sha256sum
+Get-ChildItem "$root\artifacts" -File -Filter "AxoLot-$version-*" | Get-FileHash | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content "$root\artifacts\SHA256SUMS.txt" -Encoding ascii

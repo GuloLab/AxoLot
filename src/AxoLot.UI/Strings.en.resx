@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Care" xml:space="preserve"><value>Maintenance</value></data>
+  <data name="Pulse" xml:space="preserve"><value>Monitoring</value></data>
+  <data name="History" xml:space="preserve"><value>History</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Turn back the clock</value></data>
+  <data name="HistoryIntro" xml:space="preserve"><value>Everything AxoLot has done, most recent first. Nothing is permanently deleted until you purge.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>No actions yet.</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo action</value></data>
+  <data name="UndoSession" xml:space="preserve"><value>Undo all ({0})</value></data>
+  <data name="UndoOf" xml:space="preserve"><value>Undo: {0}</value></data>
+  <data name="UndoSessionOf" xml:space="preserve"><value>Undo all actions from {0}</value></data>
+  <data name="PurgeButton" xml:space="preserve"><value>Purge quarantine ({0})</value></data>
+  <data name="QuarantineEmpty" xml:space="preserve"><value>Quarantine is empty.</value></data>
+  <data name="QuarantineSize" xml:space="preserve"><value>{0} item(s) in quarantine. Space recoverable after purging: {1}.</value></data>
+  <data name="QuarantineOld" xml:space="preserve"><value>{0} item(s) have been there for more than 7 days.</value></data>
+  <data name="ConfirmTitle" xml:space="preserve"><value>Confirmation</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Do nothing</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>Restore {0} item(s) to their original state?</value></data>
+  <data name="ConfirmPurge" xml:space="preserve"><value>Permanently delete {0} item(s), {1} in total?
+
+This action is irreversible.</value></data>
+  <data name="AdminNotice" xml:space="preserve"><value>
+
+Windows will ask for administrator permission.</value></data>
+  <data name="AdminTag" xml:space="preserve"><value>administrator</value></data>
+  <data name="ResultOk" xml:space="preserve"><value>{0} action(s) succeeded.</value></data>
+  <data name="ResultPartial" xml:space="preserve"><value>{0} action(s) succeeded, {1} not done. Details are in the list.</value></data>
+  <data name="Recovered" xml:space="preserve"><value>{0} interrupted action(s) were checked after an unexpected stop.</value></data>
+  <data name="AdminUnreadable" xml:space="preserve"><value>The administrator journal could not be read: {0}</value></data>
+  <data name="SessionHeader" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy, HH:mm} · {1} action(s){2}</value></data>
+  <data name="RiskLow" xml:space="preserve"><value>low</value></data>
+  <data name="RiskMedium" xml:space="preserve"><value>medium</value></data>
+  <data name="RiskHigh" xml:space="preserve"><value>high</value></data>
+  <data name="ReversibilityFull" xml:space="preserve"><value>yes</value></data>
+  <data name="ReversibilityPartial" xml:space="preserve"><value>partly</value></data>
+  <data name="ReversibilityNone" xml:space="preserve"><value>no</value></data>
+  <data name="StatePrepared" xml:space="preserve"><value>In progress</value></data>
+  <data name="StateVerified" xml:space="preserve"><value>Done</value></data>
+  <data name="StateFailed" xml:space="preserve"><value>Failed, nothing changed</value></data>
+  <data name="StateAbandoned" xml:space="preserve"><value>Not done</value></data>
+  <data name="StateUndoing" xml:space="preserve"><value>Undo in progress</value></data>
+  <data name="StateUndone" xml:space="preserve"><value>Undone</value></data>
+  <data name="StatePurging" xml:space="preserve"><value>Purge in progress</value></data>
+  <data name="StatePurged" xml:space="preserve"><value>Permanently purged</value></data>
+  <data name="StateConflict" xml:space="preserve"><value>Needs checking</value></data>
+  <data name="Bytes" xml:space="preserve"><value>{0} bytes</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Not available</value></data>
+  <data name="KindCpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="KindGpu" xml:space="preserve"><value>Graphics card</value></data>
+  <data name="KindMemory" xml:space="preserve"><value>Memory</value></data>
+  <data name="KindMotherboard" xml:space="preserve"><value>Motherboard</value></data>
+  <data name="KindStorage" xml:space="preserve"><value>Drive</value></data>
+  <data name="KindBattery" xml:space="preserve"><value>Battery</value></data>
+  <data name="KindNetwork" xml:space="preserve"><value>Network</value></data>
+  <data name="KindCooling" xml:space="preserve"><value>Cooling</value></data>
+  <data name="KindOther" xml:space="preserve"><value>Other</value></data>
+  <data name="KindFans" xml:space="preserve"><value>Fans</value></data>
+  <data name="PulseTitle" xml:space="preserve"><value>Your PC’s pulse</value></data>
+  <data name="PulseStarting" xml:space="preserve"><value>Looking for sensors…</value></data>
+  <data name="PulseLimited" xml:space="preserve"><value>Limited readings: processor temperatures, voltages and drives need administrator permission.</value></data>
+  <data name="PulseFull" xml:space="preserve"><value>Full readings, read-only.</value></data>
+  <data name="PulseGoFull" xml:space="preserve"><value>Turn on full readings</value></data>
+  <data name="PulseGoingFull" xml:space="preserve"><value>Waiting for permission…</value></data>
+  <data name="PulseInstallDriver" xml:space="preserve"><value>Full readings use PawnIO, a signed, open-source system driver.
+
+Install PawnIO from winget, the official source?
+
+Windows will ask for administrator permission. You can uninstall it from AxoLot’s history or from Windows Settings.</value></data>
+  <data name="PulseInstallDescription" xml:space="preserve"><value>Install the PawnIO sensor driver</value></data>
+  <data name="PulseInstallSource" xml:space="preserve"><value>winget: namazso.PawnIO, https://pawnio.eu</value></data>
+  <data name="PulseFullAtStart" xml:space="preserve"><value>Ask for full readings at every launch</value></data>
+  <data name="PulseTray" xml:space="preserve"><value>Minimize to the notification area</value></data>
+  <data name="PulseMini" xml:space="preserve"><value>Mini window</value></data>
+  <data name="PulseExport" xml:space="preserve"><value>Export 24 h (CSV)</value></data>
+  <data name="PulseReset" xml:space="preserve"><value>Reset min and max</value></data>
+  <data name="PulseExported" xml:space="preserve"><value>{0} readings exported.</value></data>
+  <data name="PulseNothingToExport" xml:space="preserve"><value>There is no history to export from this window.</value></data>
+  <data name="PulseHistoryElsewhere" xml:space="preserve"><value>Another AxoLot window is already recording the history. Only the last 10 minutes are visible here.</value></data>
+  <data name="PulseGpuPaused" xml:space="preserve"><value>On battery: the dedicated graphics card is not queried, so it can stay asleep.</value></data>
+  <data name="PulseNoFan" xml:space="preserve"><value>This PC does not report its fan speeds.</value></data>
+  <data name="PulseNeedsFull" xml:space="preserve"><value>Needs full readings</value></data>
+  <data name="PulseAlerts" xml:space="preserve"><value>Alerts</value></data>
+  <data name="PulseAlertTitle" xml:space="preserve"><value>AxoPulse: threshold exceeded</value></data>
+  <data name="PulseAlertText" xml:space="preserve"><value>{0}, {1}: {2} ({3} for {4} s)</value></data>
+  <data name="PulseAbove" xml:space="preserve"><value>at least {0}</value></data>
+  <data name="PulseBelow" xml:space="preserve"><value>at most {0}</value></data>
+  <data name="PulseAlertLine" xml:space="preserve"><value>Alert: {0}</value></data>
+  <data name="PulseNoData" xml:space="preserve"><value>No readings for this period.</value></data>
+  <data name="PulseDetailOnly" xml:space="preserve"><value>This detail is only kept for 10 minutes.</value></data>
+  <data name="PulseChartSummary" xml:space="preserve"><value>Chart of {0}: {1} now, from {2} to {3} over the period.</value></data>
+  <data name="PulseTooltipRange" xml:space="preserve"><value>{0} · from {1} to {2}</value></data>
+  <data name="PulseRange10m" xml:space="preserve"><value>10 min</value></data>
+  <data name="PulseRange1h" xml:space="preserve"><value>1 h</value></data>
+  <data name="PulseRange24h" xml:space="preserve"><value>24 h</value></data>
+  <data name="PulseRange30d" xml:space="preserve"><value>30 days</value></data>
+  <data name="PulseRange90d" xml:space="preserve"><value>90 days</value></data>
+  <data name="PulseClose" xml:space="preserve"><value>Close</value></data>
+  <data name="PulseSave" xml:space="preserve"><value>Save</value></data>
+  <data name="PulseDefaults" xml:space="preserve"><value>Default settings</value></data>
+  <data name="PulseAlertAbove" xml:space="preserve"><value>Alert from</value></data>
+  <data name="PulseAlertBelow" xml:space="preserve"><value>Alert below</value></data>
+  <data name="PulseAlertSeconds" xml:space="preserve"><value>For (s)</value></data>
+  <data name="PulseOffset" xml:space="preserve"><value>Correction</value></data>
+  <data name="PulseSaved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="PulseCorrected" xml:space="preserve"><value>corrected</value></data>
+  <data name="PulseColCurrent" xml:space="preserve"><value>Current</value></data>
+  <data name="PulseColMin" xml:space="preserve"><value>Min</value></data>
+  <data name="PulseColAvg" xml:space="preserve"><value>Average</value></data>
+  <data name="PulseColMax" xml:space="preserve"><value>Max</value></data>
+  <data name="PulseTrayText" xml:space="preserve"><value>AxoPulse · Processor {0} · Graphics card {1}</value></data>
+  <data name="PulseShow" xml:space="preserve"><value>Show</value></data>
+  <data name="PulseQuit" xml:space="preserve"><value>Quit</value></data>
+  <data name="UnitTemperature" xml:space="preserve"><value>Temperature</value></data>
+  <data name="UnitLoad" xml:space="preserve"><value>Load</value></data>
+  <data name="UnitPower" xml:space="preserve"><value>Power</value></data>
+  <data name="UnitClock" xml:space="preserve"><value>Clock speed</value></data>
+  <data name="UnitVoltage" xml:space="preserve"><value>Voltage</value></data>
+  <data name="HistoryLimit" xml:space="preserve"><value>Only the {0} most recent operations are shown.</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>And {0} more action(s) in this operation.</value></data>
+  <data name="CleanTab" xml:space="preserve"><value>Cleanup</value></data>
+  <data name="StartupTab" xml:space="preserve"><value>Startup</value></data>
+  <data name="DiskTab" xml:space="preserve"><value>Disk space</value></data>
+  <data name="CleanTitle" xml:space="preserve"><value>Clean up without breaking anything</value></data>
+  <data name="CleanIntro" xml:space="preserve"><value>Scanning changes nothing. The files you choose then go to quarantine, where you can put them back.</value></data>
+  <data name="CleanScan" xml:space="preserve"><value>Scan</value></data>
+  <data name="CleanRescan" xml:space="preserve"><value>Scan again</value></data>
+  <data name="CleanScanning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="CleanNothing" xml:space="preserve"><value>Nothing to clean up.</value></data>
+  <data name="CleanFound" xml:space="preserve"><value>{0:N0} files found, {1} in total. Nothing has been changed.</value></data>
+  <data name="CleanDetailsOf" xml:space="preserve"><value>Files and source: {0}</value></data>
+  <data name="CleanSource" xml:space="preserve"><value>Source: {0} ({1})</value></data>
+  <data name="CleanClose" xml:space="preserve"><value>First close {0}, then scan again.</value></data>
+  <data name="CleanRun" xml:space="preserve"><value>Move to quarantine: {0:N0} files, {1}</value></data>
+  <data name="CleanChecking" xml:space="preserve"><value>Checking each file…</value></data>
+  <data name="CleanAction" xml:space="preserve"><value>Cleanup: {0}</value></data>
+  <data name="CleanConfirm" xml:space="preserve"><value>Move {0:N0} files to quarantine, {1} in total?
+
+{2}
+
+Reversible: yes, from the history.
+The space will be freed when you purge the quarantine.</value></data>
+  <data name="CleanRefused" xml:space="preserve"><value>{0:N0} protected or missing file(s) will be left in place.</value></data>
+  <data name="CleanCancelled" xml:space="preserve"><value>Nothing was changed.</value></data>
+  <data name="CleanProgress" xml:space="preserve"><value>{0:N0} of {1:N0} files processed…</value></data>
+  <data name="CleanDone" xml:space="preserve"><value>{0:N0} files in quarantine, {1} in total. To free the space, purge the quarantine in History.</value></data>
+  <data name="CleanSkipped" xml:space="preserve"><value>{0:N0} file(s) left in place because they were in use or changed in the meantime.</value></data>
+  <data name="RuleCategoryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="RuleCategoryBrowsers" xml:space="preserve"><value>Browsers</value></data>
+  <data name="RuleCategoryApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="RuleCategoryGames" xml:space="preserve"><value>Games and graphics card</value></data>
+  <data name="Rule_windows-temp" xml:space="preserve"><value>Temporary files</value></data>
+  <data name="RuleNote_windows-temp" xml:space="preserve"><value>Older than 7 days. A folder with even one recent file is kept whole.</value></data>
+  <data name="Rule_windows-crashdumps" xml:space="preserve"><value>Crash memory dumps</value></data>
+  <data name="RuleNote_windows-crashdumps" xml:space="preserve"><value>Older than 7 days. Only useful for analysing an app crash.</value></data>
+  <data name="Rule_windows-wer" xml:space="preserve"><value>Windows error reports</value></data>
+  <data name="RuleNote_windows-wer" xml:space="preserve"><value>Older than 7 days.</value></data>
+  <data name="Rule_chrome" xml:space="preserve"><value>Google Chrome</value></data>
+  <data name="RuleNote_chrome" xml:space="preserve"><value>Cache only: passwords, cookies, bookmarks and history are not touched.</value></data>
+  <data name="Rule_edge" xml:space="preserve"><value>Microsoft Edge</value></data>
+  <data name="RuleNote_edge" xml:space="preserve"><value>Cache only: passwords, cookies, bookmarks and history are not touched.</value></data>
+  <data name="Rule_brave" xml:space="preserve"><value>Brave</value></data>
+  <data name="RuleNote_brave" xml:space="preserve"><value>Cache only: passwords, cookies, bookmarks and history are not touched.</value></data>
+  <data name="Rule_firefox" xml:space="preserve"><value>Firefox</value></data>
+  <data name="RuleNote_firefox" xml:space="preserve"><value>Cache only: passwords, cookies, bookmarks and history are not touched.</value></data>
+  <data name="Rule_discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="RuleNote_discord" xml:space="preserve"><value>Cache only: accounts, messages and settings are not touched.</value></data>
+  <data name="Rule_slack" xml:space="preserve"><value>Slack</value></data>
+  <data name="RuleNote_slack" xml:space="preserve"><value>Cache only: accounts, messages and settings are not touched.</value></data>
+  <data name="Rule_vscode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="RuleNote_vscode" xml:space="preserve"><value>Cache only: projects, extensions and settings are not touched.</value></data>
+  <data name="Rule_steam" xml:space="preserve"><value>Steam</value></data>
+  <data name="RuleNote_steam" xml:space="preserve"><value>Steam’s web page cache. Games and saves are not touched.</value></data>
+  <data name="Rule_epic" xml:space="preserve"><value>Epic Games</value></data>
+  <data name="RuleNote_epic" xml:space="preserve"><value>The launcher’s web cache. Games and saves are not touched.</value></data>
+  <data name="Rule_shaders" xml:space="preserve"><value>Graphics card cache</value></data>
+  <data name="RuleNote_shaders" xml:space="preserve"><value>Not selected: it will be rebuilt, and games will be slower the first time they start.</value></data>
+  <data name="StartupTitle" xml:space="preserve"><value>Startup programs</value></data>
+  <data name="StartupIntro" xml:space="preserve"><value>Disabling a program does not remove it: it just no longer starts by itself. Microsoft Store apps are managed in Windows Settings.</value></data>
+  <data name="StartupEmpty" xml:space="preserve"><value>No startup programs.</value></data>
+  <data name="StartupUnknownFile" xml:space="preserve"><value>unidentified program</value></data>
+  <data name="StartupMissingFile" xml:space="preserve"><value>file not found</value></data>
+  <data name="StartupSigned" xml:space="preserve"><value>valid signature</value></data>
+  <data name="StartupUnsigned" xml:space="preserve"><value>not signed</value></data>
+  <data name="StartupBadSignature" xml:space="preserve"><value>signature invalid or impossible to check</value></data>
+  <data name="StartupNoPublisher" xml:space="preserve"><value>Publisher not stated</value></data>
+  <data name="StartupAllUsers" xml:space="preserve"><value>all accounts</value></data>
+  <data name="StartupDisableAction" xml:space="preserve"><value>Disable at startup: {0}</value></data>
+  <data name="StartupEnableAction" xml:space="preserve"><value>Enable at startup: {0}</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>{0}
+{1}
+
+Risk: low
+Reversible: yes
+Source: {2}</value></data>
+  <data name="StartupDone" xml:space="preserve"><value>{0}. Takes effect the next time you sign in.</value></data>
+  <data name="StartupSource" xml:space="preserve"><value>Task Manager switch (StartupApproved), a format observed but not documented by Microsoft. Run keys: https://learn.microsoft.com/windows/win32/setupapi/run-and-runonce-registry-keys</value></data>
+  <data name="DiskTitle" xml:space="preserve"><value>Where did the space go?</value></data>
+  <data name="DiskIntro" xml:space="preserve"><value>Read-only: nothing can be deleted from this screen.</value></data>
+  <data name="DiskScan" xml:space="preserve"><value>Measure</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="DiskChoose" xml:space="preserve"><value>Drive to measure</value></data>
+  <data name="DiskDrive" xml:space="preserve"><value>{0}  {1} free of {2}</value></data>
+  <data name="DiskScanning" xml:space="preserve"><value>Measuring…</value></data>
+  <data name="DiskProgress" xml:space="preserve"><value>{0:N0} files measured…</value></data>
+  <data name="DiskResult" xml:space="preserve"><value>{0:N0} files, {1} in total. Windows counts some system files several times, so the real space may be lower.</value></data>
+  <data name="DiskUnreadable" xml:space="preserve"><value>{0:N0} folder(s) cannot be read with your account.</value></data>
+  <data name="DiskStopped" xml:space="preserve"><value>Measurement stopped.</value></data>
+  <data name="DiskUp" xml:space="preserve"><value>Parent folder</value></data>
+  <data name="DiskOwnFiles" xml:space="preserve"><value>Files in this folder</value></data>
+  <data name="DiskLargest" xml:space="preserve"><value>Largest files</value></data>
+  <data name="DiskOpen" xml:space="preserve"><value>Open location</value></data>
+  <data name="DiskOpenOf" xml:space="preserve"><value>Open the location of {0}</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Your PC’s condition</value></data>
+  <data name="HomeRefresh" xml:space="preserve"><value>Check again</value></data>
+  <data name="HomeChecking" xml:space="preserve"><value>Checking… Nothing is changed.</value></data>
+  <data name="HomeNothing" xml:space="preserve"><value>Nothing to report in what could be checked.</value></data>
+  <data name="HomeCount" xml:space="preserve"><value>{0} point(s) to look at. Each finding shows its evidence.</value></data>
+  <data name="HomeFirst" xml:space="preserve"><value>Do this first</value></data>
+  <data name="HomeOthers" xml:space="preserve"><value>Next</value></data>
+  <data name="HomeUnknown" xml:space="preserve"><value>Not checked</value></data>
+  <data name="HomeFine" xml:space="preserve"><value>Checked, nothing to report ({0})</value></data>
+  <data name="HomeImportant" xml:space="preserve"><value>Important</value></data>
+  <data name="HomeWarning" xml:space="preserve"><value>Keep an eye on</value></data>
+  <data name="HomeAdvice" xml:space="preserve"><value>Advice</value></data>
+  <data name="HomeGoCleaning" xml:space="preserve"><value>See cleanup</value></data>
+  <data name="HomeGoStartup" xml:space="preserve"><value>See startup</value></data>
+  <data name="HomeGoDisk" xml:space="preserve"><value>See disk space</value></data>
+  <data name="HomeGoHistory" xml:space="preserve"><value>See history</value></data>
+  <data name="HomeGoPulse" xml:space="preserve"><value>See sensors</value></data>
+  <data name="HomeGoUpdate" xml:space="preserve"><value>Open Windows Update</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Disk space</value></data>
+  <data name="CheckDiskOk" xml:space="preserve"><value>Drive {0}: enough free space</value></data>
+  <data name="CheckDiskLow" xml:space="preserve"><value>Drive {0} is almost full</value></data>
+  <data name="CheckDiskProof" xml:space="preserve"><value>{0} free of {1}, or {2:P0}. AxoLot warns below 10%.</value></data>
+  <data name="CheckWindows" xml:space="preserve"><value>Windows support</value></data>
+  <data name="CheckWindowsUnknown" xml:space="preserve"><value>{0}: AxoLot does not know the end-of-support date for this version or edition.</value></data>
+  <data name="CheckWindowsProof" xml:space="preserve"><value>{0}: security updates until {1:MMMM d, yyyy}. Source: {2}</value></data>
+  <data name="CheckWindowsOk" xml:space="preserve"><value>{0} receives security updates</value></data>
+  <data name="CheckWindowsSoon" xml:space="preserve"><value>{0} is nearing end of support</value></data>
+  <data name="CheckWindowsEnded" xml:space="preserve"><value>{0} no longer receives security updates</value></data>
+  <data name="CheckWindowsExtended" xml:space="preserve"><value>Unless this PC is enrolled in extended updates, planned until {0:MMMM d, yyyy}.</value></data>
+  <data name="CheckWindowsPinned" xml:space="preserve"><value>A policy on this PC (TargetReleaseVersion) asks it to stay on {0}: Windows Update may offer nothing. On a work PC, ask its administrator.</value></data>
+  <data name="CheckStartup" xml:space="preserve"><value>Startup programs</value></data>
+  <data name="CheckStartupAltered" xml:space="preserve"><value>A startup program has an invalid signature</value></data>
+  <data name="CheckStartupMissing" xml:space="preserve"><value>Startup calls a program that cannot be found</value></data>
+  <data name="CheckStartupOk" xml:space="preserve"><value>Startup programs: nothing unusual</value></data>
+  <data name="CheckStartupProof" xml:space="preserve"><value>{0} active, {1} of them without a verified signature. No invalid signatures, no missing files.</value></data>
+  <data name="CheckClean" xml:space="preserve"><value>Up to {0} of unneeded files</value></data>
+  <data name="CheckCleanOk" xml:space="preserve"><value>Few unneeded files</value></data>
+  <data name="CheckCleanProof" xml:space="preserve"><value>{0:N0} temporary and cache files, {1} in total. AxoLot reports it from {2}.</value></data>
+  <data name="CheckConflict" xml:space="preserve"><value>Some actions need checking</value></data>
+  <data name="CheckConflictProof" xml:space="preserve"><value>{0} action(s) in the journal no longer match the PC’s actual state.</value></data>
+  <data name="CheckPending" xml:space="preserve"><value>An operation did not finish</value></data>
+  <data name="CheckPendingProof" xml:space="preserve"><value>{0} action(s) with no known result. If another AxoLot window is working, let it finish. Otherwise, open the history to resume.</value></data>
+  <data name="CheckQuarantine" xml:space="preserve"><value>{0} to free by emptying the quarantine</value></data>
+  <data name="CheckQuarantineProof" xml:space="preserve"><value>{0} item(s) have been there for more than 7 days. Purging is irreversible: you will be asked to confirm.</value></data>
+  <data name="CheckHistoryOk" xml:space="preserve"><value>Action journal: nothing pending</value></data>
+  <data name="CheckSensorProof" xml:space="preserve"><value>{0}. Alert: {1} for {2} s.</value></data>
+  <data name="CheckNoTemperature" xml:space="preserve"><value>{0}: temperature</value></data>
+  <data name="CheckNoSensor" xml:space="preserve"><value>No readable sensor on this PC.</value></data>
+  <data name="CheckNeedsFull" xml:space="preserve"><value>Needs full readings, with administrator permission.</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsIntro" xml:space="preserve"><value>These settings are shared by AxoLot and AxoPulse. Every open window follows a change.</value></data>
+  <data name="SettingsBusy" xml:space="preserve"><value>Another window is changing the settings. Try again.</value></data>
+  <data name="SettingsDriverOn" xml:space="preserve"><value>PawnIO driver installed: full readings are possible.</value></data>
+  <data name="SettingsDriverOff" xml:space="preserve"><value>PawnIO driver not installed: you will be offered it along with full readings.</value></data>
+  <data name="SettingsData" xml:space="preserve"><value>Data</value></data>
+  <data name="SettingsDataText" xml:space="preserve"><value>Journal, quarantine, readings and settings stay on this PC, even with the portable version: undoing only makes sense where the action took place.</value></data>
+  <data name="SettingsOpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="SettingsAbout" xml:space="preserve"><value>About, version {0}</value></data>
+  <data name="SettingsPrivacy" xml:space="preserve"><value>Everything stays on this PC: no account, no telemetry.</value></data>
+  <data name="SettingsCredits" xml:space="preserve"><value>LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), Inter and Outfit fonts (SIL OFL), Lucide icons (ISC). Some cleaning rules come from KUDU (MIT).</value></data>
+  <data name="TaglineKit" xml:space="preserve"><value>Maintenance and monitoring</value></data>
+  <data name="TaglineCare" xml:space="preserve"><value>PC maintenance</value></data>
+  <data name="TaglinePulse" xml:space="preserve"><value>PC monitoring</value></data>
+  <data name="PerformanceTab" xml:space="preserve"><value>Performance</value></data>
+  <data name="SensorsTab" xml:space="preserve"><value>Sensors</value></data>
+  <data name="AboutTab" xml:space="preserve"><value>About</value></data>
+  <data name="AboutLicences" xml:space="preserve"><value>Licence texts</value></data>
+  <data name="PerformanceParts" xml:space="preserve"><value>Components</value></data>
+  <data name="SensorsTitle" xml:space="preserve"><value>All sensors</value></data>
+  <data name="SensorsSearch" xml:space="preserve"><value>Search for a sensor</value></data>
+  <data name="SensorsOpenAll" xml:space="preserve"><value>Expand all</value></data>
+  <data name="SensorsCloseAll" xml:space="preserve"><value>Collapse all</value></data>
+  <data name="SensorsCount" xml:space="preserve"><value>{0} sensor(s)</value></data>
+  <data name="SensorsColName" xml:space="preserve"><value>Sensor</value></data>
+  <data name="SensorsOpen" xml:space="preserve"><value>Expand: {0}</value></data>
+  <data name="SensorsClose" xml:space="preserve"><value>Collapse: {0}</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+  <data name="InfoModel" xml:space="preserve"><value>PC</value></data>
+  <data name="InfoThreads" xml:space="preserve"><value>{0}, {1} logical processors</value></data>
+  <data name="InfoWindows" xml:space="preserve"><value>System</value></data>
+  <data name="InfoBios" xml:space="preserve"><value>BIOS</value></data>
+  <data name="InfoUptime" xml:space="preserve"><value>On for</value></data>
+  <data name="InfoUptimeValue" xml:space="preserve"><value>{0} d {1} h {2} min</value></data>
+  <data name="GaugeMemory" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="GaugeDisk" xml:space="preserve"><value>Read {0}
+Write {1}</value></data>
+  <data name="SettingsTrayText" xml:space="preserve"><value>When minimized, the window leaves an icon near the clock and alerts stay active.</value></data>
+  <data name="GroupTemperature" xml:space="preserve"><value>Temperatures</value></data>
+  <data name="GroupLoad" xml:space="preserve"><value>Usage</value></data>
+  <data name="GroupClock" xml:space="preserve"><value>Clock speeds</value></data>
+  <data name="GroupVoltage" xml:space="preserve"><value>Voltages</value></data>
+  <data name="GroupCurrent" xml:space="preserve"><value>Currents</value></data>
+  <data name="GroupPower" xml:space="preserve"><value>Power</value></data>
+  <data name="GroupFan" xml:space="preserve"><value>Fans</value></data>
+  <data name="GroupControl" xml:space="preserve"><value>Fan control</value></data>
+  <data name="GroupLevel" xml:space="preserve"><value>Levels</value></data>
+  <data name="GroupData" xml:space="preserve"><value>Data</value></data>
+  <data name="GroupSmallData" xml:space="preserve"><value>Memory</value></data>
+  <data name="GroupThroughput" xml:space="preserve"><value>Throughput</value></data>
+  <data name="GroupEnergy" xml:space="preserve"><value>Capacities</value></data>
+  <data name="GroupCount" xml:space="preserve"><value>Counters</value></data>
+  <data name="GroupOperations" xml:space="preserve"><value>Operations</value></data>
+  <data name="GroupMilliseconds" xml:space="preserve"><value>Response times</value></data>
+  <data name="GroupLinkSpeed" xml:space="preserve"><value>PCIe link</value></data>
+  <data name="GroupFlag" xml:space="preserve"><value>Performance limits</value></data>
+  <data name="CleanTotal" xml:space="preserve"><value>Recoverable</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Selected</value></data>
+  <data name="CleanAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="CleanNone" xml:space="preserve"><value>Clear all</value></data>
+  <data name="CleanFiles" xml:space="preserve"><value>{0:N0} file(s)</value></data>
+  <data name="CleanStart" xml:space="preserve"><value>Ready to scan</value></data>
+  <data name="CleanStartText" xml:space="preserve"><value>AxoLot looks for temporary files and known caches, shows each one with its source, then lets you choose. Passwords, cookies and documents are never involved.</value></data>
+  <data name="CleanEmptyCategory" xml:space="preserve"><value>Nothing to clean up here.</value></data>
+  <data name="CategoryNoteWindows" xml:space="preserve"><value>Temporary files and reports</value></data>
+  <data name="CategoryNoteBrowsers" xml:space="preserve"><value>Cache only</value></data>
+  <data name="CategoryNoteApps" xml:space="preserve"><value>App caches</value></data>
+  <data name="CategoryNoteGames" xml:space="preserve"><value>Launchers and shaders</value></data>
+  <data name="StartupToggle" xml:space="preserve"><value>Start {0} with Windows</value></data>
+  <data name="StartupCount" xml:space="preserve"><value>{0} program(s) started at sign-in, {1} disabled.</value></data>
+  <data name="DiskStart" xml:space="preserve"><value>Choose a drive</value></data>
+  <data name="DiskStartText" xml:space="preserve"><value>AxoLot measures every folder and shows the largest files. On a full drive, this takes a few minutes.</value></data>
+  <data name="HistoryEmptyText" xml:space="preserve"><value>Every cleanup and every changed setting will appear here, with a button to undo it.</value></data>
+  <data name="HomeRing" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="HomeRingLabel" xml:space="preserve"><value>checked, no alert</value></data>
+  <data name="HomeRingText" xml:space="preserve"><value>{0} of {1} checks with nothing to report, {2} not checked.</value></data>
+  <data name="HomeFreed" xml:space="preserve"><value>Space freed by purging</value></data>
+  <data name="HomeKept" xml:space="preserve"><value>In quarantine</value></data>
+  <data name="HomeLast" xml:space="preserve"><value>Last action</value></data>
+  <data name="HomeNever" xml:space="preserve"><value>None</value></data>
+  <data name="HomeQuick" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="HomeActivity" xml:space="preserve"><value>Recent activity</value></data>
+  <data name="HomeStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="HomeLive" xml:space="preserve"><value>Live</value></data>
+  <data name="HomeUsed" xml:space="preserve"><value>{0} used of {1}</value></data>
+  <data name="HomeFindings" xml:space="preserve"><value>Findings</value></data>
+  <data name="AgoMinutes" xml:space="preserve"><value>{0} min ago</value></data>
+  <data name="AgoHours" xml:space="preserve"><value>{0} h ago</value></data>
+  <data name="AgoDays" xml:space="preserve"><value>{0} d ago</value></data>
+  <data name="AgoNow" xml:space="preserve"><value>just now</value></data>
+  <data name="Protection" xml:space="preserve"><value>Protection and system</value></data>
+  <data name="WaitingConsent" xml:space="preserve"><value>Waiting for your answer. Nothing is running.</value></data>
+  <data name="Working" xml:space="preserve"><value>Working… {0}</value></data>
+  <data name="AlreadyDone" xml:space="preserve"><value>Already in the requested state.</value></data>
+  <data name="ActionFacts" xml:space="preserve"><value>Risk: {0}
+Reversible: {1}
+Source: {2}</value></data>
+  <data name="ActionRefused" xml:space="preserve"><value>Not included:</value></data>
+  <data name="OpenReport" xml:space="preserve"><value>Report</value></data>
+  <data name="UpdatesTab" xml:space="preserve"><value>Updates</value></data>
+  <data name="UpdatesTitle" xml:space="preserve"><value>Keep your programs up to date</value></data>
+  <data name="UpdatesIntro" xml:space="preserve"><value>AxoLot queries winget, Microsoft’s official source, only when you ask it to.</value></data>
+  <data name="UpdatesSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="UpdatesWindows" xml:space="preserve"><value>Windows Update</value></data>
+  <data name="UpdatesAll" xml:space="preserve"><value>Update all</value></data>
+  <data name="UpdatesOne" xml:space="preserve"><value>Update</value></data>
+  <data name="UpdatesReady" xml:space="preserve"><value>Ready to search</value></data>
+  <data name="UpdatesNone" xml:space="preserve"><value>No updates found</value></data>
+  <data name="UpdatesReadyText" xml:space="preserve"><value>winget checks each program’s hash before installing it. Programs it does not know update themselves.</value></data>
+  <data name="UpdatesCount" xml:space="preserve"><value>{0} update(s) available.</value></data>
+  <data name="UpdatesUnreadable" xml:space="preserve"><value>{0} program(s) have a name too long to be read with certainty. Update them from their own menu.</value></data>
+  <data name="UpdatesAction" xml:space="preserve"><value>Update {0}: {1} → {2}</value></data>
+  <data name="UpdatesConfirm" xml:space="preserve"><value>Update:
+{0}
+
+Close these programs before you start. Some will ask for administrator permission themselves. The old version is noted in the history but not kept.</value></data>
+  <data name="ProgramsTab" xml:space="preserve"><value>Programs</value></data>
+  <data name="ProgramsTitle" xml:space="preserve"><value>Uninstall cleanly</value></data>
+  <data name="ProgramsIntro" xml:space="preserve"><value>AxoLot runs the publisher’s uninstaller, checks the result, then looks for folders left behind in your profile.</value></data>
+  <data name="ProgramsSearch" xml:space="preserve"><value>Search for a program</value></data>
+  <data name="ProgramsCount" xml:space="preserve"><value>{0} program(s). Store apps are managed in Windows Settings.</value></data>
+  <data name="ProgramsDate" xml:space="preserve"><value>installed on {0:d}</value></data>
+  <data name="ProgramsRemove" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="ProgramsAction" xml:space="preserve"><value>Uninstall {0}</value></data>
+  <data name="ProgramsConfirm" xml:space="preserve"><value>Uninstall {0}?
+
+Publisher’s command:
+{1}
+
+To get it back, you will have to reinstall it. The uninstaller may also delete its settings.</value></data>
+  <data name="LeftoversNone" xml:space="preserve"><value>{0} is uninstalled. No leftover folder was found in your profile.</value></data>
+  <data name="LeftoversTitle" xml:space="preserve"><value>Leftovers from {0}</value></data>
+  <data name="LeftoversText" xml:space="preserve"><value>These folders have exactly the same name as the program. They may hold your settings or data: keep them if you plan to reinstall it.</value></data>
+  <data name="LeftoversSize" xml:space="preserve"><value>{0:N0} files, {1}</value></data>
+  <data name="LeftoversMove" xml:space="preserve"><value>Move to quarantine</value></data>
+  <data name="LeftoversEmpty" xml:space="preserve"><value>This folder contains no files: there is nothing to move.</value></data>
+  <data name="LeftoversAction" xml:space="preserve"><value>Leftover from {0}</value></data>
+  <data name="LeftoversSource" xml:space="preserve"><value>same name as the uninstalled program</value></data>
+  <data name="LeftoversConfirm" xml:space="preserve"><value>Move this folder to quarantine?
+{0}
+{1:N0} files, {2}
+
+It may contain settings or personal data.
+
+Risk: medium
+Reversible: yes, from the history</value></data>
+  <data name="RepairTab" xml:space="preserve"><value>Repair</value></data>
+  <data name="RepairTitle" xml:space="preserve"><value>Repair Windows</value></data>
+  <data name="RepairIntro" xml:space="preserve"><value>Microsoft tools only, from the gentlest to the most drastic. Run one only if you have a problem to fix.</value></data>
+  <data name="RepairRun" xml:space="preserve"><value>Run</value></data>
+  <data name="RepairBefore" xml:space="preserve"><value>Before repairing</value></data>
+  <data name="RepairWindows" xml:space="preserve"><value>Windows and its updates</value></data>
+  <data name="RepairDisk" xml:space="preserve"><value>Disk</value></data>
+  <data name="RepairNetwork" xml:space="preserve"><value>Network</value></data>
+  <data name="RepairReport" xml:space="preserve"><value>Report: {0}</value></data>
+  <data name="RepairWarning" xml:space="preserve"><value>Do not turn off the PC before it finishes. The full report will stay in the history.</value></data>
+  <data name="ToolRestorePoint" xml:space="preserve"><value>Create a restore point</value></data>
+  <data name="ToolRestorePointText" xml:space="preserve"><value>A snapshot of Windows settings and drivers, without your documents. Windows creates only one every 24 hours.</value></data>
+  <data name="ToolExportDrivers" xml:space="preserve"><value>Back up drivers</value></data>
+  <data name="ToolExportDriversText" xml:space="preserve"><value>Copies the drivers added to Windows without changing anything. Useful before a reinstall. May take several GB.</value></data>
+  <data name="ToolWindowsImage" xml:space="preserve"><value>Windows image</value></data>
+  <data name="ToolWindowsImageText" xml:space="preserve"><value>DISM repairs the Windows file store. Run this first. Uses the Internet, 5 to 30 minutes.</value></data>
+  <data name="ToolSystemFiles" xml:space="preserve"><value>System files</value></data>
+  <data name="ToolSystemFilesText" xml:space="preserve"><value>SFC replaces damaged Windows files from that store. 5 to 20 minutes.</value></data>
+  <data name="ToolUpdateCache" xml:space="preserve"><value>Windows Update cache</value></data>
+  <data name="ToolUpdateCacheText" xml:space="preserve"><value>Sets the old cache aside when updates fail. Windows creates a new one, and the list of past updates starts again from zero.</value></data>
+  <data name="ToolDiskScan" xml:space="preserve"><value>Check drives</value></data>
+  <data name="ToolDiskScanText" xml:space="preserve"><value>CHKDSK looks for errors on each internal drive while you work. It fixes some of them straight away.</value></data>
+  <data name="ToolDiskFix" xml:space="preserve"><value>Repair at restart</value></data>
+  <data name="ToolDiskFixText" xml:space="preserve"><value>Use this if the check found errors on the Windows drive. The next startup will take longer.</value></data>
+  <data name="ToolWinsock" xml:space="preserve"><value>Reset Winsock and the DNS cache</value></data>
+  <data name="ToolWinsockText" xml:space="preserve"><value>For a connection that is active but has no Internet. Some VPNs or filters will have to be reinstalled. Restart required.</value></data>
+  <data name="ToolTcpIp" xml:space="preserve"><value>Reset TCP/IP</value></data>
+  <data name="ToolTcpIpText" xml:space="preserve"><value>Last resort: restores the original IP settings. Refused if a static address would be lost. Restart required.</value></data>
+  <data name="SecurityTab" xml:space="preserve"><value>Security</value></data>
+  <data name="SecurityTitle" xml:space="preserve"><value>Your protection status</value></data>
+  <data name="SecurityIntro" xml:space="preserve"><value>Read-only: AxoLot shows what Windows reports and never turns off a protection.</value></data>
+  <data name="SecurityGood" xml:space="preserve"><value>All good</value></data>
+  <data name="SecurityBad" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="SecurityUnknown" xml:space="preserve"><value>Not available</value></data>
+  <data name="SecurityOpen" xml:space="preserve"><value>Open in Windows</value></data>
+  <data name="SecurityUnknownText" xml:space="preserve"><value>Windows did not provide this information.</value></data>
+  <data name="SecurityAntivirus" xml:space="preserve"><value>Antivirus</value></data>
+  <data name="SecurityAntivirusGood" xml:space="preserve"><value>The Security Center reports active protection.</value></data>
+  <data name="SecurityAntivirusBad" xml:space="preserve"><value>The Security Center reports an antivirus that is off or out of date.</value></data>
+  <data name="SecurityDefinitions" xml:space="preserve"><value>Microsoft Defender definitions</value></data>
+  <data name="SecurityDefinitionsGood" xml:space="preserve"><value>Up to date, received on {0}.</value></data>
+  <data name="SecurityDefinitionsBad" xml:space="preserve"><value>The latest are from {0}, more than 7 days ago.</value></data>
+  <data name="SecurityDefinitionsUnknown" xml:space="preserve"><value>Defender is not the active antivirus, or did not respond.</value></data>
+  <data name="SecurityFirewall" xml:space="preserve"><value>Firewall</value></data>
+  <data name="SecurityFirewallGood" xml:space="preserve"><value>On.</value></data>
+  <data name="SecurityFirewallBad" xml:space="preserve"><value>The Security Center reports that a firewall is off.</value></data>
+  <data name="SecurityUac" xml:space="preserve"><value>User Account Control</value></data>
+  <data name="SecurityUacGood" xml:space="preserve"><value>Windows asks for your approval before an administrator action.</value></data>
+  <data name="SecurityUacBad" xml:space="preserve"><value>Permission prompts are turned off: a program can change Windows without warning.</value></data>
+  <data name="SecuritySupport" xml:space="preserve"><value>Windows support</value></data>
+  <data name="SecuritySupportGood" xml:space="preserve"><value>Still receiving security updates. Planned end, {0}.</value></data>
+  <data name="SecuritySupportBad" xml:space="preserve"><value>This version no longer receives security updates. End date, {0}.</value></data>
+  <data name="SecurityUpdates" xml:space="preserve"><value>Last installation by Windows Update</value></data>
+  <data name="SecurityUpdatesGood" xml:space="preserve"><value>On {0}, drivers and definitions included.</value></data>
+  <data name="SecurityUpdatesBad" xml:space="preserve"><value>On {0}, more than 45 days ago. Windows releases at least one a month.</value></data>
+  <data name="SecurityRestart" xml:space="preserve"><value>Pending restart</value></data>
+  <data name="SecurityRestartGood" xml:space="preserve"><value>None.</value></data>
+  <data name="SecurityRestartBad" xml:space="preserve"><value>An update needs a restart to take effect.</value></data>
+  <data name="SecurityEncryption" xml:space="preserve"><value>Windows drive encryption</value></data>
+  <data name="SecurityEncryptionGood" xml:space="preserve"><value>Drive {0} is encrypted by Windows. Keep your recovery key somewhere safe.</value></data>
+  <data name="SecurityEncryptionBad" xml:space="preserve"><value>Drive {0} is not encrypted. If the PC is stolen, its files can be read.</value></data>
+  <data name="SecuritySecureBoot" xml:space="preserve"><value>Secure Boot</value></data>
+  <data name="SecuritySecureBootGood" xml:space="preserve"><value>On: only a signed system can start.</value></data>
+  <data name="SecuritySecureBootBad" xml:space="preserve"><value>Turned off in the PC’s BIOS.</value></data>
+  <data name="PrivacyTab" xml:space="preserve"><value>Privacy</value></data>
+  <data name="PrivacyTitle" xml:space="preserve"><value>Send less data</value></data>
+  <data name="PrivacyIntro" xml:space="preserve"><value>Only settings documented by Microsoft. Switch on: the data is no longer shared.</value></data>
+  <data name="PrivacyUser" xml:space="preserve"><value>For your account</value></data>
+  <data name="PrivacyComputer" xml:space="preserve"><value>For the whole PC</value></data>
+  <data name="PrivacyOn" xml:space="preserve"><value>Protect: {0}</value></data>
+  <data name="PrivacyOff" xml:space="preserve"><value>Restore the Windows setting: {0}</value></data>
+  <data name="PrivacyManaged" xml:space="preserve"><value>Windows will show “managed by your organization” for this setting: that is normal.</value></data>
+  <data name="PrivacyAdvertising" xml:space="preserve"><value>Advertising ID</value></data>
+  <data name="PrivacyAdvertisingText" xml:space="preserve"><value>Apps no longer get an ID for targeting ads. You will still see just as many.</value></data>
+  <data name="PrivacyDiagnostics" xml:space="preserve"><value>Optional diagnostic data</value></data>
+  <data name="PrivacyDiagnosticsText" xml:space="preserve"><value>Only required data goes to Microsoft. Windows Update keeps working.</value></data>
+  <data name="PrivacyActivity" xml:space="preserve"><value>Activity history</value></data>
+  <data name="PrivacyActivityText" xml:space="preserve"><value>Windows no longer records the apps and documents you open so you can find them on other devices.</value></data>
+  <data name="PrivacySharing" xml:space="preserve"><value>Update sharing</value></data>
+  <data name="PrivacySharingText" xml:space="preserve"><value>Your PC no longer sends pieces of updates to other PCs. Yours still arrive, from Microsoft.</value></data>
+  <data name="PrivacyLaunches" xml:space="preserve"><value>App launch tracking</value></data>
+  <data name="PrivacyLaunchesText" xml:space="preserve"><value>Windows no longer counts your launches. The Start menu no longer shows your most used apps.</value></data>
+  <data name="PrivacyLanguages" xml:space="preserve"><value>Languages sent to websites</value></data>
+  <data name="PrivacyLanguagesText" xml:space="preserve"><value>Websites can no longer read your Windows language list.</value></data>
+  <data name="PrivacySpeech" xml:space="preserve"><value>Online speech recognition</value></data>
+  <data name="PrivacySpeechText" xml:space="preserve"><value>Your voice is no longer sent to Microsoft. Online dictation stops working.</value></data>
+  <data name="PrivacyTyping" xml:space="preserve"><value>Typing personalization</value></data>
+  <data name="PrivacyTypingText" xml:space="preserve"><value>Windows no longer learns from what you type or write. Suggestions are less personal.</value></data>
+  <data name="PrivacyFeedback" xml:space="preserve"><value>Feedback requests</value></data>
+  <data name="PrivacyFeedbackText" xml:space="preserve"><value>Windows no longer asks for your opinion.</value></data>
+  <data name="SystemTab" xml:space="preserve"><value>System</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Expert view</value></data>
+  <data name="SystemIntro" xml:space="preserve"><value>Services, tasks and drivers. Only change what you know: every service or task change can be undone from the history.</value></data>
+  <data name="SystemServices" xml:space="preserve"><value>Services</value></data>
+  <data name="SystemTasks" xml:space="preserve"><value>Scheduled tasks</value></data>
+  <data name="SystemDrivers" xml:space="preserve"><value>Drivers</value></data>
+  <data name="SystemSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="SystemShowWindows" xml:space="preserve"><value>Also show those of Windows</value></data>
+  <data name="SystemCount" xml:space="preserve"><value>{0} item(s).</value></data>
+  <data name="SystemLimit" xml:space="preserve"><value>{0} items, the first {1} are shown. Refine the search to see the others.</value></data>
+  <data name="SystemRunning" xml:space="preserve"><value>Running</value></data>
+  <data name="SystemStopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="SystemLocked" xml:space="preserve"><value>Essential</value></data>
+  <data name="SystemStartOf" xml:space="preserve"><value>Startup of {0}</value></data>
+  <data name="StartAutomatic" xml:space="preserve"><value>Automatic</value></data>
+  <data name="StartAutomaticDelayed" xml:space="preserve"><value>Automatic, delayed</value></data>
+  <data name="StartManual" xml:space="preserve"><value>Manual</value></data>
+  <data name="StartDisabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="SystemServiceAction" xml:space="preserve"><value>Startup of {0}: {1} → {2}</value></data>
+  <data name="SystemServiceText" xml:space="preserve"><value>The service is neither started nor stopped now: the change applies at the next startup. The program that installed it may need it.</value></data>
+  <data name="SystemWindowsWarning" xml:space="preserve"><value>This is a Windows service. A feature may stop working without a clear message. The change applies at the next startup.</value></data>
+  <data name="SystemTaskOff" xml:space="preserve"><value>Disable the task {0}</value></data>
+  <data name="SystemTaskOn" xml:space="preserve"><value>Enable the task {0}</value></data>
+  <data name="SystemNextRun" xml:space="preserve"><value>next run on {0:g}</value></data>
+  <data name="SystemProblem" xml:space="preserve"><value>Device Manager code {0}.</value></data>
+  <data name="SystemExplain" xml:space="preserve"><value>Microsoft’s explanation</value></data>
+  <data name="SystemNoProblem" xml:space="preserve"><value>No devices with errors</value></data>
+  <data name="SystemNoProblemText" xml:space="preserve"><value>According to Device Manager. Devices you disabled yourself are not counted.</value></data>
+  <data name="SystemDriverHelp" xml:space="preserve"><value>Update a driver</value></data>
+  <data name="SystemDriverHelpText" xml:space="preserve"><value>Only from Windows Update or the PC’s manufacturer, and only if something is not working properly.</value></data>
+  <data name="SystemDriverUpdate" xml:space="preserve"><value>Optional updates</value></data>
+  <data name="SystemMakerSite" xml:space="preserve"><value>Manufacturer’s site</value></data>
+  <data name="SimulationTitle" xml:space="preserve"><value>Simulation mode</value></data>
+  <data name="SimulationText" xml:space="preserve"><value>Scans and previews work, but no action is carried out, in any AxoLot or AxoCare window.</value></data>
+  <data name="SimulationNotice" xml:space="preserve"><value>Simulation mode: no action will change this PC.</value></data>
+  <data name="ScheduleTitle" xml:space="preserve"><value>Scheduled scan</value></data>
+  <data name="ScheduleText" xml:space="preserve"><value>Repeats the home checks at noon, then lets you know if there is something to look at. It never changes anything.</value></data>
+  <data name="ScheduleNever" xml:space="preserve"><value>Never</value></data>
+  <data name="ScheduleDaily" xml:space="preserve"><value>Every day</value></data>
+  <data name="ScheduleWeekly" xml:space="preserve"><value>Every Monday</value></data>
+  <data name="ScheduleAction" xml:space="preserve"><value>Scheduled scan: {0}</value></data>
+  <data name="ScheduleConfirm" xml:space="preserve"><value>{0}
+
+Windows will run:
+{1}
+If you move AxoLot, set this option again.
+
+Risk: low
+Reversible: yes, from the history</value></data>
+  <data name="ScanTitle" xml:space="preserve"><value>AxoLot scan</value></data>
+  <data name="ScanFound" xml:space="preserve"><value>{0} point(s) to look at:</value></data>
+  <data name="ScanOpen" xml:space="preserve"><value>Open AxoLot</value></data>
+  <data name="HomeGoSecurity" xml:space="preserve"><value>See security</value></data>
+  <data name="Understand" xml:space="preserve"><value>Understand</value></data>
+  <data name="TimelineTab" xml:space="preserve"><value>Timeline</value></data>
+  <data name="CrashTab" xml:space="preserve"><value>Crashes</value></data>
+  <data name="CompareTab" xml:space="preserve"><value>Before/after</value></data>
+  <data name="ReportTab" xml:space="preserve"><value>Health report</value></data>
+  <data name="TimelineTitle" xml:space="preserve"><value>What changed?</value></data>
+  <data name="TimelineIntro" xml:space="preserve"><value>Installations, drivers, updates, crashes and overheating, in order. Two facts close in time do not prove that one caused the other. Defender definitions and Store apps are not listed.</value></data>
+  <data name="TimelinePeriod" xml:space="preserve"><value>Period</value></data>
+  <data name="TimelineKind" xml:space="preserve"><value>Type</value></data>
+  <data name="TimelineSearch" xml:space="preserve"><value>Search for a name, a file…</value></data>
+  <data name="Last7Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Last30Days" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="Last90Days" xml:space="preserve"><value>Last 90 days</value></data>
+  <data name="AllTime" xml:space="preserve"><value>All</value></data>
+  <data name="TimelineAll" xml:space="preserve"><value>All</value></data>
+  <data name="TimelineChanges" xml:space="preserve"><value>Changes</value></data>
+  <data name="TimelineProblems" xml:space="preserve"><value>Problems</value></data>
+  <data name="TimelineCount" xml:space="preserve"><value>{0} lines.</value></data>
+  <data name="TimelineLimit" xml:space="preserve"><value>{0} lines, the {1} most recent are shown. Search covers everything.</value></data>
+  <data name="TimelineEmpty" xml:space="preserve"><value>Nothing to show</value></data>
+  <data name="TimelineEmptyText" xml:space="preserve"><value>No facts for this period with these filters. Before AxoLot was installed, the timeline depends on what Windows kept.</value></data>
+  <data name="TimelineUnread" xml:space="preserve"><value>Logs Windows refused to open</value></data>
+  <data name="TimelineProof" xml:space="preserve"><value>Source: {0}</value></data>
+  <data name="TimelineExplain" xml:space="preserve"><value>Understand</value></data>
+  <data name="FactProgram" xml:space="preserve"><value>Installation</value></data>
+  <data name="FactProgramUpdated" xml:space="preserve"><value>Program updated</value></data>
+  <data name="FactProgramRemoved" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="FactDriver" xml:space="preserve"><value>Driver</value></data>
+  <data name="FactUpdate" xml:space="preserve"><value>Windows update</value></data>
+  <data name="FactAction" xml:space="preserve"><value>AxoLot action</value></data>
+  <data name="FactCrash" xml:space="preserve"><value>Sudden stop</value></data>
+  <data name="FactAppCrash" xml:space="preserve"><value>Program crashed</value></data>
+  <data name="FactAppHang" xml:space="preserve"><value>Program froze</value></data>
+  <data name="FactHardware" xml:space="preserve"><value>Hardware error</value></data>
+  <data name="FactDisk" xml:space="preserve"><value>Disk error</value></data>
+  <data name="FactDisplay" xml:space="preserve"><value>Display restarted</value></data>
+  <data name="FactHeat" xml:space="preserve"><value>Overheating</value></data>
+  <data name="FactUpdateFailed" xml:space="preserve"><value>Update failed</value></data>
+  <data name="FactNoName" xml:space="preserve"><value>Unnamed component</value></data>
+  <data name="Fact_error" xml:space="preserve"><value>Error</value></data>
+  <data name="Fact_corrected" xml:space="preserve"><value>Error reported or corrected by Windows</value></data>
+  <data name="FactHeatDetail" xml:space="preserve"><value>up to {0:0.#} °C, {1} min above the threshold</value></data>
+  <data name="FactHardwareDetail" xml:space="preserve"><value>{0}, {1:0} time(s) within the hour</value></data>
+  <data name="FactRemovedDetail" xml:space="preserve"><value>version {0}, found missing that day</value></data>
+  <data name="MeaningHardware" xml:space="preserve"><value>The processor, the memory or a device reported an error. Once corrected, it interrupted nothing, but repeats can announce a failure or a poor contact.</value></data>
+  <data name="MeaningDisk" xml:space="preserve"><value>A disk responded badly, or a USB drive was removed during a write. For an internal disk, check your backup, then its condition in Sensors.</value></data>
+  <data name="MeaningDisplay" xml:space="preserve"><value>The graphics driver stopped responding and Windows restarted it.</value></data>
+  <data name="MeaningHeat" xml:space="preserve"><value>The temperature stayed above the alert threshold.</value></data>
+  <data name="CrashTitle" xml:space="preserve"><value>Crash translator</value></data>
+  <data name="CrashIntro" xml:space="preserve"><value>Each sudden stop is dated and explained, with its evidence and a confidence level. Nothing is changed here.</value></data>
+  <data name="CrashReadReports" xml:space="preserve"><value>Read Windows reports</value></data>
+  <data name="CrashReportsRead" xml:space="preserve"><value>Blue screen reports read: {0}. Startups measured: {1}.</value></data>
+  <data name="CrashCount" xml:space="preserve"><value>Sudden stops found: {0}</value></data>
+  <data name="CrashLimit" xml:space="preserve"><value>The {0} most recent are explained. The others open from the timeline.</value></data>
+  <data name="CrashNone" xml:space="preserve"><value>No sudden stop found</value></data>
+  <data name="CrashNoneText" xml:space="preserve"><value>Neither a blue screen nor a power loss in the logs Windows kept.</value></data>
+  <data name="CrashApps" xml:space="preserve"><value>Crashed or frozen programs, 90 days</value></data>
+  <data name="CrashHardware" xml:space="preserve"><value>Hardware alerts, 90 days</value></data>
+  <data name="CrashLast" xml:space="preserve"><value>Last time: {0} · Source: {1}</value></data>
+  <data name="CrashBlue" xml:space="preserve"><value>Blue screen: {0}</value></data>
+  <data name="CrashPower" xml:space="preserve"><value>Sudden stop without an error code</value></data>
+  <data name="CrashButton" xml:space="preserve"><value>Forced off with the power button</value></data>
+  <data name="CrashAsleep" xml:space="preserve"><value>The PC was going to sleep or waking up.</value></data>
+  <data name="CrashCode" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="CrashCause" xml:space="preserve"><value>What happened</value></data>
+  <data name="CrashProofs" xml:space="preserve"><value>Evidence</value></data>
+  <data name="CrashAdvice" xml:space="preserve"><value>What to try</value></data>
+  <data name="CrashNearby" xml:space="preserve"><value>Changes in the 7 days before</value></data>
+  <data name="CrashNearbyText" xml:space="preserve"><value>Close in time, which is not proof:</value></data>
+  <data name="CrashNoNearby" xml:space="preserve"><value>No changes found.</value></data>
+  <data name="CrashNearbyMore" xml:space="preserve"><value>and {0} more, in the timeline</value></data>
+  <data name="CrashOfficial" xml:space="preserve"><value>Official Microsoft page</value></data>
+  <data name="TrustHigh" xml:space="preserve"><value>High confidence</value></data>
+  <data name="TrustMedium" xml:space="preserve"><value>Medium confidence</value></data>
+  <data name="TrustLow" xml:space="preserve"><value>Low confidence</value></data>
+  <data name="TrustWhyHigh" xml:space="preserve"><value>High confidence: direct evidence points to this cause.</value></data>
+  <data name="TrustWhyMedium" xml:space="preserve"><value>Medium confidence: the type of crash is known, not the exact culprit.</value></data>
+  <data name="TrustWhyLow" xml:space="preserve"><value>Low confidence: the traces are not enough to point to a cause.</value></data>
+  <data name="CauseNamed" xml:space="preserve"><value>The error occurred in the driver {0}.</value></data>
+  <data name="CauseDriver" xml:space="preserve"><value>A driver did something forbidden and Windows stopped to protect your data. The traces read do not say which one.</value></data>
+  <data name="CauseGraphics" xml:space="preserve"><value>The graphics card or its driver stopped responding.</value></data>
+  <data name="CauseHardware" xml:space="preserve"><value>A component of the PC reported an error Windows could not correct: processor, memory, motherboard, power supply or overheating.</value></data>
+  <data name="CauseMemory" xml:space="preserve"><value>Part of Windows’ memory was corrupted. A faulty driver or memory module may be the cause.</value></data>
+  <data name="CauseDisk" xml:space="preserve"><value>Windows could not read essential data from the disk.</value></data>
+  <data name="CauseSystem" xml:space="preserve"><value>A program Windows cannot do without stopped. Damaged Windows files or a failing disk may be the cause.</value></data>
+  <data name="CauseManual" xml:space="preserve"><value>This blue screen was triggered on purpose, from the keyboard or with a debugging tool.</value></data>
+  <data name="CausePowerButton" xml:space="preserve"><value>The power button was held until the PC turned off. The PC may have been frozen, but nothing records that.</value></data>
+  <data name="CausePower" xml:space="preserve"><value>The PC turned off or restarted before Windows could note why: power cut, empty battery, overheating, power supply or complete freeze.</value></data>
+  <data name="CauseWithTrace" xml:space="preserve"><value>Overheating or a hardware error was recorded right at that moment.</value></data>
+  <data name="CauseUnknown" xml:space="preserve"><value>Windows stopped with a code this version cannot translate.</value></data>
+  <data name="AdviceDriver" xml:space="preserve"><value>1. If the driver changed shortly before, go back to the previous version: Device Manager, Properties, Driver, Roll Back Driver.
+2. Otherwise, update it from Windows Update or the PC manufacturer’s site.
+3. If a program installed this driver and you no longer use it, uninstall it.</value></data>
+  <data name="AdviceGraphics" xml:space="preserve"><value>1. Update the graphics driver from Windows Update or the manufacturer’s site.
+2. If the problem started after an update, go back to the previous version.
+3. Remove any overclocking and watch the card’s temperature in Sensors.</value></data>
+  <data name="AdviceHardware" xml:space="preserve"><value>1. Remove any processor or memory overclocking.
+2. Check the temperatures in Sensors and the dust inside the PC.
+3. Run Windows Memory Diagnostic (mdsched).
+4. If it happens again, have the PC checked.</value></data>
+  <data name="AdviceMemory" xml:space="preserve"><value>1. Run Windows Memory Diagnostic (mdsched).
+2. Undo the latest driver or antivirus changes.
+3. Run SFC, then DISM, from the Repair page.</value></data>
+  <data name="AdviceDisk" xml:space="preserve"><value>1. Back up your important files without delay.
+2. Check the disk’s condition in Sensors.
+3. Run the disk check from the Repair page.</value></data>
+  <data name="AdviceSystem" xml:space="preserve"><value>1. Run SFC, then DISM, from the Repair page.
+2. Check the disk’s condition in Sensors.
+3. If an update was just installed, uninstall it from Windows Update.</value></data>
+  <data name="AdviceManual" xml:space="preserve"><value>Nothing to repair if it was intended.</value></data>
+  <data name="AdvicePowerButton" xml:space="preserve"><value>If the PC often freezes, keep the black box on: it shows the last readings before the stop. Always prefer shutting down from the Start menu when it responds.</value></data>
+  <data name="AdvicePower" xml:space="preserve"><value>1. Check the outlet, the power strip, the charger or the battery.
+2. Look at the temperatures in Sensors, especially during a game or a long computation.
+3. Keep the black box on: it shows the last readings before the stop.</value></data>
+  <data name="AdviceUnknown" xml:space="preserve"><value>Open the official Microsoft page and look for this code in the list.</value></data>
+  <data name="ProofCode" xml:space="preserve"><value>Stop code recorded by Windows: {0}, {1}. Parameters: {2}.</value></data>
+  <data name="ProofDriver" xml:space="preserve"><value>Report {1} places the address of the error in {0}.</value></data>
+  <data name="ProofWindowsDriver" xml:space="preserve"><value>Report {1} places the address of the error in {0}, a Windows component. Windows often detected someone else’s error: this does not point to a culprit.</value></data>
+  <data name="ProofDriverChanged" xml:space="preserve"><value>This driver was installed shortly before, on {0}: {1}.</value></data>
+  <data name="ProofNeedsAdmin" xml:space="preserve"><value>The detailed report has not been read yet. “Read Windows reports” may give the driver’s name, with your administrator approval.</value></data>
+  <data name="ProofButton" xml:space="preserve"><value>Windows recorded a long press on the power button, with no stop code.</value></data>
+  <data name="ProofNoCode" xml:space="preserve"><value>Windows recorded neither a stop code nor a press on the power button.</value></data>
+  <data name="ProofSource" xml:space="preserve"><value>Logs: {0}. Restarted on {1}.</value></data>
+  <data name="DriverGone" xml:space="preserve"><value>{0} (file no longer present)</value></data>
+  <data name="StopUnknown" xml:space="preserve"><value>code not listed</value></data>
+  <data name="StopNoName" xml:space="preserve"><value>unknown name</value></data>
+  <data name="BlackBoxTitle" xml:space="preserve"><value>Black box</value></data>
+  <data name="BlackBoxOffTitle" xml:space="preserve"><value>The black box is off</value></data>
+  <data name="BlackBoxOn" xml:space="preserve"><value>Turn on</value></data>
+  <data name="BlackBoxEmpty" xml:space="preserve"><value>No readings for this crash. The black box must be on and AxoLot running, even minimized near the clock.</value></data>
+  <data name="BlackBoxText" xml:space="preserve"><value>Last ten minutes recorded. Last reading at {0:HH:mm:ss}.</value></data>
+  <data name="BlackBoxLast" xml:space="preserve"><value>Last value: {0}</value></data>
+  <data name="SettingsBlackBox" xml:space="preserve"><value>Black box</value></data>
+  <data name="SettingsBlackBoxText" xml:space="preserve"><value>Keeps the last ten minutes of readings before a sudden stop. Writes to the disk every 5 seconds, only while AxoLot or AxoPulse is running.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Before/after</value></data>
+  <data name="CompareIntro" xml:space="preserve"><value>Readings taken before and after a change. Without readings on both sides, nothing is estimated.</value></data>
+  <data name="CompareReadBoots" xml:space="preserve"><value>Read startup times</value></data>
+  <data name="CompareBootsRead" xml:space="preserve"><value>Startups measured by Windows: {0}.</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Change to examine</value></data>
+  <data name="CompareSpan" xml:space="preserve"><value>Period compared</value></data>
+  <data name="CompareDays" xml:space="preserve"><value>{0} days before and after</value></data>
+  <data name="CompareOthers" xml:space="preserve"><value>Other changes over the same period: {0}. They also count in the differences.</value></data>
+  <data name="CompareValues" xml:space="preserve"><value>Before: {0}. After: {1}.</value></data>
+  <data name="CompareNothing" xml:space="preserve"><value>Not enough readings</value></data>
+  <data name="CompareSame" xml:space="preserve"><value>Identical</value></data>
+  <data name="CompareMore" xml:space="preserve"><value>{0} more</value></data>
+  <data name="CompareLess" xml:space="preserve"><value>{0} less</value></data>
+  <data name="CompareSeconds" xml:space="preserve"><value>{0:0.0} s</value></data>
+  <data name="CompareBoot" xml:space="preserve"><value>Startup time</value></data>
+  <data name="CompareBootBasis" xml:space="preserve"><value>Median of the startups measured by Windows: {0} before, {1} after.</value></data>
+  <data name="CompareSpace" xml:space="preserve"><value>Free space on {0}</value></data>
+  <data name="CompareSpaceBasis" xml:space="preserve"><value>Last reading before, first reading after. Your own files count too.</value></data>
+  <data name="CompareTemperature" xml:space="preserve"><value>{0}, load from {1} to {2}%</value></data>
+  <data name="CompareTemperatureBasis" xml:space="preserve"><value>Average at comparable load: {0} min before, {1} min after. Minimum {2} min on each side.</value></data>
+  <data name="CompareNoTemperature" xml:space="preserve"><value>Temperatures</value></data>
+  <data name="CompareNoTemperatureText" xml:space="preserve"><value>No temperature reading with its load around this date.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>PC health report</value></data>
+  <data name="ReportIntro" xml:space="preserve"><value>An HTML file to keep, print or give to the person helping you. Nothing is sent.</value></data>
+  <data name="ReportContent" xml:space="preserve"><value>What it contains</value></data>
+  <data name="ReportContentText" xml:space="preserve"><value>The hardware, the home findings, the sensors, the last ten crashes explained and the 30-day timeline.</value></data>
+  <data name="ReportMask" xml:space="preserve"><value>Hide personal data</value></data>
+  <data name="ReportMaskText" xml:space="preserve"><value>Replaces the account name, the PC name, the personal folder, email addresses, account identifiers and local network addresses. The names of installed programs stay visible: read the file before passing it on.</value></data>
+  <data name="ReportSave" xml:space="preserve"><value>Save the report</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Report saved: {0}</value></data>
+  <data name="ReportDate" xml:space="preserve"><value>Created on {0:d} at {0:HH:mm} by AxoLot.</value></data>
+  <data name="ReportPc" xml:space="preserve"><value>The PC</value></data>
+  <data name="ReportModel" xml:space="preserve"><value>Model</value></data>
+  <data name="ReportBoot" xml:space="preserve"><value>Startup on {0:d} at {0:HH:mm}</value></data>
+  <data name="ReportChecks" xml:space="preserve"><value>Findings</value></data>
+  <data name="ReportChecksText" xml:space="preserve"><value>From the most important to the most reassuring, with the reading behind each finding.</value></data>
+  <data name="ReportSensors" xml:space="preserve"><value>Sensors</value></data>
+  <data name="ReportRange" xml:space="preserve"><value>{0} (from {1} to {2} since opening)</value></data>
+  <data name="ReportCrashes" xml:space="preserve"><value>The ten most recent, with their evidence.</value></data>
+  <data name="ReportTimeline" xml:space="preserve"><value>Timeline of the last 30 days</value></data>
+  <data name="ReportImportant" xml:space="preserve"><value>Important</value></data>
+  <data name="ReportWarning" xml:space="preserve"><value>Keep an eye on</value></data>
+  <data name="ReportAdvice" xml:space="preserve"><value>Advice</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Not checked</value></data>
+  <data name="ReportOk" xml:space="preserve"><value>Nothing to report</value></data>
+  <data name="ReportMaskUser" xml:space="preserve"><value>[user]</value></data>
+  <data name="ReportMaskPc" xml:space="preserve"><value>[PC]</value></data>
+  <data name="ReportMaskId" xml:space="preserve"><value>[hidden]</value></data>
+  <data name="CheckCrash" xml:space="preserve"><value>Sudden stops in 7 days: {0}</value></data>
+  <data name="CheckCrashOk" xml:space="preserve"><value>No recent sudden stop</value></data>
+  <data name="CheckCrashOkProof" xml:space="preserve"><value>Windows logs for the last 7 days.</value></data>
+  <data name="Stop_A" xml:space="preserve"><value>a driver used an invalid memory address</value></data>
+  <data name="Stop_19" xml:space="preserve"><value>a Windows memory pool is corrupted</value></data>
+  <data name="Stop_1A" xml:space="preserve"><value>serious memory management error</value></data>
+  <data name="Stop_1E" xml:space="preserve"><value>a kernel error was not handled</value></data>
+  <data name="Stop_24" xml:space="preserve"><value>problem with the NTFS file system</value></data>
+  <data name="Stop_3B" xml:space="preserve"><value>error during a call to Windows</value></data>
+  <data name="Stop_4E" xml:space="preserve"><value>corrupted list of memory pages</value></data>
+  <data name="Stop_50" xml:space="preserve"><value>access to memory that does not exist</value></data>
+  <data name="Stop_77" xml:space="preserve"><value>the paging file could not be read</value></data>
+  <data name="Stop_7A" xml:space="preserve"><value>kernel data could not be read</value></data>
+  <data name="Stop_7B" xml:space="preserve"><value>startup disk not accessible</value></data>
+  <data name="Stop_7E" xml:space="preserve"><value>an error in a system component was not handled</value></data>
+  <data name="Stop_7F" xml:space="preserve"><value>the processor reported an unexpected error</value></data>
+  <data name="Stop_80" xml:space="preserve"><value>hardware failure reported</value></data>
+  <data name="Stop_9C" xml:space="preserve"><value>fatal error reported by the processor</value></data>
+  <data name="Stop_9F" xml:space="preserve"><value>a driver blocked going to sleep or waking up</value></data>
+  <data name="Stop_C2" xml:space="preserve"><value>a driver made a bad memory request</value></data>
+  <data name="Stop_C4" xml:space="preserve"><value>Driver Verifier found a fault</value></data>
+  <data name="Stop_C5" xml:space="preserve"><value>a driver corrupted Windows memory</value></data>
+  <data name="Stop_D1" xml:space="preserve"><value>a driver used forbidden memory</value></data>
+  <data name="Stop_E2" xml:space="preserve"><value>stop triggered on purpose</value></data>
+  <data name="Stop_EF" xml:space="preserve"><value>a program Windows cannot do without stopped</value></data>
+  <data name="Stop_F4" xml:space="preserve"><value>an element Windows cannot do without stopped</value></data>
+  <data name="Stop_F7" xml:space="preserve"><value>a driver overran its memory area</value></data>
+  <data name="Stop_101" xml:space="preserve"><value>a processor core did not respond in time</value></data>
+  <data name="Stop_109" xml:space="preserve"><value>the Windows kernel was modified or corrupted</value></data>
+  <data name="Stop_10D" xml:space="preserve"><value>a driver broke a Windows rule</value></data>
+  <data name="Stop_10E" xml:space="preserve"><value>error in video memory</value></data>
+  <data name="Stop_113" xml:space="preserve"><value>fatal graphics system error</value></data>
+  <data name="Stop_116" xml:space="preserve"><value>the graphics card could not be restarted</value></data>
+  <data name="Stop_117" xml:space="preserve"><value>the graphics card did not respond in time</value></data>
+  <data name="Stop_119" xml:space="preserve"><value>error in the graphics task queue</value></data>
+  <data name="Stop_124" xml:space="preserve"><value>hardware error that could not be corrected</value></data>
+  <data name="Stop_12B" xml:space="preserve"><value>memory page corrupted by the hardware</value></data>
+  <data name="Stop_133" xml:space="preserve"><value>a driver kept the processor busy too long</value></data>
+  <data name="Stop_139" xml:space="preserve"><value>internal Windows structure corrupted</value></data>
+  <data name="Stop_13A" xml:space="preserve"><value>kernel memory corrupted</value></data>
+  <data name="Stop_144" xml:space="preserve"><value>USB 3 driver error</value></data>
+  <data name="Stop_154" xml:space="preserve"><value>error in compressed memory storage</value></data>
+  <data name="Stop_1000007E" xml:space="preserve"><value>an error in a system component was not handled</value></data>
+  <data name="Stop_C000021A" xml:space="preserve"><value>the sign-in program stopped</value></data>
+  <data name="Exception_c0000005" xml:space="preserve"><value>Access to forbidden memory</value></data>
+  <data name="Exception_c0000006" xml:space="preserve"><value>A file in use could not be read</value></data>
+  <data name="Exception_c000001d" xml:space="preserve"><value>Instruction unknown to the processor</value></data>
+  <data name="Exception_c0000094" xml:space="preserve"><value>Division by zero</value></data>
+  <data name="Exception_c00000fd" xml:space="preserve"><value>Stack memory exhausted</value></data>
+  <data name="Exception_c0000135" xml:space="preserve"><value>Missing component</value></data>
+  <data name="Exception_c0000142" xml:space="preserve"><value>A component failed to start</value></data>
+  <data name="Exception_c0000374" xml:space="preserve"><value>Program memory corrupted</value></data>
+  <data name="Exception_c0000409" xml:space="preserve"><value>Program stopped itself for protection</value></data>
+  <data name="Exception_40000015" xml:space="preserve"><value>Stop requested by the program after an error</value></data>
+  <data name="Exception_80000003" xml:space="preserve"><value>Debugging breakpoint</value></data>
+  <data name="Exception_e0434352" xml:space="preserve"><value>Unhandled error in a .NET program</value></data>
+  <data name="Exception_e06d7363" xml:space="preserve"><value>Unhandled error in a C++ program</value></data>
+  <data name="CrashBetween" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy}, between {0:HH:mm:ss} and {1:HH:mm:ss}</value></data>
+  <data name="CrashBetweenDays" xml:space="preserve"><value>between {0:MMMM d, yyyy 'at' HH:mm} and {1:MMMM d, yyyy 'at' HH:mm}</value></data>
+  <data name="ProofNoDriver" xml:space="preserve"><value>The detailed report was read: it does not point to any driver.</value></data>
+  <data name="Colon" xml:space="preserve"><value>: </value></data>
+  <data name="SymKb" xml:space="preserve"><value>KB</value></data>
+  <data name="SymMb" xml:space="preserve"><value>MB</value></data>
+  <data name="SymGb" xml:space="preserve"><value>GB</value></data>
+  <data name="SymFan" xml:space="preserve"><value>RPM</value></data>
+  <data name="SymByte" xml:space="preserve"><value>B</value></data>
+  <data name="SymOps" xml:space="preserve"><value>IO/s</value></data>
+  <data name="CrashDate" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy, HH:mm:ss}</value></data>
+  <data name="ProofRegistry" xml:space="preserve"><value>Windows registry, list of programs</value></data>
+  <data name="ReportFile" xml:space="preserve"><value>AxoLot-health-report-{0:yyyy-MM-dd}</value></data>
+  <data name="LanguageTitle" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageText" xml:space="preserve"><value>The change applies the next time you open the app. Actions already in the history keep their original wording.</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="DayLong" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy}</value></data>
+  <data name="AboutGuide" xml:space="preserve"><value>User guide (in French)</value></data>
+</root>

@@ -120,7 +120,7 @@ public sealed class CleaningView : DockPanel
             GroupName = "categories", IsChecked = category == _category, Classes = { "nav" },
             Content = new DockPanel { Children = { count, icon, new StackPanel { Spacing = 2, Margin = new Thickness(0, 4), Children = { title, note } } } },
         };
-        AutomationProperties.SetName(entry, $"{name} : {CareText.Format(Strings.CleanFiles, files)}");
+        AutomationProperties.SetName(entry, $"{name}{Strings.Colon}{CareText.Format(Strings.CleanFiles, files)}");
         entry.IsCheckedChanged += (_, _) =>
         {
             if (entry.IsChecked != true) return;

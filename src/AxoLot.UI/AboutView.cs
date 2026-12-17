@@ -1,8 +1,8 @@
-using System.Globalization;
+using System.Diagnostics;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.Platform;
 
 namespace AxoLot.UI;
 
@@ -25,14 +25,22 @@ public sealed class AboutView : DockPanel
 
     public static Border Card()
     {
-        var licences = new Expander { Header = Strings.AboutLicences, HorizontalAlignment = HorizontalAlignment.Stretch };
-        licences.Expanding += (_, _) => licences.Content ??= new StackPanel
-        {
-            Spacing = 16, Children = { Licence("Fonts/Outfit-OFL.txt"), Licence("Icons/Lucide-LICENSE.txt") },
-        };
+        var files = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Document(Strings.AboutGuide, "guide.html"), Document(Strings.AboutLicences, "LICENCES.txt") } };
         var version = typeof(AboutView).Assembly.GetName().Version!.ToString(3);
-        return Section(string.Format(CultureInfo.GetCultureInfo("fr-FR"), Strings.SettingsAbout, version),
-            AxoTheme.Text(Strings.SettingsPrivacy, 13), AxoTheme.Text(Strings.SettingsCredits, 13, secondary: true), licences);
+        return Section(string.Format(Strings.SettingsAbout, version),
+            AxoTheme.Text(Strings.SettingsPrivacy, 13), AxoTheme.Text(Strings.SettingsCredits, 13, secondary: true), files);
+    }
+
+    /// <summary>Français, anglais ou langue de Windows. Les noms de langue ne se traduisent pas.</summary>
+    public static Border Language()
+    {
+        string?[] codes = [null, "fr", "en"];
+        var choice = new ComboBox { ItemsSource = new[] { Strings.LanguageAuto, "Français", "English" }, MinWidth = 170, VerticalAlignment = VerticalAlignment.Center, Margin = new(16, 0, 0, 0) };
+        AutomationProperties.SetName(choice, Strings.LanguageTitle);
+        choice.SelectedIndex = Array.IndexOf(codes, Core.Language.Choice);
+        choice.SelectionChanged += (_, _) => Core.Language.Choice = codes[Math.Max(choice.SelectedIndex, 0)];
+        SetDock(choice, Dock.Right);
+        return Section(Strings.LanguageTitle, new DockPanel { Children = { choice, AxoTheme.Text(Strings.LanguageText, 13, secondary: true) } });
     }
 
     public static Border Section(string title, params Control[] content)
@@ -42,11 +50,12 @@ public sealed class AboutView : DockPanel
         return AxoTheme.Card(panel);
     }
 
-    private static TextBlock Licence(string file)
+    /// <summary>Document livré à côté de l'exe.</summary>
+    private static Button Document(string text, string file)
     {
-        using var reader = new StreamReader(AssetLoader.Open(new($"avares://AxoLot.UI/{file}")));
-        var text = AxoTheme.Text(reader.ReadToEnd(), 12, secondary: true);
-        text.FontFamily = AxoTheme.CodeFont;
-        return text;
+        var path = Path.Combine(AppContext.BaseDirectory, file);
+        var button = new Button { Content = text, IsEnabled = File.Exists(path) };
+        button.Click += (_, _) => Process.Start(new ProcessStartInfo(path) { UseShellExecute = true })?.Dispose();
+        return button;
     }
 }

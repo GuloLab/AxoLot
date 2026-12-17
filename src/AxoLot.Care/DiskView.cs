@@ -89,7 +89,7 @@ public sealed class DiskView : DockPanel
             {
                 Content = row, Classes = { "plain" }, Padding = new Thickness(8, 5), MinHeight = 32,
             };
-            AutomationProperties.SetName(button, $"{child.Name} : {CareText.Size(child.Size)}");
+            AutomationProperties.SetName(button, $"{child.Name}{Strings.Colon}{CareText.Size(child.Size)}");
             button.Click += (_, _) => Show(report, child);
             folders.Children.Add(button);
         }

@@ -162,8 +162,9 @@ public sealed class SensorHistory : IDisposable
                     columns[(ushort)reader.GetInt32(0)] = header.Count;
                     header.Add(title(reader.GetString(1), reader.GetString(2), Enum.Parse<SensorUnit>(reader.GetString(3))));
                 }
-            output.WriteLine(string.Join(';', header.Select(Quote)));
-            var french = CultureInfo.GetCultureInfo("fr-FR");
+            var region = Language.Region; // celle de Windows, donc celle du tableur
+            var separator = region.NumberFormat.NumberDecimalSeparator == "," ? ";" : ",";
+            output.WriteLine(string.Join(separator, header.Select(Quote)));
             var rows = 0;
             using var query = Command("SELECT time, data FROM raw WHERE time >= $0 ORDER BY time", (now - RawAge).ToUnixTimeMilliseconds());
             using var data = query.ExecuteReader();
@@ -174,8 +175,8 @@ public sealed class SensorHistory : IDisposable
                 var blob = (byte[])data[1];
                 for (var i = 0; i + 6 <= blob.Length; i += 6)
                     if (columns.TryGetValue(BinaryPrimitives.ReadUInt16LittleEndian(blob.AsSpan(i)), out var c))
-                        line[c] = BinaryPrimitives.ReadSingleLittleEndian(blob.AsSpan(i + 2)).ToString("0.###", french);
-                output.WriteLine(string.Join(';', line));
+                        line[c] = BinaryPrimitives.ReadSingleLittleEndian(blob.AsSpan(i + 2)).ToString("0.###", region);
+                output.WriteLine(string.Join(separator, line));
                 rows++;
             }
             return rows;

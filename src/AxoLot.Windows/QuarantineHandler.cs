@@ -31,9 +31,9 @@ internal sealed class QuarantineHandler : IActionHandler
         CheckZone(request.Target);
         // ponytail: toutes les règles visent le volume du profil ; une quarantaine par volume si une règle en sort un jour.
         if (!SameVolume(request.Target, _quarantine))
-            throw new SafetyException("Ce lecteur n'est pas encore pris en charge par la quarantaine.");
+            throw new SafetyException(Messages.QuarantineDrive);
         if (new DriveInfo(request.Target[..1]).DriveFormat is not ("NTFS" or "ReFS"))
-            throw new SafetyException("Quarantaine impossible : le format de ce lecteur ne permet pas d'identifier les fichiers.");
+            throw new SafetyException(Messages.QuarantineFormat);
         using var file = NativeFile.Open(request.Target);
         var info = NativeFile.Read(file);
         return new(Describe(info), info.Size);
@@ -52,7 +52,7 @@ internal sealed class QuarantineHandler : IActionHandler
         // Seul à l'ouvrir : un fichier utilisé ou une bibliothèque chargée par un programme n'est pas déplacé.
         using var file = NativeFile.Open(entry.Request.Target, forChange: true, exclusive: true);
         if (Describe(NativeFile.Read(file)) != entry.Before)
-            throw new SafetyException("Le fichier a changé depuis l'analyse.");
+            throw new SafetyException(Messages.FileChanged);
         using var folder = NativeFile.Open(_quarantine, directory: true);
         NativeFile.Move(file, folder, entry.Id);
     }
@@ -63,25 +63,28 @@ internal sealed class QuarantineHandler : IActionHandler
         CheckProtected(target); // la zone a été contrôlée au départ : celle d'un programme désinstallé n'existe plus
         CheckBackup(entry);
         using var file = NativeFile.Open(entry.Backup!, forChange: true);
-        if (!SameFile(file, entry)) throw new SafetyException("La sauvegarde n'est plus celle d'origine.");
+        if (!SameFile(file, entry)) throw new SafetyException(Messages.BackupChanged);
 
-        var parent = Path.GetDirectoryName(target)!;
-        var existing = parent;
-        while (!Directory.Exists(existing)) existing = Path.GetDirectoryName(existing)!;
-        if (existing != parent)
-        {
-            using var ancestor = NativeFile.Open(existing, directory: true); // contrôlé avant de recréer quoi que ce soit
-            Directory.CreateDirectory(parent);
-        }
-        using var folder = NativeFile.Open(parent, directory: true);
+        using var folder = OpenOrCreate(Path.GetDirectoryName(target)!);
         NativeFile.Move(file, folder, Path.GetFileName(target));
+    }
+
+    /// <summary>Recrée un niveau à la fois, le précédent contrôlé et tenu ouvert : aucun ne peut être remplacé par un lien entre-temps.</summary>
+    private static Microsoft.Win32.SafeHandles.SafeFileHandle OpenOrCreate(string path)
+    {
+        if (!Directory.Exists(path))
+        {
+            using var above = OpenOrCreate(Path.GetDirectoryName(path)!);
+            Directory.CreateDirectory(path);
+        }
+        return NativeFile.Open(path, directory: true);
     }
 
     public void Purge(JournalEntry entry)
     {
         CheckBackup(entry);
         using var file = NativeFile.Open(entry.Backup!, forChange: true);
-        if (!SameFile(file, entry)) throw new SafetyException("La sauvegarde n'est plus celle d'origine.");
+        if (!SameFile(file, entry)) throw new SafetyException(Messages.BackupChanged);
         NativeFile.Destroy(file);
     }
 
@@ -107,13 +110,13 @@ internal sealed class QuarantineHandler : IActionHandler
     private void CheckBackup(JournalEntry entry)
     {
         if (!string.Equals(entry.Backup, Path.Combine(_quarantine, entry.Id), StringComparison.OrdinalIgnoreCase))
-            throw new SafetyException("Emplacement de sauvegarde inattendu.");
+            throw new SafetyException(Messages.BackupPlace);
     }
 
     private void CheckZone(string path)
     {
         if (!_zones.Any(z => InZone(path, z)))
-            throw new SafetyException($"Hors des zones autorisées : {path}");
+            throw new SafetyException(string.Format(Messages.OutsideZones, path));
         CheckProtected(path);
     }
 
@@ -121,7 +124,7 @@ internal sealed class QuarantineHandler : IActionHandler
     {
         var inWindows = IsInside(path, Windows) && !CleanableWindows.Any(d => IsInside(path, Path.Combine(Windows, d)));
         if (inWindows || IsInside(path, _quarantine) || _protected.Any(p => IsInside(path, p)))
-            throw new SafetyException($"Emplacement protégé : {path}");
+            throw new SafetyException(string.Format(Messages.ProtectedPlace, path));
     }
 
     private static bool InZone(string path, string zone)

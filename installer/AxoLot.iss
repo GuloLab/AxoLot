@@ -30,15 +30,22 @@ RestartApplications=no
 
 [Languages]
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
 fr.ConfirmUninstall=Désinstaller %1 ?%n%nLes réglages, l'historique et les fichiers en quarantaine restent sur ce PC, dans AppData\Local\AxoLot et ProgramData\AxoLot. Pour récupérer ou purger des fichiers, réponds Non et ouvre d'abord l'historique d'AxoLot.
+en.ConfirmUninstall=Uninstall %1?%n%nSettings, history and quarantined files stay on this PC, in AppData\Local\AxoLot and ProgramData\AxoLot. To recover or purge files, answer No and open AxoLot's history first.
 
 [Tasks]
 Name: "desktop"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 
 [Files]
 Source: "AxoLot\*"; DestDir: "{app}"; Flags: ignoreversion
+
+[InstallDelete]
+; Livrées jusqu'à la 0.6, inutiles sous Windows.
+Type: files; Name: "{app}\MonoPosixHelper.dll"
+Type: files; Name: "{app}\libMonoPosixHelper.dll"
 
 [Icons]
 Name: "{autoprograms}\AxoLot"; Filename: "{app}\AxoLot.exe"

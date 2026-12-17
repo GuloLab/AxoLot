@@ -40,7 +40,7 @@ public static class AxoTheme
     /// <summary>Petit titre de section, en capitales espacées.</summary>
     public static TextBlock Heading(string text)
     {
-        var heading = Text(text.ToUpper(System.Globalization.CultureInfo.GetCultureInfo("fr-FR")), 11, secondary: true, FontWeight.SemiBold);
+        var heading = Text(text.ToUpper(), 11, secondary: true, FontWeight.SemiBold);
         heading.LetterSpacing = 1.2;
         AutomationProperties.SetName(heading, text);
         return heading;

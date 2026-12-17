@@ -6,7 +6,7 @@ namespace AxoLot.Home;
 public static class HomeModule
 {
     /// <summary>Écrans qui croisent maintenance et monitoring : ils n'existent que dans AxoLot.</summary>
-    public static Page[] Understand { get; } =
+    public static Page[] Understand =>
     [
         new(Strings.TimelineTab, Icons.Clock, Strings.Understand, () => new TimelineView()),
         new(Strings.CrashTab, Icons.Warning, Strings.Understand, () => new CrashView(PulseModule.Host)),
@@ -14,5 +14,5 @@ public static class HomeModule
         new(Strings.ReportTab, Icons.File, Strings.Understand, () => new HealthReportView(PulseModule.Host)),
     ];
 
-    public static Page Page { get; } = new(Strings.Home, Icons.Home, null, () => new HomeView(PulseModule.Host));
+    public static Page Page => new(Strings.Home, Icons.Home, null, () => new HomeView(PulseModule.Host));
 }

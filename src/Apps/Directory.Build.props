@@ -9,7 +9,7 @@
     <PublishSingleFile>true</PublishSingleFile>
     <!-- Les bibliothèques natives restent à côté de l'exe : jamais extraites dans un dossier temporaire modifiable. -->
     <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
-    <!-- Une variable d'environnement ne doit pas pouvoir injecter du code dans le processus élevé. -->
+    <!-- Ferme une des variables d'environnement qui injectent du code. Les autres sont refusées avant l'UAC (Elevation.cs). -->
     <StartupHookSupport>false</StartupHookSupport>
     <!-- Moins de mémoire pour une application qui reste ouverte et calcule peu. -->
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>

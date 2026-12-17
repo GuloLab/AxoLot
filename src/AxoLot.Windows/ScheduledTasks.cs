@@ -42,12 +42,12 @@ public static class ScheduledTasks
         object? service = null;
         try
         {
-            service = Activator.CreateInstance(Type.GetTypeFromProgID("Schedule.Service", throwOnError: true)!);
+            service = Activator.CreateInstance(Type.GetTypeFromCLSID(new("0F87369F-A4E5-4CFC-BD3E-73E6154572DD"), throwOnError: true)!);
             ((dynamic)service!).Connect();
             return action((dynamic)service);
         }
         // Un fichier absent ou un accès refusé arrive sous sa forme .NET habituelle, déjà prise en charge par le moteur.
-        catch (COMException e) { throw new SafetyException($"Le Planificateur de tâches a refusé : {e.Message.Trim()}"); }
+        catch (COMException e) { throw new SafetyException(string.Format(Messages.SchedulerRefused, e.Message.Trim())); }
         finally
         {
             if (service is not null) Marshal.FinalReleaseComObject(service);
@@ -64,7 +64,7 @@ internal sealed class TaskHandler : IActionHandler
     public Snapshot Capture(ActionRequest request)
     {
         var wanted = Wanted(request);
-        return Read(request.Target) == wanted ? throw new SafetyException("Déjà dans l'état demandé.") : new((!wanted).ToString(), 0);
+        return Read(request.Target) == wanted ? throw new SafetyException(Messages.AlreadyDone) : new((!wanted).ToString(), 0);
     }
 
     public string? Prepare(string id, ActionRequest request) => null;
@@ -73,13 +73,13 @@ internal sealed class TaskHandler : IActionHandler
 
     public void Undo(JournalEntry entry) => Write(entry.Request.Target, !Wanted(entry.Request));
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
     public ActualState Inspect(JournalEntry entry) =>
         Read(entry.Request.Target) == Wanted(entry.Request) ? ActualState.After : ActualState.Before;
 
     private static bool Wanted(ActionRequest request) =>
-        bool.TryParse(request.Argument, out var enabled) ? enabled : throw new SafetyException("État demandé invalide.");
+        bool.TryParse(request.Argument, out var enabled) ? enabled : throw new SafetyException(Messages.StateInvalid);
 
     private static bool Read(string path) => WithTask(path, task => (bool)task.Enabled);
 
@@ -92,7 +92,7 @@ internal sealed class TaskHandler : IActionHandler
     private static T WithTask<T>(string path, Func<dynamic, T> action)
     {
         if (!path.StartsWith('\\') || path.Contains("..") || path.Contains('/') || ScheduledTasks.IsWindows(path))
-            throw new SafetyException($"Tâche de Windows, jamais modifiée : {path}");
+            throw new SafetyException(string.Format(Messages.TaskOfWindows, path));
         return ScheduledTasks.With(service => action(service.GetFolder(@"\").GetTask(path)));
     }
 }
@@ -111,9 +111,9 @@ public sealed class ScanScheduleHandler : IActionHandler
 
     public Snapshot Capture(ActionRequest request)
     {
-        if (request.Target != Target) throw new SafetyException("Tâche non autorisée.");
+        if (request.Target != Target) throw new SafetyException(Messages.TaskForbidden);
         var xml = Xml();
-        return Frequency(xml) == Wanted(request) ? throw new SafetyException("Déjà dans l'état demandé.") : new(xml, 0);
+        return Frequency(xml) == Wanted(request) ? throw new SafetyException(Messages.AlreadyDone) : new(xml, 0);
     }
 
     public string? Prepare(string id, ActionRequest request) => null;
@@ -122,7 +122,7 @@ public sealed class ScanScheduleHandler : IActionHandler
 
     public void Undo(JournalEntry entry) => Write(entry.Before);
 
-    public void Purge(JournalEntry entry) => throw new SafetyException("Rien à purger.");
+    public void Purge(JournalEntry entry) => throw new SafetyException(Messages.NothingToPurge);
 
     public ActualState Inspect(JournalEntry entry)
     {
@@ -131,7 +131,7 @@ public sealed class ScanScheduleHandler : IActionHandler
     }
 
     private static ScanFrequency? Wanted(ActionRequest request) => request.Argument is null ? null
-        : Enum.TryParse<ScanFrequency>(request.Argument, out var value) && Enum.IsDefined(value) ? value : throw new SafetyException("Fréquence invalide.");
+        : Enum.TryParse<ScanFrequency>(request.Argument, out var value) && Enum.IsDefined(value) ? value : throw new SafetyException(Messages.FrequencyInvalid);
 
     private static ScanFrequency? Frequency(string xml) =>
         xml.Length == 0 ? null : xml.Contains("<ScheduleByWeek>", StringComparison.Ordinal) ? ScanFrequency.Weekly : ScanFrequency.Daily;

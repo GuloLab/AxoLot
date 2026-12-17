@@ -29,6 +29,7 @@ public sealed class SystemView : ActionView
         refresh.Click += (_, _) => Run();
         AutomationProperties.SetName(_kind, Strings.SystemTitle);
         _kind.SelectionChanged += (_, _) => Run();
+        AutomationProperties.SetName(_search, Strings.SystemSearch);
         _search.TextChanged += (_, _) => Show();
         _windows.IsCheckedChanged += (_, _) => Show();
         var filters = new WrapPanel { ItemSpacing = 12, LineSpacing = 8, Margin = new(0, 0, 0, 12), Children = { _kind, _search, _windows } };

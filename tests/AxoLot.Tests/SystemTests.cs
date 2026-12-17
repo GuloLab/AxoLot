@@ -88,10 +88,17 @@ public sealed class SystemTests : IDisposable
     [Fact]
     public void Services_indispensables_refuses()
     {
-        var plan = Engine().Preview(new[] { "WinDefend", "wuauserv", "rpcss", "service-inexistant" }
+        var plan = Engine().Preview(new[] { "WinDefend", "wuauserv", "rpcss", "wuauserv\0x", "service-inexistant" }
             .Select(s => new ActionRequest(ActionKind.SetServiceStartMode, s, "Disabled", "Essai", Risk.High, "Test")));
         Assert.All(plan.Items, i => Assert.NotNull(i.Refusal));
         Assert.Equal(ServiceStart.Automatic, ServiceHandler.Read("RpcSs"));
+    }
+
+    [Fact]
+    public void Variables_qui_chargent_du_code_reconnues()
+    {
+        Assert.All(new[] { "CORECLR_PROFILER", "dotnet_GCPath", "COMPlus_GCName", "DOTNET_AltJit" }, v => Assert.Matches(ElevatedClient.LoadsCode(), v));
+        Assert.All(new[] { "DOTNET_ROOT", "DOTNET_CLI_TELEMETRY_OPTOUT", "Path", "TEMP" }, v => Assert.DoesNotMatch(ElevatedClient.LoadsCode(), v));
     }
 
     [Fact]
