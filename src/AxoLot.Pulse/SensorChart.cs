@@ -29,9 +29,9 @@ public sealed class SensorChart : Control
         Cursor = new Cursor(StandardCursorType.Cross);
     }
 
-    public void Show(string name, List<SeriesPoint> points, TimeSpan span, SensorUnit unit, AlertRule? rule)
+    public void Show(string name, List<SeriesPoint> points, TimeSpan span, SensorUnit unit, AlertRule? rule, DateTimeOffset? end = null)
     {
-        (_points, _to, _unit, _rule) = (points, DateTimeOffset.Now, unit, rule);
+        (_points, _to, _unit, _rule) = (points, end ?? DateTimeOffset.Now, unit, rule);
         _from = _to - span;
         if (_cursor >= points.Count) _cursor = null;
         AutomationProperties.SetName(this, points.Count == 0

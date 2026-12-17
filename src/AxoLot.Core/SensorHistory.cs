@@ -10,7 +10,10 @@ namespace AxoLot.Core;
 /// </summary>
 public sealed class SensorHistory : IDisposable
 {
-    private static readonly TimeSpan RawAge = TimeSpan.FromHours(24), MinuteAge = TimeSpan.FromDays(90), FlushEvery = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan RawAge = TimeSpan.FromHours(24), MinuteAge = TimeSpan.FromDays(90), FlushEvery = TimeSpan.FromSeconds(30), BlackBoxEvery = TimeSpan.FromSeconds(5);
+
+    /// <summary>Durée gardée avant un arrêt brutal.</summary>
+    public static readonly TimeSpan BlackBoxSpan = TimeSpan.FromMinutes(10);
 
     private readonly Lock _gate = new();
     private readonly SqliteConnection _db;
@@ -21,6 +24,23 @@ public sealed class SensorHistory : IDisposable
     private long _minuteStart;
     private DateTimeOffset _lastFlush, _lastPrune;
 
+    private bool _blackBox;
+
+    /// <summary>Boîte noire : chaque écriture attend que le disque l'ait reçue, toutes les 5 s au lieu de 30.</summary>
+    public bool BlackBox
+    {
+        get => _blackBox;
+        set
+        {
+            lock (_gate)
+            {
+                if (_blackBox == value) return;
+                _blackBox = value;
+                Run(value ? "PRAGMA synchronous=FULL" : "PRAGMA synchronous=NORMAL");
+            }
+        }
+    }
+
     private SensorHistory(SqliteConnection db, FileStream ownership)
     {
         (_db, _ownership) = (db, ownership);
@@ -29,7 +49,12 @@ public sealed class SensorHistory : IDisposable
             CREATE TABLE IF NOT EXISTS sensors (idx INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, hardware TEXT NOT NULL, name TEXT NOT NULL, unit TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS raw (time INTEGER PRIMARY KEY, data BLOB NOT NULL);
             CREATE TABLE IF NOT EXISTS minute (time INTEGER PRIMARY KEY, data BLOB NOT NULL);
+            CREATE TABLE IF NOT EXISTS blackbox (time INTEGER PRIMARY KEY, data BLOB NOT NULL);
             """);
+        // user_version vaut 1 tant que la boîte noire enregistre. Le retrouver à l'ouverture signale un arrêt brutal.
+        using (var dirty = Command("PRAGMA user_version"))
+            if (dirty.ExecuteScalar() is 1L)
+                Run("INSERT OR IGNORE INTO blackbox SELECT time, data FROM raw WHERE time > (SELECT MAX(time) FROM raw) - $0; PRAGMA user_version=0;", (long)BlackBoxSpan.TotalMilliseconds);
         using var cmd = Command("SELECT idx, id FROM sensors");
         using var reader = cmd.ExecuteReader();
         while (reader.Read()) _index[reader.GetString(1)] = (ushort)reader.GetInt32(0);
@@ -81,12 +106,13 @@ public sealed class SensorHistory : IDisposable
                 BinaryPrimitives.WriteSingleLittleEndian(data.AsSpan(k * 6 + 2), values[k].Value);
             }
             _pending.Add((ms, data));
-            if (time - _lastFlush < FlushEvery && time >= _lastFlush) return;
+            if (time - _lastFlush < (_blackBox ? BlackBoxEvery : FlushEvery) && time >= _lastFlush) return;
             Flush();
             _lastFlush = time;
             if (time - _lastPrune < TimeSpan.FromHours(1) && time >= _lastPrune) return;
             Run("DELETE FROM raw WHERE time < $0", (time - RawAge).ToUnixTimeMilliseconds());
             Run("DELETE FROM minute WHERE time < $0", (time - MinuteAge).ToUnixTimeMilliseconds());
+            Run("DELETE FROM blackbox WHERE time < $0", (time - MinuteAge).ToUnixTimeMilliseconds());
             _lastPrune = time;
         }
     }
@@ -164,6 +190,7 @@ public sealed class SensorHistory : IDisposable
             {
                 if (_minute.Count > 0) WriteMinute();
                 Flush();
+                Run("PRAGMA user_version=0");
             }
             finally
             {
@@ -207,6 +234,7 @@ public sealed class SensorHistory : IDisposable
         Run("BEGIN");
         try
         {
+            Run(_blackBox ? "PRAGMA user_version=1" : "PRAGMA user_version=0");
             foreach (var (time, data) in _pending) Run("INSERT OR REPLACE INTO raw VALUES ($0,$1)", time, data);
             Run("COMMIT");
         }

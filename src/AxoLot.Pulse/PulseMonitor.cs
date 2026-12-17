@@ -264,8 +264,9 @@ public sealed class PulseMonitor : IDisposable
         foreach (var state in Sensors)
             if (!present.Contains(state.Reading.Id)) state.Add(frame.Time, state.Reading with { Value = null });
 
+        var blackBox = Settings.BlackBox;
         if (_history is { } history)
-            _writing = _writing.ContinueWith(_ => history.Add(frame.Time, corrected), TaskScheduler.Default)
+            _writing = _writing.ContinueWith(_ => { history.BlackBox = blackBox; history.Add(frame.Time, corrected); }, TaskScheduler.Default)
                 .ContinueWith(t => { if (t.Exception?.InnerException is { } e) Message = e.Message; }, TaskScheduler.Default);
         Updated?.Invoke();
     }

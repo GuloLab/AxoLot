@@ -26,6 +26,12 @@
           "SQLitePCLRaw.core": "2.1.11"
         }
       },
+      "System.Diagnostics.EventLog": {
+        "type": "Direct",
+        "requested": "[10.0.2, )",
+        "resolved": "10.0.2",
+        "contentHash": "TJPpTLF5MFPobq09c9BQ5X8QuviQfsKvH0Jbm7MkGylGvfIdRqJQLZDPC5sMRFkk9aZhmgir1NJKekip2NxfaA=="
+      },
       "System.Management": {
         "type": "Direct",
         "requested": "[10.0.2, )",

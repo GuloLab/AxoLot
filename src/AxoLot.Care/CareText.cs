@@ -26,7 +26,7 @@ public static class CareText
     };
 
     public static bool IsExpected(Exception e) =>
-        e is SafetyException or IOException or UnauthorizedAccessException or Win32Exception or SqliteException;
+        e is SafetyException or IOException or UnauthorizedAccessException or System.Security.SecurityException or Win32Exception or SqliteException;
 
     public static string Report(IReadOnlyCollection<JournalEntry> results, int expected, ActionState success)
     {

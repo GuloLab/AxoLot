@@ -174,7 +174,8 @@ Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un p
 ### Tables principales
 - `sessions`, `actions`, `backups` : sécurité et annulation
 - `sensors`, `raw`, `minute` : mesures et agrégats, dans `pulse.db`
-- `events` : installations, pilotes, mises à jour, crashs
+- `events`, `programs`, `meta` : faits datés gardés deux ans et dernier inventaire des programmes, dans `events.db`
+- `blackbox` : dix minutes de relevés avant un arrêt brutal, gardées 90 jours, dans `pulse.db`
 - `alerts`, `settings`
 
 ### Conservation par défaut
@@ -191,13 +192,22 @@ Volume écrit mesuré au lot 2 : 56 Ko par minute, soit environ 80 Mo par jour d
 | Information | Source Windows |
 |---|---|
 | Applications | Inventaires successifs du registre de désinstallation |
-| Pilotes | Pilotes installés et journaux d'installation |
+| Pilotes | Journal Kernel-PnP 400, daté par la copie du fichier .inf |
+| Matériel | WHEA-Logger, erreurs de disque et NTFS, relance de l'affichage 4101 |
+| Durée de démarrage | Diagnostics-Performance 100, droits administrateur |
 | Mises à jour | Historique Windows Update |
-| Plantages | Journaux d'événements, rapports d'erreurs, minidumps |
+| Plantages | Kernel-Power 41, EventLog 6008, BugCheck 1001, Application Error 1000, minidumps |
 | Températures | Historique AxoPulse |
 | Actions AxoLot | Journal interne |
 
 Le moteur repère une proximité dans le temps. Le niveau de confiance augmente seulement avec des preuves directes, comme un pilote nommé dans un rapport de crash. Les événements antérieurs à l'installation d'AxoLot dépendent de ce que Windows a conservé.
+
+### Pannes (lot 6)
+- Les événements 41, 6008 et 1001 d'un même redémarrage sont fusionnés. Le code d'arrêt donne une famille de cause, d'après sa [page officielle](https://learn.microsoft.com/windows-hardware/drivers/debugger/bug-check-code-reference2).
+- Le processus élevé a une commande de plus, `reports` : sans paramètre et en lecture seule. Elle lit les vidages et les durées de démarrage, rien d'autre.
+- Un vidage est traité comme un fichier douteux. Seuls l'en-tête et la liste des pilotes sont lus, avec contrôle de chaque position. Ce format n'est pas documenté en entier par Microsoft : les positions ont été vérifiées sur de vrais rapports de Windows 10 et 11.
+- Un pilote n'est nommé que si la page du code dit quel paramètre contient l'adresse fautive. Si l'adresse tombe dans un composant de Microsoft, aucun coupable n'est désigné.
+- Boîte noire : SQLite en `synchronous=FULL`, écriture toutes les 5 s. La marque `user_version` retrouvée à 1 à l'ouverture signale un arrêt brutal.
 
 ## 8. Règles de nettoyage
 Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque règle contient : identifiant, nom, chemins autorisés, exclusions, âge minimal, processus à fermer, risque, source et licence d'origine. Une règle incomplète ou trop large est refusée au chargement et fait échouer les tests.

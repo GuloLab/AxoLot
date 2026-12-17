@@ -251,13 +251,38 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - Installateur 0.5.1 non construit
 
 ## Lot 6 : Fonctions signature (SIG-2 à SIG-6)
-- [ ] Collecte des événements et chronologie
-- [ ] Boîte noire
-- [ ] Traducteur de pannes
-- [ ] Avant/après
-- [ ] Carnet de santé
+- [x] Collecte des événements et chronologie
+- [x] Boîte noire
+- [x] Traducteur de pannes
+- [x] Avant/après
+- [x] Carnet de santé
 
 **Validé quand :** un crash simulé en VM est retrouvé, daté et expliqué avec ses preuves.
+
+**Résultats du 17 décembre 2026, version 0.6.0 (137 tests automatisés) :**
+- Écran bleu réel provoqué avec NotMyFault, l'outil de Microsoft, dans les VM Windows 11 (26300) et Windows 10 (19045) : code 0xD1 traduit, heure exacte, pilote `myfault.sys` nommé, confiance élevée
+- Coupure de courant dans la VM Windows 10 à 20:01:08 : datée entre 20:01:03 et le redémarrage, confiance faible annoncée, aucun coupable désigné
+- Boîte noire : dernier relevé 1 s avant l'écran bleu et 5 s avant la coupure
+- Carnet enregistré dans les deux VM. Dans celui de Windows 11, ni le nom du compte, ni celui du PC, ni le dossier personnel n'apparaissent
+- Durées de démarrage lues dans les deux VM avec la même autorisation que les rapports
+- Installateur 0.6.0 construit et installé dans la VM Windows 11, les trois applications s'ouvrent
+
+**Défauts trouvés en essayant et corrigés :**
+- L'application se fermait en ouvrant Pannes quand Windows protège la clé d'un périphérique. Un refus de lecture ne ferme plus aucun écran de maintenance
+- La taille d'une ligne de la liste des pilotes était fausse. Le bon pilote sortait par chance sous Windows 11, pas sous Windows 10
+- La dernière trace de Windows (6008) peut dater de plusieurs minutes. L'heure s'appuie aussi sur les relevés d'AxoLot, et un intervalle s'affiche sans rapport
+
+**Écarts avec ce qui était prévu :**
+- Les quatre écrans sont dans AxoLot seulement : ils croisent les deux modules. Le réglage de la boîte noire est aussi dans AxoPulse
+- L'avant/après ne demande pas de prendre une mesure à l'avance : il compare l'historique autour d'un changement choisi
+- Le nom du pilote et les durées de démarrage demandent une autorisation administrateur, en lecture seule
+
+**Reste à vérifier :**
+- [ ] Boîte noire avec de vraies températures : les VM n'ont pas de capteur
+- [ ] Températures à charge comparable sur plusieurs jours, et espace libre avant et après : l'historique vient de commencer
+- [ ] Codes d'arrêt autres que 0xD1, testés seulement par des tests automatisés
+- [ ] Appui long sur le bouton d'alimentation et panne pendant la veille
+- [ ] Vraie demande UAC : l'accord était automatique dans les VM
 
 ## Lot 7 : Sortie 1.0
 - [ ] Revue de sécurité du processus élevé

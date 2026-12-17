@@ -87,12 +87,15 @@ public sealed class SensorStats
 public sealed record AlertRule(float? Above, float? Below, int Seconds)
 {
     /// <summary>Seuils prudents proposés par AxoLot, modifiables par capteur.</summary>
-    public static AlertRule? Default(Reading r) => (r.Kind, r.Unit, r.Name) switch
+    public static AlertRule? Default(Reading r) => Default(r.Unit, r.Name);
+
+    /// <summary>Le nom suffit : aucun de ceux-ci n'existe sur deux sortes de matériel.</summary>
+    public static AlertRule? Default(SensorUnit unit, string name) => (unit, name) switch
     {
-        (HardwareKind.Cpu, SensorUnit.Temperature, "CPU Package" or "Core (Tctl/Tdie)") => new(95, null, 60),
-        (HardwareKind.Gpu, SensorUnit.Temperature, "GPU Core") => new(87, null, 60),
-        (HardwareKind.Storage, SensorUnit.Temperature, "Composite Temperature") => new(75, null, 60),
-        (HardwareKind.Storage, SensorUnit.Level, "Life") => new(null, 10, 60),
+        (SensorUnit.Temperature, "CPU Package" or "Core (Tctl/Tdie)") => new(95, null, 60),
+        (SensorUnit.Temperature, "GPU Core") => new(87, null, 60),
+        (SensorUnit.Temperature, "Composite Temperature") => new(75, null, 60),
+        (SensorUnit.Level, "Life") => new(null, 10, 60),
         _ => null,
     };
 

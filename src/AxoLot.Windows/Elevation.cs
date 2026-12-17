@@ -17,6 +17,7 @@ namespace AxoLot.Windows;
 [JsonDerivedType(typeof(ExecuteCommand), "execute")]
 [JsonDerivedType(typeof(UndoCommand), "undo")]
 [JsonDerivedType(typeof(PurgeCommand), "purge")]
+[JsonDerivedType(typeof(ReportsCommand), "reports")]
 internal abstract record ElevatedCommand;
 
 /// <param name="Before">État vu par l'utilisateur dans l'aperçu : s'il a changé, l'action est refusée.</param>
@@ -26,7 +27,10 @@ internal sealed record ExecuteCommand(ElevatedAction[] Actions) : ElevatedComman
 internal sealed record UndoCommand(string[] Ids) : ElevatedCommand;
 internal sealed record PurgeCommand(string[] Ids) : ElevatedCommand;
 
-internal sealed record ElevatedReply(JournalEntry[]? Entries, string? Error);
+/// <summary>Lecture seule et sans paramètre : rapports d'écran bleu et durées de démarrage.</summary>
+internal sealed record ReportsCommand : ElevatedCommand;
+
+internal sealed record ElevatedReply(JournalEntry[]? Entries, string? Error, PcEvent[]? Reports = null);
 
 /// <summary>Messages JSON précédés de leur longueur.</summary>
 internal static class ElevatedProtocol
@@ -154,6 +158,11 @@ public static class ElevatedServer
             try
             {
                 var command = await ElevatedProtocol.ReadAsync<ElevatedCommand>(server, cancel);
+                if (command is ReportsCommand)
+                {
+                    await ElevatedProtocol.WriteAsync(server, new ElevatedReply(null, null, [.. CrashDumps.Read(), .. EventCollector.Boots()]), cancel);
+                    continue;
+                }
                 if (engine is null)
                 {
                     engine = createEngine();
@@ -202,6 +211,14 @@ public static class ElevatedClient
     public static Task<IReadOnlyList<JournalEntry>> UndoAsync(IReadOnlyCollection<string> ids) => SendAsync(new UndoCommand([.. ids]), ids.Count);
 
     public static Task<IReadOnlyList<JournalEntry>> PurgeAsync(IReadOnlyCollection<string> ids) => SendAsync(new PurgeCommand([.. ids]), ids.Count);
+
+    /// <summary>Ce que Windows ne montre qu'à un administrateur. Ne modifie rien, donc permis en mode simulation.</summary>
+    public static async Task<IReadOnlyList<PcEvent>> ReadReportsAsync()
+    {
+        var pipe = Guid.NewGuid().ToString("N");
+        using var process = await LaunchAsync(ElevatedServer.ActionsFlag, pipe);
+        return (await ReplyAsync(pipe, process.Id, new ReportsCommand(), CancellationToken.None)).Reports ?? throw new SafetyException("Réponse invalide.");
+    }
 
     private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count)
     {
@@ -263,6 +280,13 @@ public static class ElevatedClient
 
     internal static async Task<IReadOnlyList<JournalEntry>> ExchangeAsync(string pipe, int serverPid, ElevatedCommand command, CancellationToken cancel)
     {
+        var reply = await ReplyAsync(pipe, serverPid, command, cancel);
+        return reply.Entries ?? throw new SafetyException("Réponse invalide.");
+    }
+
+    /// <returns>Une réponse sans erreur.</returns>
+    internal static async Task<ElevatedReply> ReplyAsync(string pipe, int serverPid, ElevatedCommand command, CancellationToken cancel)
+    {
         // Identification seule : le serveur ne peut pas agir au nom de l'utilisateur.
         using var client = new NamedPipeClientStream(".", pipe, PipeDirection.InOut, PipeOptions.Asynchronous, TokenImpersonationLevel.Identification);
         try
@@ -270,7 +294,7 @@ public static class ElevatedClient
             await ConnectAsync(client, serverPid, cancel);
             await ElevatedProtocol.WriteAsync(client, command, cancel);
             var reply = await ElevatedProtocol.ReadAsync<ElevatedReply>(client, cancel);
-            return reply.Entries ?? throw new SafetyException(reply.Error ?? "Réponse invalide.");
+            return reply.Error is null ? reply : throw new SafetyException(reply.Error);
         }
         catch (Exception e) when (e is IOException or TimeoutException or JsonException)
         {

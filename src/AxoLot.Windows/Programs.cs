@@ -33,9 +33,8 @@ public static partial class InstalledPrograms
 
     internal static InstalledProgram? Find(string key)
     {
-        if (key.Split('|', 2) is not [var place, { Length: > 0 } name] || name.Contains('\\')) throw new SafetyException("Programme invalide.");
-        using var root = Root(place);
-        using var entry = root.OpenSubKey($@"{Path}\{name}");
+        using var entry = OpenKey(key);
+        var name = key[(key.IndexOf('|') + 1)..];
         if (entry is null) return null;
         string? Text(string value) => (entry.GetValue(value) as string)?.Trim() is { Length: > 0 } text ? text : null;
         // Mêmes exclusions que Windows : composants internes, correctifs et entrées sans commande.
@@ -45,6 +44,13 @@ public static partial class InstalledPrograms
         DateOnly? date = DateOnly.TryParseExact(Text("InstallDate"), "yyyyMMdd", out var day) ? day : null;
         var size = entry.GetValue("EstimatedSize") is int kilobytes && kilobytes > 0 ? kilobytes * 1024L : 0;
         return new(key, title, Text("DisplayVersion"), Text("Publisher"), size, date, Text("InstallLocation")?.Trim('"').TrimEnd('\\'), command);
+    }
+
+    internal static RegistryKey? OpenKey(string key)
+    {
+        if (key.Split('|', 2) is not [var place, { Length: > 0 } name] || name.Contains('\\')) throw new SafetyException("Programme invalide.");
+        using var root = Root(place);
+        return root.OpenSubKey($@"{Path}\{name}");
     }
 
     /// <summary>Nom sans version, architecture ni parenthèses : « 7-Zip 24.08 (x64) » devient « 7-Zip ».</summary>

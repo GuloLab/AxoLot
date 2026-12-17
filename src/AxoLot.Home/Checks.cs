@@ -9,7 +9,7 @@ namespace AxoLot.Home;
 /// <summary>Du plus grave au plus rassurant : cet ordre est celui de l'accueil.</summary>
 public enum CheckState { Important, Warning, Advice, Unavailable, Ok }
 
-public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security }
+public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security, Crashes }
 
 /// <param name="Proof">Mesure et seuil qui justifient l'état : jamais de note globale.</param>
 public sealed record Check(CheckState State, string Title, string Proof, Destination Open = Destination.None);
@@ -28,12 +28,30 @@ public static class Checks
         (Strings.SecurityTab, () => Security([.. SecurityStatus.Read().Where(i => i.Id != "Support")])),
         (Strings.CheckStartup, () => Startup(StartupPrograms.Read())),
         (Strings.History, ReadJournals),
+        (Strings.CrashTab, () => Crashes(Facts.Read().Crashes, DateTimeOffset.Now)),
         (Strings.CleanTab, () =>
         {
             var files = CleaningRule.All.Where(r => r.Selected).SelectMany(r => CleaningScanner.Scan(r)).ToList();
             return [Cleaning(files.Count, files.Sum(f => f.Size))];
         }),
     ];
+
+    /// <summary>Tous les contrôles, pour le carnet de santé.</summary>
+    internal static IEnumerable<Check> RunAll() => All.SelectMany(c =>
+    {
+        try { return c.Run().ToArray(); }
+        catch (Exception e) when (e is not OutOfMemoryException) { return [new(CheckState.Unavailable, c.Name, e.Message)]; }
+    });
+
+    /// <summary>Sept jours : au-delà, une panne déjà lue ne mérite plus une alerte.</summary>
+    internal static IEnumerable<Check> Crashes(IEnumerable<PcEvent> crashes, DateTimeOffset now)
+    {
+        var recent = crashes.Where(c => c.Time > now.AddDays(-7)).ToList();
+        yield return recent.Count == 0
+            ? new(CheckState.Ok, Strings.CheckCrashOk, Strings.CheckCrashOkProof, Destination.Crashes)
+            : new(recent.Count > 1 ? CheckState.Important : CheckState.Warning, CareText.Format(Strings.CheckCrash, recent.Count),
+                $"{FactText.When(recent[0])} · {FactText.Title(recent[0])}", Destination.Crashes);
+    }
 
     internal static Check Disk(string name, long free, long total)
     {

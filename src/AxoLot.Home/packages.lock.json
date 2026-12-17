@@ -313,8 +313,8 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[0.4.2, )",
-          "AxoLot.Windows": "[0.4.2, )"
+          "AxoLot.UI": "[0.5.1, )",
+          "AxoLot.Windows": "[0.5.1, )"
         }
       },
       "axolot.core": {
@@ -326,8 +326,8 @@
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[0.4.2, )",
-          "AxoLot.Windows": "[0.4.2, )"
+          "AxoLot.UI": "[0.5.1, )",
+          "AxoLot.Windows": "[0.5.1, )"
         }
       },
       "axolot.ui": {
@@ -342,9 +342,10 @@
       "axolot.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[0.4.2, )",
+          "AxoLot.Core": "[0.5.1, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
           "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )",
+          "System.Diagnostics.EventLog": "[10.0.2, )",
           "System.Management": "[10.0.2, )"
         }
       },
@@ -423,6 +424,12 @@
         "dependencies": {
           "SQLitePCLRaw.core": "2.1.11"
         }
+      },
+      "System.Diagnostics.EventLog": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.2, )",
+        "resolved": "10.0.2",
+        "contentHash": "TJPpTLF5MFPobq09c9BQ5X8QuviQfsKvH0Jbm7MkGylGvfIdRqJQLZDPC5sMRFkk9aZhmgir1NJKekip2NxfaA=="
       },
       "System.Management": {
         "type": "CentralTransitive",

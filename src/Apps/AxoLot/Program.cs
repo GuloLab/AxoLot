@@ -14,6 +14,6 @@ internal static class Program
         if (ElevatedServer.TryRun(args, actions: true, sensors: true, out var exitCode) || ScheduledScan.TryRun(args, out exitCode)) return exitCode;
         CareSettings.ShowNotice();
         return AxoApp.Run(args, "AxoLot",
-            [HomeModule.Page, .. CareModule.Pages, .. PulseModule.Pages, PulseModule.Settings(CareSettings.Simulation, CareSettings.Schedule)]);
+            [HomeModule.Page, .. CareModule.Pages, .. PulseModule.Pages, .. HomeModule.Understand, PulseModule.Settings(CareSettings.Simulation, CareSettings.Schedule)]);
     }
 }

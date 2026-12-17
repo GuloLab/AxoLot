@@ -13,6 +13,9 @@ public sealed class PulseSettings
     public bool FullAtStart { get; set; }
     public bool MinimizeToTray { get; set; } = true;
 
+    /// <summary>Boîte noire : activation volontaire, car elle écrit plus souvent sur le disque.</summary>
+    public bool BlackBox { get; set; }
+
     /// <summary>Seuls les capteurs personnalisés y figurent, les autres suivent les réglages par défaut.</summary>
     public Dictionary<string, SensorSettings> Sensors { get; set; } = [];
 
