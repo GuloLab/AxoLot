@@ -51,16 +51,37 @@ Les projets `AxoKit.Core` et `AxoKit.Windows` sont créés au lot 1, avec leur p
 - [ ] Retirer le bouton d'essai, au lot 3
 
 ## Lot 2 : AxoPulse (PULSE-1 à PULSE-9)
-- [ ] Mode limité
-- [ ] Détection de PawnIO et installation avec accord
-- [ ] Lecture des capteurs et valeurs min, max, moyenne
-- [ ] Vue simple et vue expert
-- [ ] Historique, graphiques, alertes
-- [ ] Export, zone de notification, mini-fenêtre, correction par capteur
-- [ ] Mesure du CPU, de la RAM et du volume écrit
-- [ ] Réduire la RAM : la fenêtre vide consomme déjà les 150 Mo visés
+- [x] Mode limité
+- [x] Détection de PawnIO et installation avec accord
+- [x] Lecture des capteurs et valeurs min, max, moyenne
+- [x] Vue simple et vue expert
+- [x] Historique, graphiques, alertes
+- [x] Export, zone de notification, mini-fenêtre, correction par capteur
+- [x] Mesure du CPU, de la RAM et du volume écrit
+- [x] Réduire la RAM : fenêtre vide passée de 152 à 85 Mo
 
 **Validé quand :** les valeurs sont cohérentes avec un outil de référence sur ton PC, et les objectifs de charge sont mesurés.
+
+**Mesures du 17 décembre 2026, sur un portable i7-13700HX :**
+
+| Mesure | Résultat | Objectif |
+|---|---|---|
+| CPU de l'interface réduite, sur 60 s | 0,003 % | Moins de 1 % |
+| Volume écrit | 56 Ko par minute | Négligeable |
+| RAM, relevés limités | 158 Mo | Moins de 150 Mo : **non atteint** |
+| RAM, relevés complets dès le démarrage | 128 Mo, plus 131 Mo pour le processus de lecture | Moins de 150 Mo : **non atteint** |
+
+Le reste de la RAM vient surtout des bibliothèques des pilotes NVIDIA et Intel. Une partie est comptée deux fois, car les deux processus la partagent.
+
+**Vérifié :** 51 tests automatisés ; dans l'exe publié : relevés complets avec autorisation réelle, alerte, export, réglages relus, verrou entre deux fenêtres, réduction. HWMonitor concorde pour le disque SK Hynix (heures, santé, occupation) et la fréquence de la puce Intel.
+
+**Reste à vérifier :**
+- [ ] Processeur comparé à HWMonitor au même instant : température, puissance, tension
+- [ ] CPU du processus de lecture sur la durée ; 0,03 % dans un essai isolé
+- [ ] Pause de la carte graphique sur batterie
+- [ ] Installation et retrait de PawnIO depuis AxoPulse, en VM
+- [ ] Ventilateurs, sur un PC qui les communique. Celui-ci ne le fait pas
+- [ ] Puces AMD, qui n'ont pas pu être testées
 
 ## Lot 3 : AxoCare essentiel (CARE-1 à CARE-3)
 - [ ] Format et validation des règles
@@ -101,6 +122,7 @@ Les projets `AxoKit.Core` et `AxoKit.Windows` sont créés au lot 1, avec leur p
 
 ## Lot 7 : Sortie 1.0
 - [ ] Revue de sécurité du processus élevé
+- [ ] Traduction de l'interface en anglais
 - [ ] Accessibilité et relecture des textes
 - [ ] Essais sur un fixe, un portable et des VM Windows 10 et 11
 - [ ] Guide utilisateur et mentions de licences

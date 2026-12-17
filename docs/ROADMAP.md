@@ -37,7 +37,6 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | Sujet | Déclencheur |
 |---|---|
 | Diffusion publique, licence, signature, vérification juridique du nom | Après la 1.0 |
-| Anglais | Décision de diffusion publique |
 | Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
 | Contrôle des ventilateurs | Seulement sur demande, avec une étude de risque dédiée |
 

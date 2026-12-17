@@ -2,6 +2,7 @@
   <Import Project="../../Directory.Build.props" />
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>$(MSBuildThisFileDirectory)../AxoKit.UI/Icons/$(MSBuildProjectName).ico</ApplicationIcon>
     <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
@@ -10,6 +11,9 @@
     <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
     <!-- Une variable d'environnement ne doit pas pouvoir injecter du code dans le processus élevé. -->
     <StartupHookSupport>false</StartupHookSupport>
+    <!-- Moins de mémoire pour une application qui reste ouverte et calcule peu. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
     <WindowsOnly>true</WindowsOnly>
     <!-- Pas de compression : elle ajoute environ 43 Mo de RAM par processus (mesuré au lot 0) -->
   </PropertyGroup>

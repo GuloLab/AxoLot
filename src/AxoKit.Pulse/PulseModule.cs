@@ -5,5 +5,5 @@ namespace AxoKit.Pulse;
 public static class PulseModule
 {
     public static Module Create() =>
-        new(Strings.Pulse, () => new PlaceholderView("AxoPulse", Strings.PulseText));
+        new(Strings.Pulse, () => new PulseView());
 }

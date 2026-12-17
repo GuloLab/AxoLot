@@ -29,7 +29,7 @@ Chaque exe fonctionne sans les deux autres. En version portable, il est livré d
 | Capteurs | Pilote PawnIO proposé, installé seulement après accord |
 | Ventilateurs | Lecture seule |
 | Interface | Sombre, moderne, vue simple et vue expert |
-| Langue | Français |
+| Langue | Français d'abord, anglais avant la 1.0 |
 
 **Hors périmètre de la 1.0 :** contrôle des ventilateurs, overclocking, gestion à distance, compte en ligne, antivirus maison, Windows ARM64, ancien matériel 32 bits.
 

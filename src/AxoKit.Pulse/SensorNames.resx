@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CPU Total" xml:space="preserve"><value>Charge totale</value></data>
+  <data name="CPU Core Max" xml:space="preserve"><value>Cœur le plus chargé</value></data>
+  <data name="CPU Package" xml:space="preserve"><value>Processeur entier</value></data>
+  <data name="CPU Cores" xml:space="preserve"><value>Ensemble des cœurs</value></data>
+  <data name="CPU Core" xml:space="preserve"><value>Cœurs</value></data>
+  <data name="CPU Memory" xml:space="preserve"><value>Contrôleur mémoire</value></data>
+  <data name="CPU Platform" xml:space="preserve"><value>PC entier (estimation du processeur)</value></data>
+  <data name="CPU Graphics" xml:space="preserve"><value>Puce graphique intégrée</value></data>
+  <data name="Core Max" xml:space="preserve"><value>Cœur le plus chaud</value></data>
+  <data name="Core Average" xml:space="preserve"><value>Moyenne des cœurs</value></data>
+  <data name="Core (Tctl/Tdie)" xml:space="preserve"><value>Processeur entier</value></data>
+  <data name="Bus Speed" xml:space="preserve"><value>Fréquence de base</value></data>
+  <data name="P-Core #{0}" xml:space="preserve"><value>Cœur performant {0}</value></data>
+  <data name="E-Core #{0}" xml:space="preserve"><value>Cœur économe {0}</value></data>
+  <data name="CPU Core #{0}" xml:space="preserve"><value>Cœur {0}</value></data>
+  <data name="CPU Core #{0} Thread #{1}" xml:space="preserve"><value>Cœur {0}, fil {1}</value></data>
+  <data name="Core #{0}" xml:space="preserve"><value>Cœur {0}</value></data>
+  <data name="GPU Core" xml:space="preserve"><value>Puce graphique</value></data>
+  <data name="GPU Hot Spot" xml:space="preserve"><value>Point le plus chaud</value></data>
+  <data name="GPU Memory" xml:space="preserve"><value>Mémoire graphique</value></data>
+  <data name="GPU Memory Junction" xml:space="preserve"><value>Puces mémoire</value></data>
+  <data name="GPU Memory Controller" xml:space="preserve"><value>Contrôleur mémoire</value></data>
+  <data name="GPU Video Engine" xml:space="preserve"><value>Moteur vidéo</value></data>
+  <data name="GPU Bus" xml:space="preserve"><value>Bus</value></data>
+  <data name="GPU Core Voltage" xml:space="preserve"><value>Tension de la puce</value></data>
+  <data name="GPU Package" xml:space="preserve"><value>Carte entière</value></data>
+  <data name="GPU Power" xml:space="preserve"><value>Puce graphique</value></data>
+  <data name="GPU Memory Total" xml:space="preserve"><value>Mémoire totale</value></data>
+  <data name="GPU Memory Free" xml:space="preserve"><value>Mémoire libre</value></data>
+  <data name="GPU Memory Used" xml:space="preserve"><value>Mémoire utilisée</value></data>
+  <data name="GPU PCIe Rx" xml:space="preserve"><value>Réception PCIe</value></data>
+  <data name="GPU PCIe Tx" xml:space="preserve"><value>Envoi PCIe</value></data>
+  <data name="GPU Fan" xml:space="preserve"><value>Ventilateur</value></data>
+  <data name="GPU Fan #{0}" xml:space="preserve"><value>Ventilateur {0}</value></data>
+  <data name="D3D Dedicated Memory Used" xml:space="preserve"><value>Mémoire dédiée utilisée</value></data>
+  <data name="D3D Shared Memory Used" xml:space="preserve"><value>Mémoire partagée utilisée</value></data>
+  <data name="Memory" xml:space="preserve"><value>Occupation</value></data>
+  <data name="Memory Used" xml:space="preserve"><value>Utilisée</value></data>
+  <data name="Memory Available" xml:space="preserve"><value>Disponible</value></data>
+  <data name="DIMM #{0}" xml:space="preserve"><value>Barrette {0}</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Capacité</value></data>
+  <data name="Composite Temperature" xml:space="preserve"><value>Température du disque</value></data>
+  <data name="Temperature" xml:space="preserve"><value>Température</value></data>
+  <data name="Temperature #{0}" xml:space="preserve"><value>Sonde {0}</value></data>
+  <data name="Life" xml:space="preserve"><value>Durée de vie restante</value></data>
+  <data name="Data Read" xml:space="preserve"><value>Données lues</value></data>
+  <data name="Data Written" xml:space="preserve"><value>Données écrites</value></data>
+  <data name="Power On Count" xml:space="preserve"><value>Démarrages</value></data>
+  <data name="Power On Hours" xml:space="preserve"><value>Heures de fonctionnement</value></data>
+  <data name="Used Space" xml:space="preserve"><value>Espace occupé</value></data>
+  <data name="Free Space" xml:space="preserve"><value>Espace libre</value></data>
+  <data name="Total Space" xml:space="preserve"><value>Espace total</value></data>
+  <data name="Read Activity" xml:space="preserve"><value>Activité en lecture</value></data>
+  <data name="Write Activity" xml:space="preserve"><value>Activité en écriture</value></data>
+  <data name="Total Activity" xml:space="preserve"><value>Activité totale</value></data>
+  <data name="Read Rate" xml:space="preserve"><value>Lecture</value></data>
+  <data name="Write Rate" xml:space="preserve"><value>Écriture</value></data>
+  <data name="Available Spare" xml:space="preserve"><value>Réserve disponible</value></data>
+  <data name="Percentage Used" xml:space="preserve"><value>Usure</value></data>
+  <data name="Designed Capacity" xml:space="preserve"><value>Capacité d’origine</value></data>
+  <data name="Fully-Charged Capacity" xml:space="preserve"><value>Capacité à pleine charge</value></data>
+  <data name="Remaining Capacity" xml:space="preserve"><value>Énergie restante</value></data>
+  <data name="Charge Level" xml:space="preserve"><value>Charge</value></data>
+  <data name="Voltage" xml:space="preserve"><value>Tension</value></data>
+  <data name="Charge/Discharge Current" xml:space="preserve"><value>Courant</value></data>
+  <data name="Charge Current" xml:space="preserve"><value>Courant de charge</value></data>
+  <data name="Discharge Current" xml:space="preserve"><value>Courant de décharge</value></data>
+  <data name="Charge/Discharge Rate" xml:space="preserve"><value>Puissance</value></data>
+  <data name="Charge Rate" xml:space="preserve"><value>Puissance de charge</value></data>
+  <data name="Discharge Rate" xml:space="preserve"><value>Puissance de décharge</value></data>
+  <data name="Data Uploaded" xml:space="preserve"><value>Données envoyées</value></data>
+  <data name="Data Downloaded" xml:space="preserve"><value>Données reçues</value></data>
+  <data name="Upload Speed" xml:space="preserve"><value>Envoi</value></data>
+  <data name="Download Speed" xml:space="preserve"><value>Réception</value></data>
+  <data name="Network Utilization" xml:space="preserve"><value>Occupation du lien</value></data>
+  <data name="Fan #{0}" xml:space="preserve"><value>Ventilateur {0}</value></data>
+  <data name="Total Memory" xml:space="preserve"><value>Mémoire physique</value></data>
+  <data name="Virtual Memory" xml:space="preserve"><value>Mémoire virtuelle</value></data>
+</root>

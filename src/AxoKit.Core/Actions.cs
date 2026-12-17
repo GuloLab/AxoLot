@@ -1,6 +1,6 @@
 namespace AxoKit.Core;
 
-public enum ActionKind { QuarantineFile, SetRegistryValue, SetServiceStartMode }
+public enum ActionKind { QuarantineFile, SetRegistryValue, SetServiceStartMode, InstallPackage }
 
 public enum Risk { Low, Medium, High }
 

@@ -9,7 +9,6 @@
   <data name="Care" xml:space="preserve"><value>Maintenance</value></data>
   <data name="CareText" xml:space="preserve"><value>Nettoyage, démarrage et réparation arriveront ici.</value></data>
   <data name="Pulse" xml:space="preserve"><value>Monitoring</value></data>
-  <data name="PulseText" xml:space="preserve"><value>Températures, fréquences et ventilateurs apparaîtront ici.</value></data>
   <data name="History" xml:space="preserve"><value>Historique</value></data>
   <data name="HistoryTitle" xml:space="preserve"><value>Machine à remonter</value></data>
   <data name="HistoryIntro" xml:space="preserve"><value>Toutes les actions d’AxoKit, les plus récentes d’abord. Rien n’est supprimé définitivement avant une purge.</value></data>
@@ -68,4 +67,76 @@ Windows demandera une autorisation administrateur.</value></data>
   <data name="StatePurged" xml:space="preserve"><value>Purgée définitivement</value></data>
   <data name="StateConflict" xml:space="preserve"><value>À vérifier</value></data>
   <data name="Bytes" xml:space="preserve"><value>{0} octets</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Non disponible</value></data>
+  <data name="KindCpu" xml:space="preserve"><value>Processeur</value></data>
+  <data name="KindGpu" xml:space="preserve"><value>Carte graphique</value></data>
+  <data name="KindMemory" xml:space="preserve"><value>Mémoire</value></data>
+  <data name="KindMotherboard" xml:space="preserve"><value>Carte mère</value></data>
+  <data name="KindStorage" xml:space="preserve"><value>Disque</value></data>
+  <data name="KindBattery" xml:space="preserve"><value>Batterie</value></data>
+  <data name="KindNetwork" xml:space="preserve"><value>Réseau</value></data>
+  <data name="KindCooling" xml:space="preserve"><value>Refroidissement</value></data>
+  <data name="KindOther" xml:space="preserve"><value>Autre</value></data>
+  <data name="KindFans" xml:space="preserve"><value>Ventilateurs</value></data>
+  <data name="PulseTitle" xml:space="preserve"><value>Le pouls de ton PC</value></data>
+  <data name="PulseStarting" xml:space="preserve"><value>Recherche des capteurs…</value></data>
+  <data name="PulseLimited" xml:space="preserve"><value>Relevés limités : températures du processeur, tensions et disques demandent une autorisation administrateur.</value></data>
+  <data name="PulseFull" xml:space="preserve"><value>Relevés complets, en lecture seule.</value></data>
+  <data name="PulseGoFull" xml:space="preserve"><value>Activer les relevés complets</value></data>
+  <data name="PulseGoingFull" xml:space="preserve"><value>Autorisation en cours…</value></data>
+  <data name="PulseInstallDriver" xml:space="preserve"><value>Les relevés complets utilisent PawnIO, un pilote système signé et ouvert.
+
+Installer PawnIO depuis winget, la source officielle ?
+
+Windows demandera une autorisation administrateur. Il pourra être désinstallé depuis l’historique d’AxoKit ou les paramètres Windows.</value></data>
+  <data name="PulseInstallDescription" xml:space="preserve"><value>Installer le pilote de capteurs PawnIO</value></data>
+  <data name="PulseInstallSource" xml:space="preserve"><value>winget : namazso.PawnIO, https://pawnio.eu</value></data>
+  <data name="PulseFullAtStart" xml:space="preserve"><value>Demander les relevés complets à chaque démarrage</value></data>
+  <data name="PulseTray" xml:space="preserve"><value>Réduire dans la zone de notification</value></data>
+  <data name="PulseExpert" xml:space="preserve"><value>Vue expert</value></data>
+  <data name="PulseMini" xml:space="preserve"><value>Mini-fenêtre</value></data>
+  <data name="PulseExport" xml:space="preserve"><value>Exporter 24 h (CSV)</value></data>
+  <data name="PulseReset" xml:space="preserve"><value>Remettre min et max à zéro</value></data>
+  <data name="PulseExported" xml:space="preserve"><value>{0} relevés exportés.</value></data>
+  <data name="PulseNothingToExport" xml:space="preserve"><value>Aucun historique à exporter depuis cette fenêtre.</value></data>
+  <data name="PulseHistoryElsewhere" xml:space="preserve"><value>Une autre fenêtre AxoKit enregistre déjà l’historique. Ici, seules les 10 dernières minutes sont visibles.</value></data>
+  <data name="PulseGpuPaused" xml:space="preserve"><value>Sur batterie : la carte graphique dédiée n’est pas interrogée, pour la laisser en veille.</value></data>
+  <data name="PulseNoFan" xml:space="preserve"><value>Ce PC ne communique pas la vitesse de ses ventilateurs.</value></data>
+  <data name="PulseNeedsFull" xml:space="preserve"><value>Demande les relevés complets</value></data>
+  <data name="PulseAlerts" xml:space="preserve"><value>Alertes</value></data>
+  <data name="PulseAlertTitle" xml:space="preserve"><value>AxoPulse : seuil dépassé</value></data>
+  <data name="PulseAlertText" xml:space="preserve"><value>{0}, {1} : {2} ({3} pendant {4} s)</value></data>
+  <data name="PulseAbove" xml:space="preserve"><value>au moins {0}</value></data>
+  <data name="PulseBelow" xml:space="preserve"><value>au plus {0}</value></data>
+  <data name="PulseAlertLine" xml:space="preserve"><value>Alerte : {0}</value></data>
+  <data name="PulseNoData" xml:space="preserve"><value>Aucune mesure sur cette période.</value></data>
+  <data name="PulseDetailOnly" xml:space="preserve"><value>Ce détail n’est conservé que 10 minutes.</value></data>
+  <data name="PulseChartSummary" xml:space="preserve"><value>Courbe de {0} : {1} actuellement, de {2} à {3} sur la période.</value></data>
+  <data name="PulseTooltipRange" xml:space="preserve"><value>{0} · de {1} à {2}</value></data>
+  <data name="PulseRange10m" xml:space="preserve"><value>10 min</value></data>
+  <data name="PulseRange1h" xml:space="preserve"><value>1 h</value></data>
+  <data name="PulseRange24h" xml:space="preserve"><value>24 h</value></data>
+  <data name="PulseRange30d" xml:space="preserve"><value>30 jours</value></data>
+  <data name="PulseRange90d" xml:space="preserve"><value>90 jours</value></data>
+  <data name="PulseClose" xml:space="preserve"><value>Fermer</value></data>
+  <data name="PulseSave" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="PulseDefaults" xml:space="preserve"><value>Réglages par défaut</value></data>
+  <data name="PulseAlertAbove" xml:space="preserve"><value>Alerter à partir de</value></data>
+  <data name="PulseAlertBelow" xml:space="preserve"><value>Alerter en dessous de</value></data>
+  <data name="PulseAlertSeconds" xml:space="preserve"><value>Pendant (s)</value></data>
+  <data name="PulseOffset" xml:space="preserve"><value>Correction</value></data>
+  <data name="PulseSaved" xml:space="preserve"><value>Réglages enregistrés.</value></data>
+  <data name="PulseCorrected" xml:space="preserve"><value>corrigé</value></data>
+  <data name="PulseColCurrent" xml:space="preserve"><value>Actuel</value></data>
+  <data name="PulseColMin" xml:space="preserve"><value>Min</value></data>
+  <data name="PulseColAvg" xml:space="preserve"><value>Moyenne</value></data>
+  <data name="PulseColMax" xml:space="preserve"><value>Max</value></data>
+  <data name="PulseTrayText" xml:space="preserve"><value>AxoPulse · Processeur {0} · Carte graphique {1}</value></data>
+  <data name="PulseShow" xml:space="preserve"><value>Afficher</value></data>
+  <data name="PulseQuit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="UnitTemperature" xml:space="preserve"><value>Température</value></data>
+  <data name="UnitLoad" xml:space="preserve"><value>Charge</value></data>
+  <data name="UnitPower" xml:space="preserve"><value>Puissance</value></data>
+  <data name="UnitClock" xml:space="preserve"><value>Fréquence</value></data>
+  <data name="UnitVoltage" xml:space="preserve"><value>Tension</value></data>
 </root>

@@ -18,7 +18,7 @@ public static class WindowsSafety
     public static string TrialFolder { get; } = Path.Combine(UserData, "essai");
 
     /// <summary>SQLite fourni et mis à jour par Windows : aucune bibliothèque native à embarquer.</summary>
-    internal static void UseWindowsSqlite() => raw.SetProvider(new SQLite3Provider_winsqlite3());
+    public static void UseWindowsSqlite() => raw.SetProvider(new SQLite3Provider_winsqlite3());
 
     /// <summary>Actions sans droits admin, dans le profil de l'utilisateur.</summary>
     public static SafetyEngine CreateUserEngine()
@@ -29,6 +29,7 @@ public static class WindowsSafety
         [
             new QuarantineHandler([TrialFolder], Path.Combine(UserData, "quarantine")),
             new RegistryHandler(RegistryHandler.StartupKeys("HKCU")),
+            new PackageHandler(),
         ]);
     }
 

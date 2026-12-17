@@ -1,6 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml.Styling;
+using Avalonia.Media;
+using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 
@@ -14,12 +17,21 @@ public sealed class AxoApp(string title, IReadOnlyList<Module> modules) : Applic
     public static int Run(string[] args, string title, params Module[] modules) =>
         AppBuilder.Configure(() => new AxoApp(title, modules))
             .UsePlatformDetect()
+            // Le rendu logiciel suffit à ces écrans : près de 70 Mo de RAM en moins, et la carte graphique reste en veille.
+            .With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software] })
             .WithInterFont()
             .StartWithClassicDesktopLifetime(args);
 
     public override void Initialize()
     {
-        Styles.Add(new FluentTheme());
+        Resources.MergedDictionaries.Add(new ResourceInclude((Uri?)null) { Source = new("avares://AxoKit.UI/AxoBrandTokens.axaml") });
+        var fluent = new FluentTheme();
+        fluent.Palettes[ThemeVariant.Dark] = new ColorPaletteResources
+        {
+            Accent = Color.Parse(title switch { "AxoCare" => "#12E2A4", "AxoPulse" => "#38BDF8", _ => "#FF4D7D" }),
+            RegionColor = Color.Parse("#090C12"),
+        };
+        Styles.Add(fluent);
         RequestedThemeVariant = ThemeVariant.Dark;
     }
 
@@ -29,8 +41,9 @@ public sealed class AxoApp(string title, IReadOnlyList<Module> modules) : Applic
             desktop.MainWindow = new Window
             {
                 Title = title,
+                Icon = LoadIcon(title),
                 Width = 1100,
-                Height = 700,
+                Height = 780,
                 MinWidth = 640,
                 MinHeight = 420,
                 WindowStartupLocation = WindowStartupLocation.CenterScreen,
@@ -38,6 +51,8 @@ public sealed class AxoApp(string title, IReadOnlyList<Module> modules) : Applic
             };
         base.OnFrameworkInitializationCompleted();
     }
+
+    public static WindowIcon LoadIcon(string app) => new(AssetLoader.Open(new($"avares://AxoKit.UI/Icons/{app}.ico")));
 
     private static Control BuildContent(IReadOnlyList<Module> modules) =>
         modules.Count == 1

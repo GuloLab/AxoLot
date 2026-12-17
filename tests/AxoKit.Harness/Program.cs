@@ -5,7 +5,7 @@ using System.Diagnostics;
 using AxoKit.Core;
 using AxoKit.Windows;
 
-if (ElevatedServer.TryRun(args, out var code)) return code;
+if (ElevatedServer.TryRun(args, actions: true, sensors: true, out var code)) return code;
 
 if (args is ["crash", var root, var operation, var step])
 {

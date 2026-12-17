@@ -3,6 +3,7 @@
     <WindowsOnly>true</WindowsOnly>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="LibreHardwareMonitorLib" />
     <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" />
     <ProjectReference Include="../AxoKit.Core/AxoKit.Core.csproj" />
     <InternalsVisibleTo Include="AxoKit.Tests" />

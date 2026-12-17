@@ -30,4 +30,4 @@ C# / .NET 10 LTS, Avalonia 12, SQLite, xUnit v3. Capteurs Windows : LibreHardwar
 - Suivre les lots de `docs/PLAN.md` dans l'ordre. Après chaque lot : compiler, tester, montrer, attendre la validation.
 - Tester les suppressions sur des dossiers factices ou une VM, jamais sur les données de l'utilisateur.
 - Dire clairement ce qui n'a pas été testé, notamment le matériel non disponible.
-- Interface et documents en français, avec les textes dans des fichiers de ressources.
+- Documents en français. Interface en français, puis aussi en anglais au lot 7 : tous les textes restent dans des fichiers de ressources.

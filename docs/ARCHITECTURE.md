@@ -10,7 +10,8 @@ Version 1.0 · 17 décembre 2026 · Statut : à valider
 | Interface | Avalonia 12 (MIT) | Windows, Linux et macOS avec le même code. Remplace WPF, limité à Windows |
 | Capteurs Windows | LibreHardwareMonitorLib 0.9.6 ou plus (MPL-2.0) | Bibliothèque ouverte, pilote PawnIO à la place de WinRing0 |
 | Données | SQLite | Un fichier local, transactions, aucun serveur |
-| Graphiques | ScottPlot.Avalonia | Adapté aux séries temporelles |
+| Graphiques | Un contrôle maison d'environ 200 lignes | Une seule courbe par écran : une bibliothèque complète aurait ajouté du poids pour rien |
+| Rendu | Logiciel, sans carte graphique | Fenêtre vide : 85 Mo de RAM au lieu de 152, et la puce dédiée peut rester en veille |
 | Tests | xUnit v3 | Standard .NET |
 | Installateur | Inno Setup | Un script, raccourcis et désinstallation inclus |
 
@@ -132,6 +133,13 @@ La lecture complète exige des droits élevés. Trois modes :
 | Complet, portable | Une demande UAC par lancement |
 | Complet, installé | En option : tâche planifiée élevée à l'ouverture de session, créée avec accord. L'exe est dans `Program Files`, non modifiable sans droits admin |
 
+Au lot 2, les deux premiers modes existent. Le troisième demande l'installateur, prévu au lot 7.
+
+- **Processus de lecture** : il envoie un relevé toutes les 2 s et n'accepte aucune commande. Il s'arrête avec l'interface.
+- **Valeurs impossibles** : écartées à la lecture et affichées « Non disponible ». Exemple réel : le pilote NVIDIA annonce 593 W au réveil d'une puce limitée à 130 W. Le plafond retenu est le double de la limite donnée par le pilote.
+- **Sur batterie** : la carte graphique dédiée n'est pas interrogée si le PC en a une intégrée, car chaque lecture la réveillerait.
+- **PawnIO** : installé par `winget` au travers du moteur de sécurité, limité à ce seul paquet, et désinstallable depuis l'historique.
+
 Le processus élevé de lecture et celui de maintenance acceptent des listes de commandes distinctes : le premier ne peut rien modifier.
 
 ## 6. Données
@@ -146,16 +154,18 @@ Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un p
 
 ### Tables principales
 - `sessions`, `actions`, `backups` : sécurité et annulation
-- `sensors`, `samples`, `samples_minute` : mesures et agrégats
+- `sensors`, `raw`, `minute` : mesures et agrégats, dans `pulse.db`
 - `events` : installations, pilotes, mises à jour, crashs
 - `alerts`, `settings`
 
 ### Conservation par défaut
 - Mesure toutes les 2 s, gardée 24 h
 - Min, max et moyenne par minute, gardés 90 jours
+- Détail par cœur et par moteur graphique : 10 minutes en mémoire, jamais écrit
+- Écriture groupée toutes les 30 s, par une seule fenêtre à la fois
 - Boîte noire : écriture durable toutes les 5 s, donc jusqu'à environ 5 s perdues lors d'une coupure
 
-Le volume écrit sera mesuré au lot 2. L'intervalle sera allongé si l'effet sur le SSD n'est pas négligeable.
+Volume écrit mesuré au lot 2 : 56 Ko par minute, soit environ 80 Mo par jour d'utilisation continue. C'est négligeable pour un SSD, l'intervalle est conservé.
 
 ## 7. Sources de « Qu'est-ce qui a changé ? »
 

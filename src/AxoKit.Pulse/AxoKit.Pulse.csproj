@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WindowsOnly>true</WindowsOnly>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../AxoKit.UI/AxoKit.UI.csproj" />
+    <ProjectReference Include="../AxoKit.Windows/AxoKit.Windows.csproj" />
   </ItemGroup>
 </Project>

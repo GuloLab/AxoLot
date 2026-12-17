@@ -4,4 +4,6 @@
       <_Parameter1>windows10.0</_Parameter1>
     </AssemblyAttribute>
   </ItemGroup>
+  <!-- Remplace la cible d'Avalonia qui envoie le nom du projet à son éditeur à chaque compilation. -->
+  <Target Name="AvaloniaStats" />
 </Project>

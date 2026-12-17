@@ -9,7 +9,7 @@ internal static class Program
 {
     [STAThread]
     private static int Main(string[] args) =>
-        ElevatedServer.TryRun(args, out var exitCode) ? exitCode : AxoApp.Run(args, "AxoKit",
+        ElevatedServer.TryRun(args, actions: true, sensors: true, out var exitCode) ? exitCode : AxoApp.Run(args, "AxoKit",
             new Module(Strings.Home, () => new PlaceholderView("AxoKit", Strings.HomeText)),
             CareModule.Create(),
             PulseModule.Create(),
