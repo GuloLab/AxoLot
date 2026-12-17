@@ -6,7 +6,11 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- Les bibliothèques natives restent à côté de l'exe : jamais extraites dans un dossier temporaire modifiable. -->
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <!-- Une variable d'environnement ne doit pas pouvoir injecter du code dans le processus élevé. -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <WindowsOnly>true</WindowsOnly>
     <!-- Pas de compression : elle ajoute environ 43 Mo de RAM par processus (mesuré au lot 0) -->
   </PropertyGroup>
 </Project>

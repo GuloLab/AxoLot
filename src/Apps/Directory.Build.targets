@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="../../Directory.Build.targets" />
   <!-- Symboles natifs de Skia et HarfBuzz : plus de 100 Mo inutiles à l'utilisateur -->
   <Target Name="RemovePdbFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
     <ItemGroup>

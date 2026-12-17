@@ -87,11 +87,11 @@ Proposée > Confirmée > Préparée > Exécutée > Vérifiée
 Vérifiée > Annulée
 ```
 
-1. L'intention est écrite et validée dans le journal **avant** l'action.
-2. La sauvegarde est créée et contrôlée.
-3. La cible est revérifiée juste avant l'exécution : elle a pu changer depuis l'analyse.
+1. La cible est revérifiée : elle a pu changer depuis l'analyse.
+2. L'intention et la sauvegarde sont écrites dans le journal **avant** l'action. Pour un fichier, la quarantaine est elle-même la sauvegarde, par un renommage indivisible.
+3. L'action porte sur le fichier déjà ouvert et contrôlé, pas sur son chemin.
 4. Le résultat est contrôlé puis journalisé.
-5. Au démarrage suivant, toute action restée « Préparée » est comparée à l'état réel, puis terminée ou restaurée avec l'accord de l'utilisateur.
+5. Au démarrage suivant, toute action restée « Préparée » est comparée à l'état réel, puis marquée effectuée ou abandonnée dans le journal. Cette reprise ne modifie jamais le système ; l'utilisateur garde la possibilité d'annuler.
 
 ### Protection des chemins
 - Zones autorisées définies par les règles ; tout le reste est refusé.
@@ -119,7 +119,8 @@ L'interface n'est jamais élevée. Pour une action qui l'exige, l'exe relance un
 - **Canal privé** : nom aléatoire, accès limité à l'utilisateur, une connexion, identité du processus client contrôlée.
 - **Nouvelle validation** côté élevé. Les données de l'interface ne sont pas considérées comme fiables.
 - **Outils système** lancés par chemin absolu, sans interpréteur de commandes.
-- **Bibliothèques natives** : l'exe unique extrait les siennes dans un dossier temporaire modifiable par l'utilisateur. Le processus élevé ne doit en charger aucune depuis cet emplacement. Solution à trancher au lot 1, par exemple le SQLite fourni par Windows (`winsqlite3`).
+- **Bibliothèques natives** : livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
+- **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe avant la demande UAC. La version installée dans `Program Files` réduit ce risque.
 - **Durée de vie** : arrêt à la fin des actions ou à la fermeture de l'interface.
 
 ### Capteurs
@@ -139,7 +140,7 @@ Le processus élevé de lecture et celui de maintenance acceptent des listes de 
 |---|---|---|
 | Réglages, historique, journal utilisateur | `%LOCALAPPDATA%\AxoKit` | Dossier `data` à côté de l'exe |
 | Journal et sauvegardes des actions admin | `%ProgramData%\AxoKit` | Identique |
-| Quarantaine | Dossier protégé sur le volume d'origine | Identique |
+| Quarantaine | Dossier `quarantine` à côté du journal concerné. Autres volumes au lot 3 | Identique |
 
 Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un programme malveillant pourrait remplacer une sauvegarde puis la faire restaurer dans une zone système. La version portable laisse donc des traces tant que la quarantaine n'est pas purgée ; l'application l'indique.
 

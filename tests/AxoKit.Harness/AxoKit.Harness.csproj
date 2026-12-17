@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <WindowsOnly>true</WindowsOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/AxoKit.Windows/AxoKit.Windows.csproj" />
+    <InternalsVisibleTo Include="AxoKit.Tests" />
+  </ItemGroup>
+</Project>

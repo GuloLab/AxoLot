@@ -1,6 +1,7 @@
 using AxoKit.Care;
 using AxoKit.Pulse;
 using AxoKit.UI;
+using AxoKit.Windows;
 
 namespace AxoKit.App;
 
@@ -8,8 +9,9 @@ internal static class Program
 {
     [STAThread]
     private static int Main(string[] args) =>
-        AxoApp.Run(args, "AxoKit",
+        ElevatedServer.TryRun(args, out var exitCode) ? exitCode : AxoApp.Run(args, "AxoKit",
             new Module(Strings.Home, () => new PlaceholderView("AxoKit", Strings.HomeText)),
             CareModule.Create(),
-            PulseModule.Create());
+            PulseModule.Create(),
+            HistoryModule.Create());
 }

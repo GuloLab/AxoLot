@@ -10,4 +10,62 @@
   <data name="CareText" xml:space="preserve"><value>Nettoyage, démarrage et réparation arriveront ici.</value></data>
   <data name="Pulse" xml:space="preserve"><value>Monitoring</value></data>
   <data name="PulseText" xml:space="preserve"><value>Températures, fréquences et ventilateurs apparaîtront ici.</value></data>
+  <data name="History" xml:space="preserve"><value>Historique</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Machine à remonter</value></data>
+  <data name="HistoryIntro" xml:space="preserve"><value>Toutes les actions d’AxoKit, les plus récentes d’abord. Rien n’est supprimé définitivement avant une purge.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Aucune action pour l’instant.</value></data>
+  <data name="HistoryLimit" xml:space="preserve"><value>Seules les {0} actions les plus récentes sont affichées.</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="Undo" xml:space="preserve"><value>Annuler l’action</value></data>
+  <data name="UndoSession" xml:space="preserve"><value>Tout annuler ({0})</value></data>
+  <data name="UndoOf" xml:space="preserve"><value>Annuler : {0}</value></data>
+  <data name="UndoSessionOf" xml:space="preserve"><value>Annuler toutes les actions du {0}</value></data>
+  <data name="Trial" xml:space="preserve"><value>Créer un essai sans risque</value></data>
+  <data name="TrialDescription" xml:space="preserve"><value>Fichier d’essai créé par AxoKit</value></data>
+  <data name="TrialSource" xml:space="preserve"><value>Essai du lot 1, aucun fichier personnel concerné</value></data>
+  <data name="PurgeButton" xml:space="preserve"><value>Purger la quarantaine ({0})</value></data>
+  <data name="QuarantineEmpty" xml:space="preserve"><value>La quarantaine est vide.</value></data>
+  <data name="QuarantineSize" xml:space="preserve"><value>{0} élément(s) en quarantaine. Espace récupérable après purge : {1}.</value></data>
+  <data name="QuarantineOld" xml:space="preserve"><value>{0} élément(s) y sont depuis plus de 7 jours.</value></data>
+  <data name="ConfirmTitle" xml:space="preserve"><value>Confirmation</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Confirmer</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Ne rien faire</value></data>
+  <data name="ConfirmPreview" xml:space="preserve"><value>Cette action sera effectuée :
+
+{0}
+{1}
+
+Taille : {2}
+Risque : {3}
+Réversible : {4}
+Source : {5}</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>Remettre {0} élément(s) dans leur état d’origine ?</value></data>
+  <data name="ConfirmPurge" xml:space="preserve"><value>Supprimer définitivement {0} élément(s), soit {1} ?
+
+Cette action est irréversible.</value></data>
+  <data name="AdminNotice" xml:space="preserve"><value>
+
+Windows demandera une autorisation administrateur.</value></data>
+  <data name="AdminTag" xml:space="preserve"><value>administrateur</value></data>
+  <data name="ResultOk" xml:space="preserve"><value>{0} action(s) réussie(s).</value></data>
+  <data name="ResultPartial" xml:space="preserve"><value>{0} action(s) réussie(s), {1} non effectuée(s). Le détail est dans la liste.</value></data>
+  <data name="Recovered" xml:space="preserve"><value>{0} action(s) interrompue(s) ont été vérifiées après un arrêt inattendu.</value></data>
+  <data name="AdminUnreadable" xml:space="preserve"><value>Le journal administrateur n’a pas pu être lu : {0}</value></data>
+  <data name="SessionHeader" xml:space="preserve"><value>{0:dddd d MMMM yyyy, HH:mm} · {1} action(s){2}</value></data>
+  <data name="RiskLow" xml:space="preserve"><value>faible</value></data>
+  <data name="RiskMedium" xml:space="preserve"><value>moyen</value></data>
+  <data name="RiskHigh" xml:space="preserve"><value>élevé</value></data>
+  <data name="ReversibilityFull" xml:space="preserve"><value>oui</value></data>
+  <data name="ReversibilityPartial" xml:space="preserve"><value>en partie</value></data>
+  <data name="ReversibilityNone" xml:space="preserve"><value>non</value></data>
+  <data name="StatePrepared" xml:space="preserve"><value>En cours</value></data>
+  <data name="StateVerified" xml:space="preserve"><value>Effectuée</value></data>
+  <data name="StateFailed" xml:space="preserve"><value>Échec, rien n’a changé</value></data>
+  <data name="StateAbandoned" xml:space="preserve"><value>Non effectuée</value></data>
+  <data name="StateUndoing" xml:space="preserve"><value>Annulation en cours</value></data>
+  <data name="StateUndone" xml:space="preserve"><value>Annulée</value></data>
+  <data name="StatePurging" xml:space="preserve"><value>Purge en cours</value></data>
+  <data name="StatePurged" xml:space="preserve"><value>Purgée définitivement</value></data>
+  <data name="StateConflict" xml:space="preserve"><value>À vérifier</value></data>
+  <data name="Bytes" xml:space="preserve"><value>{0} octets</value></data>
 </root>

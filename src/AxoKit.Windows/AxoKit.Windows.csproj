@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WindowsOnly>true</WindowsOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" />
+    <ProjectReference Include="../AxoKit.Core/AxoKit.Core.csproj" />
+    <InternalsVisibleTo Include="AxoKit.Tests" />
+    <InternalsVisibleTo Include="AxoKit.Harness" />
+  </ItemGroup>
+</Project>

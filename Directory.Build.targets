@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup Condition="'$(WindowsOnly)' == 'true'">
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>windows10.0</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

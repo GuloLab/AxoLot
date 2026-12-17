@@ -32,15 +32,23 @@ Lot 0 Préparation
 Les projets `AxoKit.Core` et `AxoKit.Windows` sont créés au lot 1, avec leur premier code.
 
 ## Lot 1 : Socle de sécurité (SEC-1 à SEC-6, SIG-1)
-- [ ] Modèle d'action et journal SQLite
-- [ ] Contrôle des chemins
-- [ ] Quarantaine, purge et annulation
-- [ ] Sauvegarde du registre et de l'état des services
-- [ ] Processus élevé et canal privé, sans bibliothèque native extraite dans un dossier modifiable par l'utilisateur
-- [ ] Reprise après coupure
-- [ ] Écran « Machine à remonter »
+- [x] Modèle d'action et journal SQLite
+- [x] Contrôle des chemins
+- [x] Quarantaine, purge et annulation
+- [x] Sauvegarde du registre et de l'état des services
+- [x] Processus élevé et canal privé, sans bibliothèque native extraite dans un dossier modifiable par l'utilisateur
+- [x] Reprise après coupure
+- [x] Écran « Machine à remonter »
 
 **Validé quand :** les tests de chemins piégés passent, et chaque étape survit à un arrêt brutal sans perte.
+
+**Vérifié le 17 décembre 2026 :** tests automatisés, dont sept arrêts brutaux d'un vrai processus ; parcours complet dans l'exe publié ; quarantaine et annulation réelles avec droits admin.
+
+**Reste à vérifier ou à compléter :**
+- [ ] Modification réelle d'un service, en VM. Seuls la lecture et les refus sont testés
+- [ ] Coupure de courant réelle, en VM. Seul l'arrêt brutal du processus est testé
+- [ ] Quarantaine sur les autres lecteurs, au lot 3. Ils sont refusés pour l'instant
+- [ ] Retirer le bouton d'essai, au lot 3
 
 ## Lot 2 : AxoPulse (PULSE-1 à PULSE-9)
 - [ ] Mode limité
