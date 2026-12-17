@@ -38,15 +38,39 @@ public sealed class SensorTests : IDisposable
         var path = Path.Combine(Path.GetTempPath(), "AxoKit.Tests", Guid.NewGuid().ToString("N"), "pulse.json");
         try
         {
-            AxoKit.Pulse.PulseSettings.Update(path, s => (s.Expert, s.FullAtStart, s.MinimizeToTray) = (true, true, false));
+            AxoKit.Pulse.PulseSettings.Update(path, s => (s.FullAtStart, s.MinimizeToTray) = (true, false));
             // Vingt fenêtres changent chacune un capteur en même temps : aucun réglage ne doit se perdre.
             Parallel.For(0, 20, i => AxoKit.Pulse.PulseSettings.Update(path, s => s.Sensors["/cpu/" + i] = new(i - 2.5f, new(90, null, 30))));
             var read = AxoKit.Pulse.PulseSettings.Load(path);
-            Assert.True(read is { Expert: true, FullAtStart: true, MinimizeToTray: false });
+            Assert.True(read is { FullAtStart: true, MinimizeToTray: false });
             Assert.Equal(20, read.Sensors.Count);
             Assert.Equal(new(-2.5f, new(90, null, 30)), read.Sensors["/cpu/0"]);
         }
         finally { Directory.Delete(Path.GetDirectoryName(path)!, recursive: true); }
+    }
+
+    [Fact]
+    public void Compteurs_de_disque_convertis_en_debits()
+    {
+        DiskCounters At(long read, long readTime, long idle, uint reads, long time) => new("Disque", "", read, 0, readTime, 0, idle, reads, 0, time);
+        const long second = 10_000_000;
+        var before = At(0, 0, 0, uint.MaxValue - 49, 0);
+        // 100 lectures en 2 s malgré le retour à zéro du compteur de 32 bits, 5 ms chacune, disque occupé la moitié du temps.
+        var rates = ExtraSensors.Rates(before, At(4_000_000, second / 2, second, 50, 2 * second));
+        Assert.Equal((50, 2_000_000, 0, 50, 0, 5), rates!.Value);
+        Assert.Null(ExtraSensors.Rates(before, before)); // aucun temps écoulé
+        Assert.Null(ExtraSensors.Rates(At(10, 0, 0, 0, 0), At(0, 0, 0, 0, second))); // compteurs repartis de zéro
+        Assert.Equal(0, ExtraSensors.Rates(At(0, 0, 0, 5, 0), At(0, 0, second, 5, second))!.Value.Latency);
+    }
+
+    [Fact]
+    public void Chaque_grandeur_a_un_titre_et_chaque_nouveau_capteur_un_nom_francais()
+    {
+        Assert.All(Enum.GetValues<SensorUnit>(), unit => Assert.False(string.IsNullOrEmpty(AxoKit.Pulse.SensorText.Group(new Reading("", "", HardwareKind.Cpu, "x", unit, 1)))));
+        Assert.All(["Read Operations", "Write Operations", "Average Latency", "PCIe Link Speed", "PCIe Link Width", "GPU Power Limit",
+            "Limited By Power", "Limited By Temperature", "Limited By Hardware", "GPU Idle", "Thermal Zone #0"],
+            name => Assert.NotEqual(name, AxoKit.Pulse.SensorText.Name(name)));
+        Assert.Equal("Oui", AxoKit.Pulse.SensorText.Value(SensorUnit.Flag, 1));
     }
 
     [Fact]

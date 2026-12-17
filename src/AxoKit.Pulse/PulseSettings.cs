@@ -10,7 +10,6 @@ public sealed record SensorSettings(float Offset, AlertRule? Rule);
 
 public sealed class PulseSettings
 {
-    public bool Expert { get; set; }
     public bool FullAtStart { get; set; }
     public bool MinimizeToTray { get; set; } = true;
 

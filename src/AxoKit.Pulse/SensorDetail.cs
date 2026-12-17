@@ -35,7 +35,8 @@ internal sealed class SensorDetail : DockPanel
         _monitor = monitor;
         (_seconds.Minimum, _seconds.Maximum, _seconds.FormatString) = (2, 3600, "0");
 
-        var close = new Button { Content = Strings.PulseClose };
+        var close = AxoTheme.Button(Strings.PulseClose, Icons.Close);
+        close.VerticalAlignment = VerticalAlignment.Top;
         close.Click += (_, _) => Show(null);
         var ranges = new WrapPanel { ItemSpacing = 12 };
         foreach (var (label, span) in Ranges)

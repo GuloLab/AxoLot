@@ -42,6 +42,10 @@ public static partial class SensorText
         SensorUnit.SmallData => Format("{0:N0} Mo", v),
         SensorUnit.Throughput => v < 1_000_000 ? Format("{0:N0} Ko/s", v / 1000) : Format("{0:N1} Mo/s", v / 1_000_000),
         SensorUnit.Energy => Format("{0:0.0} Wh", v / 1000),
+        SensorUnit.Operations => Format("{0:N0} op/s", v),
+        SensorUnit.Milliseconds => Format("{0:0.00} ms", v),
+        SensorUnit.LinkSpeed => Format("{0:0.#} GT/s", v),
+        SensorUnit.Flag => v > 0 ? Strings.Yes : Strings.No,
         _ => Format("{0:N0}", v),
     };
 
@@ -59,8 +63,15 @@ public static partial class SensorText
         SensorUnit.SmallData => "Mo",
         SensorUnit.Throughput => "o/s",
         SensorUnit.Energy => "mWh",
+        SensorUnit.Operations => "op/s",
+        SensorUnit.Milliseconds => "ms",
+        SensorUnit.LinkSpeed => "GT/s",
         _ => "",
     };
+
+    /// <summary>Titre d'une grandeur dans la page Capteurs.</summary>
+    public static string Group(Reading reading) =>
+        Strings.ResourceManager.GetString("Group" + (reading.Name == "PCIe Link Width" ? SensorUnit.LinkSpeed : reading.Unit), French)!;
 
     public static string Kind(HardwareKind kind) => Strings.ResourceManager.GetString("Kind" + kind, French)!;
 

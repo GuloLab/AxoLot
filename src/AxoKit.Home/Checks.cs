@@ -80,15 +80,18 @@ public static class Checks
             CareText.Format(Strings.CheckCleanProof, files, CareText.Size(size), CareText.Size(WorthCleaning)), Destination.Cleaning);
     }
 
-    private static IEnumerable<Check> ReadJournals()
+    private static IEnumerable<Check> ReadJournals() => History([.. Journals().SelectMany(j =>
+        j.WithStates(ActionState.Conflict, ActionState.Prepared, ActionState.Undoing, ActionState.Purging, ActionState.Verified))], DateTimeOffset.Now);
+
+    /// <summary>Journal de l'utilisateur et journal administrateur, s'ils existent.</summary>
+    internal static List<Journal> Journals()
     {
         WindowsSafety.UseWindowsSqlite();
         var path = Path.Combine(WindowsSafety.UserData, "journal.db");
         var journals = new List<Journal>();
         if (File.Exists(path)) journals.Add(new(path, readOnly: true));
         if (WindowsSafety.OpenAdminJournal() is { } admin) journals.Add(admin);
-        return History([.. journals.SelectMany(j => j.WithStates(ActionState.Conflict, ActionState.Prepared, ActionState.Undoing, ActionState.Purging, ActionState.Verified))],
-            DateTimeOffset.Now);
+        return journals;
     }
 
     internal static IEnumerable<Check> History(IReadOnlyList<JournalEntry> entries, DateTimeOffset now)

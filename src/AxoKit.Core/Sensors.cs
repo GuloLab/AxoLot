@@ -14,6 +14,13 @@ public enum SensorUnit
     /// <summary>Milliwattheures.</summary>
     Energy,
     Count,
+    /// <summary>Lectures ou écritures par seconde.</summary>
+    Operations,
+    Milliseconds,
+    /// <summary>Gigatransferts par seconde et par ligne PCIe.</summary>
+    LinkSpeed,
+    /// <summary>0 : non. 1 : oui.</summary>
+    Flag,
 }
 
 /// <param name="Value">null : capteur absent, bloqué ou incohérent. Jamais de valeur de remplacement.</param>
@@ -35,7 +42,8 @@ public sealed record Reading(string Id, string Hardware, HardwareKind Kind, stri
             SensorUnit.Clock when v is <= 0 or > 20_000 => null,
             SensorUnit.Load or SensorUnit.Level or SensorUnit.Control when v is < 0 or > 100.5f => null,
             SensorUnit.Fan when v is < 0 or > 30_000 => null,
-            SensorUnit.Data or SensorUnit.SmallData or SensorUnit.Throughput or SensorUnit.Energy or SensorUnit.Count when v < 0 => null,
+            SensorUnit.Data or SensorUnit.SmallData or SensorUnit.Throughput or SensorUnit.Energy or SensorUnit.Count
+                or SensorUnit.Operations or SensorUnit.Milliseconds when v < 0 => null,
             _ => v,
         };
     }

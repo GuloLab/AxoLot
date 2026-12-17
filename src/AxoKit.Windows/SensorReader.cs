@@ -23,11 +23,12 @@ public static partial class SensorReader
             IsCpuEnabled = true, IsGpuEnabled = true, IsMemoryEnabled = true, IsMotherboardEnabled = true,
             IsControllerEnabled = true, IsStorageEnabled = true, IsBatteryEnabled = true, IsNetworkEnabled = true,
         };
+        using var extra = new ExtraSensors();
         try
         {
             await Task.Run(computer.Open, CancellationToken.None);
             using var timer = new PeriodicTimer(Interval);
-            do yield return await Task.Run(() => Read(computer), CancellationToken.None);
+            do yield return await Task.Run(() => Read(computer, extra), CancellationToken.None);
             while (await timer.WaitForNextTickAsync(cancel));
         }
         finally
@@ -36,7 +37,7 @@ public static partial class SensorReader
         }
     }
 
-    private static SensorFrame Read(Computer computer)
+    private static SensorFrame Read(Computer computer, ExtraSensors extra)
     {
         var readings = new List<Reading>();
         var seen = new HashSet<string>();
@@ -53,7 +54,24 @@ public static partial class SensorReader
                 && !networks.Any(n => hardware.Identifier.ToString().Contains(n, StringComparison.OrdinalIgnoreCase))) continue;
             Collect(hardware, hardware.HardwareType == dedicated, readings, seen);
         }
+        AddExtras(computer, extra, dedicated, readings);
         return new(DateTimeOffset.Now, [.. readings], dedicated is not null);
+    }
+
+    private static void AddExtras(Computer computer, ExtraSensors extra, HardwareType? paused, List<Reading> readings)
+    {
+        IHardware? First(HardwareType type) => computer.Hardware.FirstOrDefault(h => h.HardwareType == type);
+        var board = First(HardwareType.Motherboard);
+        var nvidia = paused == HardwareType.GpuNvidia ? null : First(HardwareType.GpuNvidia);
+        var names = readings.Select(r => r.Id[..Math.Max(0, r.Id.LastIndexOf('/', Math.Max(0, r.Id.LastIndexOf('/') - 1)))] + "|" + r.Name).ToHashSet();
+        try
+        {
+            readings.AddRange(extra.Read(
+                (kind, name, rank) => computer.Hardware.Where(h => KindOf(h.HardwareType) == kind && h.Name.Trim() == name).ElementAtOrDefault(rank)?.Identifier.ToString(),
+                (device, name) => names.Contains(device + "|" + name),
+                board is null ? null : (board.Identifier.ToString(), board.Name.Trim()), nvidia?.Name.Trim(), nvidia?.Identifier.ToString()).ToList());
+        }
+        catch (Exception e) when (e is not OutOfMemoryException) { } // ces compléments ne doivent jamais priver des autres mesures
     }
 
     private static void Collect(IHardware hardware, bool paused, List<Reading> readings, HashSet<string> seen)
@@ -73,13 +91,14 @@ public static partial class SensorReader
             var id = sensor.Identifier.ToString();
             if (!seen.Add(id)) seen.Add(id += ":" + sensor.Name);
             readings.Add(new(id, hardware.Name.Trim(), kind, sensor.Name, unit,
-                failed ? null : Reading.Clean(kind, unit, sensor.Value, hardware.HardwareType == HardwareType.GpuNvidia ? NvidiaMaxPower.Value : 2000)));
+                failed ? null : Reading.Clean(kind, unit, sensor.Name == "Degradation Level" && sensor.Value < 0 ? 0 : sensor.Value, // batterie au-dessus de sa capacité d'origine
+                    hardware.HardwareType == HardwareType.GpuNvidia ? NvidiaMaxPower.Value : 2000)));
         }
         foreach (var child in hardware.SubHardware) Collect(child, paused, readings, seen);
     }
 
     /// <summary>Limites d'usine et valeurs dérivées : utiles au fabricant, pas au suivi.</summary>
-    [GeneratedRegex("Distance to TjMax|Limit$|Resolution$|Threshold$|^(Warning|Critical) Temperature$|^Degradation Level$")]
+    [GeneratedRegex("Distance to TjMax|Limit$|Resolution$|Threshold$|^(Warning|Critical) Temperature$")]
     private static partial Regex Constant();
 
     private static HashSet<string> ActiveNetworks() =>

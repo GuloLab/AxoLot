@@ -12,6 +12,7 @@ Lot 0 Préparation
       > Lot 2 AxoPulse
       > Lot 3 AxoCare essentiel
           > Lot 4 Lanceur (nécessite 2 et 3)
+              > Lot 4 bis Interface
               > Lot 5 AxoCare avancé
                   > Lot 6 Fonctions signature
                       > Lot 7 Finition et sortie 1.0
@@ -53,7 +54,7 @@ Les projets `AxoKit.Core` et `AxoKit.Windows` sont créés au lot 1, avec leur p
 - [x] Mode limité
 - [x] Détection de PawnIO et installation avec accord
 - [x] Lecture des capteurs et valeurs min, max, moyenne
-- [x] Vue simple et vue expert
+- [x] Vue simple et vue expert, devenues les pages Performance et Capteurs au lot 4 bis
 - [x] Historique, graphiques, alertes
 - [x] Export, zone de notification, mini-fenêtre, correction par capteur
 - [x] Mesure du CPU, de la RAM et du volume écrit
@@ -141,6 +142,53 @@ Les données étaient factices. Aucun vrai navigateur n'a été nettoyé puis ro
 - [ ] Installation avec une vraie demande UAC, et mise à jour pendant les relevés complets
 - [ ] Windows 10, y compris le constat de fin de support
 - [ ] Dates de fin de support à relire à chaque version d'AxoKit : elles sont inscrites dans le code
+
+## Lot 4 bis : Interface (demandé le 17 décembre 2026)
+Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le monitoring, avec les informations de HWMonitor. Les couleurs et les logos restent ceux de la [charte](BRAND.md).
+
+- [x] Barre latérale commune aux trois exe, réduite à ses icônes en fenêtre étroite
+- [x] Accueil : contrôles passés, mesures en direct, constats, accès rapides, activité et stockage
+- [x] Nettoyage par catégories, démarrage avec interrupteurs, espace disque et historique
+- [x] Performance : identité du PC, jauges, courbes et cartes par composant
+- [x] Capteurs : toutes les mesures par composant et par grandeur, avec recherche, minimum, moyenne et maximum
+- [x] Mesures ajoutées : activité fine des disques, liens PCIe, limites de la carte NVIDIA, zones thermiques, usure de la batterie
+
+**Validé quand :** l'utilisateur retrouve l'organisation de KUDU, et chaque mesure de HWMonitor est soit affichée, soit listée ci-dessous avec la raison de son absence.
+
+**Comparaison avec HWMonitor 1.6.8 sur le PC réel :**
+
+| Mesures | Dans AxoKit |
+|---|---|
+| Processeur : températures, charges, fréquences et tensions par cœur, puissances | Oui, relevés complets |
+| Cartes graphiques : température, charge, fréquences, puissance et sa limite, mémoire, tension, causes de bridage, lien PCIe | Oui |
+| Disques : températures, usure, espace, activité, débits, opérations par seconde, latence, lien PCIe | Oui, températures et usure avec les relevés complets |
+| Mémoire : occupation, température des barrettes | Oui |
+| Batterie, réseau, zone thermique ACPI | Oui |
+| Ventilateurs | Si le PC les communique : ce n'est pas le cas du ThinkPad P16 Gen 2, ni dans HWMonitor |
+| Tensions, intensités et puissances internes des barrettes de mémoire | Non : exige des échanges directs avec leur puce d'alimentation, risqués et non couverts par la bibliothèque de capteurs |
+| Intensités du régulateur du processeur, limites PL1, PL2 et PL4, fréquences de l'anneau et du contrôleur mémoire, décalages de tension | Non : absents de la bibliothèque de capteurs, et leur lecture dépend de registres propres à chaque génération |
+| Intensités par rail et température de la mémoire NVIDIA | Non : interface NVIDIA non documentée |
+
+**Non repris de KUDU :** la note de santé (APP-3 interdit une note opaque, l'anneau compte les contrôles passés), le graphique d'impact au démarrage et la liste des processus, qui n'ont pas encore de mesure dans AxoKit.
+
+**Sources des nouvelles mesures :** `IOCTL_DISK_PERFORMANCE`, propriétés PCIe du Gestionnaire de périphériques et compteur `Thermal Zone Information` de Windows ; bibliothèque NVML de NVIDIA.
+
+**Vérifié le 17 décembre 2026 :** 92 tests automatisés, puis :
+
+| Essai | Résultat |
+|---|---|
+| Débit et opérations d'un disque sous charge | 394 et 420 Mo/s sur deux relevés, 379 Mo/s en moyenne pour les compteurs de Windows |
+| Liens PCIe | Mêmes valeurs que HWMonitor pour le disque relevé et la carte NVIDIA |
+| Passage des relevés limités aux complets sur le PC réel | 178 puis 230 capteurs, aucun composant en double |
+| Nettoyage, refus, accord puis annulation, en VM Windows 11 | 8 110 fichiers déplacés puis remis, 8 155 fichiers comparés, aucune différence |
+| Interrupteur de démarrage, en VM | Le refus ne change rien, l'accord désactive, puis réactive |
+
+**Consommation sur le PC réel, relevés limités :** 0,17 % du processeur au plus, 189 à 207 Mo de RAM. Avec les relevés complets : 241 Mo pour la fenêtre et 144 Mo pour le lecteur de capteurs.
+
+**Reste à vérifier :**
+- [ ] Lecture réelle par un lecteur d'écran : seuls les noms et l'usage au clavier ont été contrôlés
+- [ ] Carte AMD, plusieurs cartes NVIDIA, deux disques du même modèle
+- [ ] Causes de bridage de la carte NVIDIA en situation réelle
 
 ## Lot 5 : AxoCare avancé (CARE-4 à CARE-11, SEC-7)
 - [ ] État de sécurité, en lecture seule

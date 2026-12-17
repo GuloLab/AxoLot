@@ -4,54 +4,102 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using AxoKit.Care;
+using AxoKit.Core;
 using AxoKit.Pulse;
 using AxoKit.UI;
 
 namespace AxoKit.Home;
 
-/// <summary>Accueil : mesures en direct, constats classés par gravité avec leur preuve, et prochaine action conseillée.</summary>
+/// <summary>Accueil : contrôles passés, mesures en direct, constats avec leur preuve, accès rapides et activité.</summary>
 public sealed class HomeView : DockPanel
 {
-    private readonly PulseView _pulse;
-    private readonly TextBlock _status = AxoTheme.Text(Strings.HomeChecking, 14, secondary: true);
-    private readonly Button _refresh = new() { Content = Strings.HomeRefresh };
-    private readonly WrapPanel _live = new() { ItemSpacing = 12, LineSpacing = 12 };
-    private readonly StackPanel _results = new() { Spacing = 12 };
+    private readonly PulseHost _pulse;
+    private readonly TextBlock _status = AxoTheme.Text(Strings.HomeChecking, 13, secondary: true);
+    private readonly Button _refresh = AxoTheme.Button(Strings.HomeRefresh, Icons.Refresh);
+    private readonly Ring _ring = new() { HorizontalAlignment = HorizontalAlignment.Center };
+    private readonly TextBlock _ringText = AxoTheme.Text("", 12, secondary: true);
+    private readonly TextBlock _freed = AxoTheme.Text("—"), _kept = AxoTheme.Text("—"), _last = AxoTheme.Text("—"), _lastText = AxoTheme.Text(Strings.HomeLast, 12, secondary: true);
+    private readonly AutoGrid _live = new(200);
+    private readonly StackPanel _results = new() { Spacing = 14 }, _activity = new() { Spacing = 10 }, _storage = new() { Spacing = 14 };
     private readonly Check[][] _checks = [.. Checks.All.Select(_ => Array.Empty<Check>())];
     private readonly List<TextBlock> _proofs = [];
     private List<Check> _shown = [];
     private bool _running, _done;
 
-    public HomeView(PulseView pulse)
+    public HomeView(PulseHost pulse)
     {
         _pulse = pulse;
-        Margin = new Thickness(24, 16, 24, 16);
         _refresh.Click += (_, _) => RunChecks();
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        SetDock(_refresh, Dock.Right);
-        var header = new StackPanel
-        {
-            Spacing = 10,
-            Margin = new Thickness(0, 0, 0, 14),
-            Children = { new DockPanel { Children = { _refresh, AxoTheme.Text(Strings.HomeTitle, 26, weight: FontWeight.SemiBold) } }, _status },
-        };
+        var header = AxoTheme.Header(Strings.HomeTitle, _status, _refresh);
         SetDock(header, Dock.Top);
         Children.Add(header);
-        Children.Add(new ScrollViewer { Content = new StackPanel { Spacing = 16, Children = { _live, _results } } });
+
+        _ringText.TextAlignment = TextAlignment.Center;
+        var quick = new AutoGrid(96, 10)
+        {
+            Children =
+            {
+                Quick(Icons.Clean, Strings.CleanTab), Quick(Icons.Startup, Strings.StartupTab),
+                Quick(Icons.Disk, Strings.DiskTab), Quick(Icons.Temperature, Strings.SensorsTab),
+            },
+        };
+        Children.Add(AxoTheme.Scroll(new StackPanel
+        {
+            Spacing = 14,
+            Children =
+            {
+                new AutoGrid(170)
+                {
+                    Children =
+                    {
+                        AxoTheme.Card(new StackPanel { Spacing = 8, Children = { _ring, _ringText } }),
+                        AxoTheme.Tile(Icons.Disk, "AxoBrandCoral", _freed, AxoTheme.Text(Strings.HomeFreed, 12, secondary: true)),
+                        AxoTheme.Tile(Icons.Archive, "AxoCareMint", _kept, AxoTheme.Text(Strings.HomeKept, 12, secondary: true)),
+                        AxoTheme.Tile(Icons.Clock, "AxoPulseCyan", _last, _lastText),
+                    },
+                },
+                _live,
+                _results,
+                new AutoGrid(380) { Children = { Titled(Strings.HomeQuick, quick), Titled(Strings.HomeActivity, _activity) } },
+                Titled(Strings.HomeStorage, _storage),
+            },
+        }));
         pulse.Monitor.Updated += () => { if (IsEffectivelyVisible) Refresh(); };
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        if (TopLevel.GetTopLevel(this) is Window window) _pulse.Start(window);
+        _pulse.Start(this);
         RunChecks();
+    }
+
+    private static Border Titled(string title, Control content) =>
+        AxoTheme.Card(new StackPanel { Spacing = 14, Children = { AxoTheme.Heading(title), content } });
+
+    private static Button Quick(string icon, string page)
+    {
+        var mark = AxoTheme.Icon(icon, 20, AxoTheme.Brush("AxoAccent"));
+        var label = AxoTheme.Text(page, 13);
+        label.TextAlignment = TextAlignment.Center;
+        mark.HorizontalAlignment = label.HorizontalAlignment = HorizontalAlignment.Center;
+        var button = new Button
+        {
+            HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, Padding = new Thickness(8, 14),
+            Content = new StackPanel { Spacing = 8, Children = { mark, label } },
+        };
+        AutomationProperties.SetName(button, page);
+        button.Click += (_, _) => AxoApp.Open(page);
+        return button;
     }
 
     private async void RunChecks()
     {
         if (_running) return;
         (_running, _refresh.IsEnabled) = (true, false);
+        ShowStorage();
         await Task.WhenAll(Checks.All.Select(async (check, i) =>
         {
             try { _checks[i] = await Task.Run(() => check.Run().ToArray()); }
@@ -60,9 +108,58 @@ public sealed class HomeView : DockPanel
                 _checks[i] = [new(CheckState.Unavailable, check.Name, e.Message)];
             }
             Refresh();
-        }));
+        }).Append(ShowActivityAsync()));
         (_running, _done, _refresh.IsEnabled) = (false, true, true);
         Refresh();
+    }
+
+    private void ShowStorage()
+    {
+        _storage.Children.Clear();
+        foreach (var drive in DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady))
+        {
+            var used = drive.TotalSize - drive.TotalFreeSpace;
+            var value = AxoTheme.Text(CareText.Format(Strings.HomeUsed, CareText.Size(used), CareText.Size(drive.TotalSize)), 13, secondary: true);
+            var icon = AxoTheme.Icon(Icons.Disk, 16, AxoTheme.Brush("AxoTextSecondary"));
+            icon.Margin = new Thickness(0, 0, 10, 0);
+            SetDock(value, Dock.Right);
+            var share = (double)used / drive.TotalSize;
+            _storage.Children.Add(new StackPanel
+            {
+                Spacing = 8,
+                Children =
+                {
+                    new DockPanel { Children = { value, icon, AxoTheme.Text($"{drive.Name} {drive.VolumeLabel}", 13, weight: FontWeight.SemiBold) } },
+                    // Même seuil que le constat « disque presque plein », qui l'écrit aussi en toutes lettres.
+                    AxoTheme.Meter(share, share > 0.9 ? "AxoStatusPartial" : "AxoStatusReversible"),
+                },
+            });
+        }
+    }
+
+    private async Task ShowActivityAsync()
+    {
+        Activity activity;
+        try { activity = await Task.Run(Activity.Read); }
+        catch (Exception e) when (CareText.IsExpected(e))
+        {
+            _activity.Children.Clear();
+            _activity.Children.Add(AxoTheme.Text(e.Message, 13, secondary: true));
+            return;
+        }
+        (_freed.Text, _kept.Text) = (CareText.Size(activity.Freed), CareText.Size(activity.Kept));
+        _last.Text = activity.Recent.Count == 0 ? Strings.HomeNever : Activity.Ago(DateTimeOffset.Now - activity.Recent[0].Time);
+        _activity.Children.Clear();
+        if (activity.Recent.Count == 0) _activity.Children.Add(AxoTheme.Text(Strings.HistoryEmpty, 13, secondary: true));
+        foreach (var (time, text, count) in activity.Recent)
+        {
+            var ago = AxoTheme.Text(Activity.Ago(DateTimeOffset.Now - time), 12, secondary: true);
+            var icon = AxoTheme.Icon(Icons.History, 15, AxoTheme.Brush("AxoTextSecondary"));
+            icon.Margin = new Thickness(0, 0, 10, 0);
+            ago.Margin = new Thickness(12, 0, 0, 0);
+            SetDock(ago, Dock.Right);
+            _activity.Children.Add(new DockPanel { Children = { ago, icon, AxoTheme.Text(count > 1 ? $"{text} ({count:N0})" : text, 13).OneLine() } });
+        }
     }
 
     private void Refresh()
@@ -78,9 +175,8 @@ public sealed class HomeView : DockPanel
             {
                 var tile = AxoTheme.Card(new StackPanel
                 {
-                    Children = { AxoTheme.Text("", 13, secondary: true), AxoTheme.Text("", 24, weight: FontWeight.SemiBold), AxoTheme.Text("", 12, secondary: true) },
+                    Children = { AxoTheme.Text("", 12, secondary: true), AxoTheme.Text("", 22, weight: FontWeight.SemiBold), AxoTheme.Text("", 12, secondary: true) },
                 });
-                tile.MinWidth = 170;
                 _live.Children.Add(tile);
             }
         }
@@ -94,7 +190,12 @@ public sealed class HomeView : DockPanel
         var checks = Checks.Sensors(monitor.Sensors, monitor.Rule, monitor.IsFull, monitor.GpuPaused)
             .Concat(_checks.SelectMany(c => c)).OrderBy(c => c.State).ToList();
         var issues = checks.Where(c => c.State < CheckState.Unavailable).ToList();
-        _status.Text = !_done ? Strings.HomeChecking : issues.Count == 0 ? Strings.HomeNothing : CountText(Strings.HomeCount, issues.Count);
+        var fine = checks.Where(c => c.State == CheckState.Ok).ToList();
+        var unknown = checks.Where(c => c.State == CheckState.Unavailable).ToList();
+        _status.Text = !_done ? Strings.HomeChecking : issues.Count == 0 ? Strings.HomeNothing : SensorText.Format(Strings.HomeCount, issues.Count);
+        // Un décompte, pas une note : les contrôles non vérifiés ne comptent pas comme bons.
+        _ring.Show(checks.Count == 0 ? null : (double)fine.Count / checks.Count, SensorText.Format(Strings.HomeRing, fine.Count, checks.Count), "");
+        _ringText.Text = SensorText.Format(Strings.HomeRingText, fine.Count, checks.Count, unknown.Count);
 
         if (checks.Select(c => (c.State, c.Title)).SequenceEqual(_shown.Select(c => (c.State, c.Title))))
         {
@@ -107,25 +208,14 @@ public sealed class HomeView : DockPanel
         // Les sections suivent l'ordre du tri : chaque preuve garde ainsi le même rang que son constat.
         if (issues.Count > 0)
         {
-            var first = Section(Strings.HomeFirst, issues[..1], accent: true);
-            first.BorderBrush = AxoTheme.Brush("AxoBrandCoral");
+            var first = Titled(Strings.HomeFirst, Rows(issues[..1], accent: true));
+            first.BorderBrush = AxoTheme.Brush("AxoAccent");
             _results.Children.Add(first);
         }
-        if (issues.Count > 1) _results.Children.Add(Section(Strings.HomeOthers, issues[1..]));
-        var unknown = checks.Where(c => c.State == CheckState.Unavailable).ToList();
-        if (unknown.Count > 0) _results.Children.Add(Section(Strings.HomeUnknown, unknown));
-        var fine = checks.Where(c => c.State == CheckState.Ok).ToList();
+        if (issues.Count > 1) _results.Children.Add(Titled(Strings.HomeOthers, Rows(issues[1..])));
+        if (unknown.Count > 0) _results.Children.Add(Titled(Strings.HomeUnknown, Rows(unknown)));
         if (fine.Count > 0)
-            _results.Children.Add(new Expander { Header = CountText(Strings.HomeFine, fine.Count), HorizontalAlignment = HorizontalAlignment.Stretch, Content = Rows(fine) });
-    }
-
-    private static string CountText(string format, int count) => SensorText.Format(format, count);
-
-    private Border Section(string title, List<Check> checks, bool accent = false)
-    {
-        var rows = Rows(checks, accent);
-        rows.Children.Insert(0, AxoTheme.Text(title, 16, weight: FontWeight.SemiBold));
-        return AxoTheme.Card(rows);
+            _results.Children.Add(new Expander { Header = SensorText.Format(Strings.HomeFine, fine.Count), HorizontalAlignment = HorizontalAlignment.Stretch, Content = Rows(fine) });
     }
 
     private StackPanel Rows(List<Check> checks, bool accent = false)
@@ -143,21 +233,25 @@ public sealed class HomeView : DockPanel
                 SetDock(open, Dock.Right);
                 row.Children.Add(open);
             }
+            var (icon, color, state) = Look(check.State);
+            var tile = AxoTheme.IconTile(icon, color, 36);
+            (tile.Margin, tile.VerticalAlignment) = (new Thickness(0, 0, 14, 0), VerticalAlignment.Top);
+            row.Children.Add(tile);
             var proof = AxoTheme.Text(check.Proof, 13, secondary: true);
             _proofs.Add(proof);
-            row.Children.Add(new StackPanel { Spacing = 2, Children = { AxoTheme.Text(Prefix(check.State) + check.Title, 15), proof } });
+            row.Children.Add(new StackPanel { Spacing = 2, Children = { AxoTheme.Text(state is null ? check.Title : $"{state} · {check.Title}", 14, weight: FontWeight.SemiBold), proof } });
             rows.Children.Add(row);
         }
         return rows;
     }
 
-    private static string Prefix(CheckState state) => state switch
+    private static (string Icon, string Color, string? State) Look(CheckState state) => state switch
     {
-        CheckState.Important => $"⚠ {Strings.HomeImportant} · ",
-        CheckState.Warning => $"◐ {Strings.HomeWarning} · ",
-        CheckState.Advice => $"→ {Strings.HomeAdvice} · ",
-        CheckState.Unavailable => "— ",
-        _ => "✓ ",
+        CheckState.Important => (Icons.Warning, "AxoStatusIrreversible", Strings.HomeImportant),
+        CheckState.Warning => (Icons.Warning, "AxoStatusPartial", Strings.HomeWarning),
+        CheckState.Advice => (Icons.Info, "AxoPulseCyan", Strings.HomeAdvice),
+        CheckState.Unavailable => (Icons.Unknown, "AxoTextSecondary", null),
+        _ => (Icons.Ok, "AxoStatusReversible", null),
     };
 
     private static string Label(Destination open) => open switch
@@ -170,17 +264,17 @@ public sealed class HomeView : DockPanel
         _ => Strings.HomeGoUpdate,
     };
 
-    private void Go(Destination open)
+    private static void Go(Destination open)
     {
-        switch (open)
+        // Page des Paramètres de Windows : AxoKit n'y change rien.
+        if (open == Destination.WindowsUpdate) Process.Start(new ProcessStartInfo("ms-settings:windowsupdate") { UseShellExecute = true })?.Dispose();
+        else AxoApp.Open(open switch
         {
-            case Destination.Cleaning: AxoApp.Open(this, Strings.Care, 0); break;
-            case Destination.Startup: AxoApp.Open(this, Strings.Care, 1); break;
-            case Destination.Disk: AxoApp.Open(this, Strings.Care, 2); break;
-            case Destination.History: AxoApp.Open(this, Strings.History); break;
-            case Destination.Pulse: AxoApp.Open(this, Strings.Pulse); break;
-            // Page des Paramètres de Windows : AxoKit n'y change rien.
-            case Destination.WindowsUpdate: Process.Start(new ProcessStartInfo("ms-settings:windowsupdate") { UseShellExecute = true })?.Dispose(); break;
-        }
+            Destination.Cleaning => Strings.CleanTab,
+            Destination.Startup => Strings.StartupTab,
+            Destination.Disk => Strings.DiskTab,
+            Destination.History => Strings.History,
+            _ => Strings.PerformanceTab,
+        });
     }
 }

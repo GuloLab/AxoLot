@@ -12,24 +12,20 @@ namespace AxoKit.Care;
 /// <summary>Programmes lancés à l'ouverture de session, avec un interrupteur réversible.</summary>
 public sealed class StartupView : DockPanel
 {
-    private readonly StackPanel _list = new() { Spacing = 12 };
+    private readonly StackPanel _list = new() { Spacing = 8 };
     private readonly TextBlock _status = AxoTheme.Text(Strings.StartupIntro, 13, secondary: true);
+    private readonly TextBlock _count = AxoTheme.Text("", 13);
 
     public StartupView()
     {
-        Margin = new Thickness(12);
-        var refresh = new Button { Content = Strings.Refresh };
+        var refresh = AxoTheme.Button(Strings.Refresh, Icons.Refresh);
         refresh.Click += (_, _) => Run(() => Task.FromResult<string?>(Strings.StartupIntro));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = new StackPanel
-        {
-            Spacing = 10,
-            Margin = new Thickness(0, 0, 0, 14),
-            Children = { AxoTheme.Text(Strings.StartupTitle, 26, weight: FontWeight.SemiBold), _status, refresh },
-        };
+        var header = AxoTheme.Header(Strings.StartupTitle, _status, refresh);
+        _count.Margin = new Thickness(0, 0, 0, 12);
         SetDock(header, Dock.Top);
-        Children.Add(header);
-        Children.Add(new ScrollViewer { Content = _list });
+        SetDock(_count, Dock.Top);
+        Children.AddRange([header, _count, AxoTheme.Scroll(_list)]);
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -38,17 +34,20 @@ public sealed class StartupView : DockPanel
         Run(() => Task.FromResult<string?>(null));
     }
 
+    /// <summary>Après l'opération, réussie ou non, la liste est relue : un interrupteur montre toujours l'état réel.</summary>
     private async void Run(Func<Task<string?>> operation)
     {
         if (!IsEnabled) return;
         IsEnabled = false;
+        try { _status.Text = await operation() ?? _status.Text; }
+        catch (Exception e) when (CareText.IsExpected(e)) { _status.Text = e.Message; }
         try
         {
-            _status.Text = await operation() ?? _status.Text;
             var programs = await Task.Run(StartupPrograms.Read);
             _list.Children.Clear();
-            foreach (var program in programs) _list.Children.Add(Build(program));
-            if (programs.Count == 0) _list.Children.Add(AxoTheme.Text(Strings.StartupEmpty));
+            foreach (var program in programs.OrderByDescending(p => p.Enabled)) _list.Children.Add(Build(program));
+            _count.Text = programs.Count == 0 ? Strings.StartupEmpty
+                : CareText.Format(Strings.StartupCount, programs.Count(p => p.Enabled), programs.Count(p => !p.Enabled));
         }
         catch (Exception e) when (CareText.IsExpected(e)) { _status.Text = e.Message; }
         IsEnabled = true;
@@ -56,31 +55,50 @@ public sealed class StartupView : DockPanel
 
     private Border Build(StartupProgram program)
     {
-        var toggle = new Button { Content = program.Enabled ? Strings.StartupDisable : Strings.StartupEnable, VerticalAlignment = VerticalAlignment.Center };
-        AutomationProperties.SetName(toggle, $"{toggle.Content} : {program.Name}");
-        toggle.Click += (_, _) => Run(() => ToggleAsync(program));
-        DockPanel.SetDock(toggle, Dock.Right);
+        var toggle = new ToggleSwitch { IsChecked = program.Enabled, VerticalAlignment = VerticalAlignment.Center };
+        AutomationProperties.SetName(toggle, CareText.Format(Strings.StartupToggle, program.Name));
+        toggle.IsCheckedChanged += (_, _) => Run(() => ToggleAsync(program));
 
-        var signature = program switch
+        var (signature, color) = program switch
         {
-            { File: null } => Strings.StartupUnknownFile,
-            { FileExists: false } => "⚠ " + Strings.StartupMissingFile,
-            { Signature: SignatureState.Valid } => Strings.StartupSigned,
-            { Signature: SignatureState.Missing } => Strings.StartupUnsigned,
-            _ => "⚠ " + Strings.StartupBadSignature,
+            { File: null } => (Strings.StartupUnknownFile, "AxoTextSecondary"),
+            { FileExists: false } => ("⚠ " + Strings.StartupMissingFile, "AxoStatusPartial"),
+            { Signature: SignatureState.Valid } => (Strings.StartupSigned, "AxoStatusReversible"),
+            { Signature: SignatureState.Missing } => (Strings.StartupUnsigned, "AxoTextSecondary"),
+            _ => ("⚠ " + Strings.StartupBadSignature, "AxoStatusIrreversible"),
         };
-        var text = new StackPanel
+        var initial = new Border
         {
-            Spacing = 2,
-            Margin = new Thickness(0, 0, 16, 0),
-            Children =
+            Width = 40, Height = 40, CornerRadius = new CornerRadius(10), Background = AxoTheme.Brush("AxoBgElevated"), VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock
             {
-                AxoTheme.Text($"{program.Name} · {(program.Enabled ? Strings.StartupOn : Strings.StartupOff)}", 15, weight: FontWeight.SemiBold),
-                AxoTheme.Text($"{program.Publisher ?? Strings.StartupNoPublisher} · {signature}" + (program.Admin ? " · " + Strings.StartupAllUsers : ""), 13),
-                AxoTheme.Text(program.Command, 12, secondary: true),
+                Text = program.Name[..1].ToUpperInvariant(), FontSize = 16, FontWeight = FontWeight.SemiBold, Foreground = AxoTheme.Brush("AxoTextSecondary"),
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             },
         };
-        return AxoTheme.Card(new DockPanel { Children = { toggle, text } });
+        var command = AxoTheme.Text(program.Command, 12, secondary: true).OneLine();
+        command.FontFamily = AxoTheme.CodeFont;
+        ToolTip.SetTip(command, program.Command);
+        var text = new StackPanel
+        {
+            Spacing = 2, VerticalAlignment = VerticalAlignment.Center,
+            Children =
+            {
+                AxoTheme.Text(program.Name, 14, weight: FontWeight.SemiBold),
+                AxoTheme.Text((program.Publisher ?? Strings.StartupNoPublisher) + (program.Admin ? " · " + Strings.StartupAllUsers : ""), 12, secondary: true),
+                command,
+            },
+        };
+        var row = new Grid { ColumnDefinitions = new("Auto,*,Auto,Auto"), ColumnSpacing = 14 };
+        Control[] cells = [initial, text, AxoTheme.Badge(signature, color), toggle];
+        for (var i = 0; i < cells.Length; i++)
+        {
+            Grid.SetColumn(cells[i], i);
+            row.Children.Add(cells[i]);
+        }
+        var card = AxoTheme.Card(row);
+        card.Padding = new Thickness(16, 10);
+        return card;
     }
 
     private async Task<string?> ToggleAsync(StartupProgram program)

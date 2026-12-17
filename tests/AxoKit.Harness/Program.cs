@@ -1,6 +1,7 @@
 // Outil de test, jamais distribué.
 //   crash <dossier> <execute|undo|purge> <étape> : se tue brutalement à l'étape donnée
 //   uac : essai réel du processus administrateur sur un fichier factice de Windows\Temp
+//   capteurs <limites|complets> <relevés> : affiche les mesures, sans rien modifier
 //   service <nom> : change puis rétablit le démarrage d'un service. Réservé à une VM
 using System.Diagnostics;
 using AxoKit.Core;
@@ -64,6 +65,17 @@ if (args is ["service", var service])
     var undone = (await ElevatedClient.UndoAsync([done.Id])).Single();
     Console.WriteLine($"annulation : {undone.State} {undone.Error} ; {ServiceHandler.Read(service)}");
     return ServiceHandler.Read(service) == start ? 0 : 3;
+}
+if (args is ["capteurs", var mode, var count])
+{
+    var frames = mode == "complets" ? ElevatedClient.ReadSensorsAsync(default) : SensorReader.ReadLocalAsync(default);
+    var left = int.Parse(count);
+    await foreach (var frame in frames)
+    {
+        if (--left > 0) continue;
+        foreach (var r in frame.Readings) Console.WriteLine($"{r.Id}\t{r.Hardware}\t{r.Name}\t{r.Unit}\t{r.Value}");
+        return 0;
+    }
 }
 return 1;
 

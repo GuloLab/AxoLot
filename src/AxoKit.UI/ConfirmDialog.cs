@@ -20,13 +20,19 @@ public static class ConfirmDialog
             CanResize = false,
             ShowInTaskbar = false,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = AxoTheme.Brush("AxoBgSurface"),
             Content = new StackPanel
             {
                 Margin = new Thickness(24),
                 Spacing = 20,
                 Children =
                 {
-                    new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap },
+                    new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal, Spacing = 14,
+                        Children = { AxoTheme.IconTile(Icons.Shield, "AxoAccent"), Centered(AxoTheme.Title(Strings.ConfirmTitle, 20)) },
+                    },
+                    new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, LineHeight = 21 },
                     new StackPanel
                     {
                         Orientation = Orientation.Horizontal,
@@ -41,5 +47,11 @@ public static class ConfirmDialog
         confirm.Click += (_, _) => dialog.Close(true);
         dialog.Opened += (_, _) => cancel.Focus();
         return dialog.ShowDialog<bool>(owner);
+    }
+
+    private static TextBlock Centered(TextBlock text)
+    {
+        text.VerticalAlignment = VerticalAlignment.Center;
+        return text;
     }
 }

@@ -10,6 +10,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **0.2** | Pulse | Monitoring complet, alertes, historique | 2 |
 | **0.3** | Care | Nettoyage, démarrage, analyse du disque | 3 |
 | **0.4** | Réunion | Lanceur, version portable, installateur | 4 |
+| **0.4.1** | Visage | Interface organisée comme KUDU, mesures de HWMonitor | 4 bis |
 | **0.6** | Atelier | Réparation, mises à jour, pilotes, confidentialité | 5 |
 | **0.8** | Enquêteur | Chronologie, boîte noire, traducteur de pannes, carnet de santé | 6 |
 | **1.0** | Axolotl | Windows 10 et 11, stabilisé et documenté | 7 |

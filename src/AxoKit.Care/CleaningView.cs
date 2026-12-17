@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 using Avalonia.Media;
 using AxoKit.Core;
 using AxoKit.UI;
@@ -17,34 +19,33 @@ public sealed class CleaningView : DockPanel
         public bool Selected { get; set; } = Rule.Selected && Running.Length == 0;
     }
 
-    private readonly Button _scan = new() { Content = Strings.CleanScan };
-    private readonly Button _clean = new() { IsVisible = false };
+    private readonly Button _scan = AxoTheme.Button(Strings.CleanScan, Icons.Refresh, accent: true);
+    private readonly Button _clean = new() { IsVisible = false, Classes = { "accent" } };
     private readonly TextBlock _status = AxoTheme.Text(Strings.CleanIntro, 13, secondary: true);
-    private readonly StackPanel _list = new() { Spacing = 12 };
+    private readonly ContentControl _body = new() { VerticalContentAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
+    private readonly StackPanel _rows = new() { Spacing = 8 };
+    private readonly TextBlock _total = AxoTheme.Text("", 24, weight: FontWeight.SemiBold), _totalFiles = AxoTheme.Text("", 12, secondary: true),
+        _selected = AxoTheme.Text("", 16, weight: FontWeight.SemiBold);
     private List<Found> _found = [];
+    private bool _narrow;
+    private string _category = CleaningRule.All[0].Category;
 
     public CleaningView()
     {
-        Margin = new Thickness(12);
-        _scan.Classes.Add("accent");
-        _clean.Classes.Add("accent");
         _scan.Click += (_, _) => Run(ScanAsync);
         _clean.Click += (_, _) => Run(CleanAsync);
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = new StackPanel
-        {
-            Spacing = 10,
-            Margin = new Thickness(0, 0, 0, 14),
-            Children =
-            {
-                AxoTheme.Text(Strings.CleanTitle, 26, weight: FontWeight.SemiBold),
-                _status,
-                new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { _scan, _clean } },
-            },
-        };
+        var header = AxoTheme.Header(Strings.CleanTitle, _status, _scan, _clean);
         SetDock(header, Dock.Top);
         Children.Add(header);
-        Children.Add(new ScrollViewer { Content = _list });
+        Children.Add(_body);
+        SizeChanged += (_, e) =>
+        {
+            if (_narrow == e.NewSize.Width < 760) return;
+            _narrow = !_narrow;
+            if (_total.Parent is not null) Show(); // déjà analysé
+        };
+        _body.Content = AxoTheme.Scroll(AxoTheme.Empty(Icons.Clean, Strings.CleanStart, Strings.CleanStartText));
     }
 
     private async void Run(Func<Task<string?>> operation)
@@ -63,64 +64,165 @@ public sealed class CleaningView : DockPanel
             .Where(f => f.Files.Count > 0).ToList());
         Show();
         _scan.Classes.Remove("accent");
-        _scan.Content = Strings.CleanRescan;
+        AxoTheme.SetContent(_scan, Strings.CleanRescan, Icons.Refresh);
         return _found.Count == 0 ? Strings.CleanNothing : CareText.Format(Strings.CleanFound, _found.Sum(f => f.Files.Count), CareText.Size(_found.Sum(f => f.Size)));
     }
 
+    /// <summary>Catégories et total à gauche, éléments de la catégorie choisie à droite.</summary>
     private void Show()
     {
-        _list.Children.Clear();
-        foreach (var group in _found.GroupBy(f => f.Rule.Category))
+        var left = new StackPanel { Spacing = 4 };
+        foreach (var category in CleaningRule.All.Select(r => r.Category).Distinct()) left.Children.Add(BuildCategory(category));
+        (_total.Text, _totalFiles.Text) = (CareText.Size(_found.Sum(f => f.Size)), CareText.Format(Strings.CleanFiles, _found.Sum(f => f.Files.Count)));
+        Detach(_total, _totalFiles, _selected, _rows);
+        var total = AxoTheme.Card(new StackPanel
         {
-            var lines = new StackPanel { Spacing = 8, Children = { AxoTheme.Text(CareText.Get("RuleCategory" + group.Key), 16, weight: FontWeight.SemiBold) } };
-            foreach (var found in group) lines.Children.Add(BuildRule(found));
-            _list.Children.Add(AxoTheme.Card(lines));
+            Spacing = 2,
+            Children =
+            {
+                AxoTheme.Text(Strings.CleanTotal, 12, secondary: true), _total, _totalFiles,
+                new Border { Height = 1, Background = AxoTheme.Brush("AxoBorderSubtle"), Margin = new Thickness(0, 10) },
+                AxoTheme.Text(Strings.CleanSelected, 12, secondary: true), _selected,
+            },
+        });
+        total.Margin = new Thickness(0, 12, 0, 0);
+        left.Children.Add(total);
+        (_rows.Margin, left.Margin) = (default, default);
+        if (_narrow) _body.Content = AxoTheme.Scroll(new StackPanel { Spacing = 18, Children = { left, _rows } });
+        else
+        {
+            var right = AxoTheme.Scroll(_rows);
+            Grid.SetColumn(right, 1);
+            _body.Content = new Grid { ColumnDefinitions = new("236,*"), ColumnSpacing = 20, Children = { AxoTheme.Scroll(left), right } };
         }
-        UpdateButton();
+        ShowRows();
     }
 
-    private StackPanel BuildRule(Found found)
+    private static void Detach(params Control[] controls)
+    {
+        foreach (var control in controls)
+            if (control.Parent is Panel panel) panel.Children.Remove(control);
+            else if (control.Parent is ContentControl holder) holder.Content = null;
+    }
+
+    private RadioButton BuildCategory(string category)
+    {
+        var files = _found.Where(f => f.Rule.Category == category).Sum(f => f.Files.Count);
+        var name = CareText.Get("RuleCategory" + category);
+        var count = AxoTheme.Badge(CareText.Format("{0:N0}", files));
+        SetDock(count, Dock.Right);
+        var title = new TextBlock { Text = name, FontSize = 14, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
+        var note = AxoTheme.Text(CareText.Get("CategoryNote" + category), 12, secondary: true);
+        var icon = AxoTheme.Icon(Icon(category));
+        icon.Margin = new Thickness(0, 0, 12, 0);
+        var entry = new RadioButton
+        {
+            GroupName = "categories", IsChecked = category == _category, Classes = { "nav" },
+            Content = new DockPanel { Children = { count, icon, new StackPanel { Spacing = 2, Margin = new Thickness(0, 4), Children = { title, note } } } },
+        };
+        AutomationProperties.SetName(entry, $"{name} : {CareText.Format(Strings.CleanFiles, files)}");
+        entry.IsCheckedChanged += (_, _) =>
+        {
+            if (entry.IsChecked != true) return;
+            _category = category;
+            ShowRows();
+        };
+        return entry;
+    }
+
+    private static string Icon(string category) => category switch
+    {
+        "Browsers" => Icons.Globe, "Apps" => Icons.App, "Games" => Icons.Games, _ => Icons.Windows,
+    };
+
+    private void ShowRows()
+    {
+        _rows.Children.Clear();
+        var shown = _found.Where(f => f.Rule.Category == _category).ToList();
+        var heading = AxoTheme.Heading(CareText.Get("RuleCategory" + _category));
+        heading.VerticalAlignment = VerticalAlignment.Center;
+        var head = new DockPanel { MinHeight = 28 };
+        var free = shown.Where(f => f.Running.Length == 0).ToList();
+        if (free.Count > 1)
+        {
+            var none = free.All(f => f.Selected);
+            var all = new Button { Content = none ? Strings.CleanNone : Strings.CleanAll, Classes = { "link" } };
+            all.Click += (_, _) =>
+            {
+                foreach (var found in free) found.Selected = !none;
+                ShowRows();
+            };
+            SetDock(all, Dock.Right);
+            head.Children.Add(all);
+        }
+        head.Children.Add(heading);
+        _rows.Children.Add(head);
+        foreach (var found in shown.OrderByDescending(f => f.Size)) _rows.Children.Add(BuildRule(found));
+        if (shown.Count == 0) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(Strings.CleanEmptyCategory, 13, secondary: true)));
+        UpdateSelection();
+    }
+
+    private Border BuildRule(Found found)
     {
         var rule = found.Rule;
         var name = CareText.Get("Rule_" + rule.Id);
-        var box = new CheckBox
-        {
-            Content = CareText.Format(Strings.CleanRuleLine, name, CareText.Size(found.Size), found.Files.Count),
-            IsChecked = found.Selected,
-            IsEnabled = found.Running.Length == 0,
-        };
+        var box = new CheckBox { IsChecked = found.Selected, IsEnabled = found.Running.Length == 0, MinWidth = 0, VerticalAlignment = VerticalAlignment.Center };
+        AutomationProperties.SetName(box, $"{name}, {CareText.Size(found.Size)}");
         box.IsCheckedChanged += (_, _) =>
         {
             found.Selected = box.IsChecked == true;
-            UpdateButton();
+            UpdateSelection();
         };
-        var details = new Expander { Header = Strings.CleanDetails, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
-        AutomationProperties.SetName(details, CareText.Format(Strings.CleanDetailsOf, name));
-        details.Expanding += (_, _) => details.Content ??= new StackPanel // construit à la demande : des milliers de lignes possibles
+
+        var chevron = new ContentControl { Content = AxoTheme.Icon(Icons.Right, 14, AxoTheme.Brush("AxoTextSecondary")) };
+        var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { AxoTheme.Text(name, 14, weight: FontWeight.SemiBold), AxoTheme.Text(CareText.Get("RuleNote_" + rule.Id), 12, secondary: true) } };
+        if (found.Running.Length > 0) text.Children.Add(AxoTheme.Text("⚠ " + CareText.Format(Strings.CleanClose, name), 13));
+        var badge = AxoTheme.Badge(CareText.Format(Strings.CleanFiles, found.Files.Count));
+        var size = AxoTheme.Text(CareText.Size(found.Size), 14, weight: FontWeight.SemiBold);
+        (size.MinWidth, size.TextAlignment, size.VerticalAlignment) = (76, TextAlignment.Right, VerticalAlignment.Center);
+        var line = new Grid { ColumnDefinitions = new("Auto,Auto,*,Auto,Auto"), ColumnSpacing = 12 };
+        Control[] cells = [chevron, AxoTheme.Icon(Icon(rule.Category), 18, AxoTheme.Brush("AxoAccent")), text, badge, size];
+        for (var i = 0; i < cells.Length; i++)
         {
-            Spacing = 8,
-            Children =
+            Grid.SetColumn(cells[i], i);
+            line.Children.Add(cells[i]);
+        }
+        var open = new ToggleButton { Content = line, Classes = { "plain" }, Padding = new Thickness(8, 8) };
+        AutomationProperties.SetName(open, CareText.Format(Strings.CleanDetailsOf, name));
+
+        var details = new ContentControl { IsVisible = false, Margin = new Thickness(44, 4, 8, 8), HorizontalContentAlignment = HorizontalAlignment.Stretch };
+        open.IsCheckedChanged += (_, _) =>
+        {
+            details.IsVisible = open.IsChecked == true;
+            chevron.Content = AxoTheme.Icon(details.IsVisible ? Icons.Down : Icons.Right, 14, AxoTheme.Brush("AxoTextSecondary"));
+            details.Content ??= new StackPanel // construit à la demande : des milliers de lignes possibles
             {
-                AxoTheme.Text(CareText.Format(Strings.CleanSource, rule.Source, rule.License), 12, secondary: true),
-                new ListBox
+                Spacing = 8,
+                Children =
                 {
-                    MaxHeight = 240,
-                    ItemsSource = found.Files.OrderByDescending(f => f.Size).Select(f => $"{CareText.Size(f.Size)} · {f.Path}").ToArray(),
+                    AxoTheme.Text(CareText.Format(Strings.CleanSource, rule.Source, rule.License), 12, secondary: true),
+                    new ListBox
+                    {
+                        MaxHeight = 240, FontSize = 12, FontFamily = AxoTheme.CodeFont,
+                        ItemsSource = found.Files.OrderByDescending(f => f.Size).Select(f => $"{CareText.Size(f.Size)} · {f.Path}").ToArray(),
+                    },
                 },
-            },
+            };
         };
-        var panel = new StackPanel { Children = { box } };
-        panel.Children.Add(AxoTheme.Text(CareText.Get("RuleNote_" + rule.Id), 12, secondary: true));
-        if (found.Running.Length > 0) panel.Children.Add(AxoTheme.Text("⚠ " + CareText.Format(Strings.CleanClose, name), 13));
-        panel.Children.Add(details);
-        return panel;
+        SetDock(box, Dock.Left);
+        SetDock(details, Dock.Bottom);
+        var card = AxoTheme.Card(new DockPanel { Children = { details, box, open } });
+        card.Padding = new Thickness(14, 4, 8, 4);
+        return card;
     }
 
-    private void UpdateButton()
+    private void UpdateSelection()
     {
         var selected = _found.Where(f => f.Selected).ToList();
+        var size = CareText.Size(selected.Sum(f => f.Size));
+        _selected.Text = size;
         _clean.IsVisible = selected.Count > 0;
-        _clean.Content = CareText.Format(Strings.CleanRun, selected.Sum(f => f.Files.Count), CareText.Size(selected.Sum(f => f.Size)));
+        AxoTheme.SetContent(_clean, CareText.Format(Strings.CleanRun, selected.Sum(f => f.Files.Count), size), Icons.Archive);
     }
 
     private async Task<string?> CleanAsync()

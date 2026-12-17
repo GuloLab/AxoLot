@@ -5,5 +5,5 @@ namespace AxoKit.Home;
 
 public static class HomeModule
 {
-    public static Module Create() => new(Strings.Home, () => new HomeView(PulseModule.View));
+    public static Page Page { get; } = new(Strings.Home, Icons.Home, null, () => new HomeView(PulseModule.Host));
 }

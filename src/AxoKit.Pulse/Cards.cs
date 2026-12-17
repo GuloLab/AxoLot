@@ -3,7 +3,8 @@ using AxoKit.Core;
 namespace AxoKit.Pulse;
 
 /// <summary>Les mesures essentielles d'un composant, la plus importante d'abord.</summary>
-internal sealed record Card(HardwareKind Kind, string Hardware, List<SensorState> Metrics);
+/// <param name="All">Toutes les mesures du composant.</param>
+internal sealed record Card(HardwareKind Kind, string Hardware, List<SensorState> Metrics, List<SensorState> All);
 
 internal static class Cards
 {
@@ -27,7 +28,7 @@ internal static class Cards
         [HardwareKind.Storage] =
         [
             (SensorUnit.Temperature, "Composite Temperature|Temperature"), (SensorUnit.Level, "Life"), (SensorUnit.Load, "Used Space"),
-            (SensorUnit.Data, "Data Written"), (SensorUnit.Count, "Power On Hours"),
+            (SensorUnit.Data, "Data Written"), (SensorUnit.Count, "Power On Hours"), (SensorUnit.Milliseconds, "Average Latency"),
         ],
         [HardwareKind.Battery] =
         [
@@ -42,13 +43,13 @@ internal static class Cards
         var cards = new List<Card>();
         foreach (var group in sensors.GroupBy(s => (s.Reading.Kind, s.Reading.Hardware, Device(s.Reading.Id))).OrderBy(g => g.Key.Kind))
         {
-            // Mémoire virtuelle et barrettes : réservées à la vue expert.
+            // Mémoire virtuelle et barrettes : réservées à la page Capteurs.
             if (!Wanted.TryGetValue(group.Key.Kind, out var wanted) || group.Key.Hardware == "Virtual Memory") continue;
             var metrics = wanted.Select(w => w.Names.Split('|')
                     .Select(n => group.FirstOrDefault(s => s.Reading.Unit == w.Unit && s.Reading.Name == n))
                     .OfType<SensorState>().OrderBy(s => s.Reading.Value is null).FirstOrDefault())
                 .OfType<SensorState>().ToList();
-            if (metrics.Count > 0) cards.Add(new(group.Key.Kind, group.Key.Hardware, metrics));
+            if (metrics.Count > 0) cards.Add(new(group.Key.Kind, group.Key.Hardware, metrics, [.. group]));
         }
         return cards;
     }

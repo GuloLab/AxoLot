@@ -22,36 +22,24 @@ public sealed class HistoryView : DockPanel
     private sealed record Content(SafetyEngine Engine, List<Session> Sessions, List<Row> Quarantine, string? Notice);
 
     private readonly StackPanel _sessions = new() { Spacing = 12 };
-    private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _quarantineText = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _status = AxoTheme.Text("", 13);
+    private readonly TextBlock _quarantineText = AxoTheme.Text("", 13);
     private readonly Button _purge = new();
     private SafetyEngine? _engine;
     private List<Row> _quarantine = [];
 
     public HistoryView()
     {
-        Margin = new Thickness(24);
         _purge.Click += (_, _) => Run(PurgeAsync);
-        var refresh = new Button { Content = Strings.Refresh };
+        var refresh = AxoTheme.Button(Strings.Refresh, Icons.Refresh);
         refresh.Click += (_, _) => Run(() => Task.FromResult<string?>(null));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
 
-        var header = new StackPanel
-        {
-            Spacing = 10,
-            Margin = new Thickness(0, 0, 0, 16),
-            Children =
-            {
-                AxoTheme.Text(Strings.HistoryTitle, 26, weight: FontWeight.SemiBold),
-                AxoTheme.Text(Strings.HistoryIntro, secondary: true),
-                _quarantineText,
-                new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { refresh, _purge } },
-                _status,
-            },
-        };
+        var header = AxoTheme.Header(Strings.HistoryTitle,
+            new StackPanel { Spacing = 6, Children = { AxoTheme.Text(Strings.HistoryIntro, 13, secondary: true), _quarantineText, _status } }, refresh, _purge);
         SetDock(header, Dock.Top);
         Children.Add(header);
-        Children.Add(new ScrollViewer { Content = _sessions });
+        Children.Add(AxoTheme.Scroll(_sessions));
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -121,11 +109,11 @@ public sealed class HistoryView : DockPanel
             ? Strings.QuarantineEmpty
             : CareText.Format(Strings.QuarantineSize, _quarantine.Count, CareText.Size(_quarantine.Sum(r => r.Size)))
                 + (old > 0 ? " " + CareText.Format(Strings.QuarantineOld, old) : "");
-        _purge.Content = CareText.Format(Strings.PurgeButton, _quarantine.Count);
+        AxoTheme.SetContent(_purge, CareText.Format(Strings.PurgeButton, _quarantine.Count), Icons.Trash);
         _purge.IsVisible = _quarantine.Count > 0;
 
         _sessions.Children.Clear();
-        if (loaded.Sessions.Count == 0) _sessions.Children.Add(AxoTheme.Text(Strings.HistoryEmpty, secondary: true));
+        if (loaded.Sessions.Count == 0) _sessions.Children.Add(AxoTheme.Empty(Icons.History, Strings.HistoryEmpty, Strings.HistoryEmptyText));
         foreach (var session in loaded.Sessions) _sessions.Children.Add(BuildSession(session));
         if (loaded.Sessions.Count == MaxSessions)
             _sessions.Children.Add(AxoTheme.Text(CareText.Format(Strings.HistoryLimit, MaxSessions), secondary: true));
@@ -136,15 +124,19 @@ public sealed class HistoryView : DockPanel
         var summary = session.Summary;
         var date = summary.CreatedAt.LocalDateTime;
         var list = new StackPanel { Spacing = 10 };
-        list.Children.Add(AxoTheme.Text(CareText.Format(Strings.SessionHeader, date, summary.Count, session.Admin ? " · " + Strings.AdminTag : ""),
-            weight: FontWeight.SemiBold));
+        var title = AxoTheme.Text(CareText.Format(Strings.SessionHeader, date, summary.Count, session.Admin ? " · " + Strings.AdminTag : ""), weight: FontWeight.SemiBold);
+        title.VerticalAlignment = VerticalAlignment.Center;
+        var head = new DockPanel { Margin = new Thickness(0, 0, 0, 4) };
+        list.Children.Add(head);
         if (summary.Undoable > 1)
         {
-            var all = new Button { Content = CareText.Format(Strings.UndoSession, summary.Undoable) };
+            var all = AxoTheme.Button(CareText.Format(Strings.UndoSession, summary.Undoable), Icons.Undo);
             AutomationProperties.SetName(all, CareText.Format(Strings.UndoSessionOf, date.ToString("f", CultureInfo.GetCultureInfo("fr-FR"))));
             all.Click += (_, _) => Run(() => UndoSessionAsync(session));
-            list.Children.Add(all);
+            SetDock(all, Dock.Right);
+            head.Children.Add(all);
         }
+        head.Children.Add(title);
         foreach (var entry in session.Rows) list.Children.Add(BuildRow(entry, session.Admin));
         if (summary.Count > session.Rows.Count)
             list.Children.Add(AxoTheme.Text(CareText.Format(Strings.HistoryMore, summary.Count - session.Rows.Count), 13, secondary: true));
@@ -156,15 +148,27 @@ public sealed class HistoryView : DockPanel
         var panel = new DockPanel();
         if (entry.CanUndo)
         {
-            var undo = new Button { Content = Strings.Undo, VerticalAlignment = VerticalAlignment.Center };
+            var undo = new Button { Content = Strings.Undo, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(undo, CareText.Format(Strings.UndoOf, entry.Request.Target));
             undo.Click += (_, _) => Run(() => UndoAsync([entry.Id], admin));
             SetDock(undo, Dock.Right);
             panel.Children.Add(undo);
         }
-        var text = new StackPanel { Margin = new Thickness(0, 0, 16, 0) };
-        text.Children.Add(AxoTheme.Text($"{CareText.Get("State" + entry.State)} · {entry.Request.Description}"));
-        text.Children.Add(AxoTheme.Text(entry.Request.Target, 12, secondary: true));
+        var text = new StackPanel { Margin = new Thickness(0, 0, 16, 0), Spacing = 2 };
+        var state = AxoTheme.Badge(CareText.Get("State" + entry.State), entry.State switch
+        {
+            ActionState.Verified => "AxoStatusReversible",
+            ActionState.Conflict or ActionState.Failed => "AxoStatusPartial",
+            ActionState.Purged => "AxoStatusIrreversible",
+            _ => "AxoTextSecondary",
+        });
+        state.Margin = new Thickness(0, 0, 12, 0);
+        SetDock(state, Dock.Left);
+        panel.Children.Add(state);
+        text.Children.Add(AxoTheme.Text(entry.Request.Description, 13));
+        var target = AxoTheme.Text(entry.Request.Target, 12, secondary: true);
+        target.FontFamily = AxoTheme.CodeFont;
+        text.Children.Add(target);
         if (entry.Error is not null) text.Children.Add(AxoTheme.Text(entry.Error, 12));
         panel.Children.Add(text);
         return panel;

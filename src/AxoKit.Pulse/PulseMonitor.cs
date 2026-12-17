@@ -37,7 +37,7 @@ public sealed class PulseMonitor : IDisposable
     private SensorHistory? _history;
     private DateTime _settingsTime;
     private DateTimeOffset _nextHistory;
-    private bool _started, _disposed;
+    private bool _started, _disposed, _sourceChanged;
 
     public PulseMonitor()
     {
@@ -84,7 +84,7 @@ public sealed class PulseMonitor : IDisposable
             {
                 if (!IsFull)
                 {
-                    (IsFull, IsStartingFull) = (true, false);
+                    (IsFull, IsStartingFull, _sourceChanged) = (true, false, true);
                     _limited?.Cancel();
                 }
                 Apply(frame);
@@ -181,6 +181,7 @@ public sealed class PulseMonitor : IDisposable
     private async void RunLimited()
     {
         using var cancel = _limited = new CancellationTokenSource();
+        _sourceChanged = true;
         try
         {
             await foreach (var frame in SensorReader.ReadLocalAsync(cancel.Token)) Apply(frame);
@@ -240,6 +241,16 @@ public sealed class PulseMonitor : IDisposable
         }
         // Capteur disparu, par exemple un disque débranché : inconnu, pas figé sur sa dernière valeur.
         var present = corrected.Select(r => r.Id).ToHashSet();
+        if (_sourceChanged)
+        {
+            // Relevés limités et complets ne nomment pas un disque pareil : sans ce tri, il apparaîtrait deux fois.
+            _sourceChanged = false;
+            foreach (var gone in Sensors.Where(s => !present.Contains(s.Reading.Id)).ToList())
+            {
+                Sensors.Remove(gone);
+                _byId.Remove(gone.Reading.Id);
+            }
+        }
         foreach (var state in Sensors)
             if (!present.Contains(state.Reading.Id)) state.Add(frame.Time, state.Reading with { Value = null });
 

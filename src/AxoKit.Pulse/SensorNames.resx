@@ -82,4 +82,18 @@
   <data name="Fan #{0}" xml:space="preserve"><value>Ventilateur {0}</value></data>
   <data name="Total Memory" xml:space="preserve"><value>Mémoire physique</value></data>
   <data name="Virtual Memory" xml:space="preserve"><value>Mémoire virtuelle</value></data>
+  <data name="Thermal Zone #{0}" xml:space="preserve"><value>Zone thermique {0}</value></data>
+  <data name="Read Operations" xml:space="preserve"><value>Opérations de lecture</value></data>
+  <data name="Write Operations" xml:space="preserve"><value>Opérations d’écriture</value></data>
+  <data name="Average Latency" xml:space="preserve"><value>Latence moyenne</value></data>
+  <data name="PCIe Link Speed" xml:space="preserve"><value>Vitesse du lien PCIe</value></data>
+  <data name="PCIe Link Width" xml:space="preserve"><value>Lignes PCIe</value></data>
+  <data name="GPU Power Limit" xml:space="preserve"><value>Limite de puissance</value></data>
+  <data name="Limited By Power" xml:space="preserve"><value>Bridée par la puissance</value></data>
+  <data name="Limited By Temperature" xml:space="preserve"><value>Bridée par la température</value></data>
+  <data name="Limited By Hardware" xml:space="preserve"><value>Bridée par la carte</value></data>
+  <data name="GPU Idle" xml:space="preserve"><value>Au repos</value></data>
+  <data name="Degradation Level" xml:space="preserve"><value>Usure</value></data>
+  <data name="D3D Shared Memory Total" xml:space="preserve"><value>Mémoire partagée totale</value></data>
+  <data name="D3D Shared Memory Free" xml:space="preserve"><value>Mémoire partagée libre</value></data>
 </root>

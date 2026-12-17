@@ -78,10 +78,9 @@ Windows demandera une autorisation administrateur. Il pourra être désinstallé
   <data name="PulseInstallSource" xml:space="preserve"><value>winget : namazso.PawnIO, https://pawnio.eu</value></data>
   <data name="PulseFullAtStart" xml:space="preserve"><value>Demander les relevés complets à chaque démarrage</value></data>
   <data name="PulseTray" xml:space="preserve"><value>Réduire dans la zone de notification</value></data>
-  <data name="PulseExpert" xml:space="preserve"><value>Vue expert</value></data>
   <data name="PulseMini" xml:space="preserve"><value>Mini-fenêtre</value></data>
   <data name="PulseExport" xml:space="preserve"><value>Exporter 24 h (CSV)</value></data>
-  <data name="PulseReset" xml:space="preserve"><value>Remettre min et max à zéro</value></data>
+  <data name="PulseReset" xml:space="preserve"><value>Min et max à zéro</value></data>
   <data name="PulseExported" xml:space="preserve"><value>{0} relevés exportés.</value></data>
   <data name="PulseNothingToExport" xml:space="preserve"><value>Aucun historique à exporter depuis cette fenêtre.</value></data>
   <data name="PulseHistoryElsewhere" xml:space="preserve"><value>Une autre fenêtre AxoKit enregistre déjà l’historique. Ici, seules les 10 dernières minutes sont visibles.</value></data>
@@ -136,8 +135,6 @@ Windows demandera une autorisation administrateur. Il pourra être désinstallé
   <data name="CleanScanning" xml:space="preserve"><value>Analyse en cours…</value></data>
   <data name="CleanNothing" xml:space="preserve"><value>Rien à nettoyer.</value></data>
   <data name="CleanFound" xml:space="preserve"><value>{0:N0} fichiers trouvés, soit {1}. Rien n’a été modifié.</value></data>
-  <data name="CleanRuleLine" xml:space="preserve"><value>{0} · {1} · {2:N0} fichier(s)</value></data>
-  <data name="CleanDetails" xml:space="preserve"><value>Voir les fichiers et la source</value></data>
   <data name="CleanDetailsOf" xml:space="preserve"><value>Fichiers et source : {0}</value></data>
   <data name="CleanSource" xml:space="preserve"><value>Source : {0} ({1})</value></data>
   <data name="CleanClose" xml:space="preserve"><value>Ferme d’abord : {0}, puis relance l’analyse.</value></data>
@@ -188,10 +185,6 @@ L’espace sera libéré quand tu purgeras la quarantaine.</value></data>
   <data name="StartupTitle" xml:space="preserve"><value>Programmes au démarrage</value></data>
   <data name="StartupIntro" xml:space="preserve"><value>Désactiver un programme ne le supprime pas : il ne se lance plus tout seul. Les applications du Microsoft Store se règlent dans les Paramètres de Windows.</value></data>
   <data name="StartupEmpty" xml:space="preserve"><value>Aucun programme au démarrage.</value></data>
-  <data name="StartupDisable" xml:space="preserve"><value>Désactiver</value></data>
-  <data name="StartupEnable" xml:space="preserve"><value>Activer</value></data>
-  <data name="StartupOn" xml:space="preserve"><value>activé</value></data>
-  <data name="StartupOff" xml:space="preserve"><value>désactivé</value></data>
   <data name="StartupUnknownFile" xml:space="preserve"><value>programme non identifié</value></data>
   <data name="StartupMissingFile" xml:space="preserve"><value>fichier introuvable</value></data>
   <data name="StartupSigned" xml:space="preserve"><value>signature valide</value></data>
@@ -283,5 +276,84 @@ Source : {2}</value></data>
   <data name="SettingsOpenFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
   <data name="SettingsAbout" xml:space="preserve"><value>À propos, version {0}</value></data>
   <data name="SettingsPrivacy" xml:space="preserve"><value>Tout reste sur ce PC : aucun compte, aucune télémétrie.</value></data>
-  <data name="SettingsCredits" xml:space="preserve"><value>LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), police Inter (SIL OFL). Règles de nettoyage en partie issues de KUDU (MIT).</value></data>
+  <data name="SettingsCredits" xml:space="preserve"><value>LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), polices Inter et Outfit (SIL OFL), icônes Lucide (ISC). Règles de nettoyage en partie issues de KUDU (MIT).</value></data>
+  <data name="TaglineKit" xml:space="preserve"><value>Maintenance et monitoring</value></data>
+  <data name="TaglineCare" xml:space="preserve"><value>Maintenance du PC</value></data>
+  <data name="TaglinePulse" xml:space="preserve"><value>Monitoring du PC</value></data>
+  <data name="PerformanceTab" xml:space="preserve"><value>Performance</value></data>
+  <data name="SensorsTab" xml:space="preserve"><value>Capteurs</value></data>
+  <data name="AboutTab" xml:space="preserve"><value>À propos</value></data>
+  <data name="AboutLicences" xml:space="preserve"><value>Textes des licences : police Outfit et icônes Lucide</value></data>
+  <data name="PerformanceParts" xml:space="preserve"><value>Composants</value></data>
+  <data name="SensorsTitle" xml:space="preserve"><value>Tous les capteurs</value></data>
+  <data name="SensorsSearch" xml:space="preserve"><value>Chercher un capteur</value></data>
+  <data name="SensorsOpenAll" xml:space="preserve"><value>Tout déplier</value></data>
+  <data name="SensorsCloseAll" xml:space="preserve"><value>Tout replier</value></data>
+  <data name="SensorsCount" xml:space="preserve"><value>{0} capteur(s)</value></data>
+  <data name="SensorsColName" xml:space="preserve"><value>Capteur</value></data>
+  <data name="SensorsOpen" xml:space="preserve"><value>Déplier : {0}</value></data>
+  <data name="SensorsClose" xml:space="preserve"><value>Replier : {0}</value></data>
+  <data name="Yes" xml:space="preserve"><value>Oui</value></data>
+  <data name="No" xml:space="preserve"><value>Non</value></data>
+  <data name="InfoModel" xml:space="preserve"><value>PC</value></data>
+  <data name="InfoThreads" xml:space="preserve"><value>{0}, {1} processeurs logiques</value></data>
+  <data name="InfoWindows" xml:space="preserve"><value>Système</value></data>
+  <data name="InfoBios" xml:space="preserve"><value>BIOS</value></data>
+  <data name="InfoUptime" xml:space="preserve"><value>Allumé depuis</value></data>
+  <data name="InfoUptimeValue" xml:space="preserve"><value>{0} j {1} h {2} min</value></data>
+  <data name="GaugeMemory" xml:space="preserve"><value>{0} sur {1}</value></data>
+  <data name="GaugeDisk" xml:space="preserve"><value>Lecture {0}&#10;Écriture {1}</value></data>
+  <data name="SettingsTrayText" xml:space="preserve"><value>La fenêtre réduite laisse une icône près de l’horloge, et les alertes restent actives.</value></data>
+  <data name="GroupTemperature" xml:space="preserve"><value>Températures</value></data>
+  <data name="GroupLoad" xml:space="preserve"><value>Utilisation</value></data>
+  <data name="GroupClock" xml:space="preserve"><value>Fréquences</value></data>
+  <data name="GroupVoltage" xml:space="preserve"><value>Tensions</value></data>
+  <data name="GroupCurrent" xml:space="preserve"><value>Intensités</value></data>
+  <data name="GroupPower" xml:space="preserve"><value>Puissances</value></data>
+  <data name="GroupFan" xml:space="preserve"><value>Ventilateurs</value></data>
+  <data name="GroupControl" xml:space="preserve"><value>Commande des ventilateurs</value></data>
+  <data name="GroupLevel" xml:space="preserve"><value>Niveaux</value></data>
+  <data name="GroupData" xml:space="preserve"><value>Données</value></data>
+  <data name="GroupSmallData" xml:space="preserve"><value>Mémoire</value></data>
+  <data name="GroupThroughput" xml:space="preserve"><value>Débits</value></data>
+  <data name="GroupEnergy" xml:space="preserve"><value>Capacités</value></data>
+  <data name="GroupCount" xml:space="preserve"><value>Compteurs</value></data>
+  <data name="GroupOperations" xml:space="preserve"><value>Opérations</value></data>
+  <data name="GroupMilliseconds" xml:space="preserve"><value>Temps de réponse</value></data>
+  <data name="GroupLinkSpeed" xml:space="preserve"><value>Lien PCIe</value></data>
+  <data name="GroupFlag" xml:space="preserve"><value>Limites de performance</value></data>
+  <data name="CleanTotal" xml:space="preserve"><value>Récupérable</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Sélectionné</value></data>
+  <data name="CleanAll" xml:space="preserve"><value>Tout cocher</value></data>
+  <data name="CleanNone" xml:space="preserve"><value>Tout décocher</value></data>
+  <data name="CleanFiles" xml:space="preserve"><value>{0:N0} fichier(s)</value></data>
+  <data name="CleanStart" xml:space="preserve"><value>Prêt à analyser</value></data>
+  <data name="CleanStartText" xml:space="preserve"><value>AxoKit cherche les fichiers temporaires et les caches connus, montre chacun d’eux et sa source, puis te laisse choisir. Mots de passe, cookies et documents ne sont jamais concernés.</value></data>
+  <data name="CleanEmptyCategory" xml:space="preserve"><value>Rien à nettoyer ici.</value></data>
+  <data name="CategoryNoteWindows" xml:space="preserve"><value>Fichiers temporaires et rapports</value></data>
+  <data name="CategoryNoteBrowsers" xml:space="preserve"><value>Cache uniquement</value></data>
+  <data name="CategoryNoteApps" xml:space="preserve"><value>Caches d’applications</value></data>
+  <data name="CategoryNoteGames" xml:space="preserve"><value>Lanceurs et shaders</value></data>
+  <data name="StartupToggle" xml:space="preserve"><value>Lancer {0} au démarrage</value></data>
+  <data name="StartupCount" xml:space="preserve"><value>{0} programme(s) lancé(s) à l’ouverture de session, {1} désactivé(s).</value></data>
+  <data name="DiskStart" xml:space="preserve"><value>Choisis un lecteur</value></data>
+  <data name="DiskStartText" xml:space="preserve"><value>AxoKit mesure chaque dossier et montre les plus gros fichiers. Sur un disque bien rempli, cela prend quelques minutes.</value></data>
+  <data name="HistoryEmptyText" xml:space="preserve"><value>Chaque nettoyage et chaque réglage modifié apparaîtra ici, avec un bouton pour l’annuler.</value></data>
+  <data name="HomeRing" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="HomeRingLabel" xml:space="preserve"><value>vérifiés sans alerte</value></data>
+  <data name="HomeRingText" xml:space="preserve"><value>{0} contrôles sur {1} sans rien à signaler, {2} non vérifiés.</value></data>
+  <data name="HomeFreed" xml:space="preserve"><value>Espace libéré par les purges</value></data>
+  <data name="HomeKept" xml:space="preserve"><value>En quarantaine</value></data>
+  <data name="HomeLast" xml:space="preserve"><value>Dernière action</value></data>
+  <data name="HomeNever" xml:space="preserve"><value>Aucune</value></data>
+  <data name="HomeQuick" xml:space="preserve"><value>Accès rapides</value></data>
+  <data name="HomeActivity" xml:space="preserve"><value>Activité récente</value></data>
+  <data name="HomeStorage" xml:space="preserve"><value>Stockage</value></data>
+  <data name="HomeLive" xml:space="preserve"><value>En direct</value></data>
+  <data name="HomeUsed" xml:space="preserve"><value>{0} utilisés sur {1}</value></data>
+  <data name="HomeFindings" xml:space="preserve"><value>Constats</value></data>
+  <data name="AgoMinutes" xml:space="preserve"><value>il y a {0} min</value></data>
+  <data name="AgoHours" xml:space="preserve"><value>il y a {0} h</value></data>
+  <data name="AgoDays" xml:space="preserve"><value>il y a {0} j</value></data>
+  <data name="AgoNow" xml:space="preserve"><value>à l’instant</value></data>
 </root>
