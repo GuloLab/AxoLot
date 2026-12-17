@@ -1,0 +1,51 @@
+using System.Text.Json;
+using AxoLot.Core;
+using AxoLot.UI;
+
+namespace AxoLot.Pulse;
+
+/// <param name="Offset">Correction ajoutée à la valeur lue, pour un capteur réel qui dérive.</param>
+/// <param name="Rule">Alerte choisie par l'utilisateur, ou null pour aucune.</param>
+public sealed record SensorSettings(float Offset, AlertRule? Rule);
+
+public sealed class PulseSettings
+{
+    public bool FullAtStart { get; set; }
+    public bool MinimizeToTray { get; set; } = true;
+
+    /// <summary>Seuls les capteurs personnalisés y figurent, les autres suivent les réglages par défaut.</summary>
+    public Dictionary<string, SensorSettings> Sensors { get; set; } = [];
+
+    public static PulseSettings Load(string path)
+    {
+        try
+        {
+            return File.Exists(path) ? JsonSerializer.Deserialize<PulseSettings>(File.ReadAllText(path), JsonSerializerOptions.Web) ?? new() : new();
+        }
+        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        {
+            return new(); // réglages illisibles : valeurs par défaut plutôt qu'un refus de démarrer
+        }
+    }
+
+    /// <summary>Relit, modifie puis enregistre d'un seul tenant : deux fenêtres ouvertes n'écrasent pas leurs réglages.</summary>
+    public static PulseSettings Update(string path, Action<PulseSettings> change)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        using var mutex = new Mutex(false, @"Local\AxoLot.Settings");
+        try
+        {
+            if (!mutex.WaitOne(TimeSpan.FromSeconds(5))) throw new IOException(Strings.SettingsBusy);
+        }
+        catch (AbandonedMutexException) { } // l'autre fenêtre a été arrêtée : le fichier reste entier, le verrou est à nous
+        try
+        {
+            var settings = Load(path);
+            change(settings);
+            File.WriteAllText(path + ".new", JsonSerializer.Serialize(settings, JsonSerializerOptions.Web));
+            File.Move(path + ".new", path, overwrite: true); // jamais de fichier à moitié écrit
+            return settings;
+        }
+        finally { mutex.ReleaseMutex(); }
+    }
+}

@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AxoLot.Care/AxoLot.Care.csproj" />
+    <Project Path="src/AxoLot.Core/AxoLot.Core.csproj" />
+    <Project Path="src/AxoLot.Home/AxoLot.Home.csproj" />
+    <Project Path="src/AxoLot.Pulse/AxoLot.Pulse.csproj" />
+    <Project Path="src/AxoLot.UI/AxoLot.UI.csproj" />
+    <Project Path="src/AxoLot.Windows/AxoLot.Windows.csproj" />
+  </Folder>
+  <Folder Name="/src/Apps/">
+    <Project Path="src/Apps/AxoCare/AxoCare.csproj" />
+    <Project Path="src/Apps/AxoLot/AxoLot.csproj" />
+    <Project Path="src/Apps/AxoPulse/AxoPulse.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AxoLot.Harness/AxoLot.Harness.csproj" />
+    <Project Path="tests/AxoLot.Tests/AxoLot.Tests.csproj" />
+  </Folder>
+</Solution>

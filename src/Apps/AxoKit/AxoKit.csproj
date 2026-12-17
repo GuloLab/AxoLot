@@ -1,5 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <ProjectReference Include="../../AxoKit.Home/AxoKit.Home.csproj" />
-  </ItemGroup>
-</Project>

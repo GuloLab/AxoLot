@@ -1,0 +1,90 @@
+using System.Security.AccessControl;
+using System.Security.Principal;
+using AxoLot.Core;
+using SQLitePCL;
+
+namespace AxoLot.Windows;
+
+/// <summary>Moteurs de sécurité prêts à l'emploi, avec leurs zones autorisées.</summary>
+public static class WindowsSafety
+{
+    public static string UserData { get; } =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AxoLot");
+
+    public static string AdminData { get; } =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "AxoLot");
+
+    /// <summary>SQLite fourni et mis à jour par Windows : aucune bibliothèque native à embarquer.</summary>
+    public static void UseWindowsSqlite() => raw.SetProvider(new SQLite3Provider_winsqlite3());
+
+    /// <summary>Actions sans droits admin, dans le profil de l'utilisateur.</summary>
+    public static SafetyEngine CreateUserEngine()
+    {
+        UseWindowsSqlite();
+        return new(UserData,
+        [
+            new QuarantineHandler(CleaningRule.Zones, Path.Combine(UserData, "quarantine")),
+            new RegistryHandler(RegistryHandler.StartupKeys("HKCU")),
+            new PackageHandler(),
+        ]);
+    }
+
+    /// <summary>Aperçu, sans droits, d'un changement de démarrage qui sera exécuté par le processus élevé.</summary>
+    public static Plan PreviewAdminStartup(ActionRequest request)
+    {
+        var handler = new RegistryHandler(RegistryHandler.StartupKeys("HKLM"));
+        return new([new(request, handler.Reversibility, handler.Capture(request), null)]);
+    }
+
+    /// <summary>Actions admin. Liste fermée, à n'utiliser que dans le processus élevé.</summary>
+    internal static SafetyEngine CreateAdminEngine()
+    {
+        UseWindowsSqlite();
+        SecureAdminData(AdminData);
+        return new(AdminData,
+        [
+            new QuarantineHandler(
+                [Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp")],
+                Path.Combine(AdminData, "quarantine")),
+            new RegistryHandler(RegistryHandler.StartupKeys("HKLM")),
+            new ServiceHandler(),
+        ]);
+    }
+
+    /// <summary>Journal admin en lecture seule, ou null s'il n'existe pas encore.</summary>
+    public static Journal? OpenAdminJournal()
+    {
+        UseWindowsSqlite();
+        var path = Path.Combine(AdminData, "journal.db");
+        return File.Exists(path) ? new Journal(path, readOnly: true) : null;
+    }
+
+    /// <summary>
+    /// Réserve l'écriture aux administrateurs. Un dossier préparé d'avance par un autre compte est refusé :
+    /// il permettrait de remplacer une sauvegarde puis de la faire restaurer dans Windows.
+    /// </summary>
+    internal static void SecureAdminData(string path)
+    {
+        var admins = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
+        var system = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
+        var users = new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null);
+        const InheritanceFlags inherit = InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit;
+
+        var security = new DirectorySecurity();
+        security.SetOwner(admins);
+        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+        security.AddAccessRule(new(admins, FileSystemRights.FullControl, inherit, PropagationFlags.None, AccessControlType.Allow));
+        security.AddAccessRule(new(system, FileSystemRights.FullControl, inherit, PropagationFlags.None, AccessControlType.Allow));
+        security.AddAccessRule(new(users, FileSystemRights.ReadAndExecute, inherit, PropagationFlags.None, AccessControlType.Allow));
+
+        var directory = new DirectoryInfo(path);
+        if (!directory.Exists) directory.Create(security); // sans effet si un autre programme le crée au même instant
+        directory.Refresh();
+
+        var actual = directory.GetAccessControl(AccessControlSections.Owner | AccessControlSections.Access);
+        var owner = actual.GetOwner(typeof(SecurityIdentifier));
+        if (directory.Attributes.HasFlag(FileAttributes.ReparsePoint) || (!admins.Equals(owner) && !system.Equals(owner))
+            || !actual.AreAccessRulesProtected)
+            throw new SafetyException($"Le dossier {path} n'a pas été créé par AxoLot. Par sécurité, il n'est pas utilisé.");
+    }
+}

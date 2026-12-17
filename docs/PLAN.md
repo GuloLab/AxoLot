@@ -1,4 +1,4 @@
-# Plan de réalisation : AxoKit
+# Plan de réalisation : AxoLot
 
 Version 1.0 · 17 décembre 2026 · Statut : à valider
 
@@ -30,7 +30,7 @@ Lot 0 Préparation
 
 **Mesures du 17 décembre 2026, fenêtres vides :** environ 100 Mo par exe, ouverture en 0,6 à 0,7 s, environ 150 Mo de RAM. Aucun composant du .NET installé n'est chargé.
 
-Les projets `AxoKit.Core` et `AxoKit.Windows` sont créés au lot 1, avec leur premier code.
+Les projets `AxoLot.Core` et `AxoLot.Windows` sont créés au lot 1, avec leur premier code.
 
 ## Lot 1 : Socle de sécurité (SEC-1 à SEC-6, SIG-1)
 - [x] Modèle d'action et journal SQLite
@@ -128,8 +128,8 @@ Les données étaient factices. Aucun vrai navigateur n'a été nettoyé puis ro
 
 | Essai | Résultat |
 |---|---|
-| Réglage changé dans AxoPulse, puis dans AxoKit | Suivi par l'autre fenêtre, aucun réglage perdu |
-| Nettoyage dans AxoCare, annulation dans AxoKit | 8 155 fichiers factices identiques, deux fois de suite |
+| Réglage changé dans AxoPulse, puis dans AxoLot | Suivi par l'autre fenêtre, aucun réglage perdu |
+| Nettoyage dans AxoCare, annulation dans AxoLot | 8 155 fichiers factices identiques, deux fois de suite |
 | Fermeture de la fenêtre qui enregistre les mesures | L'autre prend le relais en 31 s |
 | Installation | `Program Files`, trois raccourcis, dossier non modifiable sans droits admin |
 | Mise à jour avec AxoCare et AxoPulse ouverts | Fenêtres fermées, une seule entrée dans Windows |
@@ -141,7 +141,9 @@ Les données étaient factices. Aucun vrai navigateur n'a été nettoyé puis ro
 **Reste à vérifier :**
 - [ ] Installation avec une vraie demande UAC, et mise à jour pendant les relevés complets
 - [ ] Windows 10, y compris le constat de fin de support
-- [ ] Dates de fin de support à relire à chaque version d'AxoKit : elles sont inscrites dans le code
+- [ ] Dates de fin de support à relire à chaque version d'AxoLot : elles sont inscrites dans le code
+
+Le 17 décembre 2026, la suite AxoKit est renommée **AxoLot** : applis, code, dossiers de données, installateur et charte. Les essais antérieurs ont été faits sous l'ancien nom.
 
 ## Lot 4 bis : Interface (demandé le 17 décembre 2026)
 Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le monitoring, avec les informations de HWMonitor. Les couleurs et les logos restent ceux de la [charte](BRAND.md).
@@ -157,7 +159,7 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 
 **Comparaison avec HWMonitor 1.6.8 sur le PC réel :**
 
-| Mesures | Dans AxoKit |
+| Mesures | Dans AxoLot |
 |---|---|
 | Processeur : températures, charges, fréquences et tensions par cœur, puissances | Oui, relevés complets |
 | Cartes graphiques : température, charge, fréquences, puissance et sa limite, mémoire, tension, causes de bridage, lien PCIe | Oui |
@@ -169,7 +171,7 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 | Intensités du régulateur du processeur, limites PL1, PL2 et PL4, fréquences de l'anneau et du contrôleur mémoire, décalages de tension | Non : absents de la bibliothèque de capteurs, et leur lecture dépend de registres propres à chaque génération |
 | Intensités par rail et température de la mémoire NVIDIA | Non : interface NVIDIA non documentée |
 
-**Non repris de KUDU :** la note de santé (APP-3 interdit une note opaque, l'anneau compte les contrôles passés), le graphique d'impact au démarrage et la liste des processus, qui n'ont pas encore de mesure dans AxoKit.
+**Non repris de KUDU :** la note de santé (APP-3 interdit une note opaque, l'anneau compte les contrôles passés), le graphique d'impact au démarrage et la liste des processus, qui n'ont pas encore de mesure dans AxoLot.
 
 **Sources des nouvelles mesures :** `IOCTL_DISK_PERFORMANCE`, propriétés PCIe du Gestionnaire de périphériques et compteur `Thermal Zone Information` de Windows ; bibliothèque NVML de NVIDIA.
 

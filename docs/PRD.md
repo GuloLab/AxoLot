@@ -1,17 +1,17 @@
-# PRD : AxoKit
+# PRD : AxoLot
 
 Version 1.0 · 17 décembre 2026 · Statut : à valider
 
 ## 1. Vision
-**AxoKit entretient le PC, explique ce qui ne va pas et permet de revenir en arrière.**
+**AxoLot entretient le PC, explique ce qui ne va pas et permet de revenir en arrière.**
 
-L'axolotl régénère ses membres : c'est la promesse du produit. Les nettoyeurs classiques suppriment puis affichent un chiffre flatteur. AxoKit mesure, montre ses preuves et conserve de quoi annuler.
+Le nom joue sur deux mots : l'**axolotl**, qui régénère ses membres, et le **lot**, car la suite réunit plusieurs modules. Régénérer, c'est la promesse du produit. Les nettoyeurs classiques suppriment puis affichent un chiffre flatteur. AxoLot mesure, montre ses preuves et conserve de quoi annuler.
 
 ## 2. Produits
 
 | Exe | Rôle |
 |---|---|
-| `AxoKit.exe` | Lanceur : vue d'ensemble, AxoCare et AxoPulse dans une même fenêtre |
+| `AxoLot.exe` | Lanceur : vue d'ensemble, AxoCare et AxoPulse dans une même fenêtre |
 | `AxoCare.exe` | Maintenance seule |
 | `AxoPulse.exe` | Monitoring seul |
 
@@ -36,7 +36,7 @@ Chaque exe fonctionne sans les deux autres. En version portable, les trois sont 
 ## 4. Positionnement face à KUDU
 Constat établi le 17 décembre 2026 à partir du README, de la documentation CLI et d'une lecture partielle du code de [KUDU](https://github.com/AdventDevInc/kudu). Ce n'est pas un audit exhaustif.
 
-| Sujet | KUDU | AxoKit |
+| Sujet | KUDU | AxoLot |
 |---|---|---|
 | Nettoyage, démarrage, disque, mises à jour | Oui, très complet | Oui, couverture plus petite au départ |
 | Malware | Moteur YARA intégré | Pilotage de Microsoft Defender |
@@ -95,7 +95,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 ### Fonctions signature (SIG)
 | ID | Fonction | Résultat attendu | Priorité |
 |---|---|---|---|
-| SIG-1 | **Machine à remonter** | Frise de toutes les actions AxoKit, avec bouton d'annulation | P0 |
+| SIG-1 | **Machine à remonter** | Frise de toutes les actions AxoLot, avec bouton d'annulation | P0 |
 | SIG-2 | **Qu'est-ce qui a changé ?** | Chronologie croisant installations, pilotes, mises à jour, plantages et températures. Corrélation indiquée, jamais présentée comme une preuve | P0 |
 | SIG-3 | **Carnet de santé** | Rapport HTML autonome, avec option de masquage des données personnelles | P1 |
 | SIG-4 | **Boîte noire** | Dernières minutes de capteurs retrouvées après un crash. Activation volontaire | P1 |
@@ -150,4 +150,4 @@ Signature ou empreinte vérifiée avant l'exécution de tout fichier télécharg
 | Capteurs variables selon la carte mère | « Non disponible », correction manuelle, export d'un diagnostic |
 | PawnIO absent ou bloqué | Mode limité |
 | Exe non signé bloqué par SmartScreen | Acceptable pour un usage personnel. Certificat nécessaire avant diffusion publique |
-| Nom déjà utilisé | Aucun logiciel comparable trouvé lors d'une recherche rapide, mais quelques petits dépôts GitHub portent des noms identiques. Vérifier marques et domaines avant publication |
+| Nom déjà utilisé | Aucun utilitaire PC nommé AxoLot trouvé lors d'une recherche rapide, mais le nom est proche du mot « axolotl » et « Axolot » sert déjà ailleurs : Axolot Data (tableurs), Axolot (comptabilité en Suisse). Vérifier marques et domaines avant publication |

@@ -1,8 +1,8 @@
-# AxoKit
+# AxoLot
 
 Suite de maintenance et de monitoring pour PC. Windows d'abord, Linux puis macOS ensuite.
 
-- **AxoKit** : lanceur réunissant les deux modules
+- **AxoLot** : lanceur réunissant les deux modules
 - **AxoCare** : maintenance, exe indépendant
 - **AxoPulse** : monitoring, exe indépendant
 
@@ -16,7 +16,7 @@ C# / .NET 10 LTS, Avalonia 12, SQLite, xUnit v3. Capteurs Windows : LibreHardwar
 
 ## Règles non négociables
 1. Toute modification du système suit : analyse > aperçu > confirmation > sauvegarde > action > vérification > journal.
-2. Toute modification passe par le moteur de sécurité de `AxoKit.Core`. Aucun appel direct à `File.Delete`, au registre en écriture ou à un outil système depuis un module.
+2. Toute modification passe par le moteur de sécurité de `AxoLot.Core`. Aucun appel direct à `File.Delete`, au registre en écriture ou à un outil système depuis un module.
 3. Si la sauvegarde prévue échoue, l'action n'a pas lieu.
 4. Une action irréversible est annoncée comme telle avant confirmation.
 5. Aucune automatisation ne modifie le PC : seules les analyses peuvent être planifiées.

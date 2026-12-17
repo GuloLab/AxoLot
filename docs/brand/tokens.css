@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AxoKit — Design Tokens Officiels (Charte Graphique v2.0)
+   AxoLot — Design Tokens Officiels (Charte Graphique v2.0)
    Thème sombre par défaut (Dark-First), conforme WCAG AA/AAA.
    Ne pas utiliser de couleurs de marque seules sans icône ni libellé d'état.
    ========================================================================== */
@@ -21,9 +21,9 @@
   --text-muted: #687794;       /* Slate 500 — 4.3:1 sur #090C12 (UI & libellés larges ≥3:1) */
 
   /* Triade Bioluminescente (Marque & Modules) */
-  --brand-axo-coral: #FF7E9B;       /* Primaire AxoKit (fond sombre) */
+  --brand-axo-coral: #FF7E9B;       /* Primaire AxoLot (fond sombre) */
   --brand-axo-coral-soft: rgba(255, 126, 155, 0.14);
-  --brand-axo-crimson: #D61F56;     /* Primaire AxoKit (fond clair AA) */
+  --brand-axo-crimson: #D61F56;     /* Primaire AxoLot (fond clair AA) */
   --module-care-mint: #5CE0B8;      /* AxoCare — Maintenance & Régénération */
   --module-care-mint-soft: rgba(92, 224, 184, 0.13);
   --module-pulse-cyan: #72C8F5;     /* AxoPulse — Monitoring & Télémétrie */

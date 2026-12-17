@@ -2,7 +2,7 @@
   <Import Project="../../Directory.Build.props" />
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <ApplicationIcon>$(MSBuildThisFileDirectory)../AxoKit.UI/Icons/$(MSBuildProjectName).ico</ApplicationIcon>
+    <ApplicationIcon>$(MSBuildThisFileDirectory)../AxoLot.UI/Icons/$(MSBuildProjectName).ico</ApplicationIcon>
     <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>

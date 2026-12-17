@@ -1,6 +1,6 @@
-using AxoKit.Pulse;
-using AxoKit.UI;
-using AxoKit.Windows;
+using AxoLot.Pulse;
+using AxoLot.UI;
+using AxoLot.Windows;
 
 namespace AxoPulse.App;
 

@@ -1,4 +1,4 @@
-# Architecture : AxoKit
+# Architecture : AxoLot
 
 Version 1.0 · 17 décembre 2026 · Statut : à valider
 
@@ -20,7 +20,7 @@ Les versions exactes sont figées au lot 0.
 ## 2. Vue d'ensemble
 
 ```text
- AxoKit.exe        AxoCare.exe        AxoPulse.exe      sans droits admin
+ AxoLot.exe        AxoCare.exe        AxoPulse.exe      sans droits admin
       |    \            |                  |
       |     +-----------|-------+          |
       v                 v       v          v
@@ -28,11 +28,11 @@ Les versions exactes sont figées au lot 0.
                         |                  |
                         +--------+---------+
                                  v
-                           AxoKit.Core
+                           AxoLot.Core
               moteur de sécurité, journal, données
                                  |
                                  v
-                         AxoKit.Windows
+                         AxoLot.Windows
               fichiers, registre, services, capteurs
                                  |
                      canal nommé (pipe) privé
@@ -49,16 +49,16 @@ Les versions exactes sont figées au lot 0.
 
 ```text
 src/
-  AxoKit.Core/       modèles, moteur de sécurité, journal, SQLite ; aucun appel Windows
-  AxoKit.Windows/    implémentation Windows et processus élevé
-  AxoKit.UI/         thème, fenêtre commune et textes
-  AxoKit.Care/       écrans et logique de maintenance
-  AxoKit.Pulse/      écrans et logique de monitoring, réglages communs
-  AxoKit.Home/       accueil du lanceur et constats
+  AxoLot.Core/       modèles, moteur de sécurité, journal, SQLite ; aucun appel Windows
+  AxoLot.Windows/    implémentation Windows et processus élevé
+  AxoLot.UI/         thème, fenêtre commune et textes
+  AxoLot.Care/       écrans et logique de maintenance
+  AxoLot.Pulse/      écrans et logique de monitoring, réglages communs
+  AxoLot.Home/       accueil du lanceur et constats
   Apps/
-    AxoKit/  AxoCare/  AxoPulse/    points d'entrée minimes
+    AxoLot/  AxoCare/  AxoPulse/    points d'entrée minimes
 rules/windows/       règles de nettoyage en JSON
-tests/AxoKit.Tests/
+tests/AxoLot.Tests/
 installer/           construction, version portable et Inno Setup
 ```
 
@@ -147,8 +147,8 @@ Le processus élevé de lecture et celui de maintenance acceptent des listes de 
 
 | Contenu | Emplacement, version installée ou portable |
 |---|---|
-| Réglages, historique, journal utilisateur | `%LOCALAPPDATA%\AxoKit` |
-| Journal et sauvegardes des actions admin | `%ProgramData%\AxoKit` |
+| Réglages, historique, journal utilisateur | `%LOCALAPPDATA%\AxoLot` |
+| Journal et sauvegardes des actions admin | `%ProgramData%\AxoLot` |
 | Quarantaine | Dossier `quarantine` à côté du journal concerné |
 
 Changement du lot 4 : la version portable n'a pas de dossier `data`. Sur une clé USB passée d'un PC à l'autre, le journal du premier aurait été comparé à l'état du second, et la quarantaine aurait changé de volume. Les données restent donc sur le PC concerné.
@@ -181,9 +181,9 @@ Volume écrit mesuré au lot 2 : 56 Ko par minute, soit environ 80 Mo par jour d
 | Mises à jour | Historique Windows Update |
 | Plantages | Journaux d'événements, rapports d'erreurs, minidumps |
 | Températures | Historique AxoPulse |
-| Actions AxoKit | Journal interne |
+| Actions AxoLot | Journal interne |
 
-Le moteur repère une proximité dans le temps. Le niveau de confiance augmente seulement avec des preuves directes, comme un pilote nommé dans un rapport de crash. Les événements antérieurs à l'installation d'AxoKit dépendent de ce que Windows a conservé.
+Le moteur repère une proximité dans le temps. Le niveau de confiance augmente seulement avec des preuves directes, comme un pilote nommé dans un rapport de crash. Les événements antérieurs à l'installation d'AxoLot dépendent de ce que Windows a conservé.
 
 ## 8. Règles de nettoyage
 Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque règle contient : identifiant, nom, chemins autorisés, exclusions, âge minimal, processus à fermer, risque, source et licence d'origine. Une règle incomplète ou trop large est refusée au chargement et fait échouer les tests.
@@ -194,10 +194,10 @@ Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque 
 - Un navigateur ou une application en cours bloque sa règle, à l'analyse puis juste avant l'action.
 
 ## 9. Licences
-- **PawnIO** (GPL-2.0 avec exception) : non inclus dans AxoKit. Installé depuis winget après accord.
+- **PawnIO** (GPL-2.0 avec exception) : non inclus dans AxoLot. Installé depuis winget après accord.
 - **LibreHardwareMonitor** (MPL-2.0) : utilisé sans modification, mention requise.
 - **Règles KUDU** (MIT) : attribution obligatoire.
-- **Licence d'AxoKit** : à choisir avant toute diffusion.
+- **Licence d'AxoLot** : à choisir avant toute diffusion.
 
 ## 10. Stratégie de test
 

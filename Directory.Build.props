@@ -7,7 +7,7 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <DebugType>embedded</DebugType>
     <NeutralLanguage>fr</NeutralLanguage>
-    <Product>AxoKit</Product>
-    <Version>0.4.1</Version>
+    <Product>AxoLot</Product>
+    <Version>0.4.2</Version>
   </PropertyGroup>
 </Project>

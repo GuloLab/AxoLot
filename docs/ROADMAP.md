@@ -1,4 +1,4 @@
-# Roadmap : AxoKit
+# Roadmap : AxoLot
 
 Version 1.0 · 17 décembre 2026 · Statut : à valider
 

@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="../../AxoKit.Pulse/AxoKit.Pulse.csproj" />
+    <ProjectReference Include="../../AxoLot.Pulse/AxoLot.Pulse.csproj" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <WindowsOnly>true</WindowsOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="../../src/AxoLot.Home/AxoLot.Home.csproj" />
+    <ProjectReference Include="../AxoLot.Harness/AxoLot.Harness.csproj" />
+  </ItemGroup>
+</Project>

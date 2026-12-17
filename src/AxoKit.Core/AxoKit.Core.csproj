@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite.Core" />
-    <InternalsVisibleTo Include="AxoKit.Windows" />
-    <InternalsVisibleTo Include="AxoKit.Tests" />
-    <InternalsVisibleTo Include="AxoKit.Harness" />
-  </ItemGroup>
-</Project>

@@ -1,6 +1,6 @@
-using AxoKit.Care;
-using AxoKit.UI;
-using AxoKit.Windows;
+using AxoLot.Care;
+using AxoLot.UI;
+using AxoLot.Windows;
 
 namespace AxoCare.App;
 

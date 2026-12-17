@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- AxoKit — Design Tokens Avalonia 12 (Charte Graphique v2.0) -->
+  <!-- AxoLot — Design Tokens Avalonia 12 (Charte Graphique v2.0) -->
 
   <!-- Couleurs de surface (Abyssal Obsidian) -->
   <Color x:Key="AxoBgCanvasColor">#090C12</Color>
