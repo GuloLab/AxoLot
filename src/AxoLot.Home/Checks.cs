@@ -9,7 +9,7 @@ namespace AxoLot.Home;
 /// <summary>Du plus grave au plus rassurant : cet ordre est celui de l'accueil.</summary>
 public enum CheckState { Important, Warning, Advice, Unavailable, Ok }
 
-public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security, Crashes }
+public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security, Crashes, Wear }
 
 /// <param name="Proof">Mesure et seuil qui justifient l'état : jamais de note globale.</param>
 public sealed record Check(CheckState State, string Title, string Proof, Destination Open = Destination.None);
@@ -29,6 +29,7 @@ public static class Checks
         (Strings.CheckStartup, () => Startup(StartupPrograms.Read())),
         (Strings.History, ReadJournals),
         (Strings.CrashTab, () => Crashes(Facts.Read().Crashes, DateTimeOffset.Now)),
+        (Strings.WearTab, () => WearData.Checks(WearData.Read(DateTimeOffset.Now, cooling: false))),
         (Strings.CleanTab, () =>
         {
             var files = CleaningRule.All.Where(r => r.Selected).SelectMany(r => CleaningScanner.Scan(r)).ToList();

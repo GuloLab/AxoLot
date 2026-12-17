@@ -263,6 +263,7 @@ public sealed class HomeView : DockPanel
         Destination.Pulse => Strings.HomeGoPulse,
         Destination.Security => Strings.HomeGoSecurity,
         Destination.Crashes => Strings.TimelineExplain,
+        Destination.Wear => Strings.HomeGoWear,
         _ => Strings.HomeGoUpdate,
     };
 
@@ -278,6 +279,7 @@ public sealed class HomeView : DockPanel
             Destination.History => Strings.History,
             Destination.Security => Strings.SecurityTab,
             Destination.Crashes => Strings.CrashTab,
+            Destination.Wear => Strings.WearTab,
             _ => Strings.PerformanceTab,
         });
     }

@@ -179,6 +179,7 @@ Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un p
 - `sensors`, `raw`, `minute` : mesures et agrégats, dans `pulse.db`
 - `events`, `programs`, `meta` : faits datés gardés deux ans et dernier inventaire des programmes, dans `events.db`
 - `blackbox` : dix minutes de relevés avant un arrêt brutal, gardées 90 jours, dans `pulse.db`
+- `wear` : un relevé d'usure par jour et par mesure (SSD, batterie), gardé sans limite, dans `wear.db`
 - `alerts`, `settings`
 
 ### Conservation par défaut
@@ -219,6 +220,12 @@ Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque 
 - Âge minimal : un seul fichier récent protège tout le dossier qui le contient. La date de création compte autant que celle de modification.
 - Un fichier ouvert, ou un programme chargé en mémoire, n'est jamais déplacé.
 - Un navigateur ou une application en cours bloque sa règle, à l'analyse puis juste avant l'action.
+
+### Usure (lot 9)
+- **SSD NVMe** : journal de santé de la norme NVM Express (page 02h), demandé par `IOCTL_STORAGE_QUERY_PROPERTY` sur un disque ouvert sans aucun droit. Fonctionne sans droits admin ; un SSD SATA n'est pas couvert
+- **Batterie** : `powercfg /batteryreport /xml`, écrit dans `%LOCALAPPDATA%\AxoLot\temp` puis effacé. Windows y garde une capacité par semaine, ce qui donne un historique dès la première ouverture
+- **Refroidissement** : température moyenne par tranche de charge dans l'historique d'AxoPulse, premier mois face au dernier
+- **Tendance** : droite des moindres carrés, seulement à partir de 60 jours et 4 relevés. Seuls les signaux de la norme NVMe (avertissement critique, réserve sous le seuil, usure à 100 %) produisent un avertissement : la batterie n'a pas de seuil reconnu, elle est seulement décrite
 
 ## 9. Licences
 - **PawnIO** (GPL-2.0 avec exception) : non inclus dans AxoLot. Installé depuis winget après accord.

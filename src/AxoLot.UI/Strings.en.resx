@@ -836,4 +836,36 @@ Reversible: yes, from the history</value></data>
 
 Just before each move, AxoLot compares the copy byte by byte with the one you keep. Everything can be undone from History. The space only comes back after the quarantine is purged.</value></data>
   <data name="DupDone" xml:space="preserve"><value>{0:N0} copy(ies) quarantined, {1} in total. Can be undone from History; the space comes back after the purge.</value></data>
+  <data name="WearTab" xml:space="preserve"><value>Wear</value></data>
+  <data name="HomeGoWear" xml:space="preserve"><value>See wear</value></data>
+  <data name="WearTitle" xml:space="preserve"><value>Wear trends</value></data>
+  <data name="WearIntro" xml:space="preserve"><value>SSD, battery and cooling. AxoLot keeps one reading per day while it is open, and only gives a trend after 60 days.</value></data>
+  <data name="WearSsdNone" xml:space="preserve"><value>Drive wear not available</value></data>
+  <data name="WearSsdNoneText" xml:space="preserve"><value>Only NVMe SSDs give their health log without administrator rights. SATA drives stay visible in Sensors, with full readings.</value></data>
+  <data name="WearSourceLine" xml:space="preserve"><value>Source: {0}</value></data>
+  <data name="WearBackup" xml:space="preserve"><value>The drive itself reports a risk: back up your files now.</value></data>
+  <data name="WearSsdFailing" xml:space="preserve"><value>SSD {0}: the drive reports a fault</value></data>
+  <data name="WearSsdWorn" xml:space="preserve"><value>SSD {0}: expected lifetime reached</value></data>
+  <data name="WearSsdOk" xml:space="preserve"><value>SSD {0}: no fault reported</value></data>
+  <data name="WearSsdFacts" xml:space="preserve"><value>Wear estimated by the manufacturer: {0}% · spare: {1}% (threshold: {2}%) · {3:N1} TB written · {4:N0} power-on hours · {5:N0} data error(s)</value></data>
+  <data name="WearSsdTrend" xml:space="preserve"><value>Trend: {0:+0.0;-0.0;0} wear point(s) per year, about {1:0}% in one year if the pace stays the same ({2}).</value></data>
+  <data name="WearWrittenTrend" xml:space="preserve"><value>{0:N1} TB written per year.</value></data>
+  <data name="WearBattery" xml:space="preserve"><value>Battery {0}</value></data>
+  <data name="WearBatteryTitle" xml:space="preserve"><value>Battery: {0} of its original capacity</value></data>
+  <data name="WearBatteryFacts" xml:space="preserve"><value>Full charge: {0:N0} mWh, {1:0}% of the original capacity ({2:N0} mWh) · cycles: {3}</value></data>
+  <data name="WearBatteryNew" xml:space="preserve"><value>A recent battery often exceeds its original capacity.</value></data>
+  <data name="WearBatteryTrend" xml:space="preserve"><value>Trend: {0:+0.0;-0.0;0} point(s) per year, about {1:0}% of the original capacity in one year if the pace stays the same ({2}).</value></data>
+  <data name="WearBasis" xml:space="preserve"><value>line fitted on {0:N0} readings from {1:d} to {2:d}</value></data>
+  <data name="WearWait" xml:space="preserve"><value>Trend available around {0:MMMM d, yyyy}: 60 days of readings are needed ({1:N0} so far).</value></data>
+  <data name="WearCooling" xml:space="preserve"><value>{0}: temperature at comparable load</value></data>
+  <data name="WearCoolingWait" xml:space="preserve"><value>Temperatures have been recorded since {0:d}. Comparison possible around {1:MMMM d, yyyy}, if AxoPulse reads them regularly.</value></data>
+  <data name="WearCoolingBand" xml:space="preserve"><value>Load {0} to {1}%: {2} in the first month, {3} in the last month · {4}</value></data>
+  <data name="WearCoolingNote" xml:space="preserve"><value>A rise can come from dust, the season or another power mode: it is an observation, not a diagnosis.</value></data>
+  <data name="WearBadgeFailing" xml:space="preserve"><value>Fault reported</value></data>
+  <data name="WearBadgeWorn" xml:space="preserve"><value>Expected lifetime reached</value></data>
+  <data name="WearBadgeOk" xml:space="preserve"><value>No fault reported</value></data>
+  <data name="WearBadgeWait" xml:space="preserve"><value>Not enough history</value></data>
+  <data name="WearBadgeMeasured" xml:space="preserve"><value>Measured</value></data>
+  <data name="WearSources" xml:space="preserve"><value>Sources: {0}; {1}. 100% wear is the manufacturer’s estimate, not a failure.</value></data>
+  <data name="WearPercent" xml:space="preserve"><value>{0:0}%</value></data>
 </root>

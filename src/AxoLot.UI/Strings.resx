@@ -836,4 +836,36 @@ Réversible : oui, depuis l’historique</value></data>
 
 Juste avant chaque déplacement, AxoLot compare la copie octet par octet avec celle que tu gardes. Tout reste annulable depuis l’historique. La place ne revient qu’après la purge de la quarantaine.</value></data>
   <data name="DupDone" xml:space="preserve"><value>{0:N0} copie(s) en quarantaine, soit {1}. Annulable depuis l’historique ; la place revient après la purge.</value></data>
+  <data name="WearTab" xml:space="preserve"><value>Usure</value></data>
+  <data name="HomeGoWear" xml:space="preserve"><value>Voir l’usure</value></data>
+  <data name="WearTitle" xml:space="preserve"><value>Tendances d’usure</value></data>
+  <data name="WearIntro" xml:space="preserve"><value>SSD, batterie et refroidissement. AxoLot garde un relevé par jour quand il est ouvert, et ne donne une tendance qu’après 60 jours.</value></data>
+  <data name="WearSsdNone" xml:space="preserve"><value>Usure des disques non disponible</value></data>
+  <data name="WearSsdNoneText" xml:space="preserve"><value>Seuls les SSD NVMe donnent leur journal de santé sans droits administrateur. Les disques SATA restent visibles dans Capteurs, en relevés complets.</value></data>
+  <data name="WearSourceLine" xml:space="preserve"><value>Source : {0}</value></data>
+  <data name="WearBackup" xml:space="preserve"><value>Le disque lui-même signale un risque : sauvegarde tes fichiers dès maintenant.</value></data>
+  <data name="WearSsdFailing" xml:space="preserve"><value>SSD {0} : le disque signale un défaut</value></data>
+  <data name="WearSsdWorn" xml:space="preserve"><value>SSD {0} : durée de vie prévue atteinte</value></data>
+  <data name="WearSsdOk" xml:space="preserve"><value>SSD {0} : aucun défaut signalé</value></data>
+  <data name="WearSsdFacts" xml:space="preserve"><value>Usure estimée par le fabricant : {0} % · réserve : {1} % (seuil : {2} %) · {3:N1} To écrits · {4:N0} h d’allumage · {5:N0} erreur(s) de données</value></data>
+  <data name="WearSsdTrend" xml:space="preserve"><value>Tendance : {0:+0.0;-0.0;0} point(s) d’usure par an, soit environ {1:0} % dans un an si le rythme reste le même ({2}).</value></data>
+  <data name="WearWrittenTrend" xml:space="preserve"><value>{0:N1} To écrits par an.</value></data>
+  <data name="WearBattery" xml:space="preserve"><value>Batterie {0}</value></data>
+  <data name="WearBatteryTitle" xml:space="preserve"><value>Batterie : {0} de la capacité d’origine</value></data>
+  <data name="WearBatteryFacts" xml:space="preserve"><value>Pleine charge : {0:N0} mWh, soit {1:0} % de la capacité d’origine ({2:N0} mWh) · cycles : {3}</value></data>
+  <data name="WearBatteryNew" xml:space="preserve"><value>Une batterie récente dépasse souvent sa capacité d’origine.</value></data>
+  <data name="WearBatteryTrend" xml:space="preserve"><value>Tendance : {0:+0.0;-0.0;0} point(s) par an, soit environ {1:0} % de la capacité d’origine dans un an si le rythme reste le même ({2}).</value></data>
+  <data name="WearBasis" xml:space="preserve"><value>droite ajustée sur {0:N0} relevés du {1:d} au {2:d}</value></data>
+  <data name="WearWait" xml:space="preserve"><value>Tendance disponible vers le {0:d MMMM yyyy} : il faut 60 jours de relevés ({1:N0} pour l’instant).</value></data>
+  <data name="WearCooling" xml:space="preserve"><value>{0} : température à charge comparable</value></data>
+  <data name="WearCoolingWait" xml:space="preserve"><value>Les températures sont enregistrées depuis le {0:d}. Comparaison possible vers le {1:d MMMM yyyy}, si AxoPulse les relève régulièrement.</value></data>
+  <data name="WearCoolingBand" xml:space="preserve"><value>Charge {0} à {1} % : {2} le premier mois, {3} le dernier mois · {4}</value></data>
+  <data name="WearCoolingNote" xml:space="preserve"><value>Une hausse peut venir de la poussière, de la saison ou d’un autre mode d’alimentation : c’est une observation, pas un diagnostic.</value></data>
+  <data name="WearBadgeFailing" xml:space="preserve"><value>Défaut signalé</value></data>
+  <data name="WearBadgeWorn" xml:space="preserve"><value>Durée prévue atteinte</value></data>
+  <data name="WearBadgeOk" xml:space="preserve"><value>Aucun défaut signalé</value></data>
+  <data name="WearBadgeWait" xml:space="preserve"><value>Historique insuffisant</value></data>
+  <data name="WearBadgeMeasured" xml:space="preserve"><value>Mesuré</value></data>
+  <data name="WearSources" xml:space="preserve"><value>Sources : {0} ; {1}. Une usure de 100 % est l’estimation du fabricant, pas une panne.</value></data>
+  <data name="WearPercent" xml:space="preserve"><value>{0:0} %</value></data>
 </root>

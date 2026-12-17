@@ -30,7 +30,7 @@ public partial class LanguageTests
         var (french, english) = (Texts(name, "fr"), Texts(name, "en"));
         Assert.Equal(": ", english.GetValueOrDefault("Colon", ": "));
         Assert.Equal(french.Keys.Order(), english.Keys.Order());
-        object[] values = [new FormatValue(), new FormatValue(), new FormatValue(), new FormatValue(), new FormatValue()];
+        object[] values = [.. Enumerable.Range(0, 8).Select(_ => new FormatValue())];
         foreach (var (key, text) in french)
         {
             static string[] Places(string t) => [.. Place().Matches(t).Select(m => m.Value).Distinct().Order()];

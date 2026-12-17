@@ -364,11 +364,30 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] L'essai de l'annulation a laissé trois lignes « Annulée » dans ton historique
 
 ## Lot 9 : Tendances d'usure (SIG-7), version 1.2
-- [ ] Relevé quotidien : usure et données écrites du SSD (SMART), capacité de la batterie face à sa capacité d'origine, température du processeur à charge comparable
-- [ ] Tendance calculée seulement avec assez d'historique, sinon « historique insuffisant »
-- [ ] Carte dans l'accueil et ligne dans le carnet de santé
+- [x] Relevé quotidien : usure, réserve et données écrites des SSD NVMe, capacité de la batterie face à sa capacité d'origine
+- [x] Température du processeur et de la carte graphique à charge comparable, premier mois de l'historique face au dernier
+- [x] Tendance calculée seulement avec assez d'historique, sinon la date à partir de laquelle elle le sera
+- [x] Contrôle dans l'accueil, écran « Usure » et section dans le carnet de santé
 
 **Validé quand :** une tendance est calculée sur un historique simulé dans les tests, et le vrai PC affiche honnêtement ce qui manque.
+
+**Résultats du 18 décembre 2026, version 1.2.0 (152 tests automatisés) :**
+- Tests sur historiques simulés : aucune tendance avant 60 jours et 4 relevés ; batterie qui perd 6 points par an retrouvée entre 5,7 et 6,3 malgré le bruit ; hausse de 4 °C en 80 jours retrouvée à charge égale ; journal d'un relevé par jour ; lecture du journal NVMe et du rapport batterie ; seuls les signaux de la norme NVMe alertent
+- Sur ton PC, sans droits admin : deux SSD NVMe lus (0 % d'usure, 6,5 et 5,0 To écrits, 422 et 560 h), mêmes valeurs que LibreHardwareMonitor en relevés complets. Batterie à 107 % de sa capacité d'origine, 15 cycles, avec 15 semaines d'historique de Windows
+- Tendances annoncées : batterie vers le 10 janvier 2027, SSD vers le 16 février 2027, températures vers le 15 février 2027
+- Accueil : trois contrôles de plus. Carnet de santé : section « Usure » sans numéro de série ni nom de compte. Écran vérifié en français et en anglais
+
+**Écarts avec ce qui était prévu :**
+- Les données d'usure des SSD passent par le journal NVMe que Windows donne sans droits admin, au lieu des relevés complets de LibreHardwareMonitor : la tendance n'a donc pas besoin de l'accord admin
+- La batterie part de l'historique hebdomadaire de Windows : sa tendance arrive plus tôt que celle des SSD
+- Aucun seuil pour la batterie : aucune source vérifiée n'en fixe un. Elle est décrite, jamais signalée comme un problème
+- Les températures dépendent de l'historique d'AxoPulse, gardé 90 jours et seulement quand une fenêtre l'enregistre en relevés complets
+
+**Reste à vérifier :**
+- [ ] SSD SATA et disque dur : affichés « non disponible » ; pas de matériel pour l'essayer
+- [ ] PC sans batterie : testé seulement par un rapport simulé
+- [ ] Vraies tendances : premiers résultats en janvier et février 2027
+- [ ] SSD qui signale réellement un défaut : seulement en test
 
 ## Lot 10 : Règles de nettoyage sur mesure, version 1.3
 - [ ] Liste des applications installées dont les caches ne sont couverts par aucune règle

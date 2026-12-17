@@ -76,6 +76,7 @@ internal static partial class HealthReport
         var system = SystemInfo.Read();
         var recent = facts.Events.Where(e => e.Time > DateTimeOffset.Now.AddDays(-30)).ToList();
         var stories = facts.Crashes.Take(10).Select(facts.Explain).ToList();
+        var wear = WearData.Lines(WearData.Read(DateTimeOffset.Now));
         var drives = DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady)
             .Select(d => (d.Name, CareText.Format(Strings.HomeUsed, CareText.Size(d.TotalSize - d.TotalFreeSpace), CareText.Size(d.TotalSize))));
         var boots = facts.Measures.Where(m => m.Kind == EventKind.Boot).Take(5)
@@ -89,6 +90,7 @@ internal static partial class HealthReport
             ]),
             new(Strings.ReportChecks, Strings.ReportChecksText, [.. checks.OrderBy(c => c.State).Select(c => (c.Title, $"{CareText.Get("Report" + c.State)} · {c.Proof}"))]),
             new(Strings.ReportSensors, access, sensors),
+            new(Strings.WearTab, CareText.Format(Strings.WearSources, SsdHealth.Source, BatteryHealth.Source), [.. wear.Select(w => (w.Title, $"{w.Badge} · {w.Details}"))]),
             new(Strings.CrashTab, stories.Count == 0 ? Strings.CrashNone : Strings.ReportCrashes, [.. stories.Select(s => ($"{FactText.CrashTime(s.Crash)}\n{FactText.Title(s.Crash)}",
                 $"{FactText.Trust(s.Confidence)} · {FactText.Cause(s)}\n{string.Join("\n", FactText.Evidence(s))}"))]),
             new(Strings.ReportTimeline, recent.Count > MaxEvents ? CareText.Format(Strings.TimelineLimit, recent.Count, MaxEvents) : Strings.TimelineIntro,

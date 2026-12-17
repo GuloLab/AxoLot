@@ -129,7 +129,7 @@ Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
 | Réparation, réglages, codes d'erreur | Microsoft Learn et support Microsoft |
 | Mises à jour système et pilotes | Windows Update, site du fabricant |
 | Applications | Source officielle `winget` |
-| Capteurs | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [PawnIO](https://pawnio.eu) |
+| Capteurs | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [PawnIO](https://pawnio.eu). Usure des SSD : norme NVM Express (journal de santé, page 02h). Batterie : rapport `powercfg /batteryreport` de Windows |
 | Règles de nettoyage | Documentation des éditeurs. Règles KUDU (MIT) réutilisables après relecture, avec attribution |
 
 Signature ou empreinte vérifiée avant l'exécution de tout fichier téléchargé.
