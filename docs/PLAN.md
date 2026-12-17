@@ -112,12 +112,35 @@ Les données étaient factices. Aucun vrai navigateur n'a été nettoyé puis ro
 - Applications du Microsoft Store et tâches planifiées au démarrage : lot 5, avec CARE-9
 
 ## Lot 4 : Lanceur (APP-1 à APP-3)
-- [ ] Accueil et constats classés
-- [ ] Intégration des deux modules
-- [ ] Réglages communs
-- [ ] Première version portable et premier installateur
+- [x] Accueil et constats classés
+- [x] Intégration des deux modules
+- [x] Réglages communs
+- [x] Première version portable et premier installateur
 
 **Validé quand :** les trois exe fonctionnent séparément et partagent leurs données sans conflit.
+
+**Construire :** `installer/build.ps1` produit les trois exe, la version portable et, si Inno Setup 7 est installé, l'installateur.
+
+**Constats de l'accueil :** espace disque, fin de support de Windows, programmes au démarrage, journal et quarantaine, fichiers inutiles, températures et usure des disques. Chacun affiche sa mesure et son seuil. Un contrôle impossible va dans « Non vérifié », jamais dans « rien à signaler ».
+
+**Vérifié le 17 décembre 2026 :** 90 tests automatisés, puis en VM Windows 11 avec les trois exe ouverts ensemble :
+
+| Essai | Résultat |
+|---|---|
+| Réglage changé dans AxoPulse, puis dans AxoKit | Suivi par l'autre fenêtre, aucun réglage perdu |
+| Nettoyage dans AxoCare, annulation dans AxoKit | 8 155 fichiers factices identiques, deux fois de suite |
+| Fermeture de la fenêtre qui enregistre les mesures | L'autre prend le relais en 31 s |
+| Installation | `Program Files`, trois raccourcis, dossier non modifiable sans droits admin |
+| Mise à jour avec AxoCare et AxoPulse ouverts | Fenêtres fermées, une seule entrée dans Windows |
+| Désinstallation | Programme et raccourcis retirés, journal et quarantaine conservés |
+| Version portable | S'ouvre sans installation ni .NET |
+
+**Mesures du lanceur sur le PC réel :** fenêtre en 1 s environ, 186 à 198 Mo de RAM, 0,11 % du processeur avec l'accueil affiché.
+
+**Reste à vérifier :**
+- [ ] Installation avec une vraie demande UAC, et mise à jour pendant les relevés complets
+- [ ] Windows 10, y compris le constat de fin de support
+- [ ] Dates de fin de support à relire à chaque version d'AxoKit : elles sont inscrites dans le code
 
 ## Lot 5 : AxoCare avancé (CARE-4 à CARE-11, SEC-7)
 - [ ] État de sécurité, en lecture seule

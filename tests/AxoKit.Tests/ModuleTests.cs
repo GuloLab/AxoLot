@@ -12,6 +12,6 @@ public class ModuleTests
     {
         Assert.Equal("Maintenance", CareModule.Create().Name);
         Assert.Equal("Monitoring", PulseModule.Create().Name);
-        Assert.False(string.IsNullOrWhiteSpace(Strings.HomeText));
+        Assert.False(string.IsNullOrWhiteSpace(Strings.HomeTitle));
     }
 }

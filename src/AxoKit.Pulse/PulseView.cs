@@ -30,7 +30,7 @@ public sealed class PulseView : Grid
     private readonly List<Row> _rows = [];
     private string _layout = "";
     private string? _notice;
-    private bool _started;
+    private bool _started, _expert;
     private Window? _window;
     private MiniWindow? _mini;
     private TrayIcon? _tray;
@@ -59,16 +59,27 @@ public sealed class PulseView : Grid
             new AlertWindow(SensorText.Alert(alert)).Show();
             ShowAlerts();
         };
+        _monitor.SettingsChanged += () =>
+        {
+            if (_expert != _monitor.Settings.Expert) ShowBody();
+        };
         ShowBody();
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        if (_started || TopLevel.GetTopLevel(this) is not Window window) return;
+        if (TopLevel.GetTopLevel(this) is Window window) Start(window);
+    }
+
+    public PulseMonitor Monitor => _monitor;
+
+    /// <summary>Lance les relevés. Dans le lanceur, l'accueil en a besoin avant la première visite de cet écran.</summary>
+    public void Start(Window window)
+    {
+        if (_started) return;
         _started = true;
         _window = window;
-        // Dans le lanceur, les capteurs ne sont lus qu'à partir de la première visite de l'onglet.
         window.PropertyChanged += (_, change) =>
         {
             if (change.Property == Window.WindowStateProperty && window.WindowState == WindowState.Minimized && _monitor.Settings.MinimizeToTray)
@@ -104,35 +115,15 @@ public sealed class PulseView : Grid
                 AxoTheme.Text(Strings.PulseTitle, 26, weight: FontWeight.SemiBold),
                 _status,
                 new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { _full, mini, export, reset } },
-                new WrapPanel
-                {
-                    ItemSpacing = 20,
-                    Children =
-                    {
-                        Option(Strings.PulseExpert, s => s.Expert, (s, v) => s.Expert = v, ShowBody),
-                        Option(Strings.PulseFullAtStart, s => s.FullAtStart, (s, v) => s.FullAtStart = v),
-                        Option(Strings.PulseTray, s => s.MinimizeToTray, (s, v) => s.MinimizeToTray = v),
-                    },
-                },
+                SettingsView.Option(_monitor, Strings.PulseExpert, s => s.Expert, (s, v) => s.Expert = v),
             },
         };
     }
 
-    private CheckBox Option(string text, Func<PulseSettings, bool> get, Action<PulseSettings, bool> set, Action? after = null)
-    {
-        var box = new CheckBox { Content = text, IsChecked = get(_monitor.Settings) };
-        box.IsCheckedChanged += (_, _) =>
-        {
-            set(_monitor.Settings, box.IsChecked == true);
-            _monitor.Save();
-            after?.Invoke();
-        };
-        return box;
-    }
-
     private void ShowBody()
     {
-        _body.Content = _monitor.Settings.Expert ? _table : _simple;
+        _expert = _monitor.Settings.Expert;
+        _body.Content = _expert ? _table : _simple;
         Refresh();
     }
 
@@ -383,7 +374,7 @@ public sealed class PulseView : Grid
             show.Click += (_, _) => Restore();
             var quit = new NativeMenuItem(Strings.PulseQuit);
             quit.Click += (_, _) => (Application.Current!.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
-            _tray = new() { Icon = AxoApp.LoadIcon("AxoPulse"), Menu = [show, quit] };
+            _tray = new() { Icon = _window!.Icon, Menu = [show, quit] };
             _tray.Clicked += (_, _) => Restore();
         }
         _tray.IsVisible = true;

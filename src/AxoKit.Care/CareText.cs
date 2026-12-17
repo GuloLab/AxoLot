@@ -9,7 +9,7 @@ using Microsoft.Data.Sqlite;
 namespace AxoKit.Care;
 
 /// <summary>Textes et petits gestes communs aux écrans de maintenance.</summary>
-internal static class CareText
+public static class CareText
 {
     private static readonly CultureInfo French = CultureInfo.GetCultureInfo("fr-FR");
 

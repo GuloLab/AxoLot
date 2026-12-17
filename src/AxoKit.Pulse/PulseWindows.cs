@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
-using AxoKit.Core;
 using AxoKit.UI;
 
 namespace AxoKit.Pulse;
@@ -40,13 +39,8 @@ internal sealed class MiniWindow : Window
     private void Refresh()
     {
         _lines.Children.Clear();
-        foreach (var card in Cards.Build(_monitor.Sensors).Where(c => c.Kind is HardwareKind.Cpu or HardwareKind.Gpu or HardwareKind.Memory))
-            if (card.Metrics.FirstOrDefault(m => m.Reading.Value is not null) is { } metric)
-                _lines.Children.Add(AxoTheme.Text($"{Label(card)} : {SensorText.Value(metric.Reading.Unit, metric.Reading.Value)}", 13));
+        foreach (var (title, _, value) in _monitor.Summary()) _lines.Children.Add(AxoTheme.Text($"{title} : {value}", 13));
     }
-
-    /// <summary>« NVIDIA » ou « Intel » : un portable a souvent deux cartes graphiques.</summary>
-    private static string Label(Card card) => card.Kind == HardwareKind.Gpu ? card.Hardware.Split(' ', '(')[0] : SensorText.Kind(card.Kind);
 }
 
 /// <summary>Alerte en bas à droite de l'écran, sans prendre le clavier à l'application en cours.</summary>

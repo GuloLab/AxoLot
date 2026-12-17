@@ -1,5 +1,6 @@
 using System.Text.Json;
 using AxoKit.Core;
+using AxoKit.UI;
 
 namespace AxoKit.Pulse;
 
@@ -28,10 +29,24 @@ public sealed class PulseSettings
         }
     }
 
-    public void Save(string path)
+    /// <summary>Relit, modifie puis enregistre d'un seul tenant : deux fenêtres ouvertes n'écrasent pas leurs réglages.</summary>
+    public static PulseSettings Update(string path, Action<PulseSettings> change)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        File.WriteAllText(path + ".new", JsonSerializer.Serialize(this, JsonSerializerOptions.Web));
-        File.Move(path + ".new", path, overwrite: true); // jamais de fichier à moitié écrit
+        using var mutex = new Mutex(false, @"Local\AxoKit.Settings");
+        try
+        {
+            if (!mutex.WaitOne(TimeSpan.FromSeconds(5))) throw new IOException(Strings.SettingsBusy);
+        }
+        catch (AbandonedMutexException) { } // l'autre fenêtre a été arrêtée : le fichier reste entier, le verrou est à nous
+        try
+        {
+            var settings = Load(path);
+            change(settings);
+            File.WriteAllText(path + ".new", JsonSerializer.Serialize(settings, JsonSerializerOptions.Web));
+            File.Move(path + ".new", path, overwrite: true); // jamais de fichier à moitié écrit
+            return settings;
+        }
+        finally { mutex.ReleaseMutex(); }
     }
 }

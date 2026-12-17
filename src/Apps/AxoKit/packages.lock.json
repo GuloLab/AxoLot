@@ -327,8 +327,8 @@
       "axokit.care": {
         "type": "Project",
         "dependencies": {
-          "AxoKit.UI": "[0.1.0, )",
-          "AxoKit.Windows": "[0.1.0, )"
+          "AxoKit.UI": "[0.4.0, )",
+          "AxoKit.Windows": "[0.4.0, )"
         }
       },
       "axokit.core": {
@@ -337,11 +337,18 @@
           "Microsoft.Data.Sqlite.Core": "[10.0.16, )"
         }
       },
+      "axokit.home": {
+        "type": "Project",
+        "dependencies": {
+          "AxoKit.Care": "[0.4.0, )",
+          "AxoKit.Pulse": "[0.4.0, )"
+        }
+      },
       "axokit.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoKit.UI": "[0.1.0, )",
-          "AxoKit.Windows": "[0.1.0, )"
+          "AxoKit.UI": "[0.4.0, )",
+          "AxoKit.Windows": "[0.4.0, )"
         }
       },
       "axokit.ui": {
@@ -356,7 +363,7 @@
       "axokit.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoKit.Core": "[0.1.0, )",
+          "AxoKit.Core": "[0.4.0, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
           "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )"
         }

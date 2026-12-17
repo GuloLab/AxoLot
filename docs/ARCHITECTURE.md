@@ -53,12 +53,13 @@ src/
   AxoKit.Windows/    implémentation Windows et processus élevé
   AxoKit.UI/         thème, fenêtre commune et textes
   AxoKit.Care/       écrans et logique de maintenance
-  AxoKit.Pulse/      écrans et logique de monitoring
+  AxoKit.Pulse/      écrans et logique de monitoring, réglages communs
+  AxoKit.Home/       accueil du lanceur et constats
   Apps/
     AxoKit/  AxoCare/  AxoPulse/    points d'entrée minimes
 rules/windows/       règles de nettoyage en JSON
 tests/AxoKit.Tests/
-installer/
+installer/           construction, version portable et Inno Setup
 ```
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
@@ -133,7 +134,7 @@ La lecture complète exige des droits élevés. Trois modes :
 | Complet, portable | Une demande UAC par lancement |
 | Complet, installé | En option : tâche planifiée élevée à l'ouverture de session, créée avec accord. L'exe est dans `Program Files`, non modifiable sans droits admin |
 
-Au lot 2, les deux premiers modes existent. Le troisième demande l'installateur, prévu au lot 7.
+Au lot 2, les deux premiers modes existent. Le troisième reste prévu au lot 7, avec l'installateur définitif.
 
 - **Processus de lecture** : il envoie un relevé toutes les 2 s et n'accepte aucune commande. Il s'arrête avec l'interface.
 - **Valeurs impossibles** : écartées à la lecture et affichées « Non disponible ». Exemple réel : le pilote NVIDIA annonce 593 W au réveil d'une puce limitée à 130 W. Le plafond retenu est le double de la limite donnée par le pilote.
@@ -144,13 +145,17 @@ Le processus élevé de lecture et celui de maintenance acceptent des listes de 
 
 ## 6. Données
 
-| Contenu | Version installée | Version portable |
-|---|---|---|
-| Réglages, historique, journal utilisateur | `%LOCALAPPDATA%\AxoKit` | Dossier `data` à côté de l'exe |
-| Journal et sauvegardes des actions admin | `%ProgramData%\AxoKit` | Identique |
-| Quarantaine | Dossier `quarantine` à côté du journal concerné | Identique |
+| Contenu | Emplacement, version installée ou portable |
+|---|---|
+| Réglages, historique, journal utilisateur | `%LOCALAPPDATA%\AxoKit` |
+| Journal et sauvegardes des actions admin | `%ProgramData%\AxoKit` |
+| Quarantaine | Dossier `quarantine` à côté du journal concerné |
 
-Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un programme malveillant pourrait remplacer une sauvegarde puis la faire restaurer dans une zone système. La version portable laisse donc des traces tant que la quarantaine n'est pas purgée ; l'application l'indique.
+Changement du lot 4 : la version portable n'a pas de dossier `data`. Sur une clé USB passée d'un PC à l'autre, le journal du premier aurait été comparé à l'état du second, et la quarantaine aurait changé de volume. Les données restent donc sur le PC concerné.
+
+Les réglages sont relus, modifiés puis enregistrés sous un verrou commun : deux fenêtres ouvertes ne s'écrasent pas. Chaque fenêtre suit les changements des autres.
+
+Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un programme malveillant pourrait remplacer une sauvegarde puis la faire restaurer dans une zone système. La version portable laisse donc des traces ; l'écran Réglages l'indique. La désinstallation conserve aussi ces dossiers, et le dit avant de commencer.
 
 ### Tables principales
 - `sessions`, `actions`, `backups` : sécurité et annulation

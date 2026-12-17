@@ -5,7 +5,6 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Home" xml:space="preserve"><value>Accueil</value></data>
-  <data name="HomeText" xml:space="preserve"><value>L’état du PC et les actions conseillées apparaîtront ici.</value></data>
   <data name="Care" xml:space="preserve"><value>Maintenance</value></data>
   <data name="Pulse" xml:space="preserve"><value>Monitoring</value></data>
   <data name="History" xml:space="preserve"><value>Historique</value></data>
@@ -226,4 +225,63 @@ Source : {2}</value></data>
   <data name="DiskLargest" xml:space="preserve"><value>Plus gros fichiers</value></data>
   <data name="DiskOpen" xml:space="preserve"><value>Ouvrir l’emplacement</value></data>
   <data name="DiskOpenOf" xml:space="preserve"><value>Ouvrir l’emplacement de {0}</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>L’état de ton PC</value></data>
+  <data name="HomeRefresh" xml:space="preserve"><value>Vérifier à nouveau</value></data>
+  <data name="HomeChecking" xml:space="preserve"><value>Vérification en cours… Rien n’est modifié.</value></data>
+  <data name="HomeNothing" xml:space="preserve"><value>Rien à signaler dans ce qui a pu être vérifié.</value></data>
+  <data name="HomeCount" xml:space="preserve"><value>{0} point(s) à regarder. Chaque constat montre sa preuve.</value></data>
+  <data name="HomeFirst" xml:space="preserve"><value>À faire en premier</value></data>
+  <data name="HomeOthers" xml:space="preserve"><value>Ensuite</value></data>
+  <data name="HomeUnknown" xml:space="preserve"><value>Non vérifié</value></data>
+  <data name="HomeFine" xml:space="preserve"><value>Vérifié, rien à signaler ({0})</value></data>
+  <data name="HomeImportant" xml:space="preserve"><value>Important</value></data>
+  <data name="HomeWarning" xml:space="preserve"><value>À surveiller</value></data>
+  <data name="HomeAdvice" xml:space="preserve"><value>Conseil</value></data>
+  <data name="HomeGoCleaning" xml:space="preserve"><value>Voir le nettoyage</value></data>
+  <data name="HomeGoStartup" xml:space="preserve"><value>Voir le démarrage</value></data>
+  <data name="HomeGoDisk" xml:space="preserve"><value>Voir l’espace disque</value></data>
+  <data name="HomeGoHistory" xml:space="preserve"><value>Voir l’historique</value></data>
+  <data name="HomeGoPulse" xml:space="preserve"><value>Voir les capteurs</value></data>
+  <data name="HomeGoUpdate" xml:space="preserve"><value>Ouvrir Windows Update</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Espace disque</value></data>
+  <data name="CheckDiskOk" xml:space="preserve"><value>Disque {0} : assez d’espace libre</value></data>
+  <data name="CheckDiskLow" xml:space="preserve"><value>Disque {0} presque plein</value></data>
+  <data name="CheckDiskProof" xml:space="preserve"><value>{0} libres sur {1}, soit {2:P0}. AxoKit alerte sous 10 %.</value></data>
+  <data name="CheckWindows" xml:space="preserve"><value>Support de Windows</value></data>
+  <data name="CheckWindowsUnknown" xml:space="preserve"><value>{0} : date de fin de support inconnue d’AxoKit pour cette version ou cette édition.</value></data>
+  <data name="CheckWindowsProof" xml:space="preserve"><value>{0} : mises à jour de sécurité jusqu’au {1:d MMMM yyyy}. Source : {2}</value></data>
+  <data name="CheckWindowsOk" xml:space="preserve"><value>{0} reçoit les mises à jour de sécurité</value></data>
+  <data name="CheckWindowsSoon" xml:space="preserve"><value>{0} arrive en fin de support</value></data>
+  <data name="CheckWindowsEnded" xml:space="preserve"><value>{0} ne reçoit plus les mises à jour de sécurité</value></data>
+  <data name="CheckWindowsExtended" xml:space="preserve"><value>Sauf si ce PC est inscrit aux mises à jour étendues, prévues jusqu’au {0:d MMMM yyyy}.</value></data>
+  <data name="CheckStartup" xml:space="preserve"><value>Programmes au démarrage</value></data>
+  <data name="CheckStartupAltered" xml:space="preserve"><value>Un programme lancé au démarrage a une signature invalide</value></data>
+  <data name="CheckStartupMissing" xml:space="preserve"><value>Le démarrage appelle un programme introuvable</value></data>
+  <data name="CheckStartupOk" xml:space="preserve"><value>Programmes au démarrage : rien d’anormal</value></data>
+  <data name="CheckStartupProof" xml:space="preserve"><value>{0} actif(s), dont {1} sans signature vérifiée. Aucune signature invalide, aucun fichier manquant.</value></data>
+  <data name="CheckClean" xml:space="preserve"><value>Jusqu’à {0} de fichiers inutiles</value></data>
+  <data name="CheckCleanOk" xml:space="preserve"><value>Peu de fichiers inutiles</value></data>
+  <data name="CheckCleanProof" xml:space="preserve"><value>{0:N0} fichiers temporaires et caches, soit {1}. AxoKit le signale à partir de {2}.</value></data>
+  <data name="CheckConflict" xml:space="preserve"><value>Des actions sont à vérifier</value></data>
+  <data name="CheckConflictProof" xml:space="preserve"><value>{0} action(s) du journal ne correspondent plus à l’état réel du PC.</value></data>
+  <data name="CheckPending" xml:space="preserve"><value>Une opération ne s’est pas terminée</value></data>
+  <data name="CheckPendingProof" xml:space="preserve"><value>{0} action(s) sans résultat connu. Si une autre fenêtre AxoKit travaille, laisse-la finir. Sinon, ouvre l’historique pour reprendre.</value></data>
+  <data name="CheckQuarantine" xml:space="preserve"><value>{0} à libérer en vidant la quarantaine</value></data>
+  <data name="CheckQuarantineProof" xml:space="preserve"><value>{0} élément(s) y sont depuis plus de 7 jours. La purge est irréversible : une confirmation te sera demandée.</value></data>
+  <data name="CheckHistoryOk" xml:space="preserve"><value>Journal des actions : rien en attente</value></data>
+  <data name="CheckSensorProof" xml:space="preserve"><value>{0}. Alerte : {1} pendant {2} s.</value></data>
+  <data name="CheckNoTemperature" xml:space="preserve"><value>{0} : température</value></data>
+  <data name="CheckNoSensor" xml:space="preserve"><value>Aucun capteur lisible sur ce PC.</value></data>
+  <data name="CheckNeedsFull" xml:space="preserve"><value>Demande les relevés complets, avec une autorisation administrateur.</value></data>
+  <data name="Settings" xml:space="preserve"><value>Réglages</value></data>
+  <data name="SettingsIntro" xml:space="preserve"><value>Ces réglages sont communs à AxoKit et AxoPulse. Un changement est suivi par toutes les fenêtres ouvertes.</value></data>
+  <data name="SettingsBusy" xml:space="preserve"><value>Une autre fenêtre modifie les réglages. Réessaie.</value></data>
+  <data name="SettingsDriverOn" xml:space="preserve"><value>Pilote PawnIO installé : les relevés complets sont possibles.</value></data>
+  <data name="SettingsDriverOff" xml:space="preserve"><value>Pilote PawnIO non installé : son installation te sera proposée avec les relevés complets.</value></data>
+  <data name="SettingsData" xml:space="preserve"><value>Données</value></data>
+  <data name="SettingsDataText" xml:space="preserve"><value>Journal, quarantaine, mesures et réglages restent sur ce PC, même en version portable : une annulation n’a de sens que là où l’action a eu lieu.</value></data>
+  <data name="SettingsOpenFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="SettingsAbout" xml:space="preserve"><value>À propos, version {0}</value></data>
+  <data name="SettingsPrivacy" xml:space="preserve"><value>Tout reste sur ce PC : aucun compte, aucune télémétrie.</value></data>
+  <data name="SettingsCredits" xml:space="preserve"><value>LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), police Inter (SIL OFL). Règles de nettoyage en partie issues de KUDU (MIT).</value></data>
 </root>

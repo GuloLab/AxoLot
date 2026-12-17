@@ -15,7 +15,7 @@ L'axolotl régénère ses membres : c'est la promesse du produit. Les nettoyeurs
 | `AxoCare.exe` | Maintenance seule |
 | `AxoPulse.exe` | Monitoring seul |
 
-Chaque exe fonctionne sans les deux autres. En version portable, il est livré dans un dossier avec ses trois bibliothèques graphiques.
+Chaque exe fonctionne sans les deux autres. En version portable, les trois sont livrés dans un même dossier, avec leurs bibliothèques natives.
 
 ## 3. Cible et périmètre
 

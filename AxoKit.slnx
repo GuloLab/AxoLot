@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/AxoKit.Care/AxoKit.Care.csproj" />
     <Project Path="src/AxoKit.Core/AxoKit.Core.csproj" />
+    <Project Path="src/AxoKit.Home/AxoKit.Home.csproj" />
     <Project Path="src/AxoKit.Pulse/AxoKit.Pulse.csproj" />
     <Project Path="src/AxoKit.UI/AxoKit.UI.csproj" />
     <Project Path="src/AxoKit.Windows/AxoKit.Windows.csproj" />

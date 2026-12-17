@@ -6,6 +6,7 @@ using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
+using Avalonia.VisualTree;
 
 namespace AxoKit.UI;
 
@@ -53,6 +54,16 @@ public sealed class AxoApp(string title, IReadOnlyList<Module> modules) : Applic
     }
 
     public static WindowIcon LoadIcon(string app) => new(AssetLoader.Open(new($"avares://AxoKit.UI/Icons/{app}.ico")));
+
+    /// <summary>Affiche un autre module de la même fenêtre, et au besoin l'un de ses onglets.</summary>
+    public static void Open(Control from, string module, int? tab = null)
+    {
+        if (from.FindAncestorOfType<TabControl>() is not { } tabs
+            || tabs.Items.OfType<TabItem>().FirstOrDefault(t => Equals(t.Header, module)) is not { } item) return;
+        if (tab is { } index && item.Content is TabControl inner) inner.SelectedIndex = index;
+        tabs.SelectedItem = item;
+        item.Focus(); // le clavier suit l'écran affiché
+    }
 
     private static Control BuildContent(IReadOnlyList<Module> modules) =>
         modules.Count == 1

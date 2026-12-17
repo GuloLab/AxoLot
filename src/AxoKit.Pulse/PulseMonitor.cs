@@ -35,10 +35,17 @@ public sealed class PulseMonitor : IDisposable
     private CancellationTokenSource? _limited, _full;
     private Task _writing = Task.CompletedTask;
     private SensorHistory? _history;
+    private DateTime _settingsTime;
+    private DateTimeOffset _nextHistory;
+    private bool _started, _disposed;
 
-    public PulseMonitor() => Settings = PulseSettings.Load(_settingsPath);
+    public PulseMonitor()
+    {
+        _settingsTime = File.GetLastWriteTimeUtc(_settingsPath);
+        Settings = PulseSettings.Load(_settingsPath);
+    }
 
-    public PulseSettings Settings { get; }
+    public PulseSettings Settings { get; private set; }
     public List<SensorState> Sensors { get; } = [];
     public List<PulseAlert> Alerts { get; } = [];
     public bool IsFull { get; private set; }
@@ -49,19 +56,17 @@ public sealed class PulseMonitor : IDisposable
 
     public event Action? Updated;
     public event Action<PulseAlert>? AlertRaised;
+    public event Action? SettingsChanged;
 
     public async Task StartAsync()
     {
+        if (_started) return;
+        _started = true;
         WindowsSafety.UseWindowsSqlite();
         // Accès complet dès le départ : l'interface ne charge pas elle-même les bibliothèques de capteurs, d'où moins de mémoire.
         var full = Settings.FullAtStart && SensorReader.IsPawnIoInstalled;
         if (!full) RunLimited();
-        try
-        {
-            _history = await Task.Run(() => SensorHistory.TryOpen(WindowsSafety.UserData));
-            if (_history is null) Message = Strings.PulseHistoryElsewhere;
-        }
-        catch (Exception e) when (IsExpected(e)) { Message = e.Message; }
+        await OpenHistoryAsync();
         if (full) await StartFullAsync();
     }
 
@@ -103,20 +108,38 @@ public sealed class PulseMonitor : IDisposable
     /// <param name="settings">null pour revenir aux réglages par défaut.</param>
     public void Configure(string sensorId, SensorSettings? settings)
     {
-        if (settings is null) Settings.Sensors.Remove(sensorId);
-        else Settings.Sensors[sensorId] = settings;
-        Save();
+        Change(s =>
+        {
+            if (settings is null) s.Sensors.Remove(sensorId);
+            else s.Sensors[sensorId] = settings;
+        });
     }
 
-    public void Save()
+    public void Change(Action<PulseSettings> change)
     {
-        try { Settings.Save(_settingsPath); }
+        try
+        {
+            Settings = PulseSettings.Update(_settingsPath, change);
+            _settingsTime = File.GetLastWriteTimeUtc(_settingsPath);
+        }
         catch (Exception e) when (IsExpected(e))
         {
+            change(Settings); // valable pour cette fenêtre, et l'échec est affiché
             Message = e.Message;
-            Updated?.Invoke();
         }
+        SettingsChanged?.Invoke();
+        Updated?.Invoke();
     }
+
+    /// <summary>Mesure principale du processeur, des cartes graphiques et de la mémoire.</summary>
+    public IEnumerable<(string Title, string Name, string Value)> Summary() =>
+        from card in Cards.Build(Sensors)
+        where card.Kind is HardwareKind.Cpu or HardwareKind.Gpu or HardwareKind.Memory
+        let metric = card.Metrics.FirstOrDefault(m => m.Reading.Value is not null)
+        where metric is not null
+        // « NVIDIA » ou « Intel » : un portable a souvent deux cartes graphiques.
+        select (card.Kind == HardwareKind.Gpu ? card.Hardware.Split(' ', '(')[0] : SensorText.Kind(card.Kind),
+            SensorText.Short(metric.Reading), SensorText.Value(metric.Reading.Unit, metric.Reading.Value));
 
     public void ResetStats()
     {
@@ -147,6 +170,7 @@ public sealed class PulseMonitor : IDisposable
 
     public void Dispose()
     {
+        _disposed = true;
         _limited?.Cancel();
         _full?.Cancel();
         _writing.Wait(TimeSpan.FromSeconds(2));
@@ -170,8 +194,34 @@ public sealed class PulseMonitor : IDisposable
         finally { if (_limited == cancel) _limited = null; }
     }
 
+    /// <summary>Une seule fenêtre enregistre. Les autres réessaient, pour prendre le relais quand elle se ferme.</summary>
+    private async Task OpenHistoryAsync()
+    {
+        _nextHistory = DateTimeOffset.Now.AddSeconds(30);
+        try
+        {
+            var history = await Task.Run(() => SensorHistory.TryOpen(WindowsSafety.UserData));
+            if (_disposed) history?.Dispose();
+            else _history = history;
+            if (history is null) Message = Strings.PulseHistoryElsewhere;
+            else if (Message == Strings.PulseHistoryElsewhere) Message = null;
+        }
+        catch (Exception e) when (IsExpected(e)) { Message = e.Message; }
+    }
+
+    private void ReloadSettings()
+    {
+        var time = File.GetLastWriteTimeUtc(_settingsPath);
+        if (time == _settingsTime) return;
+        _settingsTime = time;
+        Settings = PulseSettings.Load(_settingsPath);
+        SettingsChanged?.Invoke();
+    }
+
     private void Apply(SensorFrame frame)
     {
+        ReloadSettings();
+        if (_history is null && frame.Time > _nextHistory) _ = OpenHistoryAsync();
         GpuPaused = frame.GpuPaused;
         var corrected = new List<Reading>(frame.Readings.Length);
         foreach (var raw in frame.Readings)

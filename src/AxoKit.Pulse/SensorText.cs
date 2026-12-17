@@ -69,6 +69,13 @@ public static partial class SensorText
 
     public static string Format(string format, params object[] values) => string.Format(French, format, values);
 
+    /// <summary>Seuils d'une règle, l'un et l'autre pouvant manquer.</summary>
+    public static string Threshold(AlertRule rule, SensorUnit unit) => string.Join(", ", new[]
+    {
+        rule.Above is { } above ? Format(Strings.PulseAbove, Value(unit, above)) : null,
+        rule.Below is { } below ? Format(Strings.PulseBelow, Value(unit, below)) : null,
+    }.OfType<string>());
+
     private static string Threshold(PulseAlert alert) =>
         alert.Reading.Value >= alert.Rule.Above
             ? Format(Strings.PulseAbove, Value(alert.Reading.Unit, alert.Rule.Above))
