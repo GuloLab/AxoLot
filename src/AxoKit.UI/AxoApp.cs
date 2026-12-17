@@ -28,7 +28,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Module> modules) : Applic
         var fluent = new FluentTheme();
         fluent.Palettes[ThemeVariant.Dark] = new ColorPaletteResources
         {
-            Accent = Color.Parse(title switch { "AxoCare" => "#12E2A4", "AxoPulse" => "#38BDF8", _ => "#FF4D7D" }),
+            Accent = (Color)this.FindResource(title switch { "AxoCare" => "AxoCareMintColor", "AxoPulse" => "AxoPulseCyanColor", _ => "AxoBrandCoralColor" })!,
             RegionColor = Color.Parse("#090C12"),
         };
         Styles.Add(fluent);

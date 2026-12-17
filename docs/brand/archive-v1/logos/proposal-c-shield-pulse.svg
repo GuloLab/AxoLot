@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgChassisC" x1="128" y1="10" x2="128" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141C2B"/>
+      <stop offset="100%" stop-color="#070A10"/>
+    </linearGradient>
+    <linearGradient id="bezelRimC" x1="12" y1="12" x2="244" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B4F73"/>
+      <stop offset="100%" stop-color="#141D2E"/>
+    </linearGradient>
+    <linearGradient id="topPlateL" x1="58" y1="34" x2="128" y2="109" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F5FA"/>
+      <stop offset="100%" stop-color="#B0C0DA"/>
+    </linearGradient>
+    <linearGradient id="topPlateR" x1="128" y1="34" x2="198" y2="109" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8D4E8"/>
+      <stop offset="100%" stop-color="#55698A"/>
+    </linearGradient>
+    <linearGradient id="botPlateL" x1="60" y1="143" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5E8A"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="botPlateR" x1="128" y1="143" x2="196" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="10" y="10" width="236" height="236" rx="52" fill="url(#bgChassisC)"/>
+  <circle cx="128" cy="128" r="96" stroke="#FF4D7D" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="11.25" y="11.25" width="233.5" height="233.5" rx="50.75" stroke="url(#bezelRimC)" stroke-width="2.5"/>
+
+  <!-- 6 Ailerons-branchies cybernétiques à double facette -->
+  <g>
+    <!-- Gauche -->
+    <path d="M 60 68 L 18 42 L 44 47 L 62 59 Z" fill="#FF85A6"/>
+    <path d="M 60 68 L 18 42 L 32 69 L 58 84 Z" fill="#BE1248"/>
+    <path d="M 58 101 L 16 88 L 42 89 L 58 95 Z" fill="#FF6B93"/>
+    <path d="M 58 101 L 16 88 L 32 108 L 58 113 Z" fill="#9F1239"/>
+    <path d="M 60 144 L 22 148 L 42 138 L 60 137 Z" fill="#FF4D7D"/>
+    <path d="M 60 144 L 22 148 L 38 159 L 66 156 Z" fill="#881337"/>
+
+    <!-- Droite -->
+    <path d="M 196 68 L 238 42 L 212 47 L 194 59 Z" fill="#FF85A6"/>
+    <path d="M 196 68 L 238 42 L 224 69 L 198 84 Z" fill="#BE1248"/>
+    <path d="M 198 101 L 240 88 L 214 89 L 198 95 Z" fill="#FF6B93"/>
+    <path d="M 198 101 L 240 88 L 224 108 L 198 113 Z" fill="#9F1239"/>
+    <path d="M 196 144 L 234 148 L 214 138 L 196 137 Z" fill="#FF4D7D"/>
+    <path d="M 196 144 L 234 148 L 218 159 L 190 156 Z" fill="#881337"/>
+  </g>
+
+  <!-- Châssis interne sombre du bouclier (tranchée oscilloscope) -->
+  <path d="M 128 36 L 196 66 L 196 142 C 190 180, 164 206, 128 224 C 92 206, 66 180, 60 142 L 60 66 Z" fill="#05080F" stroke="#243552" stroke-width="2"/>
+
+  <!-- Plaque d'armure supérieure biseautée en V -->
+  <path d="M 128 34 L 128 106 L 106 95 L 92 109 L 58 109 L 60 66 L 82 48 Z" fill="url(#topPlateL)"/>
+  <path d="M 128 34 L 174 48 L 196 66 L 198 109 L 164 109 L 150 95 L 128 106 Z" fill="url(#topPlateR)"/>
+  <path d="M 128 46 L 128 84 L 120 67 Z" fill="#FF759B"/>
+  <path d="M 128 46 L 136 67 L 128 84 Z" fill="#D61F56"/>
+
+  <!-- Plaque de quille blindée inférieure -->
+  <path d="M 60 143 L 96 143 L 112 157 L 128 145 L 128 224 C 94 206, 68 178, 60 143 Z" fill="url(#botPlateL)"/>
+  <path d="M 128 145 L 144 157 L 160 143 L 196 143 C 188 178, 162 206, 128 224 Z" fill="url(#botPlateR)"/>
+  <path d="M 128 156 L 128 214" stroke="#FFD1DF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Onde de monitoring haute fréquence dans la tranchée panoramique -->
+  <path d="M 62 126 L 194 126" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M 62 131 L 92 131 L 106 121 L 128 141 L 150 120 L 166 131 L 194 131" stroke="#12E2A4" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 126 L 86 126 L 97 113 L 111 141 L 128 88 L 143 151 L 157 114 L 169 126 L 204 126" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 126 L 86 126 L 97 113 L 111 141 L 128 88 L 143 151 L 157 114 L 169 126 L 204 126" stroke="#7DD3FC" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="88" r="4.8" fill="#05080F" stroke="#F2F5FA" stroke-width="2"/>
+  <circle cx="52" cy="126" r="2.8" fill="#38BDF8"/>
+  <circle cx="204" cy="126" r="2.8" fill="#38BDF8"/>
+</svg>

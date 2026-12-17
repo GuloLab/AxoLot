@@ -1,0 +1,100 @@
+/* ==========================================================================
+   AxoKit — Design Tokens Officiels (Charte Graphique v1.0)
+   Thème sombre par défaut (Dark-First), conforme WCAG AA/AAA.
+   Ne pas utiliser de couleurs de marque seules sans icône ni libellé d'état.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (Abyssal Obsidian) */
+  --bg-canvas: #090C12;        /* Abyss 950 — Fond principal */
+  --bg-surface: #101520;       /* Abyss 900 — Cartes & panneaux */
+  --bg-tile: #0D121C;          /* Abyss 850 — Tuiles d'icônes & fenêtres */
+  --bg-elevated: #171F2E;      /* Abyss 800 — Survol & surfaces surélevées */
+  --border-subtle: #243047;    /* Abyss 700 — Bordures 1px */
+  --border-strong: #334361;    /* Abyss 600 — Séparateurs & focus anneau */
+
+  /* Typographie & Hiérarchie de texte */
+  --text-primary: #F2F5FA;     /* Leucistic White — 17.9:1 (AAA) sur #090C12 */
+  --text-secondary: #9AA8C2;   /* Slate 300 — 7.6:1 (AAA) sur #101520 */
+  --text-muted: #687794;       /* Slate 500 — 4.3:1 sur #090C12 (UI & libellés larges ≥3:1) */
+
+  /* Triade Bioluminescente (Marque & Modules) */
+  --brand-axo-coral: #FF4D7D;       /* Primaire AxoKit (fond sombre) */
+  --brand-axo-coral-soft: rgba(255, 77, 125, 0.14);
+  --brand-axo-crimson: #D61F56;     /* Primaire AxoKit (fond clair AA) */
+  --module-care-mint: #12E2A4;      /* AxoCare — Maintenance & Régénération */
+  --module-care-mint-soft: rgba(18, 226, 164, 0.13);
+  --module-pulse-cyan: #38BDF8;     /* AxoPulse — Monitoring & Télémétrie */
+  --module-pulse-cyan-soft: rgba(56, 189, 248, 0.13);
+
+  /* États sémantiques (toujours associés à un symbole + libellé explicite) */
+  --status-reversible: #12E2A4;     /* ↺ Réversible / Sain */
+  --status-partial: #FBBF24;        /* ◐ Partiel / Attention */
+  --status-irreversible: #FB7185;   /* ⚠ Irréversible / Risque élevé */
+  --status-unavailable: #687794;    /* — Non disponible */
+
+  /* Dégradé signature (réservé au branding/hero, jamais aux tableaux de mesures) */
+  --gradient-signature: linear-gradient(135deg, #FF4D7D 0%, #FF7A59 48%, #12E2A4 100%);
+
+  /* Familles typographiques */
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+
+  /* Échelle typographique */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.375rem;    /* 38px */
+  --text-4xl: 3.25rem;     /* 52px */
+
+  /* Rayons & Géométrie */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --radius-icon: 22%;
+
+  /* Bordures & Ombres sobres */
+  --border-1: 1px solid var(--border-subtle);
+  --shadow-card: 0 10px 30px -12px rgba(2, 6, 14, 0.75);
+  --shadow-window: 0 24px 64px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(242, 245, 250, 0.06);
+  --shadow-glow-coral: 0 0 36px -8px rgba(255, 77, 125, 0.35);
+}
+
+/* Thème clair autonome (ex. Carnet de santé HTML SIG-3 & impression) */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #F4F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-tile: #EEF2F8;
+  --bg-elevated: #E6ECF5;
+  --border-subtle: #D0DAEA;
+  --border-strong: #9AA8C2;
+
+  --text-primary: #090C12;
+  --text-secondary: #3E4C66;
+  --text-muted: #586782;
+
+  --brand-axo-coral: #D61F56;
+  --brand-axo-coral-soft: rgba(214, 31, 86, 0.10);
+  --module-care-mint: #047857;
+  --module-care-mint-soft: rgba(4, 120, 87, 0.10);
+  --module-pulse-cyan: #0369A1;
+  --module-pulse-cyan-soft: rgba(3, 105, 161, 0.10);
+
+  --status-reversible: #047857;
+  --status-partial: #B45309;
+  --status-irreversible: #BE123C;
+  --status-unavailable: #586782;
+
+  --shadow-card: 0 8px 24px -12px rgba(9, 12, 18, 0.12);
+  --shadow-window: 0 20px 50px -16px rgba(9, 12, 18, 0.16), 0 0 0 1px rgba(9, 12, 18, 0.08);
+  --shadow-glow-coral: 0 0 28px -8px rgba(214, 31, 86, 0.22);
+}

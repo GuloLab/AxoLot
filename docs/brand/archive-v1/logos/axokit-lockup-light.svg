@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 160" fill="none">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap');
+  </style>
+  <!-- Symbole Axo Crest calibré pour fond clair (Axo Crimson AA #D61F56) -->
+  <g transform="translate(8, 8) scale(0.5625)">
+    <g stroke="#D61F56" stroke-width="14" stroke-linecap="round" fill="none">
+      <path d="M 83 92 C 73 80, 64 70, 56 60"/>
+      <path d="M 57 127 C 49 122, 42 117, 36 112"/>
+      <path d="M 54 158 C 47 158, 41 157, 36 154"/>
+      <path d="M 173 92 C 183 80, 192 70, 200 60"/>
+      <path d="M 199 127 C 207 122, 214 117, 220 112"/>
+      <path d="M 202 158 C 209 158, 215 157, 220 154"/>
+    </g>
+    <g fill="#D61F56">
+      <circle cx="56" cy="60" r="8"/>
+      <circle cx="36" cy="112" r="8"/>
+      <circle cx="36" cy="154" r="8"/>
+      <circle cx="200" cy="60" r="8"/>
+      <circle cx="220" cy="112" r="8"/>
+      <circle cx="220" cy="154" r="8"/>
+    </g>
+    <path d="M 128 96 C 166 96, 186 116, 186 152 C 186 186, 164 204, 128 204 C 92 204, 70 186, 70 152 C 70 116, 90 96, 128 96 Z" fill="#0D121C"/>
+    <circle cx="103" cy="150" r="9.5" fill="#F2F5FA"/>
+    <circle cx="153" cy="150" r="9.5" fill="#F2F5FA"/>
+    <path d="M 116 170 Q 128 179 140 170" fill="none" stroke="#F2F5FA" stroke-width="6.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Logotype typographié sur fond clair -->
+  <text x="172" y="106" font-family="'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="82" letter-spacing="-2.5">
+    <tspan fill="#090C12">Axo</tspan><tspan fill="#D61F56">Kit</tspan>
+  </text>
+</svg>

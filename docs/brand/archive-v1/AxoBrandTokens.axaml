@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- AxoKit — Design Tokens Avalonia 12 (Charte Graphique v1.0) -->
+
+  <!-- Couleurs de surface (Abyssal Obsidian) -->
+  <Color x:Key="AxoBgCanvasColor">#090C12</Color>
+  <Color x:Key="AxoBgSurfaceColor">#101520</Color>
+  <Color x:Key="AxoBgTileColor">#0D121C</Color>
+  <Color x:Key="AxoBgElevatedColor">#171F2E</Color>
+  <Color x:Key="AxoBorderSubtleColor">#243047</Color>
+
+  <!-- Couleurs de texte -->
+  <Color x:Key="AxoTextPrimaryColor">#F2F5FA</Color>
+  <Color x:Key="AxoTextSecondaryColor">#9AA8C2</Color>
+  <Color x:Key="AxoTextMutedColor">#687794</Color>
+
+  <!-- Triade Bioluminescente (Marque & Modules) -->
+  <Color x:Key="AxoBrandCoralColor">#FF4D7D</Color>
+  <Color x:Key="AxoBrandCrimsonColor">#D61F56</Color>
+  <Color x:Key="AxoCareMintColor">#12E2A4</Color>
+  <Color x:Key="AxoPulseCyanColor">#38BDF8</Color>
+
+  <!-- États sémantiques (associer impérativement à un glyphe et un texte) -->
+  <Color x:Key="AxoStatusReversibleColor">#12E2A4</Color>
+  <Color x:Key="AxoStatusPartialColor">#FBBF24</Color>
+  <Color x:Key="AxoStatusIrreversibleColor">#FB7185</Color>
+  <Color x:Key="AxoStatusUnavailableColor">#687794</Color>
+
+  <!-- Pinceaux prêts à l'emploi -->
+  <SolidColorBrush x:Key="AxoBgCanvas" Color="{StaticResource AxoBgCanvasColor}" />
+  <SolidColorBrush x:Key="AxoBgSurface" Color="{StaticResource AxoBgSurfaceColor}" />
+  <SolidColorBrush x:Key="AxoBgTile" Color="{StaticResource AxoBgTileColor}" />
+  <SolidColorBrush x:Key="AxoBgElevated" Color="{StaticResource AxoBgElevatedColor}" />
+  <SolidColorBrush x:Key="AxoBorderSubtle" Color="{StaticResource AxoBorderSubtleColor}" />
+
+  <SolidColorBrush x:Key="AxoTextPrimary" Color="{StaticResource AxoTextPrimaryColor}" />
+  <SolidColorBrush x:Key="AxoTextSecondary" Color="{StaticResource AxoTextSecondaryColor}" />
+  <SolidColorBrush x:Key="AxoTextMuted" Color="{StaticResource AxoTextMutedColor}" />
+
+  <SolidColorBrush x:Key="AxoBrandCoral" Color="{StaticResource AxoBrandCoralColor}" />
+  <SolidColorBrush x:Key="AxoBrandCrimson" Color="{StaticResource AxoBrandCrimsonColor}" />
+  <SolidColorBrush x:Key="AxoCareMint" Color="{StaticResource AxoCareMintColor}" />
+  <SolidColorBrush x:Key="AxoPulseCyan" Color="{StaticResource AxoPulseCyanColor}" />
+
+  <SolidColorBrush x:Key="AxoStatusReversible" Color="{StaticResource AxoStatusReversibleColor}" />
+  <SolidColorBrush x:Key="AxoStatusPartial" Color="{StaticResource AxoStatusPartialColor}" />
+  <SolidColorBrush x:Key="AxoStatusIrreversible" Color="{StaticResource AxoStatusIrreversibleColor}" />
+  <SolidColorBrush x:Key="AxoStatusUnavailable" Color="{StaticResource AxoStatusUnavailableColor}" />
+
+  <!-- Rayons d'angles -->
+  <CornerRadius x:Key="AxoRadiusSmall">6</CornerRadius>
+  <CornerRadius x:Key="AxoRadiusMedium">10</CornerRadius>
+  <CornerRadius x:Key="AxoRadiusLarge">16</CornerRadius>
+</ResourceDictionary>

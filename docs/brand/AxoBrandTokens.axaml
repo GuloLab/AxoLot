@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- AxoKit — Design Tokens Avalonia 12 (Charte Graphique v1.0) -->
+  <!-- AxoKit — Design Tokens Avalonia 12 (Charte Graphique v2.0) -->
 
   <!-- Couleurs de surface (Abyssal Obsidian) -->
   <Color x:Key="AxoBgCanvasColor">#090C12</Color>
@@ -15,15 +15,25 @@
   <Color x:Key="AxoTextMutedColor">#687794</Color>
 
   <!-- Triade Bioluminescente (Marque & Modules) -->
-  <Color x:Key="AxoBrandCoralColor">#FF4D7D</Color>
+  <Color x:Key="AxoBrandCoralColor">#FF7E9B</Color>
   <Color x:Key="AxoBrandCrimsonColor">#D61F56</Color>
-  <Color x:Key="AxoCareMintColor">#12E2A4</Color>
-  <Color x:Key="AxoPulseCyanColor">#38BDF8</Color>
+  <Color x:Key="AxoCareMintColor">#5CE0B8</Color>
+  <Color x:Key="AxoPulseCyanColor">#72C8F5</Color>
+
+  <!-- Logo : encre, nacre, puis ombre et lumière de chaque couleur -->
+  <Color x:Key="AxoBrandInkColor">#17132B</Color>
+  <Color x:Key="AxoBrandPearlColor">#FFF1EC</Color>
+  <Color x:Key="AxoBrandCoralDeepColor">#D64F74</Color>
+  <Color x:Key="AxoBrandCoralLightColor">#FFC4D0</Color>
+  <Color x:Key="AxoBrandMintDeepColor">#2BA583</Color>
+  <Color x:Key="AxoBrandMintLightColor">#C5F6E6</Color>
+  <Color x:Key="AxoBrandCyanDeepColor">#3C8FC9</Color>
+  <Color x:Key="AxoBrandCyanLightColor">#CFEDFC</Color>
 
   <!-- États sémantiques (associer impérativement à un glyphe et un texte) -->
-  <Color x:Key="AxoStatusReversibleColor">#12E2A4</Color>
+  <Color x:Key="AxoStatusReversibleColor">#5CE0B8</Color>
   <Color x:Key="AxoStatusPartialColor">#FBBF24</Color>
-  <Color x:Key="AxoStatusIrreversibleColor">#FB7185</Color>
+  <Color x:Key="AxoStatusIrreversibleColor">#FF8A5C</Color>
   <Color x:Key="AxoStatusUnavailableColor">#687794</Color>
 
   <!-- Pinceaux prêts à l'emploi -->
@@ -46,6 +56,14 @@
   <SolidColorBrush x:Key="AxoStatusPartial" Color="{StaticResource AxoStatusPartialColor}" />
   <SolidColorBrush x:Key="AxoStatusIrreversible" Color="{StaticResource AxoStatusIrreversibleColor}" />
   <SolidColorBrush x:Key="AxoStatusUnavailable" Color="{StaticResource AxoStatusUnavailableColor}" />
+
+  <!-- Encre sur les boutons et cases en couleur : le blanc de Fluent est illisible sur les pastels (2,4:1) -->
+  <SolidColorBrush x:Key="AccentButtonForeground" Color="{StaticResource AxoBrandInkColor}" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="{StaticResource AxoBrandInkColor}" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="{StaticResource AxoBrandInkColor}" />
+  <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="{StaticResource AxoBrandInkColor}" />
+  <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="{StaticResource AxoBrandInkColor}" />
+  <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="{StaticResource AxoBrandInkColor}" />
 
   <!-- Rayons d'angles -->
   <CornerRadius x:Key="AxoRadiusSmall">6</CornerRadius>

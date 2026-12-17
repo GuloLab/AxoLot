@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="gillLitM" x1="24" y1="42" x2="80" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF85A6"/>
+      <stop offset="100%" stop-color="#FF3B72"/>
+    </linearGradient>
+    <linearGradient id="gillLitRM" x1="232" y1="42" x2="176" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF85A6"/>
+      <stop offset="100%" stop-color="#FF3B72"/>
+    </linearGradient>
+    <linearGradient id="gillShadeM" x1="24" y1="42" x2="72" y2="154" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8164D"/>
+      <stop offset="100%" stop-color="#69092A"/>
+    </linearGradient>
+    <linearGradient id="gillShadeRM" x1="232" y1="42" x2="184" y2="154" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8164D"/>
+      <stop offset="100%" stop-color="#69092A"/>
+    </linearGradient>
+    <linearGradient id="shieldLeftM" x1="64" y1="34" x2="128" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F7FC"/>
+      <stop offset="100%" stop-color="#9AA9C4"/>
+    </linearGradient>
+    <linearGradient id="shieldRightM" x1="128" y1="34" x2="192" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAC7DE"/>
+      <stop offset="100%" stop-color="#465878"/>
+    </linearGradient>
+    <linearGradient id="shieldStepM" x1="128" y1="45" x2="128" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22314A"/>
+      <stop offset="100%" stop-color="#51668A"/>
+    </linearGradient>
+    <linearGradient id="visorBgM" x1="128" y1="49" x2="128" y2="207" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05080E"/>
+      <stop offset="48%" stop-color="#0D1626"/>
+      <stop offset="100%" stop-color="#060A12"/>
+    </linearGradient>
+    <linearGradient id="glassSheenM" x1="74" y1="48" x2="148" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="heroWaveM" x1="76" y1="126" x2="180" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12E2A4"/>
+      <stop offset="46%" stop-color="#38BDF8"/>
+      <stop offset="56%" stop-color="#F2F5FA"/>
+      <stop offset="100%" stop-color="#FF4D7D"/>
+    </linearGradient>
+    <clipPath id="visorClipM">
+      <path d="M 128 49 L 166 60 L 179 72 L 176 131 C 174 164, 155 190, 128 207 C 101 190, 82 164, 80 131 L 77 72 L 90 60 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Platines d'ancrage (fond 100% transparent) -->
+  <path d="M 55 72 L 70 64 L 70 156 L 57 148 Z" fill="#182235" stroke="#314463" stroke-width="1.2"/>
+  <path d="M 201 72 L 186 64 L 186 156 L 199 148 Z" fill="#182235" stroke="#314463" stroke-width="1.2"/>
+
+  <!-- 6 Lames-branchies bioniques -->
+  <g>
+    <path d="M 70 80 L 24 42 C 42 43, 60 53, 74 68 Z" fill="url(#gillLitM)"/>
+    <path d="M 70 80 L 24 42 C 34 58, 48 74, 66 90 Z" fill="url(#gillShadeM)"/>
+    <path d="M 68 78.3 L 26.5 44.1" stroke="#FFD1DF" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 64 112 L 20 90 C 36 86, 52 91, 66 100 Z" fill="url(#gillLitM)"/>
+    <path d="M 64 112 L 20 90 C 31 103, 45 115, 63 123 Z" fill="url(#gillShadeM)"/>
+    <path d="M 62 111 L 22.5 91.2" stroke="#FFD1DF" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 66 144 L 25 136 C 39 129, 53 130, 66 134 Z" fill="url(#gillLitM)"/>
+    <path d="M 66 144 L 25 136 C 36 146, 50 152, 68 154 Z" fill="url(#gillShadeM)"/>
+    <path d="M 64 143.6 L 27.5 136.5" stroke="#FFD1DF" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+
+    <path d="M 186 80 L 232 42 C 214 43, 196 53, 182 68 Z" fill="url(#gillLitRM)"/>
+    <path d="M 186 80 L 232 42 C 222 58, 208 74, 190 90 Z" fill="url(#gillShadeRM)"/>
+    <path d="M 188 78.3 L 229.5 44.1" stroke="#FFD1DF" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 192 112 L 236 90 C 220 86, 204 91, 190 100 Z" fill="url(#gillLitRM)"/>
+    <path d="M 192 112 L 236 90 C 225 103, 211 115, 193 123 Z" fill="url(#gillShadeRM)"/>
+    <path d="M 194 111 L 233.5 91.2" stroke="#FFD1DF" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 190 144 L 231 136 C 217 129, 203 130, 190 134 Z" fill="url(#gillLitRM)"/>
+    <path d="M 190 144 L 231 136 C 220 146, 206 152, 188 154 Z" fill="url(#gillShadeRM)"/>
+    <path d="M 192 143.6 L 228.5 136.5" stroke="#FFD1DF" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bouclier héraldique biseauté 3D -->
+  <path d="M 128 34 L 128 224 C 92 204, 68 174, 66 134 L 62 65 L 80 48 Z" fill="url(#shieldLeftM)"/>
+  <path d="M 128 34 L 176 48 L 194 65 L 190 134 C 188 174, 164 204, 128 224 Z" fill="url(#shieldRightM)"/>
+  <path d="M 128 45 L 169 57 L 183 70 L 180 132 C 178 167, 158 194, 128 212 C 98 194, 78 167, 76 132 L 73 70 L 87 57 Z" fill="url(#shieldStepM)"/>
+
+  <!-- Visière oscilloscope -->
+  <path d="M 128 49 L 166 60 L 179 72 L 176 131 C 174 164, 155 190, 128 207 C 101 190, 82 164, 80 131 L 77 72 L 90 60 Z" fill="url(#visorBgM)" stroke="#1E2D47" stroke-width="1.2"/>
+  <g clip-path="url(#visorClipM)">
+    <path d="M 78 96 L 178 96 M 78 156 L 178 156 M 128 74 L 128 186" stroke="#38BDF8" stroke-opacity="0.13" stroke-width="1"/>
+    <path d="M 78 126 L 178 126" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="128" cy="126" r="36" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="7 4"/>
+    <path d="M 157 105 A 36 36 0 0 0 99 105" stroke="#12E2A4" stroke-opacity="0.85" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 96 96 L 98 106 L 108 103" stroke="#12E2A4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 80 126 L 87 126 M 169 126 L 176 126 M 128 76 L 128 82 M 128 170 L 128 176" stroke="#687794" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 74 48 L 154 48 L 110 142 L 74 142 Z" fill="url(#glassSheenM)"/>
+    <path d="M 128 56 L 128 73 L 120 64.5 Z" fill="#FF759B"/>
+    <path d="M 128 56 L 136 64.5 L 128 73 Z" fill="#FF2E68"/>
+    <path d="M 117 183 L 128 192 L 139 183" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M 80 128 C 92 128, 98 118, 106 128 C 114 138, 120 102, 128 102 C 136 102, 142 144, 150 128 C 156 116, 164 128, 176 128" stroke="#FF4D7D" stroke-opacity="0.52" stroke-width="2.2"/>
+  <path d="M 76 126 L 95 126 L 103 113 L 114 145 L 128 82 L 141 156 L 151 110 L 159 126 L 180 126" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 76 126 L 95 126 L 103 113 L 114 145 L 128 82 L 141 156 L 151 110 L 159 126 L 180 126" stroke="url(#heroWaveM)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="82" r="5.2" fill="#090C12" stroke="#38BDF8" stroke-width="2.2"/>
+  <circle cx="128" cy="82" r="2.2" fill="#F2F5FA"/>
+  <circle cx="76" cy="126" r="3" fill="#12E2A4"/>
+  <circle cx="180" cy="126" r="3" fill="#FF4D7D"/>
+</svg>
