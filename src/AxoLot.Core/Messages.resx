@@ -106,4 +106,5 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="EnvironmentUnsafe" xml:space="preserve"><value>Rien n’a été lancé : la variable d’environnement {0} de ton compte peut faire charger un autre programme avec les droits administrateur. Si tu ne l’as pas créée, fais analyser ce PC par ton antivirus. Sinon, supprime-la puis réessaie.</value></data>
   <data name="InterruptedBefore" xml:space="preserve"><value>Interrompue avant toute modification.</value></data>
   <data name="WindowsUntil" xml:space="preserve"><value>{0} : {1}</value></data>
+  <data name="DuplicateNoCopy" xml:space="preserve"><value>La copie gardée n’est plus identique, ou n’est plus là : rien n’a été déplacé.</value></data>
 </root>

@@ -13,17 +13,20 @@ internal sealed class QuarantineHandler : IActionHandler
     private readonly string[] _zones;
     private readonly string _quarantine;
     private readonly string[] _protected;
+    private readonly bool _duplicates;
 
     /// <param name="zones">Seuls dossiers où un fichier peut être pris, sous leur chemin réel. « * » remplace un nom de dossier.</param>
-    public QuarantineHandler(IEnumerable<string> zones, string quarantine, IEnumerable<string>? extraProtected = null)
+    /// <param name="duplicates">Copies en trop : les dossiers personnels deviennent permis, mais une copie identique doit rester.</param>
+    public QuarantineHandler(IEnumerable<string> zones, string quarantine, IEnumerable<string>? extraProtected = null, bool duplicates = false)
     {
         Directory.CreateDirectory(quarantine);
         _quarantine = NativeFile.Resolve(quarantine);
         _zones = [.. zones];
-        _protected = [.. ProtectedFolders().Concat(extraProtected ?? []).Where(Directory.Exists).Select(ResolveOrKeep)];
+        _duplicates = duplicates;
+        _protected = [.. (duplicates ? [] : ProtectedFolders()).Concat(extraProtected ?? []).Where(Directory.Exists).Select(ResolveOrKeep)];
     }
 
-    public ActionKind Kind => ActionKind.QuarantineFile;
+    public ActionKind Kind => _duplicates ? ActionKind.QuarantineDuplicate : ActionKind.QuarantineFile;
     public Reversibility Reversibility => Reversibility.Full;
 
     public Snapshot Capture(ActionRequest request)
@@ -36,7 +39,35 @@ internal sealed class QuarantineHandler : IActionHandler
             throw new SafetyException(Messages.QuarantineFormat);
         using var file = NativeFile.Open(request.Target);
         var info = NativeFile.Read(file);
-        return new(Describe(info), info.Size);
+        if (!_duplicates) return new(Describe(info), info.Size);
+        using var kept = OpenCopy(request);
+        var copy = NativeFile.Read(kept);
+        if (copy.Id == info.Id || copy.Size != info.Size || Online(info) || Online(copy))
+            throw new SafetyException(Messages.DuplicateNoCopy);
+        return new(Describe(info) + "|" + Describe(copy), info.Size);
+    }
+
+    /// <summary>La copie gardée, dans les mêmes zones. Ouverte en lecture, personne ne peut la modifier pendant la comparaison.</summary>
+    private Microsoft.Win32.SafeHandles.SafeFileHandle OpenCopy(ActionRequest request)
+    {
+        if (request.Argument is not { } path) throw new SafetyException(Messages.DuplicateNoCopy);
+        CheckZone(path);
+        return NativeFile.Open(path, read: true);
+    }
+
+    /// <summary>Lire un fichier resté en ligne le téléchargerait.</summary>
+    private static bool Online(NativeFile.Info info) => (info.Attributes & (FileAttributes.Offline | (FileAttributes)0x440000)) != 0;
+
+    private static bool SameContent(Microsoft.Win32.SafeHandles.SafeFileHandle a, Microsoft.Win32.SafeHandles.SafeFileHandle b)
+    {
+        var (x, y) = (new byte[1 << 20], new byte[1 << 20]);
+        for (long offset = 0; ;)
+        {
+            var read = RandomAccess.Read(a, x, offset);
+            if (read != RandomAccess.Read(b, y, offset) || !x.AsSpan(0, read).SequenceEqual(y.AsSpan(0, read))) return false;
+            if (read == 0) return true;
+            offset += read;
+        }
     }
 
     public string Prepare(string id, ActionRequest request)
@@ -50,9 +81,14 @@ internal sealed class QuarantineHandler : IActionHandler
         CheckZone(entry.Request.Target);
         CheckBackup(entry);
         // Seul à l'ouvrir : un fichier utilisé ou une bibliothèque chargée par un programme n'est pas déplacé.
-        using var file = NativeFile.Open(entry.Request.Target, forChange: true, exclusive: true);
-        if (Describe(NativeFile.Read(file)) != entry.Before)
+        using var file = NativeFile.Open(entry.Request.Target, forChange: true, exclusive: true, read: _duplicates);
+        var before = entry.Before.Split('|');
+        if (Describe(NativeFile.Read(file)) != string.Join('|', before[..3]))
             throw new SafetyException(Messages.FileChanged);
+        // Copie tenue ouverte jusqu'au déplacement : la dernière copie ne peut pas partir, même si deux sélections se croisent.
+        using var kept = _duplicates ? OpenCopy(entry.Request) : null;
+        if (kept is not null && (Describe(NativeFile.Read(kept)) != string.Join('|', before[3..]) || !SameContent(file, kept)))
+            throw new SafetyException(Messages.DuplicateNoCopy);
         using var folder = NativeFile.Open(_quarantine, directory: true);
         NativeFile.Move(file, folder, entry.Id);
     }

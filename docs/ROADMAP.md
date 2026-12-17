@@ -14,16 +14,17 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **0.5** | Atelier | Réparation, mises à jour, pilotes, confidentialité | 5 |
 | **0.6** | Enquêteur | Chronologie, boîte noire, traducteur de pannes, carnet de santé | 6 |
 | **1.0** | Axolotl | Windows 10 et 11, stabilisé et documenté | 7 |
+| **1.1** | Jumeaux | Fichiers en double | 8 |
+| **1.2** | Usure | Tendances d'usure du SSD, de la batterie et du refroidissement | 9 |
+| **1.3** | Sur mesure | Règles de nettoyage pour tes applications | 10 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
 ## Après la 1.0
 
 ### 1.x : Windows
-- Tendances d'usure, une fois assez d'historique accumulé
-- Doublons
-- Nouvelles règles de nettoyage selon tes usages
-- Windows ARM64, si l'un de tes PC l'exige
+Lancée le 17 décembre 2026, en lots 8 à 10 (voir le tableau et le PLAN).
+- Windows ARM64 : pas de lot tant qu'aucun de tes PC ne l'exige
 
 ### 2.0 : Linux
 - Distributions de départ : Debian, Ubuntu et Fedora, à confirmer

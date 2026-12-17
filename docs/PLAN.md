@@ -16,6 +16,9 @@ Lot 0 Préparation
               > Lot 5 AxoCare avancé
                   > Lot 6 Fonctions signature
                       > Lot 7 Finition et sortie 1.0
+                          > Lot 8 Doublons (1.1)
+                          > Lot 9 Tendances d'usure (1.2)
+                          > Lot 10 Règles de nettoyage sur mesure (1.3)
 ```
 
 ## Lot 0 : Préparation
@@ -334,6 +337,46 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Lecture par un vrai lecteur d'écran (Narrateur) : seuls les noms exposés ont été contrôlés
 - [ ] Relecture de l'anglais par une personne de langue maternelle anglaise
 - [ ] Points restants des lots 5 et 6, inchangés
+
+## Lot 8 : Doublons (CARE-12), version 1.1
+- [x] Recherche dans les dossiers personnels : taille, puis début du fichier, puis SHA-256 complet
+- [x] Ni lien physique, ni fichier resté dans le cloud, ni dossier d'outil (`.git`, `node_modules`, `venv`…)
+- [x] Rien de coché d'office, et la dernière copie d'un groupe ne peut pas être cochée
+- [x] Quarantaine après comparaison octet par octet avec la copie gardée, au moment du déplacement
+
+**Validé quand :** des doublons factices sont trouvés, mis en quarantaine puis rendus sans perte, et aucune sélection ne peut faire partir toutes les copies d'un fichier.
+
+**Résultats du 17 décembre 2026, version 1.1.0 (145 tests automatisés) :**
+- Tests sur dossiers factices : seules les vraies copies sont groupées (fichiers de même taille et même début écartés), lien physique et dossiers d'outils ignorés, mise en quarantaine puis annulation, refus sans copie, refus d'une copie modifiée après l'aperçu sans changement de date, deux choix croisés qui gardent une copie
+- Sur ton PC, avec un dossier factice `Documents\AxoLot-essai-doublons` créé pour l'essai puis supprimé : 3 copies sur 5 fichiers mises en quarantaine depuis l'écran, 2 originaux gardés, cases des derniers exemplaires refusées. Après annulation depuis l'historique, les 5 fichiers sont revenus avec la même empreinte SHA-256
+- Recherche sur tes dossiers personnels, en lecture seule, en environ une seconde : 4 groupes, 35,6 Mo, une fois les fichiers Python écartés. Écran vérifié en français et en anglais
+
+**Défaut trouvé en essayant et corrigé :** des fichiers d'environnement Python (`venv\bin\python`) étaient proposés. Les dossiers d'outils de développement sont maintenant ignorés.
+
+**Écarts avec ce qui était prévu :**
+- Seulement les dossiers personnels du volume de Windows, car la quarantaine est un renommage sur le même volume. Un disque D: demandera une quarantaine par volume
+- Fichiers d'au moins 1 Mo : en dessous, peu de place à gagner pour beaucoup de lectures
+- Les 200 groupes les plus lourds sont affichés
+
+**Reste à vérifier :**
+- [ ] Recherche sur un dossier personnel très rempli (plusieurs centaines de Go)
+- [ ] Dossier OneDrive avec des fichiers restés en ligne : ignorés par leurs attributs, pas encore essayé avec un vrai compte
+- [ ] L'essai de l'annulation a laissé trois lignes « Annulée » dans ton historique
+
+## Lot 9 : Tendances d'usure (SIG-7), version 1.2
+- [ ] Relevé quotidien : usure et données écrites du SSD (SMART), capacité de la batterie face à sa capacité d'origine, température du processeur à charge comparable
+- [ ] Tendance calculée seulement avec assez d'historique, sinon « historique insuffisant »
+- [ ] Carte dans l'accueil et ligne dans le carnet de santé
+
+**Validé quand :** une tendance est calculée sur un historique simulé dans les tests, et le vrai PC affiche honnêtement ce qui manque.
+
+## Lot 10 : Règles de nettoyage sur mesure, version 1.3
+- [ ] Liste des applications installées dont les caches ne sont couverts par aucune règle
+- [ ] Nouvelles règles écrites d'après la documentation de chaque éditeur, avec leur source
+
+**Validé quand :** chaque nouvelle règle cite sa source et a été essayée en VM.
+
+**Besoin :** la liste des applications que tu veux voir nettoyées en priorité.
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.

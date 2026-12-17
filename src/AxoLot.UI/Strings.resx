@@ -814,4 +814,26 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="LanguageAuto" xml:space="preserve"><value>Comme Windows</value></data>
   <data name="DayLong" xml:space="preserve"><value>{0:dddd d MMMM yyyy}</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>Guide d’utilisation</value></data>
+  <data name="DupTab" xml:space="preserve"><value>Doublons</value></data>
+  <data name="DupTitle" xml:space="preserve"><value>Fichiers en double</value></data>
+  <data name="DupIntro" xml:space="preserve"><value>Compare le contenu de tes fichiers personnels. Rien n’est coché à ta place.</value></data>
+  <data name="DupScan" xml:space="preserve"><value>Chercher</value></data>
+  <data name="DupStart" xml:space="preserve"><value>Cherche les copies inutiles</value></data>
+  <data name="DupStartText" xml:space="preserve"><value>AxoLot compare le contenu des fichiers d’au moins {0}, sans rien modifier. Les fichiers restés dans le cloud ne sont pas téléchargés, et une copie de chaque fichier reste toujours. Dossiers lus :
+{1}</value></data>
+  <data name="DupScanning" xml:space="preserve"><value>Recherche en cours…</value></data>
+  <data name="DupProgress" xml:space="preserve"><value>{0:N0} fichiers comparés…</value></data>
+  <data name="DupStopped" xml:space="preserve"><value>Recherche arrêtée.</value></data>
+  <data name="DupNothing" xml:space="preserve"><value>Aucun fichier en double.</value></data>
+  <data name="DupFound" xml:space="preserve"><value>{0:N0} fichier(s) en plusieurs exemplaires, soit {1} récupérables en gardant une copie de chacun.</value></data>
+  <data name="DupFirst" xml:space="preserve"><value>Les {0} groupes les plus lourds sont affichés.</value></data>
+  <data name="DupGroup" xml:space="preserve"><value>{2} · {0} copies de {1}</value></data>
+  <data name="DupBox" xml:space="preserve"><value>Mettre en quarantaine {0}</value></data>
+  <data name="DupRun" xml:space="preserve"><value>Mettre {0:N0} copie(s) en quarantaine ({1})</value></data>
+  <data name="DupAction" xml:space="preserve"><value>Copie en double : {0}</value></data>
+  <data name="DupSource" xml:space="preserve"><value>Contenu identique à {0}, comparé octet par octet juste avant le déplacement</value></data>
+  <data name="DupConfirm" xml:space="preserve"><value>Mettre {0:N0} copie(s) en quarantaine, soit {1} ?
+
+Juste avant chaque déplacement, AxoLot compare la copie octet par octet avec celle que tu gardes. Tout reste annulable depuis l’historique. La place ne revient qu’après la purge de la quarantaine.</value></data>
+  <data name="DupDone" xml:space="preserve"><value>{0:N0} copie(s) en quarantaine, soit {1}. Annulable depuis l’historique ; la place revient après la purge.</value></data>
 </root>

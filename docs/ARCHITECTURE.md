@@ -106,6 +106,7 @@ Vérifiée > Annulée
 | Action | Sauvegarde | Annulation |
 |---|---|---|
 | Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
+| Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
 | Démarrage, service, tâche | État précédent | Restauration de l'état |
 | Analyse planifiée | Définition précédente de la tâche | Remise en place ou suppression |

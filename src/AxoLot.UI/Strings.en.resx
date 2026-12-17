@@ -814,4 +814,26 @@ Reversible: yes, from the history</value></data>
   <data name="LanguageAuto" xml:space="preserve"><value>Same as Windows</value></data>
   <data name="DayLong" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy}</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>User guide (in French)</value></data>
+  <data name="DupTab" xml:space="preserve"><value>Duplicates</value></data>
+  <data name="DupTitle" xml:space="preserve"><value>Duplicate files</value></data>
+  <data name="DupIntro" xml:space="preserve"><value>Compares the content of your personal files. Nothing is ticked for you.</value></data>
+  <data name="DupScan" xml:space="preserve"><value>Search</value></data>
+  <data name="DupStart" xml:space="preserve"><value>Find useless copies</value></data>
+  <data name="DupStartText" xml:space="preserve"><value>AxoLot compares the content of files of at least {0}, without changing anything. Files kept in the cloud are not downloaded, and one copy of each file always stays. Folders read:
+{1}</value></data>
+  <data name="DupScanning" xml:space="preserve"><value>Searching…</value></data>
+  <data name="DupProgress" xml:space="preserve"><value>{0:N0} files compared…</value></data>
+  <data name="DupStopped" xml:space="preserve"><value>Search stopped.</value></data>
+  <data name="DupNothing" xml:space="preserve"><value>No duplicate files.</value></data>
+  <data name="DupFound" xml:space="preserve"><value>{0:N0} file(s) with several copies: {1} can be recovered by keeping one copy of each.</value></data>
+  <data name="DupFirst" xml:space="preserve"><value>The {0} heaviest groups are shown.</value></data>
+  <data name="DupGroup" xml:space="preserve"><value>{2} · {0} copies of {1}</value></data>
+  <data name="DupBox" xml:space="preserve"><value>Quarantine {0}</value></data>
+  <data name="DupRun" xml:space="preserve"><value>Quarantine {0:N0} copy(ies) ({1})</value></data>
+  <data name="DupAction" xml:space="preserve"><value>Duplicate copy: {0}</value></data>
+  <data name="DupSource" xml:space="preserve"><value>Same content as {0}, compared byte by byte just before the move</value></data>
+  <data name="DupConfirm" xml:space="preserve"><value>Quarantine {0:N0} copy(ies), {1} in total?
+
+Just before each move, AxoLot compares the copy byte by byte with the one you keep. Everything can be undone from History. The space only comes back after the quarantine is purged.</value></data>
+  <data name="DupDone" xml:space="preserve"><value>{0:N0} copy(ies) quarantined, {1} in total. Can be undone from History; the space comes back after the purge.</value></data>
 </root>

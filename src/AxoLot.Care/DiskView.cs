@@ -132,6 +132,6 @@ public sealed class DiskView : DockPanel
     }
 
     /// <summary>Ouvre l'Explorateur de Windows sur le fichier, sans l'exécuter. Un chemin ne peut pas contenir de guillemet.</summary>
-    private static void Reveal(string path) =>
+    internal static void Reveal(string path) =>
         Process.Start(new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), $"/select,\"{path}\""))?.Dispose();
 }

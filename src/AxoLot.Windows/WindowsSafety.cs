@@ -39,6 +39,7 @@ public static class WindowsSafety
         return new(UserData,
         [
             new QuarantineHandler([.. CleaningRule.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
+            new QuarantineHandler(Duplicates.Zones, Path.Combine(UserData, "quarantine"), duplicates: true),
             new RegistryHandler([.. RegistryHandler.StartupKeys("HKCU"), .. PrivacySetting.Targets("HKCU")]),
             new PackageHandler(),
             new UpgradeHandler(),

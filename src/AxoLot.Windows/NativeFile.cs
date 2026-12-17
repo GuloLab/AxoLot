@@ -12,7 +12,7 @@ namespace AxoLot.Windows;
 /// </summary>
 internal static class NativeFile
 {
-    private const uint ReadAttributes = 0x80, WriteData = 0x2, Delete = 0x10000, ShareAll = 7, ShareReadWrite = 3, OpenExisting = 3;
+    private const uint ReadData = 0x1, ShareRead = 1, ReadAttributes = 0x80, WriteData = 0x2, Delete = 0x10000, ShareAll = 7, ShareReadWrite = 3, OpenExisting = 3;
     private const uint BackupSemantics = 0x02000000, OpenReparsePoint = 0x00200000;
     private const int FileRenameInformation = 10, FileIdInfo = 18, FileDispositionInfoEx = 21;
 
@@ -20,14 +20,16 @@ internal static class NativeFile
 
     /// <summary>Ouvre sans suivre de lien, et refuse si le chemin réel diffère du chemin demandé.</summary>
     /// <param name="exclusive">Échoue si un programme utilise le fichier ou l'a chargé en mémoire. Rien n'est écrit.</param>
-    public static SafeFileHandle Open(string path, bool forChange = false, bool directory = false, bool exclusive = false)
+    /// <param name="read">Donne accès au contenu. Sans « exclusive », les autres programmes peuvent seulement le lire.</param>
+    public static SafeFileHandle Open(string path, bool forChange = false, bool directory = false, bool exclusive = false, bool read = false)
     {
         CheckSyntax(path);
         var access = directory ? ReadAttributes | 0x21 : forChange ? ReadAttributes | Delete : ReadAttributes;
+        if (read) access |= ReadData;
         // Windows refuse l'accès en écriture à un programme chargé, mais aussi à tout fichier en lecture seule.
         if (exclusive && !File.GetAttributes(path).HasFlag(FileAttributes.ReadOnly)) access |= WriteData;
         // Un dossier ouvert sans partage « suppression » ne peut être ni déplacé ni remplacé.
-        var handle = CreateFileW(@"\\?\" + path, access, exclusive ? 0 : directory ? ShareReadWrite : ShareAll, 0, OpenExisting,
+        var handle = CreateFileW(@"\\?\" + path, access, exclusive ? 0 : read ? ShareRead : directory ? ShareReadWrite : ShareAll, 0, OpenExisting,
             BackupSemantics | OpenReparsePoint, 0);
         if (handle.IsInvalid)
         {
