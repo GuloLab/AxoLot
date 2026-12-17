@@ -1,6 +1,7 @@
 // Outil de test, jamais distribué.
 //   crash <dossier> <execute|undo|purge> <étape> : se tue brutalement à l'étape donnée
 //   uac : essai réel du processus administrateur sur un fichier factice de Windows\Temp
+//   service <nom> : change puis rétablit le démarrage d'un service. Réservé à une VM
 using System.Diagnostics;
 using AxoKit.Core;
 using AxoKit.Windows;
@@ -51,6 +52,18 @@ if (args is ["uac"])
         File.Delete(file);
         Directory.Delete(Path.Combine(Path.GetTempPath(), "AxoKit-essai-uac"));
     }
+}
+if (args is ["service", var service])
+{
+    var handler = new ServiceHandler();
+    var start = ServiceHandler.Read(service);
+    var wanted = start == ServiceStart.Disabled ? ServiceStart.Manual : ServiceStart.Disabled;
+    ActionRequest request = new(ActionKind.SetServiceStartMode, service, wanted.ToString(), "Essai de service", Risk.Low, "Test AxoKit");
+    var done = (await ElevatedClient.ExecuteAsync(new Plan([new(request, Reversibility.Full, handler.Capture(request), null)]))).Single();
+    Console.WriteLine($"{service} : {start} > {ServiceHandler.Read(service)} ; {done.State} {done.Error}");
+    var undone = (await ElevatedClient.UndoAsync([done.Id])).Single();
+    Console.WriteLine($"annulation : {undone.State} {undone.Error} ; {ServiceHandler.Read(service)}");
+    return ServiceHandler.Read(service) == start ? 0 : 3;
 }
 return 1;
 

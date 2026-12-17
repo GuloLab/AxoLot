@@ -23,7 +23,7 @@ Lot 0 Préparation
 - [x] Figer les versions des dépendances
 - [x] Créer les trois fenêtres vides et les publier en exe autonomes
 - [x] Vérifier leur taille et leur lancement
-- [ ] Confirmer le lancement sur une machine sans .NET installé (VM du lot 3)
+- [x] Confirmer le lancement sur une machine sans .NET installé (VM du lot 3)
 
 **Validé quand :** les trois exe s'ouvrent.
 
@@ -45,8 +45,8 @@ Les projets `AxoKit.Core` et `AxoKit.Windows` sont créés au lot 1, avec leur p
 **Vérifié le 17 décembre 2026 :** tests automatisés, dont sept arrêts brutaux d'un vrai processus ; parcours complet dans l'exe publié ; quarantaine et annulation réelles avec droits admin.
 
 **Reste à vérifier ou à compléter :**
-- [ ] Modification réelle d'un service, en VM. Seuls la lecture et les refus sont testés
-- [ ] Coupure de courant réelle, en VM. Seul l'arrêt brutal du processus est testé
+- [x] Modification réelle d'un service, en VM : trois services désactivés puis rétablis
+- [x] Coupure de courant simulée, en VM : arrêt électrique de la machine en plein nettoyage
 - [x] Bouton d'essai retiré au lot 3
 
 ## Lot 2 : AxoPulse (PULSE-1 à PULSE-9)
@@ -78,7 +78,7 @@ Le reste de la RAM vient surtout des bibliothèques des pilotes NVIDIA et Intel.
 - [ ] Processeur comparé à HWMonitor au même instant : température, puissance, tension
 - [ ] CPU du processus de lecture sur la durée ; 0,03 % dans un essai isolé
 - [ ] Pause de la carte graphique sur batterie
-- [ ] Installation et retrait de PawnIO depuis AxoPulse, en VM
+- [x] Installation de PawnIO depuis AxoPulse et retrait depuis l'historique, en VM
 - [ ] Ventilateurs, sur un PC qui les communique. Celui-ci ne le fait pas
 - [ ] Puces AMD, qui n'ont pas pu être testées
 
@@ -88,11 +88,23 @@ Le reste de la RAM vient surtout des bibliothèques des pilotes NVIDIA et Intel.
 - [x] Analyse, aperçu, nettoyage et rapport
 - [x] Gestion du démarrage
 - [x] Analyse du disque
-- [ ] Nettoyage complet puis annulation dans une VM Windows 11
+- [x] Nettoyage complet puis annulation dans une VM Windows 11
 
 **Validé quand :** un nettoyage complet dans une VM est annulé à l'identique.
 
 **Vérifié :** 73 tests automatisés, dont 700 fichiers factices nettoyés puis rendus à l'identique (contenu et dates). Sur le PC de l'utilisateur : analyse seule, liste du démarrage et mesure du disque, sans aucune modification.
+
+**Essais en VM le 17 décembre 2026 (Windows 11 Entreprise 26H2, compte administrateur avec UAC, sans .NET) :**
+
+| Essai | Résultat |
+|---|---|
+| Nettoyage de 8 110 fichiers par l'interface | 5 s ; les 50 fichiers factices à protéger sont restés en place |
+| Annulation | 8 155 fichiers sur 8 155 identiques : contenu, dates, attributs |
+| Coupure électrique à 4 000 fichiers sur 38 110 | Tous retrouvés, puis 38 155 sur 38 155 identiques après annulation |
+| Démarrage, un compte et tous les comptes | Désactivé : ne se lance plus après redémarrage. Annulé : se relance, registre d'origine |
+| Purge de 38 110 fichiers | Quarantaine vide |
+
+Les données étaient factices. Aucun vrai navigateur n'a été nettoyé puis rouvert. L'accord UAC était automatique dans la VM.
 
 **Reporté :**
 - `Windows\Temp` au lot 5, avec les réparations : sa lecture exige déjà des droits admin
