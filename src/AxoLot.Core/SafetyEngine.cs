@@ -24,12 +24,19 @@ public sealed class SafetyEngine
     /// <summary>Tests de coupure : appelé à chaque étape critique.</summary>
     internal Action<string>? Checkpoint { get; set; }
 
-    public Plan Preview(IEnumerable<ActionRequest> requests)
+    /// <summary>Mode simulation : aperçu complet, mais aucune modification, annulation ni purge.</summary>
+    public Func<bool> Simulated { get; init; } = () => false;
+
+    public static string SimulationNotice(int count) => $"Mode simulation : {count} action(s) prévue(s), rien n'a été modifié.";
+
+    public Plan Preview(IEnumerable<ActionRequest> requests) => Preview(_handlers, requests);
+
+    internal static Plan Preview(IReadOnlyDictionary<ActionKind, IActionHandler> handlers, IEnumerable<ActionRequest> requests)
     {
         var seen = new HashSet<(ActionKind, string)>();
         return new Plan([.. requests.Select(request =>
         {
-            if (!_handlers.TryGetValue(request.Kind, out var handler))
+            if (!handlers.TryGetValue(request.Kind, out var handler))
                 return new PlannedAction(request, Reversibility.None, null, "Type d'action non autorisé.");
             if (!seen.Add((request.Kind, request.Target.ToUpperInvariant())))
                 return new PlannedAction(request, handler.Reversibility, null, "Cible en double.");
@@ -46,6 +53,7 @@ public sealed class SafetyEngine
 
     public IReadOnlyList<JournalEntry> Execute(ConfirmedPlan plan, IProgress<int>? progress = null)
     {
+        if (Simulated()) throw new SafetyException(SimulationNotice(plan.Items.Count(i => i.Snapshot is not null)));
         using var guard = Lock();
         var session = NewId();
         var results = new List<JournalEntry>();
@@ -164,6 +172,7 @@ public sealed class SafetyEngine
     private List<JournalEntry> Change(IEnumerable<string> ids, Func<JournalEntry, bool> allowed, ActionState during,
         string step, Func<IActionHandler, JournalEntry, JournalEntry> change)
     {
+        if (Simulated()) throw new SafetyException(SimulationNotice(ids.Count()));
         using var guard = Lock();
         // Relecture sous verrou : une autre fenêtre a pu traiter ces actions entre-temps.
         var entries = ids.Distinct().Select(Journal.Find).OfType<JournalEntry>()

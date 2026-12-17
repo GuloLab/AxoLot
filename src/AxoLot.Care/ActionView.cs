@@ -1,0 +1,140 @@
+using System.Diagnostics;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using AxoLot.Core;
+using AxoLot.UI;
+using AxoLot.Windows;
+
+namespace AxoLot.Care;
+
+/// <summary>Écran qui lit un état, propose des actions confirmées une à une, puis relit l'état réel.</summary>
+public abstract class ActionView : DockPanel
+{
+    private readonly string _intro;
+    private readonly TextBlock _status;
+    private readonly Stopwatch _watch = new();
+    private bool _running;
+
+    protected StackPanel List { get; } = new() { Spacing = 8 };
+
+    protected ActionView(string title, string intro, params Control[] actions)
+    {
+        _intro = intro;
+        _status = AxoTheme.Text(intro, 13, secondary: true);
+        AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
+        var header = AxoTheme.Header(title, _status, actions);
+        SetDock(header, Dock.Top);
+        Children.Add(header);
+    }
+
+    /// <summary>Lit l'état hors du fil d'affichage, puis met l'écran à jour.</summary>
+    protected abstract Task LoadAsync();
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        Run();
+    }
+
+    protected async void Run(Func<Task<string?>>? operation = null)
+    {
+        if (_running) return;
+        _running = true;
+        IsEnabled = false;
+        _watch.Restart();
+        // Certains outils durent plus de dix minutes : le temps écoulé montre que rien n'est figé.
+        var timer = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background,
+            (_, _) => _status.Text = _watch.IsRunning ? CareText.Format(Strings.Working, _watch.Elapsed.ToString(@"m\:ss", null)) : Strings.WaitingConsent);
+        timer.Start();
+        string? message = null;
+        try { message = operation is null ? null : await operation(); }
+        catch (Exception e) when (CareText.IsExpected(e)) { message = e.Message; }
+        try { await LoadAsync(); }
+        catch (Exception e) when (CareText.IsExpected(e)) { message ??= e.Message; }
+        timer.Stop();
+        _status.Text = message ?? _intro;
+        IsEnabled = true;
+        _running = false;
+    }
+
+    /// <summary>Aperçu, accord, exécution. L'annulation éventuelle se fait ensuite depuis l'historique.</summary>
+    /// <param name="details">Ce que l'utilisateur doit savoir avant d'accepter.</param>
+    /// <param name="report">Reçoit le message à afficher.</param>
+    /// <returns>Résultats, ou null si rien n'a été lancé.</returns>
+    protected async Task<IReadOnlyList<JournalEntry>?> ApplyAsync(IReadOnlyList<ActionRequest> requests, bool admin, string details, Action<string> report)
+    {
+        var engine = admin ? null : await Task.Run(() => WindowsSafety.CreateUserEngine());
+        var plan = await Task.Run(() => engine?.Preview(requests) ?? WindowsSafety.PreviewAdmin(requests));
+        var ready = plan.Items.Where(i => i.Refusal is null).ToList();
+        if (ready.Count == 0)
+        {
+            report(plan.Items.Count == 0 ? Strings.AlreadyDone : plan.Items[0].Refusal!);
+            return null;
+        }
+        var refused = string.Concat(plan.Items.Where(i => i.Refusal is not null).Select(i => $"\n• {i.Request.Description} : {i.Refusal}"));
+        var question = details + "\n\n" + CareText.Format(Strings.ActionFacts, CareText.Get("Risk" + ready.Max(i => i.Request.Risk)),
+                CareText.Get("Reversibility" + ready.Max(i => i.Reversibility)), string.Join("\n", ready.Select(i => i.Request.Source).Distinct()))
+            + (refused.Length > 0 ? "\n\n" + Strings.ActionRefused + refused : "") + (admin ? Strings.AdminNotice : "");
+        _watch.Reset(); // rien ne tourne tant que l'utilisateur n'a pas répondu
+        var agreed = await CareText.AskAsync(this, question);
+        _watch.Start();
+        if (!agreed) return null;
+
+        var results = engine is null ? await ElevatedClient.ExecuteAsync(plan) : await Task.Run(() => engine.Execute(plan.Confirm()));
+        var failed = results.Where(r => r.State != ActionState.Verified && r.Error is not null).ToList();
+        var summary = CareText.Report(results, results.Count, ActionState.Verified);
+        report(failed.Count == 0 ? summary : results.Count == 1 ? failed[0].Error!
+            : summary + "\n" + string.Join("\n", failed.Select(f => $"{f.Request.Description} : {f.Error}")));
+        return results;
+    }
+
+    /// <summary>Raccourci quand seul le message compte.</summary>
+    protected async Task<string?> ApplyAsync(IReadOnlyList<ActionRequest> requests, bool admin, string details)
+    {
+        string? message = null;
+        await ApplyAsync(requests, admin, details, text => message = text);
+        return message;
+    }
+
+    /// <summary>Ligne commune : icône, titre, détails, puis étiquettes et commandes à droite.</summary>
+    protected static Border Row(string icon, string color, string title, string? details, params Control[] right)
+    {
+        var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { AxoTheme.Text(title, 14, weight: FontWeight.SemiBold) } };
+        if (!string.IsNullOrEmpty(details)) text.Children.Add(AxoTheme.Text(details, 12, secondary: true));
+        var side = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
+        foreach (var control in right) control.VerticalAlignment = VerticalAlignment.Center;
+        side.Children.AddRange(right);
+        var row = new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = 14, Children = { AxoTheme.IconTile(icon, color), text, side } };
+        Grid.SetColumn(text, 1);
+        Grid.SetColumn(side, 2);
+        var card = AxoTheme.Card(row);
+        card.Padding = new Thickness(16, 10);
+        return card;
+    }
+
+    /// <summary>Titre de section dans une liste de lignes.</summary>
+    protected static TextBlock Section(string title)
+    {
+        var heading = AxoTheme.Heading(title);
+        heading.Margin = new Thickness(0, 10, 0, 0);
+        return heading;
+    }
+
+    protected static Button Action(string text, string target, Action run)
+    {
+        var button = new Button { Content = text };
+        AutomationProperties.SetName(button, $"{text} : {target}");
+        button.Click += (_, _) => run();
+        return button;
+    }
+
+    /// <summary>Ouvre une page de Windows ou un site officiel, à la demande.</summary>
+    protected static void Open(string address) => Process.Start(new ProcessStartInfo(address) { UseShellExecute = true })?.Dispose();
+
+    protected static bool Contains(string? search, params string?[] texts) =>
+        string.IsNullOrWhiteSpace(search) || texts.Any(t => t?.Contains(search.Trim(), StringComparison.CurrentCultureIgnoreCase) == true);
+}

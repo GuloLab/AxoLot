@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Automation;
@@ -153,6 +154,14 @@ public sealed class HistoryView : DockPanel
             undo.Click += (_, _) => Run(() => UndoAsync([entry.Id], admin));
             SetDock(undo, Dock.Right);
             panel.Children.Add(undo);
+        }
+        if (entry.Request.Kind == ActionKind.RunTool && File.Exists(entry.Backup))
+        {
+            var report = new Button { Content = Strings.OpenReport, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
+            AutomationProperties.SetName(report, $"{Strings.OpenReport} : {entry.Request.Description}");
+            report.Click += (_, _) => Process.Start(new ProcessStartInfo(entry.Backup!) { UseShellExecute = true })?.Dispose();
+            SetDock(report, Dock.Right);
+            panel.Children.Add(report);
         }
         var text = new StackPanel { Margin = new Thickness(0, 0, 16, 0), Spacing = 2 };
         var state = AxoTheme.Badge(CareText.Get("State" + entry.State), entry.State switch

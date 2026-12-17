@@ -11,7 +11,7 @@ namespace AxoLot.Pulse;
 /// <summary>Réglages enregistrés une seule fois et suivis par toutes les fenêtres ouvertes.</summary>
 public sealed class SettingsView : DockPanel
 {
-    public SettingsView(PulseMonitor monitor)
+    public SettingsView(PulseMonitor monitor, params Control[] extra)
     {
         var open = AxoTheme.Button(Strings.SettingsOpenFolder, Icons.Folder);
         open.Click += (_, _) =>
@@ -24,7 +24,7 @@ public sealed class SettingsView : DockPanel
         var header = AxoTheme.Header(Strings.Settings, AxoTheme.Text(Strings.SettingsIntro, 13, secondary: true));
         SetDock(header, Dock.Top);
         Children.Add(header);
-        Children.Add(AxoTheme.Scroll(new StackPanel
+        var sections = new StackPanel
         {
             Spacing = 14,
             Children =
@@ -36,7 +36,9 @@ public sealed class SettingsView : DockPanel
                 AboutView.Section(Strings.SettingsData, path, AxoTheme.Text(Strings.SettingsDataText, 13, secondary: true), open),
                 AboutView.Card(),
             },
-        }));
+        };
+        sections.Children.InsertRange(1, extra);
+        Children.Add(AxoTheme.Scroll(sections));
     }
 
     /// <summary>Interrupteur suivant le réglage enregistré, même s'il est changé depuis une autre fenêtre.</summary>

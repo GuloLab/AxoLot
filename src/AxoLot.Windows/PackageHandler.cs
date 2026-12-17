@@ -1,5 +1,3 @@
-using System.ComponentModel;
-using System.Diagnostics;
 using AxoLot.Core;
 using Microsoft.Win32;
 
@@ -36,21 +34,6 @@ internal sealed class PackageHandler : IActionHandler
     private static void Winget(string verb, string package, params string[] extra)
     {
         _ = IsInstalled(package); // contrôle de la liste fermée
-        var winget = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\WindowsApps\winget.exe");
-        var start = new ProcessStartInfo(winget,
-            [verb, "--id", package, "--exact", "--source", "winget", "--silent", "--disable-interactivity", "--accept-source-agreements", .. extra])
-        { CreateNoWindow = true };
-        Process? process;
-        try { process = Process.Start(start); }
-        catch (Win32Exception)
-        {
-            throw new SafetyException("winget est introuvable. Installe « Programme d'installation d'application » depuis le Microsoft Store.");
-        }
-        using (process)
-        {
-            // Pas d'arrêt forcé : interrompre l'installation d'un pilote serait pire que l'attendre.
-            process!.WaitForExit();
-            if (process.ExitCode != 0) throw new SafetyException($"winget a échoué (code 0x{process.ExitCode:X8}).");
-        }
+        AxoLot.Windows.Winget.Run([verb, "--id", package, "--exact", "--silent", .. extra]);
     }
 }

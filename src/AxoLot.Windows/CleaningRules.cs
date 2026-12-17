@@ -98,6 +98,10 @@ public static class CleaningScanner
         return result;
     }
 
+    /// <summary>Tous les fichiers d'un dossier, sans suivre les liens.</summary>
+    internal static List<FoundFile> Files(string folder) =>
+        [.. List(folder, recurse: true, default).Where(i => !i.IsDirectory).Select(i => new FoundFile(i.Path, i.Size))];
+
     private sealed record Item(string Path, bool IsDirectory, long Size, DateTime NewestUtc);
 
     /// <summary>Les liens et les fichiers en ligne ne sont ni listés ni suivis.</summary>

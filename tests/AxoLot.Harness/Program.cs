@@ -3,6 +3,9 @@
 //   uac : essai réel du processus administrateur sur un fichier factice de Windows\Temp
 //   capteurs <limites|complets> <relevés> : affiche les mesures, sans rien modifier
 //   service <nom> : change puis rétablit le démarrage d'un service. Réservé à une VM
+//   action <type> <cible> <valeur|-> [annuler] : joue une action réelle par le moteur. Réservé à une VM
+//   suite <annuler|purger> <id> : annule ou purge plus tard, par exemple après un redémarrage
+//   confidentialite : allume puis annule chaque réglage. Réservé à une VM
 using System.Diagnostics;
 using AxoLot.Core;
 using AxoLot.Windows;
@@ -66,6 +69,31 @@ if (args is ["service", var service])
     Console.WriteLine($"annulation : {undone.State} {undone.Error} ; {ServiceHandler.Read(service)}");
     return ServiceHandler.Read(service) == start ? 0 : 3;
 }
+if (args is ["action", var kind, var target, var argument, ..])
+{
+    ActionRequest request = new(Enum.Parse<ActionKind>(kind), target, argument == "-" ? null : argument, $"Essai {kind}", Risk.Low, "Test AxoLot");
+    return await Play([request], undo: args is [.., "annuler"]);
+}
+if (args is ["suite", var next, var entryId])
+{
+    var local = WindowsSafety.CreateUserEngine();
+    var user = local.Journal.Find(entryId) is not null;
+    Show(next == "purger" ? user ? local.Purge([entryId]) : await ElevatedClient.PurgeAsync([entryId])
+        : user ? local.Undo([entryId]) : await ElevatedClient.UndoAsync([entryId]));
+    return 0;
+}
+if (args is ["confidentialite"])
+{
+    var bad = 0;
+    foreach (var setting in PrivacySetting.All)
+    {
+        var before = setting.IsPrivate();
+        Console.WriteLine($"== {setting.Id} : {before}");
+        bad += await Play([.. setting.Set(!before, setting.Id)], undo: true);
+        if (setting.IsPrivate() != before) { Console.WriteLine("ÉCART après annulation"); bad++; }
+    }
+    return bad;
+}
 if (args is ["capteurs", var mode, var count])
 {
     var frames = mode == "complets" ? ElevatedClient.ReadSensorsAsync(default) : SensorReader.ReadLocalAsync(default);
@@ -78,6 +106,32 @@ if (args is ["capteurs", var mode, var count])
     }
 }
 return 1;
+
+static void Show(IEnumerable<JournalEntry> entries)
+{
+    foreach (var e in entries) Console.WriteLine($"{e.Id} {e.Request.Kind} {e.Request.Target} : {e.State} {e.Reversibility} {e.Error}");
+}
+
+static async Task<int> Play(IReadOnlyList<ActionRequest> requests, bool undo)
+{
+    var engine = WindowsSafety.CreateUserEngine();
+    var admin = requests[0].Kind is ActionKind.SetServiceStartMode or ActionKind.RunTool or ActionKind.ResetUpdateCache or ActionKind.SetTaskEnabled
+        || requests[0].Kind == ActionKind.SetRegistryValue && requests[0].Target.StartsWith("HKLM", StringComparison.Ordinal);
+    var plan = admin ? WindowsSafety.PreviewAdmin(requests) : engine.Preview(requests);
+    foreach (var i in plan.Items.Where(i => i.Refusal is not null)) Console.WriteLine($"refus : {i.Request.Target} : {i.Refusal}");
+    if (plan.Items.All(i => i.Refusal is not null)) return 4;
+    try
+    {
+        var done = admin ? await ElevatedClient.ExecuteAsync(plan) : engine.Execute(plan.Confirm());
+        Show(done);
+        if (!undo) return done.All(e => e.State == ActionState.Verified) ? 0 : 3;
+        var ids = done.Select(e => e.Id).Reverse().ToArray();
+        var undone = admin ? await ElevatedClient.UndoAsync(ids) : engine.Undo(ids);
+        Show(undone);
+        return undone.All(e => e.State == ActionState.Undone) ? 0 : 3;
+    }
+    catch (SafetyException e) { Console.WriteLine($"arrêt : {e.Message}"); return 3; }
+}
 
 namespace AxoLot.Windows
 {

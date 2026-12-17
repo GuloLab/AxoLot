@@ -17,12 +17,29 @@ namespace AxoLot.UI;
 /// <param name="AtBottom">Rangé en bas de la barre, comme les réglages.</param>
 public sealed record Page(string Name, string Icon, string? Group, Func<Control> CreateView, bool AtBottom = false);
 
-public sealed class AxoApp(string title, IReadOnlyList<Page> pages) : Application
+public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>? notice = null) : Application
 {
     private static Shell? _shell;
+    private static string? _notice;
 
-    public static int Run(string[] args, string title, params Page[] pages) =>
-        AppBuilder.Configure(() => new AxoApp(title, pages))
+    public static int Run(string[] args, string title, params Page[] pages) => Start(() => new(title, pages), args);
+
+    /// <summary>Affiche un seul message, sans la fenêtre principale.</summary>
+    public static int RunNotice(string title, Func<Window> window) => Start(() => new(title, [], window), []);
+
+    /// <summary>Rappel permanent en haut de la fenêtre, ou null.</summary>
+    public static string? Notice
+    {
+        get => _notice;
+        set
+        {
+            _notice = value;
+            _shell?.ShowNotice();
+        }
+    }
+
+    private static int Start(Func<AxoApp> create, string[] args) =>
+        AppBuilder.Configure(create)
             .UsePlatformDetect()
             // Le rendu logiciel suffit à ces écrans : près de 70 Mo de RAM en moins, et la carte graphique reste en veille.
             .With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software] })
@@ -45,7 +62,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages) : Applicatio
     public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.MainWindow = new Window
+            desktop.MainWindow = notice?.Invoke() ?? new Window
             {
                 Title = title,
                 Icon = LoadIcon(title),
@@ -73,6 +90,8 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages) : Applicatio
         private readonly Dictionary<Page, Control> _views = [];
         private readonly ContentControl _content = new() { MaxWidth = 1440, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
         private readonly List<Control> _labels = [];
+        private readonly TextBlock _noticeText = AxoTheme.Text("", 13, weight: FontWeight.SemiBold);
+        private readonly Border _noticeBar;
 
         public Shell(string title, IReadOnlyList<Page> pages)
         {
@@ -108,8 +127,12 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages) : Applicatio
                 Background = AxoTheme.Brush("AxoBgTile"), BorderBrush = AxoTheme.Brush("AxoBorderSubtle"), BorderThickness = new Thickness(0, 0, 1, 0), Padding = new Thickness(10, 12),
                 Child = new DockPanel { Children = { brand, bottom, new ScrollViewer { Content = top } } },
             });
-            SetColumn(_content, 1);
-            Children.Add(_content);
+            _noticeBar = new Border { Background = AxoTheme.Brush("AxoBgElevated"), BorderBrush = AxoTheme.Brush("AxoStatusPartial"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(28, 10), Child = _noticeText };
+            DockPanel.SetDock(_noticeBar, Dock.Top);
+            var main = new DockPanel { Children = { _noticeBar, _content } };
+            SetColumn(main, 1);
+            Children.Add(main);
+            ShowNotice();
             SizeChanged += (_, e) =>
             {
                 var wide = e.NewSize.Width >= 960;
@@ -117,6 +140,12 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages) : Applicatio
                 foreach (var label in _labels) label.IsVisible = wide;
             };
             Open(pages[0].Name);
+        }
+
+        public void ShowNotice()
+        {
+            _noticeBar.IsVisible = Notice is not null;
+            _noticeText.Text = "⚠ " + Notice;
         }
 
         public void Open(string page)

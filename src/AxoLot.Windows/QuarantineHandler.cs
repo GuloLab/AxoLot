@@ -60,7 +60,7 @@ internal sealed class QuarantineHandler : IActionHandler
     public void Undo(JournalEntry entry)
     {
         var target = entry.Request.Target;
-        CheckZone(target);
+        CheckProtected(target); // la zone a été contrôlée au départ : celle d'un programme désinstallé n'existe plus
         CheckBackup(entry);
         using var file = NativeFile.Open(entry.Backup!, forChange: true);
         if (!SameFile(file, entry)) throw new SafetyException("La sauvegarde n'est plus celle d'origine.");
@@ -114,6 +114,11 @@ internal sealed class QuarantineHandler : IActionHandler
     {
         if (!_zones.Any(z => InZone(path, z)))
             throw new SafetyException($"Hors des zones autorisées : {path}");
+        CheckProtected(path);
+    }
+
+    private void CheckProtected(string path)
+    {
         var inWindows = IsInside(path, Windows) && !CleanableWindows.Any(d => IsInside(path, Path.Combine(Windows, d)));
         if (inWindows || IsInside(path, _quarantine) || _protected.Any(p => IsInside(path, p)))
             throw new SafetyException($"Emplacement protégé : {path}");

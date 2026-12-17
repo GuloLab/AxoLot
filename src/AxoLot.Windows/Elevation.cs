@@ -197,14 +197,15 @@ public static class ElevatedServer
 public static class ElevatedClient
 {
     public static Task<IReadOnlyList<JournalEntry>> ExecuteAsync(Plan plan) => SendAsync(new ExecuteCommand(
-        [.. plan.Items.Where(i => i.Snapshot is not null).Select(i => new ElevatedAction(i.Request, i.Snapshot!.Before))]));
+        [.. plan.Items.Where(i => i.Snapshot is not null).Select(i => new ElevatedAction(i.Request, i.Snapshot!.Before))]), plan.Items.Count(i => i.Snapshot is not null));
 
-    public static Task<IReadOnlyList<JournalEntry>> UndoAsync(IEnumerable<string> ids) => SendAsync(new UndoCommand([.. ids]));
+    public static Task<IReadOnlyList<JournalEntry>> UndoAsync(IReadOnlyCollection<string> ids) => SendAsync(new UndoCommand([.. ids]), ids.Count);
 
-    public static Task<IReadOnlyList<JournalEntry>> PurgeAsync(IEnumerable<string> ids) => SendAsync(new PurgeCommand([.. ids]));
+    public static Task<IReadOnlyList<JournalEntry>> PurgeAsync(IReadOnlyCollection<string> ids) => SendAsync(new PurgeCommand([.. ids]), ids.Count);
 
-    private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command)
+    private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count)
     {
+        if (WindowsSafety.Simulation) throw new SafetyException(SafetyEngine.SimulationNotice(count));
         var pipe = Guid.NewGuid().ToString("N");
         using var process = await LaunchAsync(ElevatedServer.ActionsFlag, pipe);
         return await ExchangeAsync(pipe, process.Id, command, CancellationToken.None);

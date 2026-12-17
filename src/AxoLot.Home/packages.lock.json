@@ -305,14 +305,6 @@
           "runtime.native.System.IO.Ports": "10.0.3"
         }
       },
-      "System.Management": {
-        "type": "Transitive",
-        "resolved": "10.0.2",
-        "contentHash": "eFftuy3i844lVKCb4lJvvjKfcvPVcW8KrAdSaIOcRL42/Fisj46hwUs8Bky+4avzMe5Snm5t7aSayOI1mybYXg==",
-        "dependencies": {
-          "System.CodeDom": "10.0.2"
-        }
-      },
       "Tmds.DBus.Protocol": {
         "type": "Transitive",
         "resolved": "0.94.1",
@@ -352,7 +344,8 @@
         "dependencies": {
           "AxoLot.Core": "[0.4.2, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
-          "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )"
+          "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )",
+          "System.Management": "[10.0.2, )"
         }
       },
       "Avalonia": {
@@ -429,6 +422,15 @@
         "contentHash": "UpH9v68yuLAN3nvXB96s6GE3/tQhG1WnXenNJL/HulgfJAQ5S6ZT6BUy/sDFo5WpqaS0npBbW1z6szWlu6a4Xg==",
         "dependencies": {
           "SQLitePCLRaw.core": "2.1.11"
+        }
+      },
+      "System.Management": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.2, )",
+        "resolved": "10.0.2",
+        "contentHash": "eFftuy3i844lVKCb4lJvvjKfcvPVcW8KrAdSaIOcRL42/Fisj46hwUs8Bky+4avzMe5Snm5t7aSayOI1mybYXg==",
+        "dependencies": {
+          "System.CodeDom": "10.0.2"
         }
       }
     }

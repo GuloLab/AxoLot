@@ -48,3 +48,7 @@ Name: "{autodesktop}\AxoLot"; Filename: "{app}\AxoLot.exe"; Tasks: desktop
 
 [Run]
 Filename: "{app}\AxoLot.exe"; Description: "{cm:LaunchProgram,AxoLot}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+
+[UninstallRun]
+; L'analyse planifiée lancerait un exe disparu.
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""AxoLot - analyse"" /F"; Flags: runhidden; RunOnceId: "Analyse"

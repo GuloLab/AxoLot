@@ -9,7 +9,7 @@ namespace AxoLot.Home;
 /// <summary>Du plus grave au plus rassurant : cet ordre est celui de l'accueil.</summary>
 public enum CheckState { Important, Warning, Advice, Unavailable, Ok }
 
-public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate }
+public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security }
 
 /// <param name="Proof">Mesure et seuil qui justifient l'état : jamais de note globale.</param>
 public sealed record Check(CheckState State, string Title, string Proof, Destination Open = Destination.None);
@@ -25,6 +25,7 @@ public static class Checks
         (Strings.CheckDisk, () => DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady)
             .Select(d => Disk(d.Name, d.TotalFreeSpace, d.TotalSize))),
         (Strings.CheckWindows, () => [Support(WindowsSupport.Current(), DateOnly.FromDateTime(DateTime.Now))]),
+        (Strings.SecurityTab, () => Security(SecurityStatus.Read())),
         (Strings.CheckStartup, () => Startup(StartupPrograms.Read())),
         (Strings.History, ReadJournals),
         (Strings.CleanTab, () =>
@@ -58,6 +59,19 @@ public static class Checks
             ? new(CheckState.Advice, CareText.Format(Strings.CheckWindowsSoon, windows.Name), proof, Destination.WindowsUpdate)
             : new(CheckState.Ok, CareText.Format(Strings.CheckWindowsOk, windows.Name), proof);
     }
+
+    /// <summary>Un état inconnu reste « non vérifié ». Le chiffrement et le démarrage sécurisé sont des conseils : bien des PC fixes s'en passent.</summary>
+    internal static IEnumerable<Check> Security(IReadOnlyList<SecurityItem> items) => items.Select(item => new Check(item.State switch
+    {
+        SecurityState.Good => CheckState.Ok,
+        SecurityState.Unknown => CheckState.Unavailable,
+        _ => item.Id switch
+        {
+            "Antivirus" or "Firewall" or "Uac" => CheckState.Important,
+            "Encryption" or "SecureBoot" or "Restart" => CheckState.Advice,
+            _ => CheckState.Warning,
+        },
+    }, SecurityView.Title(item), SecurityView.Text(item), Destination.Security));
 
     internal static IEnumerable<Check> Startup(IReadOnlyList<StartupProgram> programs)
     {
@@ -96,7 +110,7 @@ public static class Checks
 
     internal static IEnumerable<Check> History(IReadOnlyList<JournalEntry> entries, DateTimeOffset now)
     {
-        var conflicts = entries.Count(e => e.State == ActionState.Conflict);
+        var conflicts = entries.Count(e => e.State == ActionState.Conflict && e.Reversibility != Reversibility.None);
         var pending = entries.Count(e => e.State is ActionState.Prepared or ActionState.Undoing or ActionState.Purging);
         var kept = entries.Where(e => e.CanPurge).ToList();
         var old = kept.Where(e => e.CreatedAt < now.AddDays(-7)).ToList();

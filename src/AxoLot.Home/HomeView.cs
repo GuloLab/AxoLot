@@ -42,7 +42,7 @@ public sealed class HomeView : DockPanel
             Children =
             {
                 Quick(Icons.Clean, Strings.CleanTab), Quick(Icons.Startup, Strings.StartupTab),
-                Quick(Icons.Disk, Strings.DiskTab), Quick(Icons.Temperature, Strings.SensorsTab),
+                Quick(Icons.Update, Strings.UpdatesTab), Quick(Icons.Wrench, Strings.RepairTab),
             },
         };
         Children.Add(AxoTheme.Scroll(new StackPanel
@@ -261,6 +261,7 @@ public sealed class HomeView : DockPanel
         Destination.Disk => Strings.HomeGoDisk,
         Destination.History => Strings.HomeGoHistory,
         Destination.Pulse => Strings.HomeGoPulse,
+        Destination.Security => Strings.HomeGoSecurity,
         _ => Strings.HomeGoUpdate,
     };
 
@@ -274,6 +275,7 @@ public sealed class HomeView : DockPanel
             Destination.Startup => Strings.StartupTab,
             Destination.Disk => Strings.DiskTab,
             Destination.History => Strings.History,
+            Destination.Security => Strings.SecurityTab,
             _ => Strings.PerformanceTab,
         });
     }

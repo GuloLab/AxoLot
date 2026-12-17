@@ -1,4 +1,6 @@
+using Avalonia.Controls;
 using AxoLot.UI;
+using Page = AxoLot.UI.Page;
 
 namespace AxoLot.Pulse;
 
@@ -15,5 +17,7 @@ public static class PulseModule
         new(Strings.SensorsTab, Icons.Temperature, Strings.Pulse, () => new SensorsView(Host)),
     ];
 
-    public static Page Settings { get; } = new(Strings.Settings, Icons.Settings, null, () => new SettingsView(Host.Monitor), AtBottom: true);
+    /// <param name="extra">Réglages des autres modules, dans la même fenêtre.</param>
+    public static Page Settings(params Func<Control>[] extra) =>
+        new(Strings.Settings, Icons.Settings, null, () => new SettingsView(Host.Monitor, [.. extra.Select(e => e())]), AtBottom: true);
 }

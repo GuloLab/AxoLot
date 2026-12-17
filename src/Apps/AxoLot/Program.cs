@@ -9,7 +9,11 @@ namespace AxoLot.App;
 internal static class Program
 {
     [STAThread]
-    private static int Main(string[] args) =>
-        ElevatedServer.TryRun(args, actions: true, sensors: true, out var exitCode) ? exitCode : AxoApp.Run(args, "AxoLot",
-            [HomeModule.Page, .. CareModule.Pages, .. PulseModule.Pages, PulseModule.Settings]);
+    private static int Main(string[] args)
+    {
+        if (ElevatedServer.TryRun(args, actions: true, sensors: true, out var exitCode) || ScheduledScan.TryRun(args, out exitCode)) return exitCode;
+        CareSettings.ShowNotice();
+        return AxoApp.Run(args, "AxoLot",
+            [HomeModule.Page, .. CareModule.Pages, .. PulseModule.Pages, PulseModule.Settings(CareSettings.Simulation, CareSettings.Schedule)]);
+    }
 }

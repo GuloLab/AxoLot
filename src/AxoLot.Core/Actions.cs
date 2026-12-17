@@ -1,6 +1,10 @@
 namespace AxoLot.Core;
 
-public enum ActionKind { QuarantineFile, SetRegistryValue, SetServiceStartMode, InstallPackage }
+public enum ActionKind
+{
+    QuarantineFile, SetRegistryValue, SetServiceStartMode, InstallPackage,
+    UpgradePackage, UninstallProgram, RunTool, ResetUpdateCache, SetTaskEnabled, SetScanSchedule,
+}
 
 public enum Risk { Low, Medium, High }
 
@@ -43,7 +47,7 @@ public sealed record JournalEntry(
     string Before, string? Backup, long Size, ActionState State, string? Error)
 {
     public bool CanUndo => State == ActionState.Verified && Reversibility != Reversibility.None;
-    public bool CanPurge => State == ActionState.Verified && Request.Kind == ActionKind.QuarantineFile;
+    public bool CanPurge => State == ActionState.Verified && Request.Kind is (ActionKind.QuarantineFile or ActionKind.ResetUpdateCache);
 }
 
 public interface IActionHandler

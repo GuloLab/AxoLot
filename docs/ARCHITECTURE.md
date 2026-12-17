@@ -108,10 +108,24 @@ Vérifiée > Annulée
 | Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
 | Démarrage, service, tâche | État précédent | Restauration de l'état |
-| Désinstallation, mise à jour | Point de restauration tenté, version notée | Partielle |
-| DISM, SFC, CHKDSK, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
+| Analyse planifiée | Définition précédente de la tâche | Remise en place ou suppression |
+| Cache de Windows Update | Dossier renommé à côté de l'original | Remis en place, impossible dès qu'une purge a commencé |
+| Désinstallation, mise à jour | Version notée | Irréversible, annoncée avant confirmation |
+| DISM, SFC, CHKDSK, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
+
+### Outils de Microsoft
+
+Les outils de réparation forment une liste fermée : l'interface envoie un nom, jamais une ligne de commande. Chaque lancement écrit son rapport dans `ProgramData\AxoLot\reports`, ouvert depuis l'historique. Les pilotes sauvegardés vont dans `ProgramData\AxoLot\drivers`. Un outil coupé ou en erreur est marqué « À vérifier », sauf s'il ne modifie rien.
+
+### Simulation et analyse planifiée
+
+Le mode simulation est un fichier vide, `AppData\Local\AxoLot\simulation`, relu à chaque action. Le moteur refuse alors d'exécuter, d'annuler et de purger, et aucun processus élevé n'est lancé. L'analyse planifiée lance `AxoLot.exe --analyse` sans droits admin : elle lit, affiche un avis s'il y a lieu, et ne modifie rien.
+
+### Protection CET désactivée
+
+.NET active par défaut CET, une protection matérielle contre le détournement d'un programme. Elle empêche tout démarrage sur un Windows 10 sans mises à jour récentes, sans message visible. AxoLot la désactive avec l'[option de Microsoft](https://learn.microsoft.com/dotnet/core/compatibility/interop/9.0/cet-support), pour fonctionner aussi sur un PC mal tenu à jour. Ce choix retire une barrière de défense : il est à réexaminer lors de la revue de sécurité du lot 7.
 
 ## 5. Droits administrateur
 

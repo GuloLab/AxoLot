@@ -1,0 +1,79 @@
+using Avalonia.Controls;
+using Avalonia.Media;
+using AxoLot.Core;
+using AxoLot.UI;
+using AxoLot.Windows;
+
+namespace AxoLot.Care;
+
+/// <summary>Outils de réparation de Microsoft, dans l'ordre conseillé, avec leur rapport complet.</summary>
+public sealed class RepairView : ActionView
+{
+    private const string SystemFiles = "https://support.microsoft.com/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e";
+    private const string Disk = "https://learn.microsoft.com/windows-server/administration/windows-commands/chkdsk";
+    private const string Network = "https://support.microsoft.com/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c";
+    private const string Updates = "https://learn.microsoft.com/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update";
+
+    private sealed record Tool(RepairTool Id, string Icon, string Group, Risk Risk, string Source);
+
+    private static readonly Tool[] Tools =
+    [
+        new(RepairTool.RestorePoint, Icons.Undo, Strings.RepairBefore, Risk.Low, "https://learn.microsoft.com/windows/win32/sr/createrestorepoint-systemrestore"),
+        new(RepairTool.ExportDrivers, Icons.Archive, Strings.RepairBefore, Risk.Low, "https://learn.microsoft.com/windows-hardware/drivers/devtest/pnputil-command-syntax"),
+        new(RepairTool.WindowsImage, Icons.Windows, Strings.RepairWindows, Risk.Medium, SystemFiles),
+        new(RepairTool.SystemFiles, Icons.Wrench, Strings.RepairWindows, Risk.Medium, SystemFiles),
+        new(RepairTool.DiskScan, Icons.Disk, Strings.RepairDisk, Risk.Low, Disk),
+        new(RepairTool.DiskFix, Icons.Disk, Strings.RepairDisk, Risk.Medium, Disk),
+        new(RepairTool.Winsock, Icons.Network, Strings.RepairNetwork, Risk.Medium, Network),
+        new(RepairTool.TcpIp, Icons.Network, Strings.RepairNetwork, Risk.High, Network),
+    ];
+
+    private readonly StackPanel _report = new() { Spacing = 10, IsVisible = false };
+
+    public RepairView() : base(Strings.RepairTitle, Strings.RepairIntro)
+    {
+        Children.Add(AxoTheme.Scroll(new StackPanel { Spacing = 16, Children = { _report, List } }));
+        foreach (var group in Tools.GroupBy(t => t.Group))
+        {
+            List.Children.Add(Section(group.Key));
+            foreach (var tool in group)
+            {
+                var name = CareText.Get($"Tool{tool.Id}");
+                List.Children.Add(Row(tool.Icon, "AxoAccent", name, CareText.Get($"Tool{tool.Id}Text"), Action(Strings.RepairRun, name, () => Run(() => LaunchAsync(tool, name)))));
+            }
+            if (group.Key == Strings.RepairWindows) // seul élément réversible de cet écran : l'ancien cache est gardé
+                List.Children.Add(Row(Icons.Update, "AxoAccent", Strings.ToolUpdateCache, Strings.ToolUpdateCacheText,
+                    Action(Strings.RepairRun, Strings.ToolUpdateCache, () => Run(() => ApplyAsync(
+                        [new(ActionKind.ResetUpdateCache, "Windows Update", null, Strings.ToolUpdateCache, Risk.Medium, Updates)],
+                        admin: true, Strings.ToolUpdateCache + "\n" + Strings.ToolUpdateCacheText)))));
+        }
+    }
+
+    protected override Task LoadAsync() => Task.CompletedTask;
+
+    private async Task<string?> LaunchAsync(Tool tool, string name)
+    {
+        string[] targets = tool.Id switch
+        {
+            RepairTool.DiskScan => [.. DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady && d.DriveFormat == "NTFS").Select(d => $"{tool.Id} {d.Name[..2]}")],
+            RepairTool.DiskFix => [$"{tool.Id} {Environment.SystemDirectory[..2].ToUpperInvariant()}"],
+            _ => [tool.Id.ToString()],
+        };
+        string? message = null;
+        var results = await ApplyAsync([.. targets.Select(t => new ActionRequest(ActionKind.RunTool, t, null, t.Contains(' ') ? $"{name} ({t[^2..]})" : name, tool.Risk, tool.Source))],
+            admin: true, name + "\n" + CareText.Get($"Tool{tool.Id}Text") + "\n\n" + Strings.RepairWarning, text => message = text);
+        if (results is not null) Show(results);
+        return message;
+    }
+
+    private void Show(IReadOnlyList<JournalEntry> results)
+    {
+        _report.Children.Clear();
+        foreach (var entry in results.Where(r => File.Exists(r.Backup)))
+        {
+            var text = new SelectableTextBlock { Text = File.ReadAllText(entry.Backup!).Trim(), FontFamily = AxoTheme.CodeFont, FontSize = 12, TextWrapping = TextWrapping.Wrap };
+            _report.Children.Add(AboutView.Section(CareText.Format(Strings.RepairReport, entry.Request.Description), text));
+        }
+        _report.IsVisible = _report.Children.Count > 0;
+    }
+}

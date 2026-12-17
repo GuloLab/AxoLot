@@ -21,7 +21,7 @@ public sealed class PulseHost
     public PulseHost()
     {
         Monitor.Updated += UpdateTray;
-        Monitor.AlertRaised += alert => new AlertWindow(SensorText.Alert(alert)).Show();
+        Monitor.AlertRaised += alert => new NoticeWindow("AxoPulse", Strings.PulseAlertTitle, SensorText.Alert(alert), TimeSpan.FromSeconds(20)).Show();
     }
 
     public PulseMonitor Monitor { get; } = new();

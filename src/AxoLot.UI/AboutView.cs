@@ -9,16 +9,19 @@ namespace AxoLot.UI;
 /// <summary>Version, confidentialité et licences des éléments livrés avec AxoLot.</summary>
 public sealed class AboutView : DockPanel
 {
-    public AboutView()
+    public AboutView(params Control[] extra)
     {
         var header = AxoTheme.Header(Strings.AboutTab, AxoTheme.Text(Strings.SettingsPrivacy, 13, secondary: true));
         SetDock(header, Dock.Top);
         Children.Add(header);
-        Children.Add(AxoTheme.Scroll(new StackPanel { Children = { Card() } }));
+        var sections = new StackPanel { Spacing = 14 };
+        sections.Children.AddRange([.. extra, Card()]);
+        Children.Add(AxoTheme.Scroll(sections));
     }
 
-    /// <summary>Pour AxoCare, qui n'a pas d'écran de réglages.</summary>
-    public static Page Page { get; } = new(Strings.AboutTab, Icons.Info, null, () => new AboutView(), AtBottom: true);
+    /// <summary>Pour AxoCare, dont les quelques réglages tiennent sur cet écran.</summary>
+    public static Page Page(params Func<Control>[] extra) =>
+        new(Strings.AboutTab, Icons.Info, null, () => new AboutView([.. extra.Select(e => e())]), AtBottom: true);
 
     public static Border Card()
     {

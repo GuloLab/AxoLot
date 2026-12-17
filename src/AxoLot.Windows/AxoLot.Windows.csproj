@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="LibreHardwareMonitorLib" />
+    <PackageReference Include="System.Management" />
     <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" />
     <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />
     <EmbeddedResource Include="../../rules/windows/cleaning.json" LogicalName="cleaning.json" />

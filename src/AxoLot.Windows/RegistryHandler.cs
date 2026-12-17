@@ -9,7 +9,7 @@ namespace AxoLot.Windows;
 public sealed record RegistryData(RegistryValueKind Kind, string[] Data);
 
 /// <summary>
-/// Modifie une valeur dans une liste fermée de clés.
+/// Modifie une valeur dans une liste fermée : une clé entière, ou « clé|valeur » pour cette seule valeur.
 /// Cible : « HKCU\chemin|nom ». Argument : <see cref="RegistryData"/> en JSON, ou null pour supprimer.
 /// </summary>
 internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHandler
@@ -107,7 +107,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
     {
         var bar = target.IndexOf('|');
         var key = bar < 0 ? target : target[..bar];
-        if (bar < 0 || !allowedKeys.Contains(key, StringComparer.OrdinalIgnoreCase))
+        if (bar < 0 || (!allowedKeys.Contains(key, StringComparer.OrdinalIgnoreCase) && !allowedKeys.Contains(target, StringComparer.OrdinalIgnoreCase)))
             throw new SafetyException($"Clé de registre non autorisée : {key}");
         var hive = key.StartsWith(@"HKLM\", StringComparison.OrdinalIgnoreCase) ? RegistryHive.LocalMachine : RegistryHive.CurrentUser;
         return (RegistryKey.OpenBaseKey(hive, RegistryView.Registry64), key[5..], target[(bar + 1)..]);

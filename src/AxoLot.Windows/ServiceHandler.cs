@@ -19,12 +19,14 @@ internal sealed class ServiceHandler : IActionHandler
         "wuauserv", "UsoSvc", "WaaSMedicSvc", "BITS", "DoSvc", "TrustedInstaller", "msiserver", "VSS", "swprv", "Appinfo",
     };
 
+    internal static bool IsProtected(string name) => Protected.Contains(name);
+
     public ActionKind Kind => ActionKind.SetServiceStartMode;
     public Reversibility Reversibility => Reversibility.Full;
 
     public Snapshot Capture(ActionRequest request)
     {
-        if (Protected.Contains(request.Target))
+        if (IsProtected(request.Target))
             throw new SafetyException($"Service indispensable, jamais modifié : {request.Target}");
         var wanted = Parse(request.Argument);
         var current = Read(request.Target);

@@ -140,7 +140,7 @@ Les données étaient factices. Aucun vrai navigateur n'a été nettoyé puis ro
 
 **Reste à vérifier :**
 - [ ] Installation avec une vraie demande UAC, et mise à jour pendant les relevés complets
-- [ ] Windows 10, y compris le constat de fin de support
+- [x] Windows 10, y compris le constat de fin de support : fait au lot 5
 - [ ] Dates de fin de support à relire à chaque version d'AxoLot : elles sont inscrites dans le code
 
 Le 17 décembre 2026, la suite AxoKit est renommée **AxoLot** : applis, code, dossiers de données, installateur et charte. Les essais antérieurs ont été faits sous l'ancien nom.
@@ -193,15 +193,56 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Causes de bridage de la carte NVIDIA en situation réelle
 
 ## Lot 5 : AxoCare avancé (CARE-4 à CARE-11, SEC-7)
-- [ ] État de sécurité, en lecture seule
-- [ ] Réparation Windows et réseau
-- [ ] Mises à jour winget
-- [ ] Désinstallation et résidus
-- [ ] Pilotes, services et tâches
-- [ ] Confidentialité
-- [ ] Analyses planifiées et mode simulation
+- [x] État de sécurité, en lecture seule
+- [x] Réparation Windows et réseau
+- [x] Mises à jour winget
+- [x] Désinstallation et résidus
+- [x] Pilotes, services et tâches
+- [x] Confidentialité
+- [x] Analyses planifiées et mode simulation
 
 **Validé quand :** chaque action est testée en VM et sa réversibilité affichée correspond à la réalité.
+
+**Vérifié le 17 décembre 2026 :** 124 tests automatisés, puis actions réelles dans deux VM : Windows 11 Entreprise, et Windows 10 22H2 avant puis après ses mises à jour (19045.2006 et 19045.6456).
+
+| Action | Réversibilité affichée | Windows 11 | Windows 10 |
+|---|---|---|---|
+| Neuf réglages de confidentialité | Réversible | Activés puis annulés, état d'origine | Idem |
+| Service et tâche planifiée | Réversible | Changés puis annulés ; Defender et tâches de Windows refusés | Idem |
+| Cache de Windows Update | Réversible jusqu'à la purge | Annulé avec son fichier témoin ; gardé, puis recherche de mises à jour réussie, puis purgé | Annulé |
+| Analyse planifiée | Réversible | Créée sans droits admin, avis affiché, annulée | Créée, avis affiché, retirée |
+| Dossiers restants | Réversible | Deux fichiers factices mis en quarantaine, puis revenus | Non essayé |
+| Point de restauration | Irréversible | Refus expliqué quand la protection est coupée. Création réelle, mais annoncée à tort en échec : corrigé | Créé et confirmé |
+| DISM | Irréversible | Réussi, 12 min | Non essayé |
+| SFC, CHKDSK, export des pilotes, Winsock | Irréversible | Réussis, réseau fonctionnel après redémarrage | Réussis ; SFC a réparé des fichiers |
+| CHKDSK au redémarrage | Irréversible | Exécuté par Windows au démarrage | Exécuté |
+| TCP/IP | Irréversible | Windows refuse une partie des réglages : marqué « À vérifier », réseau fonctionnel | Idem |
+| Mise à jour winget | Irréversible | 7-Zip 24.09 vers 26.06 | Idem |
+| Désinstallation | Irréversible | 7-Zip, par l'interface | Non essayé |
+
+**Installateur 0.5.0 :** installé puis retiré sous Windows 10 et 11, les trois exe s'ouvrent. Une mise à jour garde l'analyse planifiée, une désinstallation la retire.
+
+**Défauts trouvés en VM et corrigés :**
+- Les exe ne démarraient pas sur un Windows 10 sans mises à jour récentes : .NET y refuse la protection CET. Elle est désactivée, voir l'[architecture](ARCHITECTURE.md)
+- La purge du cache de Windows Update échouait sur des fichiers appartenant à Windows
+- Une annulation restait possible après une purge partielle
+- La vérification du disque au démarrage sautait une partie du contrôle
+- Un point de restauration créé était annoncé en échec
+- Les accents des rapports étaient illisibles, et l'avis de l'analyse planifiée mal placé
+
+**Écarts avec ce qui était prévu :**
+- Une mise à jour et une désinstallation sont annoncées irréversibles, et non « partielles » : AxoLot ne sait pas revenir en arrière. Le point de restauration est un outil séparé, proposé avant de réparer
+- Les restes sont cherchés dans le profil seulement, par nom exact. Le registre n'est pas fouillé
+- `Windows\Temp` n'est pas nettoyé : sa lecture exige des droits admin
+- Les applications du Store au démarrage ne sont pas listées : leur emplacement n'est pas documenté par Microsoft
+
+**Reste à vérifier :**
+- [ ] Désinstalleurs autres que Windows Installer, dont les copies temporaires de NSIS et Inno Setup
+- [ ] Réinstallation réelle des pilotes sauvegardés
+- [ ] CHKDSK sur un disque réellement endommagé
+- [ ] Effet des réglages de confidentialité sur les données envoyées : seule la valeur du réglage est contrôlée. Microsoft documente certains d'entre eux pour les éditions Entreprise
+- [ ] Vraie demande UAC : l'accord était automatique dans les VM
+- [ ] Avis de l'analyse planifiée à l'heure prévue : la tâche a été lancée à la main
 
 ## Lot 6 : Fonctions signature (SIG-2 à SIG-6)
 - [ ] Collecte des événements et chronologie

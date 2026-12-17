@@ -17,24 +17,48 @@ public static class WindowsSafety
     /// <summary>SQLite fourni et mis à jour par Windows : aucune bibliothèque native à embarquer.</summary>
     public static void UseWindowsSqlite() => raw.SetProvider(new SQLite3Provider_winsqlite3());
 
+    /// <summary>Réglage commun à toutes les fenêtres, relu à chaque action : un fichier vide, présent quand la simulation est active.</summary>
+    public static bool Simulation
+    {
+        get => File.Exists(SimulationFile);
+        set
+        {
+            Directory.CreateDirectory(UserData);
+            if (value) File.WriteAllBytes(SimulationFile, []);
+            else File.Delete(SimulationFile);
+        }
+    }
+
+    private static string SimulationFile => Path.Combine(UserData, "simulation");
+
     /// <summary>Actions sans droits admin, dans le profil de l'utilisateur.</summary>
-    public static SafetyEngine CreateUserEngine()
+    /// <param name="leftovers">Dossiers d'un programme désinstallé, choisis un par un par l'utilisateur.</param>
+    public static SafetyEngine CreateUserEngine(params string[] leftovers)
     {
         UseWindowsSqlite();
         return new(UserData,
         [
-            new QuarantineHandler(CleaningRule.Zones, Path.Combine(UserData, "quarantine")),
-            new RegistryHandler(RegistryHandler.StartupKeys("HKCU")),
+            new QuarantineHandler([.. CleaningRule.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
+            new RegistryHandler([.. RegistryHandler.StartupKeys("HKCU"), .. PrivacySetting.Targets("HKCU")]),
             new PackageHandler(),
-        ]);
+            new UpgradeHandler(),
+            new UninstallHandler(),
+            new ScanScheduleHandler(),
+        ]) { Simulated = () => Simulation };
     }
 
-    /// <summary>Aperçu, sans droits, d'un changement de démarrage qui sera exécuté par le processus élevé.</summary>
-    public static Plan PreviewAdminStartup(ActionRequest request)
-    {
-        var handler = new RegistryHandler(RegistryHandler.StartupKeys("HKLM"));
-        return new([new(request, handler.Reversibility, handler.Capture(request), null)]);
-    }
+    /// <summary>Aperçu, sans droits, d'actions qui seront contrôlées à nouveau puis exécutées par le processus élevé.</summary>
+    public static Plan PreviewAdmin(IEnumerable<ActionRequest> requests) =>
+        SafetyEngine.Preview(AdminHandlers().ToDictionary(h => h.Kind), requests);
+
+    private static IActionHandler[] AdminHandlers() =>
+    [
+        new RegistryHandler([.. RegistryHandler.StartupKeys("HKLM"), .. PrivacySetting.Targets("HKLM")]),
+        new ServiceHandler(),
+        new ToolHandler(AdminData),
+        new UpdateCacheHandler(),
+        new TaskHandler(),
+    ];
 
     /// <summary>Actions admin. Liste fermée, à n'utiliser que dans le processus élevé.</summary>
     internal static SafetyEngine CreateAdminEngine()
@@ -46,8 +70,7 @@ public static class WindowsSafety
             new QuarantineHandler(
                 [Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp")],
                 Path.Combine(AdminData, "quarantine")),
-            new RegistryHandler(RegistryHandler.StartupKeys("HKLM")),
-            new ServiceHandler(),
+            .. AdminHandlers(),
         ]);
     }
 

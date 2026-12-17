@@ -356,4 +356,200 @@ Source : {2}</value></data>
   <data name="AgoHours" xml:space="preserve"><value>il y a {0} h</value></data>
   <data name="AgoDays" xml:space="preserve"><value>il y a {0} j</value></data>
   <data name="AgoNow" xml:space="preserve"><value>à l’instant</value></data>
+  <data name="Protection" xml:space="preserve"><value>Protection et système</value></data>
+  <data name="WaitingConsent" xml:space="preserve"><value>En attente de ta réponse. Rien n’est lancé.</value></data>
+  <data name="Working" xml:space="preserve"><value>En cours… {0}</value></data>
+  <data name="AlreadyDone" xml:space="preserve"><value>Déjà dans l’état demandé.</value></data>
+  <data name="ActionFacts" xml:space="preserve"><value>Risque : {0}
+Réversible : {1}
+Source : {2}</value></data>
+  <data name="ActionRefused" xml:space="preserve"><value>Non concerné :</value></data>
+  <data name="OpenReport" xml:space="preserve"><value>Rapport</value></data>
+  <data name="UpdatesTab" xml:space="preserve"><value>Mises à jour</value></data>
+  <data name="UpdatesTitle" xml:space="preserve"><value>Garder tes programmes à jour</value></data>
+  <data name="UpdatesIntro" xml:space="preserve"><value>AxoLot interroge winget, la source officielle de Microsoft, seulement quand tu le demandes.</value></data>
+  <data name="UpdatesSearch" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="UpdatesWindows" xml:space="preserve"><value>Windows Update</value></data>
+  <data name="UpdatesAll" xml:space="preserve"><value>Tout mettre à jour</value></data>
+  <data name="UpdatesOne" xml:space="preserve"><value>Mettre à jour</value></data>
+  <data name="UpdatesReady" xml:space="preserve"><value>Prêt à chercher</value></data>
+  <data name="UpdatesNone" xml:space="preserve"><value>Aucune mise à jour trouvée</value></data>
+  <data name="UpdatesReadyText" xml:space="preserve"><value>winget contrôle l’empreinte de chaque programme avant de l’installer. Les programmes qu’il ne connaît pas se mettent à jour eux-mêmes.</value></data>
+  <data name="UpdatesCount" xml:space="preserve"><value>{0} mise(s) à jour disponible(s).</value></data>
+  <data name="UpdatesUnreadable" xml:space="preserve"><value>{0} programme(s) ont un nom trop long pour être lus avec certitude. Mets-les à jour depuis leur propre menu.</value></data>
+  <data name="UpdatesAction" xml:space="preserve"><value>Mise à jour de {0} : {1} → {2}</value></data>
+  <data name="UpdatesConfirm" xml:space="preserve"><value>Mettre à jour :
+{0}
+
+Ferme ces programmes avant de commencer. Certains demanderont eux-mêmes une autorisation administrateur. L’ancienne version est notée dans l’historique, mais pas conservée.</value></data>
+  <data name="ProgramsTab" xml:space="preserve"><value>Programmes</value></data>
+  <data name="ProgramsTitle" xml:space="preserve"><value>Désinstaller proprement</value></data>
+  <data name="ProgramsIntro" xml:space="preserve"><value>AxoLot lance le désinstalleur de l’éditeur, vérifie le résultat, puis cherche les dossiers restants dans ton profil.</value></data>
+  <data name="ProgramsSearch" xml:space="preserve"><value>Rechercher un programme</value></data>
+  <data name="ProgramsCount" xml:space="preserve"><value>{0} programme(s). Les applications du Store se gèrent dans les Paramètres de Windows.</value></data>
+  <data name="ProgramsDate" xml:space="preserve"><value>installé le {0:d}</value></data>
+  <data name="ProgramsRemove" xml:space="preserve"><value>Désinstaller</value></data>
+  <data name="ProgramsAction" xml:space="preserve"><value>Désinstallation de {0}</value></data>
+  <data name="ProgramsConfirm" xml:space="preserve"><value>Désinstaller {0} ?
+
+Commande de l’éditeur :
+{1}
+
+Pour le retrouver, il faudra le réinstaller. Le désinstalleur peut aussi effacer ses réglages.</value></data>
+  <data name="LeftoversNone" xml:space="preserve"><value>{0} est désinstallé. Aucun dossier restant trouvé dans ton profil.</value></data>
+  <data name="LeftoversTitle" xml:space="preserve"><value>Restes de {0}</value></data>
+  <data name="LeftoversText" xml:space="preserve"><value>Ces dossiers portent exactement le nom du programme. Ils peuvent contenir tes réglages ou tes données : garde-les si tu comptes le réinstaller.</value></data>
+  <data name="LeftoversSize" xml:space="preserve"><value>{0:N0} fichiers, {1}</value></data>
+  <data name="LeftoversMove" xml:space="preserve"><value>Mettre en quarantaine</value></data>
+  <data name="LeftoversEmpty" xml:space="preserve"><value>Ce dossier ne contient aucun fichier : rien à déplacer.</value></data>
+  <data name="LeftoversAction" xml:space="preserve"><value>Reste de {0}</value></data>
+  <data name="LeftoversSource" xml:space="preserve"><value>nom identique au programme désinstallé</value></data>
+  <data name="LeftoversConfirm" xml:space="preserve"><value>Mettre ce dossier en quarantaine ?
+{0}
+{1:N0} fichiers, {2}
+
+Il peut contenir des réglages ou des données personnelles.
+
+Risque : moyen
+Réversible : oui, depuis l’historique</value></data>
+  <data name="RepairTab" xml:space="preserve"><value>Réparation</value></data>
+  <data name="RepairTitle" xml:space="preserve"><value>Réparer Windows</value></data>
+  <data name="RepairIntro" xml:space="preserve"><value>Uniquement des outils de Microsoft, du plus prudent au plus radical. N’en lance un que si tu as un problème à régler.</value></data>
+  <data name="RepairRun" xml:space="preserve"><value>Lancer</value></data>
+  <data name="RepairBefore" xml:space="preserve"><value>Avant de réparer</value></data>
+  <data name="RepairWindows" xml:space="preserve"><value>Windows et ses mises à jour</value></data>
+  <data name="RepairDisk" xml:space="preserve"><value>Disque</value></data>
+  <data name="RepairNetwork" xml:space="preserve"><value>Réseau</value></data>
+  <data name="RepairReport" xml:space="preserve"><value>Rapport : {0}</value></data>
+  <data name="RepairWarning" xml:space="preserve"><value>N’éteins pas le PC avant la fin. Le rapport complet restera dans l’historique.</value></data>
+  <data name="ToolRestorePoint" xml:space="preserve"><value>Créer un point de restauration</value></data>
+  <data name="ToolRestorePointText" xml:space="preserve"><value>Photo des réglages et pilotes de Windows, sans tes documents. Windows n’en crée qu’un par 24 heures.</value></data>
+  <data name="ToolExportDrivers" xml:space="preserve"><value>Sauvegarder les pilotes</value></data>
+  <data name="ToolExportDriversText" xml:space="preserve"><value>Copie les pilotes ajoutés à Windows, sans rien modifier. Utile avant une réinstallation. Plusieurs Go possibles.</value></data>
+  <data name="ToolWindowsImage" xml:space="preserve"><value>Image de Windows</value></data>
+  <data name="ToolWindowsImageText" xml:space="preserve"><value>DISM répare la réserve de fichiers de Windows. À lancer en premier. Utilise Internet, 5 à 30 minutes.</value></data>
+  <data name="ToolSystemFiles" xml:space="preserve"><value>Fichiers système</value></data>
+  <data name="ToolSystemFilesText" xml:space="preserve"><value>SFC remplace les fichiers de Windows abîmés à partir de cette réserve. 5 à 20 minutes.</value></data>
+  <data name="ToolUpdateCache" xml:space="preserve"><value>Cache de Windows Update</value></data>
+  <data name="ToolUpdateCacheText" xml:space="preserve"><value>Met l’ancien cache de côté quand les mises à jour échouent. Windows en recrée un, et la liste des mises à jour passées repart de zéro.</value></data>
+  <data name="ToolDiskScan" xml:space="preserve"><value>Vérifier les disques</value></data>
+  <data name="ToolDiskScanText" xml:space="preserve"><value>CHKDSK cherche les erreurs de chaque disque interne pendant que tu travailles. Il en corrige certaines aussitôt.</value></data>
+  <data name="ToolDiskFix" xml:space="preserve"><value>Réparer au redémarrage</value></data>
+  <data name="ToolDiskFixText" xml:space="preserve"><value>À utiliser si la vérification a trouvé des erreurs sur le disque de Windows. Le prochain démarrage sera plus long.</value></data>
+  <data name="ToolWinsock" xml:space="preserve"><value>Réinitialiser Winsock et le cache DNS</value></data>
+  <data name="ToolWinsockText" xml:space="preserve"><value>Pour une connexion active mais sans Internet. Certains VPN ou filtres devront être réinstallés. Redémarrage nécessaire.</value></data>
+  <data name="ToolTcpIp" xml:space="preserve"><value>Réinitialiser TCP/IP</value></data>
+  <data name="ToolTcpIpText" xml:space="preserve"><value>Dernier recours : remet les réglages IP d’origine. Refusé si une adresse fixe serait perdue. Redémarrage nécessaire.</value></data>
+  <data name="SecurityTab" xml:space="preserve"><value>Sécurité</value></data>
+  <data name="SecurityTitle" xml:space="preserve"><value>L’état de ta protection</value></data>
+  <data name="SecurityIntro" xml:space="preserve"><value>Lecture seule : AxoLot montre ce que Windows annonce et ne désactive jamais une protection.</value></data>
+  <data name="SecurityGood" xml:space="preserve"><value>En ordre</value></data>
+  <data name="SecurityBad" xml:space="preserve"><value>À regarder</value></data>
+  <data name="SecurityUnknown" xml:space="preserve"><value>Non disponible</value></data>
+  <data name="SecurityOpen" xml:space="preserve"><value>Ouvrir dans Windows</value></data>
+  <data name="SecurityUnknownText" xml:space="preserve"><value>Windows n’a pas donné cette information.</value></data>
+  <data name="SecurityAntivirus" xml:space="preserve"><value>Antivirus</value></data>
+  <data name="SecurityAntivirusGood" xml:space="preserve"><value>Le Centre de sécurité annonce une protection active.</value></data>
+  <data name="SecurityAntivirusBad" xml:space="preserve"><value>Le Centre de sécurité signale un antivirus arrêté ou dépassé.</value></data>
+  <data name="SecurityDefinitions" xml:space="preserve"><value>Définitions de Microsoft Defender</value></data>
+  <data name="SecurityDefinitionsGood" xml:space="preserve"><value>À jour, reçues le {0}.</value></data>
+  <data name="SecurityDefinitionsBad" xml:space="preserve"><value>Les dernières datent du {0}, soit plus de 7 jours.</value></data>
+  <data name="SecurityDefinitionsUnknown" xml:space="preserve"><value>Defender n’est pas l’antivirus actif, ou n’a pas répondu.</value></data>
+  <data name="SecurityFirewall" xml:space="preserve"><value>Pare-feu</value></data>
+  <data name="SecurityFirewallGood" xml:space="preserve"><value>Actif.</value></data>
+  <data name="SecurityFirewallBad" xml:space="preserve"><value>Le Centre de sécurité signale un pare-feu arrêté.</value></data>
+  <data name="SecurityUac" xml:space="preserve"><value>Contrôle de compte d’utilisateur</value></data>
+  <data name="SecurityUacGood" xml:space="preserve"><value>Windows demande ton accord avant une action administrateur.</value></data>
+  <data name="SecurityUacBad" xml:space="preserve"><value>Les demandes d’autorisation sont désactivées : un programme peut modifier Windows sans prévenir.</value></data>
+  <data name="SecurityUpdates" xml:space="preserve"><value>Dernière mise à jour installée</value></data>
+  <data name="SecurityUpdatesGood" xml:space="preserve"><value>Le {0}.</value></data>
+  <data name="SecurityUpdatesBad" xml:space="preserve"><value>Le {0}, soit plus de 45 jours. Windows en publie au moins une par mois.</value></data>
+  <data name="SecurityRestart" xml:space="preserve"><value>Redémarrage en attente</value></data>
+  <data name="SecurityRestartGood" xml:space="preserve"><value>Aucun.</value></data>
+  <data name="SecurityRestartBad" xml:space="preserve"><value>Une mise à jour attend un redémarrage pour être active.</value></data>
+  <data name="SecurityEncryption" xml:space="preserve"><value>Chiffrement du disque de Windows</value></data>
+  <data name="SecurityEncryptionGood" xml:space="preserve"><value>Le disque {0} est chiffré par Windows. Garde ta clé de récupération en lieu sûr.</value></data>
+  <data name="SecurityEncryptionBad" xml:space="preserve"><value>Le disque {0} n’est pas chiffré. En cas de vol du PC, ses fichiers sont lisibles.</value></data>
+  <data name="SecuritySecureBoot" xml:space="preserve"><value>Démarrage sécurisé</value></data>
+  <data name="SecuritySecureBootGood" xml:space="preserve"><value>Actif : seul un système signé peut démarrer.</value></data>
+  <data name="SecuritySecureBootBad" xml:space="preserve"><value>Désactivé dans le BIOS du PC.</value></data>
+  <data name="PrivacyTab" xml:space="preserve"><value>Confidentialité</value></data>
+  <data name="PrivacyTitle" xml:space="preserve"><value>Moins de données envoyées</value></data>
+  <data name="PrivacyIntro" xml:space="preserve"><value>Uniquement des réglages documentés par Microsoft. Interrupteur allumé : la donnée n’est plus partagée.</value></data>
+  <data name="PrivacyUser" xml:space="preserve"><value>Pour ton compte</value></data>
+  <data name="PrivacyComputer" xml:space="preserve"><value>Pour tout le PC</value></data>
+  <data name="PrivacyOn" xml:space="preserve"><value>Protéger : {0}</value></data>
+  <data name="PrivacyOff" xml:space="preserve"><value>Rétablir le réglage de Windows : {0}</value></data>
+  <data name="PrivacyManaged" xml:space="preserve"><value>Windows affichera « géré par votre organisation » pour ce réglage : c’est normal.</value></data>
+  <data name="PrivacyAdvertising" xml:space="preserve"><value>Identifiant publicitaire</value></data>
+  <data name="PrivacyAdvertisingText" xml:space="preserve"><value>Les applications ne reçoivent plus d’identifiant pour cibler la publicité. Tu en verras toujours autant.</value></data>
+  <data name="PrivacyDiagnostics" xml:space="preserve"><value>Données de diagnostic facultatives</value></data>
+  <data name="PrivacyDiagnosticsText" xml:space="preserve"><value>Seules les données obligatoires partent chez Microsoft. Windows Update continue de fonctionner.</value></data>
+  <data name="PrivacyActivity" xml:space="preserve"><value>Historique d’activité</value></data>
+  <data name="PrivacyActivityText" xml:space="preserve"><value>Windows n’enregistre plus les applications et documents ouverts pour les retrouver sur d’autres appareils.</value></data>
+  <data name="PrivacySharing" xml:space="preserve"><value>Partage des mises à jour</value></data>
+  <data name="PrivacySharingText" xml:space="preserve"><value>Ton PC n’envoie plus de morceaux de mises à jour à d’autres PC. Les tiennes arrivent toujours, depuis Microsoft.</value></data>
+  <data name="PrivacyLaunches" xml:space="preserve"><value>Suivi des applications lancées</value></data>
+  <data name="PrivacyLaunchesText" xml:space="preserve"><value>Windows ne compte plus tes lancements. Le menu Démarrer ne montre plus les applications les plus utilisées.</value></data>
+  <data name="PrivacyLanguages" xml:space="preserve"><value>Langues transmises aux sites</value></data>
+  <data name="PrivacyLanguagesText" xml:space="preserve"><value>Les sites web ne lisent plus ta liste de langues dans Windows.</value></data>
+  <data name="PrivacySpeech" xml:space="preserve"><value>Reconnaissance vocale en ligne</value></data>
+  <data name="PrivacySpeechText" xml:space="preserve"><value>Ta voix n’est plus envoyée à Microsoft. La dictée en ligne ne fonctionne plus.</value></data>
+  <data name="PrivacyTyping" xml:space="preserve"><value>Apprentissage de la saisie</value></data>
+  <data name="PrivacyTypingText" xml:space="preserve"><value>Windows n’apprend plus de ce que tu tapes ou écris. Les suggestions sont moins personnelles.</value></data>
+  <data name="PrivacyFeedback" xml:space="preserve"><value>Demandes d’avis</value></data>
+  <data name="PrivacyFeedbackText" xml:space="preserve"><value>Windows ne te demande plus ton avis.</value></data>
+  <data name="SystemTab" xml:space="preserve"><value>Système</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Vue expert</value></data>
+  <data name="SystemIntro" xml:space="preserve"><value>Services, tâches et pilotes. Ne change que ce que tu connais : chaque changement de service ou de tâche s’annule depuis l’historique.</value></data>
+  <data name="SystemServices" xml:space="preserve"><value>Services</value></data>
+  <data name="SystemTasks" xml:space="preserve"><value>Tâches planifiées</value></data>
+  <data name="SystemDrivers" xml:space="preserve"><value>Pilotes</value></data>
+  <data name="SystemSearch" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="SystemShowWindows" xml:space="preserve"><value>Montrer aussi ceux de Windows</value></data>
+  <data name="SystemCount" xml:space="preserve"><value>{0} élément(s).</value></data>
+  <data name="SystemLimit" xml:space="preserve"><value>{0} éléments, les {1} premiers sont affichés. Précise la recherche pour voir les autres.</value></data>
+  <data name="SystemRunning" xml:space="preserve"><value>En marche</value></data>
+  <data name="SystemStopped" xml:space="preserve"><value>Arrêté</value></data>
+  <data name="SystemLocked" xml:space="preserve"><value>Indispensable</value></data>
+  <data name="SystemStartOf" xml:space="preserve"><value>Démarrage de {0}</value></data>
+  <data name="StartAutomatic" xml:space="preserve"><value>Automatique</value></data>
+  <data name="StartAutomaticDelayed" xml:space="preserve"><value>Automatique différé</value></data>
+  <data name="StartManual" xml:space="preserve"><value>Manuel</value></data>
+  <data name="StartDisabled" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SystemServiceAction" xml:space="preserve"><value>Démarrage de {0} : {1} → {2}</value></data>
+  <data name="SystemServiceText" xml:space="preserve"><value>Le service n’est ni lancé ni arrêté maintenant : le changement compte au prochain démarrage. Le programme qui l’a installé peut en avoir besoin.</value></data>
+  <data name="SystemWindowsWarning" xml:space="preserve"><value>C’est un service de Windows. Une fonction peut cesser de marcher sans message clair. Le changement compte au prochain démarrage.</value></data>
+  <data name="SystemTaskOff" xml:space="preserve"><value>Désactiver la tâche {0}</value></data>
+  <data name="SystemTaskOn" xml:space="preserve"><value>Activer la tâche {0}</value></data>
+  <data name="SystemNextRun" xml:space="preserve"><value>prochain passage le {0:g}</value></data>
+  <data name="SystemProblem" xml:space="preserve"><value>Code {0} du Gestionnaire de périphériques.</value></data>
+  <data name="SystemExplain" xml:space="preserve"><value>Explication de Microsoft</value></data>
+  <data name="SystemNoProblem" xml:space="preserve"><value>Aucun périphérique en erreur</value></data>
+  <data name="SystemNoProblemText" xml:space="preserve"><value>D’après le Gestionnaire de périphériques. Ceux que tu as désactivés toi-même ne sont pas comptés.</value></data>
+  <data name="SystemDriverHelp" xml:space="preserve"><value>Mettre à jour un pilote</value></data>
+  <data name="SystemDriverHelpText" xml:space="preserve"><value>Seulement depuis Windows Update ou le fabricant du PC, et seulement si quelque chose fonctionne mal.</value></data>
+  <data name="SystemDriverUpdate" xml:space="preserve"><value>Mises à jour facultatives</value></data>
+  <data name="SystemMakerSite" xml:space="preserve"><value>Site du fabricant</value></data>
+  <data name="SimulationTitle" xml:space="preserve"><value>Mode simulation</value></data>
+  <data name="SimulationText" xml:space="preserve"><value>Les analyses et les aperçus fonctionnent, mais aucune action n’est exécutée, dans aucune fenêtre AxoLot ou AxoCare.</value></data>
+  <data name="SimulationNotice" xml:space="preserve"><value>Mode simulation : aucune action ne modifiera ce PC.</value></data>
+  <data name="ScheduleTitle" xml:space="preserve"><value>Analyse planifiée</value></data>
+  <data name="ScheduleText" xml:space="preserve"><value>Refait les contrôles de l’accueil à midi, puis te prévient s’il y a quelque chose à regarder. Elle ne modifie jamais rien.</value></data>
+  <data name="ScheduleNever" xml:space="preserve"><value>Jamais</value></data>
+  <data name="ScheduleDaily" xml:space="preserve"><value>Chaque jour</value></data>
+  <data name="ScheduleWeekly" xml:space="preserve"><value>Chaque lundi</value></data>
+  <data name="ScheduleAction" xml:space="preserve"><value>Analyse planifiée : {0}</value></data>
+  <data name="ScheduleConfirm" xml:space="preserve"><value>{0}
+
+Windows lancera :
+{1}
+Si tu déplaces AxoLot, règle à nouveau cette option.
+
+Risque : faible
+Réversible : oui, depuis l’historique</value></data>
+  <data name="ScanTitle" xml:space="preserve"><value>Analyse AxoLot</value></data>
+  <data name="ScanFound" xml:space="preserve"><value>{0} point(s) à regarder :</value></data>
+  <data name="ScanOpen" xml:space="preserve"><value>Ouvrir AxoLot</value></data>
+  <data name="HomeGoSecurity" xml:space="preserve"><value>Voir la sécurité</value></data>
 </root>

@@ -105,8 +105,8 @@ public sealed class StartupView : DockPanel
     {
         var description = CareText.Format(program.Enabled ? Strings.StartupDisableAction : Strings.StartupEnableAction, program.Name);
         var request = program.Toggle(description, Strings.StartupSource);
-        var engine = program.Admin ? null : await Task.Run(WindowsSafety.CreateUserEngine);
-        var plan = await Task.Run(() => engine?.Preview([request]) ?? WindowsSafety.PreviewAdminStartup(request));
+        var engine = program.Admin ? null : await Task.Run(() => WindowsSafety.CreateUserEngine());
+        var plan = await Task.Run(() => engine?.Preview([request]) ?? WindowsSafety.PreviewAdmin([request]));
         if (plan.Items[0].Refusal is { } refusal) return refusal;
         if (!await CareText.AskAsync(this, CareText.Format(Strings.StartupConfirm, description, program.Command, Strings.StartupSource)
             + (program.Admin ? Strings.AdminNotice : ""))) return null;
