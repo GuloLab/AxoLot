@@ -14,12 +14,12 @@ internal sealed class QuarantineHandler : IActionHandler
     private readonly string _quarantine;
     private readonly string[] _protected;
 
-    /// <param name="zones">Seuls dossiers où un fichier peut être pris. Les dossiers absents sont ignorés.</param>
+    /// <param name="zones">Seuls dossiers où un fichier peut être pris, sous leur chemin réel. « * » remplace un nom de dossier.</param>
     public QuarantineHandler(IEnumerable<string> zones, string quarantine, IEnumerable<string>? extraProtected = null)
     {
         Directory.CreateDirectory(quarantine);
         _quarantine = NativeFile.Resolve(quarantine);
-        _zones = [.. zones.Where(Directory.Exists).Select(NativeFile.Resolve)];
+        _zones = [.. zones];
         _protected = [.. ProtectedFolders().Concat(extraProtected ?? []).Where(Directory.Exists).Select(ResolveOrKeep)];
     }
 
@@ -29,7 +29,7 @@ internal sealed class QuarantineHandler : IActionHandler
     public Snapshot Capture(ActionRequest request)
     {
         CheckZone(request.Target);
-        // ponytail: même volume NTFS/ReFS que les données d'AxoKit ; une quarantaine par volume viendra avec les règles du lot 3.
+        // ponytail: toutes les règles visent le volume du profil ; une quarantaine par volume si une règle en sort un jour.
         if (!SameVolume(request.Target, _quarantine))
             throw new SafetyException("Ce lecteur n'est pas encore pris en charge par la quarantaine.");
         if (new DriveInfo(request.Target[..1]).DriveFormat is not ("NTFS" or "ReFS"))
@@ -49,7 +49,8 @@ internal sealed class QuarantineHandler : IActionHandler
     {
         CheckZone(entry.Request.Target);
         CheckBackup(entry);
-        using var file = NativeFile.Open(entry.Request.Target, forChange: true);
+        // Seul à l'ouvrir : un fichier utilisé ou une bibliothèque chargée par un programme n'est pas déplacé.
+        using var file = NativeFile.Open(entry.Request.Target, forChange: true, exclusive: true);
         if (Describe(NativeFile.Read(file)) != entry.Before)
             throw new SafetyException("Le fichier a changé depuis l'analyse.");
         using var folder = NativeFile.Open(_quarantine, directory: true);
@@ -111,11 +112,19 @@ internal sealed class QuarantineHandler : IActionHandler
 
     private void CheckZone(string path)
     {
-        if (!_zones.Any(z => IsInside(path, z)))
+        if (!_zones.Any(z => InZone(path, z)))
             throw new SafetyException($"Hors des zones autorisées : {path}");
         var inWindows = IsInside(path, Windows) && !CleanableWindows.Any(d => IsInside(path, Path.Combine(Windows, d)));
         if (inWindows || IsInside(path, _quarantine) || _protected.Any(p => IsInside(path, p)))
             throw new SafetyException($"Emplacement protégé : {path}");
+    }
+
+    private static bool InZone(string path, string zone)
+    {
+        var parts = path.Split('\\');
+        var expected = zone.TrimEnd('\\').Split('\\');
+        return parts.Length > expected.Length
+            && expected.Zip(parts).All(p => p.First == "*" || string.Equals(p.First, p.Second, StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool IsInside(string path, string folder) =>

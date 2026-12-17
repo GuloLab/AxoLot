@@ -47,8 +47,7 @@ Les projets `AxoKit.Core` et `AxoKit.Windows` sont créés au lot 1, avec leur p
 **Reste à vérifier ou à compléter :**
 - [ ] Modification réelle d'un service, en VM. Seuls la lecture et les refus sont testés
 - [ ] Coupure de courant réelle, en VM. Seul l'arrêt brutal du processus est testé
-- [ ] Quarantaine sur les autres lecteurs, au lot 3. Ils sont refusés pour l'instant
-- [ ] Retirer le bouton d'essai, au lot 3
+- [x] Bouton d'essai retiré au lot 3
 
 ## Lot 2 : AxoPulse (PULSE-1 à PULSE-9)
 - [x] Mode limité
@@ -84,13 +83,21 @@ Le reste de la RAM vient surtout des bibliothèques des pilotes NVIDIA et Intel.
 - [ ] Puces AMD, qui n'ont pas pu être testées
 
 ## Lot 3 : AxoCare essentiel (CARE-1 à CARE-3)
-- [ ] Format et validation des règles
-- [ ] Premières règles : Windows, navigateurs, applications et jeux courants
-- [ ] Analyse, aperçu, nettoyage et rapport
-- [ ] Gestion du démarrage
-- [ ] Analyse du disque
+- [x] Format et validation des règles
+- [x] Premières règles : Windows, navigateurs, applications et jeux courants
+- [x] Analyse, aperçu, nettoyage et rapport
+- [x] Gestion du démarrage
+- [x] Analyse du disque
+- [ ] Nettoyage complet puis annulation dans une VM Windows 11
 
 **Validé quand :** un nettoyage complet dans une VM est annulé à l'identique.
+
+**Vérifié :** 73 tests automatisés, dont 700 fichiers factices nettoyés puis rendus à l'identique (contenu et dates). Sur le PC de l'utilisateur : analyse seule, liste du démarrage et mesure du disque, sans aucune modification.
+
+**Reporté :**
+- `Windows\Temp` au lot 5, avec les réparations : sa lecture exige déjà des droits admin
+- Quarantaine sur d'autres lecteurs : inutile tant que toutes les règles visent le profil de l'utilisateur
+- Applications du Microsoft Store et tâches planifiées au démarrage : lot 5, avec CARE-9
 
 ## Lot 4 : Lanceur (APP-1 à APP-3)
 - [ ] Accueil et constats classés

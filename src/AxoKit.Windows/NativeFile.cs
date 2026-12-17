@@ -12,19 +12,22 @@ namespace AxoKit.Windows;
 /// </summary>
 internal static class NativeFile
 {
-    private const uint ReadAttributes = 0x80, Delete = 0x10000, ShareAll = 7, ShareReadWrite = 3, OpenExisting = 3;
+    private const uint ReadAttributes = 0x80, WriteData = 0x2, Delete = 0x10000, ShareAll = 7, ShareReadWrite = 3, OpenExisting = 3;
     private const uint BackupSemantics = 0x02000000, OpenReparsePoint = 0x00200000;
     private const int FileRenameInformation = 10, FileIdInfo = 18, FileDispositionInfoEx = 21;
 
     public sealed record Info(string Id, long Size, DateTime LastWriteUtc, FileAttributes Attributes);
 
     /// <summary>Ouvre sans suivre de lien, et refuse si le chemin réel diffère du chemin demandé.</summary>
-    public static SafeFileHandle Open(string path, bool forChange = false, bool directory = false)
+    /// <param name="exclusive">Échoue si un programme utilise le fichier ou l'a chargé en mémoire. Rien n'est écrit.</param>
+    public static SafeFileHandle Open(string path, bool forChange = false, bool directory = false, bool exclusive = false)
     {
         CheckSyntax(path);
         var access = directory ? ReadAttributes | 0x21 : forChange ? ReadAttributes | Delete : ReadAttributes;
+        // Windows refuse l'accès en écriture à un programme chargé, mais aussi à tout fichier en lecture seule.
+        if (exclusive && !File.GetAttributes(path).HasFlag(FileAttributes.ReadOnly)) access |= WriteData;
         // Un dossier ouvert sans partage « suppression » ne peut être ni déplacé ni remplacé.
-        var handle = CreateFileW(@"\\?\" + path, access, directory ? ShareReadWrite : ShareAll, 0, OpenExisting,
+        var handle = CreateFileW(@"\\?\" + path, access, exclusive ? 0 : directory ? ShareReadWrite : ShareAll, 0, OpenExisting,
             BackupSemantics | OpenReparsePoint, 0);
         if (handle.IsInvalid)
         {

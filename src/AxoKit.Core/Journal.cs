@@ -3,6 +3,9 @@ using Microsoft.Data.Sqlite;
 
 namespace AxoKit.Core;
 
+/// <param name="Undoable">Actions encore annulables.</param>
+public sealed record SessionSummary(string Id, DateTimeOffset CreatedAt, int Count, int Undoable, long Size);
+
 /// <summary>Journal durable des actions. Chaque écriture est sur le disque avant de rendre la main.</summary>
 public sealed class Journal
 {
@@ -91,6 +94,27 @@ public sealed class Journal
 
     /// <summary>Actions les plus récentes d'abord.</summary>
     public IReadOnlyList<JournalEntry> Recent(int limit) => Query("ORDER BY seq DESC LIMIT $0", limit);
+
+    public IReadOnlyList<JournalEntry> InSession(string session, int limit = int.MaxValue) =>
+        Query("WHERE session=$0 ORDER BY seq LIMIT $1", session, limit);
+
+    /// <summary>Résumés des opérations, les plus récentes d'abord : un nettoyage peut compter des milliers de fichiers.</summary>
+    public IReadOnlyList<SessionSummary> Sessions(int limit)
+    {
+        using var db = Open();
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = $"""
+            SELECT session, MIN(created), COUNT(*), SUM(state='{ActionState.Verified}' AND reversibility<>'{Reversibility.None}'), SUM(size)
+            FROM actions GROUP BY session ORDER BY MAX(seq) DESC LIMIT $0
+            """;
+        cmd.Parameters.AddWithValue("$0", limit);
+        using var r = cmd.ExecuteReader();
+        var list = new List<SessionSummary>();
+        while (r.Read())
+            list.Add(new(r.GetString(0), DateTimeOffset.Parse(r.GetString(1), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
+                r.GetInt32(2), r.GetInt32(3), r.GetInt64(4)));
+        return list;
+    }
 
     private List<JournalEntry> Query(string clause, params object[] args)
     {

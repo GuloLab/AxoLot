@@ -44,7 +44,7 @@ public sealed class SafetyEngine
         })]);
     }
 
-    public IReadOnlyList<JournalEntry> Execute(ConfirmedPlan plan)
+    public IReadOnlyList<JournalEntry> Execute(ConfirmedPlan plan, IProgress<int>? progress = null)
     {
         using var guard = Lock();
         var session = NewId();
@@ -63,6 +63,7 @@ public sealed class SafetyEngine
             Journal.SetState(entries);
             Checkpoint?.Invoke("recorded");
             results.AddRange(entries);
+            progress?.Report(results.Count);
         }
         return results;
     }

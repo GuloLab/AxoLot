@@ -1,0 +1,229 @@
+[
+  {
+    "id": "windows-temp",
+    "category": "Windows",
+    "paths": [
+      "%LOCALAPPDATA%\\Temp"
+    ],
+    "exclude": [
+      "Godot"
+    ],
+    "minAgeDays": 7,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://learn.microsoft.com/windows/configuration/storage/storage-sense",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "windows-crashdumps",
+    "category": "Windows",
+    "paths": [
+      "%LOCALAPPDATA%\\CrashDumps"
+    ],
+    "exclude": [],
+    "minAgeDays": 7,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://learn.microsoft.com/windows/win32/wer/collecting-user-mode-dumps",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "windows-wer",
+    "category": "Windows",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportArchive",
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportQueue"
+    ],
+    "exclude": [],
+    "minAgeDays": 7,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/system.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "chrome",
+    "category": "Browsers",
+    "paths": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache\\Cache_Data",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "chrome"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "edge",
+    "category": "Browsers",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache\\Cache_Data",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "msedge"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "brave",
+    "category": "Browsers",
+    "paths": [
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache\\Cache_Data",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "brave"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "firefox",
+    "category": "Browsers",
+    "paths": [
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "firefox"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "discord",
+    "category": "Apps",
+    "paths": [
+      "%APPDATA%\\discord\\Cache\\Cache_Data",
+      "%APPDATA%\\discord\\Code Cache",
+      "%APPDATA%\\discord\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Discord"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "slack",
+    "category": "Apps",
+    "paths": [
+      "%APPDATA%\\Slack\\Cache\\Cache_Data",
+      "%APPDATA%\\Slack\\Code Cache",
+      "%APPDATA%\\Slack\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "slack"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "vscode",
+    "category": "Apps",
+    "paths": [
+      "%APPDATA%\\Code\\Cache\\Cache_Data",
+      "%APPDATA%\\Code\\Code Cache",
+      "%APPDATA%\\Code\\GPUCache",
+      "%APPDATA%\\Code\\CachedData"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Code"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "steam",
+    "category": "Games",
+    "paths": [
+      "%LOCALAPPDATA%\\Steam\\htmlcache\\Default\\Cache",
+      "%LOCALAPPDATA%\\Steam\\htmlcache\\Default\\Code Cache",
+      "%LOCALAPPDATA%\\Steam\\htmlcache\\Default\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "steam",
+      "steamwebhelper"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/gaming.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "epic",
+    "category": "Games",
+    "paths": [
+      "%LOCALAPPDATA%\\EpicGamesLauncher\\Saved\\webcache",
+      "%LOCALAPPDATA%\\EpicGamesLauncher\\Saved\\webcache_4147",
+      "%LOCALAPPDATA%\\EpicGamesLauncher\\Saved\\webcache_4430"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "EpicGamesLauncher"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://www.epicgames.com/help/c-32735058/a20673770",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "shaders",
+    "category": "Games",
+    "paths": [
+      "%LOCALAPPDATA%\\D3DSCache",
+      "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+      "%LOCALAPPDATA%\\NVIDIA\\GLCache",
+      "%LOCALAPPDATA%\\AMD\\DxCache",
+      "%LOCALAPPDATA%\\AMD\\GLCache",
+      "%LOCALAPPDATA%\\AMD\\VkCache",
+      "%LOCALAPPDATA%\\Intel\\ShaderCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [],
+    "risk": "Low",
+    "selected": false,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/win32/gpu-cache.json",
+    "license": "MIT, KUDU"
+  }
+]

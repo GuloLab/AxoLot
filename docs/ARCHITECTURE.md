@@ -148,7 +148,7 @@ Le processus élevé de lecture et celui de maintenance acceptent des listes de 
 |---|---|---|
 | Réglages, historique, journal utilisateur | `%LOCALAPPDATA%\AxoKit` | Dossier `data` à côté de l'exe |
 | Journal et sauvegardes des actions admin | `%ProgramData%\AxoKit` | Identique |
-| Quarantaine | Dossier `quarantine` à côté du journal concerné. Autres volumes au lot 3 | Identique |
+| Quarantaine | Dossier `quarantine` à côté du journal concerné | Identique |
 
 Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un programme malveillant pourrait remplacer une sauvegarde puis la faire restaurer dans une zone système. La version portable laisse donc des traces tant que la quarantaine n'est pas purgée ; l'application l'indique.
 
@@ -181,7 +181,12 @@ Volume écrit mesuré au lot 2 : 56 Ko par minute, soit environ 80 Mo par jour d
 Le moteur repère une proximité dans le temps. Le niveau de confiance augmente seulement avec des preuves directes, comme un pilote nommé dans un rapport de crash. Les événements antérieurs à l'installation d'AxoKit dépendent de ce que Windows a conservé.
 
 ## 8. Règles de nettoyage
-Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque règle contient : identifiant, nom, chemins autorisés, exclusions, âge minimal, processus à fermer, risque, source et licence d'origine. Une règle incomplète fait échouer la compilation.
+Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque règle contient : identifiant, nom, chemins autorisés, exclusions, âge minimal, processus à fermer, risque, source et licence d'origine. Une règle incomplète ou trop large est refusée au chargement et fait échouer les tests.
+
+- Les règles ne visent que des sous-dossiers nommés de `%LOCALAPPDATA%` et `%APPDATA%`. Les mêmes chemins servent de zones autorisées au moteur de sécurité.
+- Âge minimal : un seul fichier récent protège tout le dossier qui le contient. La date de création compte autant que celle de modification.
+- Un fichier ouvert, ou un programme chargé en mémoire, n'est jamais déplacé.
+- Un navigateur ou une application en cours bloque sa règle, à l'analyse puis juste avant l'action.
 
 ## 9. Licences
 - **PawnIO** (GPL-2.0 avec exception) : non inclus dans AxoKit. Installé depuis winget après accord.

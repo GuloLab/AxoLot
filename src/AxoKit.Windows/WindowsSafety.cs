@@ -14,9 +14,6 @@ public static class WindowsSafety
     public static string AdminData { get; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "AxoKit");
 
-    // ponytail: dossier d'essai du lot 1, remplacé par les règles de nettoyage au lot 3.
-    public static string TrialFolder { get; } = Path.Combine(UserData, "essai");
-
     /// <summary>SQLite fourni et mis à jour par Windows : aucune bibliothèque native à embarquer.</summary>
     public static void UseWindowsSqlite() => raw.SetProvider(new SQLite3Provider_winsqlite3());
 
@@ -24,13 +21,19 @@ public static class WindowsSafety
     public static SafetyEngine CreateUserEngine()
     {
         UseWindowsSqlite();
-        Directory.CreateDirectory(TrialFolder);
         return new(UserData,
         [
-            new QuarantineHandler([TrialFolder], Path.Combine(UserData, "quarantine")),
+            new QuarantineHandler(CleaningRule.Zones, Path.Combine(UserData, "quarantine")),
             new RegistryHandler(RegistryHandler.StartupKeys("HKCU")),
             new PackageHandler(),
         ]);
+    }
+
+    /// <summary>Aperçu, sans droits, d'un changement de démarrage qui sera exécuté par le processus élevé.</summary>
+    public static Plan PreviewAdminStartup(ActionRequest request)
+    {
+        var handler = new RegistryHandler(RegistryHandler.StartupKeys("HKLM"));
+        return new([new(request, handler.Reversibility, handler.Capture(request), null)]);
     }
 
     /// <summary>Actions admin. Liste fermée, à n'utiliser que dans le processus élevé.</summary>
