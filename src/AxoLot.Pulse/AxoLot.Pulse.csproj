@@ -3,6 +3,7 @@
     <WindowsOnly>true</WindowsOnly>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="AxoLot.Tests" />
     <ProjectReference Include="../AxoLot.UI/AxoLot.UI.csproj" />
     <ProjectReference Include="../AxoLot.Windows/AxoLot.Windows.csproj" />
   </ItemGroup>

@@ -31,6 +31,22 @@ public sealed record WindowsSupport(string Name, int Build, DateOnly? End)
         return For(Environment.OSVersion.Version.Build, key?.GetValue("EditionID") as string ?? "");
     }
 
+    /// <summary>Version à laquelle une stratégie retient ce PC, ou null.
+    /// https://learn.microsoft.com/windows/client-management/mdm/policy-csp-update#targetreleaseversion</summary>
+    public static string? PinnedVersion()
+    {
+        using var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate");
+        return Pinned(key?.GetValue("TargetReleaseVersion"), key?.GetValue("TargetReleaseVersionInfo"));
+    }
+
+    /// <summary>Forme documentée : 1 et la version à côté. Des outils écrivent la version directement à la place du 1 : signalée aussi.</summary>
+    internal static string? Pinned(object? enabled, object? info) => enabled switch
+    {
+        1 => info is string { Length: > 0 } version ? version : null,
+        string { Length: > 1 } version => version,
+        _ => null,
+    };
+
     internal static WindowsSupport For(int build, string edition)
     {
         // ProductName annonce encore « Windows 10 » sous Windows 11 : seul le numéro de build est fiable.

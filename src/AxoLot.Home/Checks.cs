@@ -24,8 +24,8 @@ public static class Checks
     [
         (Strings.CheckDisk, () => DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady)
             .Select(d => Disk(d.Name, d.TotalFreeSpace, d.TotalSize))),
-        (Strings.CheckWindows, () => [Support(WindowsSupport.Current(), DateOnly.FromDateTime(DateTime.Now))]),
-        (Strings.SecurityTab, () => Security(SecurityStatus.Read())),
+        (Strings.CheckWindows, () => [Support(WindowsSupport.Current(), DateOnly.FromDateTime(DateTime.Now), WindowsSupport.PinnedVersion())]),
+        (Strings.SecurityTab, () => Security([.. SecurityStatus.Read().Where(i => i.Id != "Support")])),
         (Strings.CheckStartup, () => Startup(StartupPrograms.Read())),
         (Strings.History, ReadJournals),
         (Strings.CleanTab, () =>
@@ -44,10 +44,12 @@ public static class Checks
             : new(share < 0.05 ? CheckState.Important : CheckState.Warning, CareText.Format(Strings.CheckDiskLow, name), proof, Destination.Disk);
     }
 
-    internal static Check Support(WindowsSupport windows, DateOnly today)
+    internal static Check Support(WindowsSupport windows, DateOnly today, string? pinned = null)
     {
         if (windows.End is not { } end) return new(CheckState.Unavailable, Strings.CheckWindows, CareText.Format(Strings.CheckWindowsUnknown, windows.Name));
         var proof = CareText.Format(Strings.CheckWindowsProof, windows.Name, end.ToDateTime(default), WindowsSupport.Source);
+        // Sans ce rappel, « Ouvrir Windows Update » mènerait à un écran qui ne propose rien.
+        if (pinned is not null && today.AddDays(60) > end) proof += "\n" + CareText.Format(Strings.CheckWindowsPinned, pinned);
         if (today > end)
         {
             // Une inscription aux mises à jour étendues n'est pas visible d'ici : le doute est écrit plutôt que tranché.

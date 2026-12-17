@@ -34,7 +34,7 @@ public sealed class SecurityView : ActionView
                 "Firewall" => "windowsdefender://network",
                 "SecureBoot" => "windowsdefender://devicesecurity",
                 "Encryption" => "ms-settings:deviceencryption",
-                "Updates" or "Restart" => "ms-settings:windowsupdate",
+                "Support" or "Updates" or "Restart" => "ms-settings:windowsupdate",
                 _ => null,
             };
             Control[] right = page is null ? [AxoTheme.Badge(state, color)] : [AxoTheme.Badge(state, color), Action(Strings.SecurityOpen, Title(item), () => Open(page))];
@@ -47,7 +47,9 @@ public sealed class SecurityView : ActionView
     public static string Text(SecurityItem item)
     {
         var text = Strings.ResourceManager.GetString($"Security{item.Id}{item.State}", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
-        return CareText.Format(text ?? Strings.SecurityUnknownText, item.Value ?? "");
+        var result = CareText.Format(text ?? Strings.SecurityUnknownText, item.Value ?? "");
+        return item is { Id: "Support", State: SecurityState.Bad } && WindowsSupport.Current().IsWindows10
+            ? result + " " + CareText.Format(Strings.CheckWindowsExtended, WindowsSupport.ExtendedEnd.ToDateTime(default)) : result;
     }
 }
 

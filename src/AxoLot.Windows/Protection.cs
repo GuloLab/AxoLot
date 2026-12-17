@@ -8,7 +8,7 @@ namespace AxoLot.Windows;
 
 public enum SecurityState { Good, Bad, Unknown }
 
-/// <param name="Id">Antivirus, Firewall, Uac, Updates, Restart, Encryption, SecureBoot ou Definitions.</param>
+/// <param name="Id">Antivirus, Firewall, Uac, Support, Updates, Restart, Encryption, SecureBoot ou Definitions.</param>
 /// <param name="Value">Mesure à montrer avec l'état : date ou détail.</param>
 public sealed record SecurityItem(string Id, SecurityState State, string? Value = null);
 
@@ -24,6 +24,7 @@ public static class SecurityStatus
         Safe("Definitions", Definitions),
         Safe("Firewall", () => Health(1)),
         Safe("Uac", () => Health(0x40)),
+        Safe("Support", () => Support(WindowsSupport.Current(), DateOnly.FromDateTime(DateTime.Now))),
         Safe("Updates", Updates),
         Safe("Restart", () => Com("Microsoft.Update.SystemInfo", info => (bool)info.RebootRequired) ? (SecurityState.Bad, null) : (SecurityState.Good, null)),
         Safe("Encryption", Encryption),
@@ -58,12 +59,18 @@ public static class SecurityStatus
         return Dated(ManagementDateTimeConverter.ToDateTime(text), 7);
     }
 
+    internal static (SecurityState, string?) Support(WindowsSupport windows, DateOnly today) => windows.End is not { } end
+        ? (SecurityState.Unknown, null)
+        : (today <= end ? SecurityState.Good : SecurityState.Bad, $"{windows.Name} : {French(end.ToDateTime(default))}");
+
     private static (SecurityState, string?) Updates() => Com("Microsoft.Update.AutoUpdate", auto => auto.Results.LastInstallationSuccessDate is DateTime date
         ? Dated(DateTime.SpecifyKind(date, DateTimeKind.Utc).ToLocalTime(), 45) // au moins une mise à jour mensuelle
         : (SecurityState.Unknown, null));
 
     private static (SecurityState, string?) Dated(DateTime date, int maxDays) =>
-        (date > DateTime.Now.AddDays(-maxDays) ? SecurityState.Good : SecurityState.Bad, date.ToString("d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("fr-FR")));
+        (date > DateTime.Now.AddDays(-maxDays) ? SecurityState.Good : SecurityState.Bad, French(date));
+
+    private static string French(DateTime date) => date.ToString("d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
 
     /// <summary>1, 3 et 5 : disque chiffré ou en cours de chiffrement. La lecture complète de BitLocker exige des droits admin.</summary>
     private static (SecurityState, string?) Encryption() => Com("Shell.Application", shell =>

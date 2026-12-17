@@ -170,7 +170,7 @@ public sealed class AdvancedTests : IDisposable
     [Fact]
     public void Lectures_du_PC_sans_droits()
     {
-        Assert.Equal(8, SecurityStatus.Read().Count);
+        Assert.Equal(9, SecurityStatus.Read().Count);
         Assert.Contains(Inventory.Services(), s => s is { Name: "RpcSs", Locked: true, IsWindows: true, Start: ServiceStart.Automatic });
         Assert.DoesNotContain(ScheduledTasks.Read(), t => t.Path.StartsWith(@"\Microsoft\", StringComparison.OrdinalIgnoreCase));
         Assert.NotEmpty(InstalledPrograms.Read());
@@ -204,5 +204,20 @@ public sealed class AdvancedTests : IDisposable
         System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
         foreach (var (written, fallback) in new[] { (65001, 850), (850, 850), (1252, 1252) })
             Assert.Equal("déjà réparé", ToolHandler.Decode(System.Text.Encoding.Latin1.GetString(System.Text.Encoding.GetEncoding(written).GetBytes("déjà réparé")), System.Text.Encoding.GetEncoding(fallback)));
+    }
+
+    [Fact]
+    public void Version_retenue_par_une_strategie_signalee_avec_la_fin_de_support()
+    {
+        Assert.Equal("24H2", WindowsSupport.Pinned(1, "24H2"));
+        Assert.Equal("24H2", WindowsSupport.Pinned("24H2", null));
+        Assert.All(new object?[] { null, 0, 1, "1" }, v => Assert.Null(WindowsSupport.Pinned(v, v is 0 ? "24H2" : null)));
+
+        var windows = WindowsSupport.For(26100, "Professional");
+        DateOnly after = new(2026, 12, 17), before = new(2026, 1, 1);
+        Assert.Contains("TargetReleaseVersion", Checks.Support(windows, after, "24H2").Proof);
+        Assert.DoesNotContain("TargetReleaseVersion", Checks.Support(windows, after).Proof);
+        Assert.DoesNotContain("TargetReleaseVersion", Checks.Support(windows, before, "24H2").Proof);
+        Assert.Equal([SecurityState.Bad, SecurityState.Good], new[] { after, before }.Select(d => SecurityStatus.Support(windows, d).Item1));
     }
 }

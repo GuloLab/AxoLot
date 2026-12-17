@@ -244,6 +244,12 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Vraie demande UAC : l'accord était automatique dans les VM
 - [ ] Avis de l'analyse planifiée à l'heure prévue : la tâche a été lancée à la main
 
+**Corrections 0.5.1, après essai par l'utilisateur sur son PC (126 tests automatisés) :**
+- Chaque disque pouvait apparaître deux fois en passant aux relevés complets : un dernier relevé limité arrivait après la bascule
+- La page Sécurité montre la fin de support de Windows, et précise que la dernière installation compte les pilotes et les définitions
+- Le constat de fin de support signale une stratégie `TargetReleaseVersion` qui retient le PC sur une version
+- Installateur 0.5.1 non construit
+
 ## Lot 6 : Fonctions signature (SIG-2 à SIG-6)
 - [ ] Collecte des événements et chronologie
 - [ ] Boîte noire

@@ -194,4 +194,35 @@ public sealed class SensorTests : IDisposable
     [Fact]
     public void Seul_PawnIO_est_installable() =>
         Assert.Throws<SafetyException>(() => new PackageHandler().Capture(new(ActionKind.InstallPackage, "Autre.Paquet", null, "", Risk.Low, "")));
+
+    /// <summary>Un relevé limité en cours pendant le passage aux relevés complets ajoutait chaque disque une seconde fois.</summary>
+    [Fact]
+    public async Task Releve_limite_tardif_ne_duplique_pas_les_disques()
+    {
+        var late = new TaskCompletionSource();
+        var applied = new TaskCompletionSource();
+        static SensorFrame Frame(string device) => new(default, [new($"{device}/load/0", "Disque", HardwareKind.Storage, "Total Activity", SensorUnit.Load, 1)], false);
+        async IAsyncEnumerable<SensorFrame> Limited([System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancel)
+        {
+            yield return Frame("/disk/a");
+            await late.Task;
+            yield return Frame("/disk/a");
+        }
+        async IAsyncEnumerable<SensorFrame> Full([System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancel)
+        {
+            yield return Frame("/nvme/0");
+            late.SetResult();
+            await applied.Task;
+            yield return Frame("/nvme/0");
+            throw new OperationCanceledException();
+        }
+        using var monitor = new AxoLot.Pulse.PulseMonitor(Limited, Full);
+        monitor.RunLimited();
+        Assert.Equal("/disk/a/load/0", Assert.Single(monitor.Sensors).Reading.Id);
+        var full = monitor.StartFullAsync();
+        await Task.Delay(200, TestContext.Current.CancellationToken);
+        applied.SetResult();
+        await full;
+        Assert.Equal("/nvme/0/load/0", Assert.Single(monitor.Sensors).Reading.Id);
+    }
 }

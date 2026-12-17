@@ -39,8 +39,13 @@ public sealed class PulseMonitor : IDisposable
     private DateTimeOffset _nextHistory;
     private bool _started, _disposed, _sourceChanged;
 
-    public PulseMonitor()
+    private readonly Func<CancellationToken, IAsyncEnumerable<SensorFrame>> _readLimited, _readFull;
+
+    public PulseMonitor() : this(SensorReader.ReadLocalAsync, ElevatedClient.ReadSensorsAsync) { }
+
+    internal PulseMonitor(Func<CancellationToken, IAsyncEnumerable<SensorFrame>> limited, Func<CancellationToken, IAsyncEnumerable<SensorFrame>> full)
     {
+        (_readLimited, _readFull) = (limited, full);
         _settingsTime = File.GetLastWriteTimeUtc(_settingsPath);
         Settings = PulseSettings.Load(_settingsPath);
     }
@@ -80,7 +85,7 @@ public sealed class PulseMonitor : IDisposable
         using var cancel = _full = new CancellationTokenSource();
         try
         {
-            await foreach (var frame in ElevatedClient.ReadSensorsAsync(cancel.Token))
+            await foreach (var frame in _readFull(cancel.Token))
             {
                 if (!IsFull)
                 {
@@ -178,13 +183,18 @@ public sealed class PulseMonitor : IDisposable
         _history = null;
     }
 
-    private async void RunLimited()
+    internal async void RunLimited()
     {
         using var cancel = _limited = new CancellationTokenSource();
         _sourceChanged = true;
         try
         {
-            await foreach (var frame in SensorReader.ReadLocalAsync(cancel.Token)) Apply(frame);
+            await foreach (var frame in _readLimited(cancel.Token))
+            {
+                // Un relevé déjà lancé se termine après l'arrêt : l'appliquer ferait réapparaître les disques sous leur ancien nom.
+                if (cancel.IsCancellationRequested) break;
+                Apply(frame);
+            }
         }
         catch (OperationCanceledException) { }
         catch (Exception e) when (e is not OutOfMemoryException) // bibliothèque tierce : tout échec doit rester visible, sans fermer l'application
