@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Accueil</value></data>
+  <data name="HomeText" xml:space="preserve"><value>L’état du PC et les actions conseillées apparaîtront ici.</value></data>
+  <data name="Care" xml:space="preserve"><value>Maintenance</value></data>
+  <data name="CareText" xml:space="preserve"><value>Nettoyage, démarrage et réparation arriveront ici.</value></data>
+  <data name="Pulse" xml:space="preserve"><value>Monitoring</value></data>
+  <data name="PulseText" xml:space="preserve"><value>Températures, fréquences et ventilateurs apparaîtront ici.</value></data>
+</root>

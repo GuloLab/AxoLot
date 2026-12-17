@@ -1,0 +1,8 @@
+<Project>
+  <!-- Symboles natifs de Skia et HarfBuzz : plus de 100 Mo inutiles à l'utilisateur -->
+  <Target Name="RemovePdbFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+</Project>

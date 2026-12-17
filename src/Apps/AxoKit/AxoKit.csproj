@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../AxoKit.Care/AxoKit.Care.csproj" />
+    <ProjectReference Include="../../AxoKit.Pulse/AxoKit.Pulse.csproj" />
+  </ItemGroup>
+</Project>

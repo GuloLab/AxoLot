@@ -1,0 +1,190 @@
+# Architecture : AxoKit
+
+Version 1.0 · 17 décembre 2026 · Statut : à valider
+
+## 1. Choix techniques
+
+| Besoin | Choix | Raison |
+|---|---|---|
+| Langage | C# / .NET 10 LTS | Accès natif à Windows, capteurs disponibles en .NET, support jusqu'en novembre 2028 |
+| Interface | Avalonia 12 (MIT) | Windows, Linux et macOS avec le même code. Remplace WPF, limité à Windows |
+| Capteurs Windows | LibreHardwareMonitorLib 0.9.6 ou plus (MPL-2.0) | Bibliothèque ouverte, pilote PawnIO à la place de WinRing0 |
+| Données | SQLite | Un fichier local, transactions, aucun serveur |
+| Graphiques | ScottPlot.Avalonia | Adapté aux séries temporelles |
+| Tests | xUnit v3 | Standard .NET |
+| Installateur | Inno Setup | Un script, raccourcis et désinstallation inclus |
+
+Les versions exactes sont figées au lot 0.
+
+## 2. Vue d'ensemble
+
+```text
+ AxoKit.exe        AxoCare.exe        AxoPulse.exe      sans droits admin
+      |    \            |                  |
+      |     +-----------|-------+          |
+      v                 v       v          v
+   Accueil          Module Care      Module Pulse
+                        |                  |
+                        +--------+---------+
+                                 v
+                           AxoKit.Core
+              moteur de sécurité, journal, données
+                                 |
+                                 v
+                         AxoKit.Windows
+              fichiers, registre, services, capteurs
+                                 |
+                     canal nommé (pipe) privé
+ ================================|============== barrière UAC
+                                 v
+              même exe, lancé avec --elevated
+            commandes typées, liste fermée, droits admin
+                                 |
+                                 v
+                  Windows, PawnIO, outils Microsoft
+```
+
+## 3. Organisation du code
+
+```text
+src/
+  AxoKit.Core/       modèles, moteur de sécurité, journal, SQLite ; aucun appel Windows
+  AxoKit.Windows/    implémentation Windows et processus élevé
+  AxoKit.UI/         thème, fenêtre commune et textes
+  AxoKit.Care/       écrans et logique de maintenance
+  AxoKit.Pulse/      écrans et logique de monitoring
+  Apps/
+    AxoKit/  AxoCare/  AxoPulse/    points d'entrée minimes
+rules/windows/       règles de nettoyage en JSON
+tests/AxoKit.Tests/
+installer/
+```
+
+Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
+
+**Portage :** Linux et macOS recevront chacun leur projet au moment du portage. Aucune abstraction spéculative n'est créée avant ; la seule contrainte immédiate est que `Core` reste indépendant de Windows.
+
+## 4. Moteur de sécurité
+
+Toute modification est une **action** décrite par ces données :
+
+| Champ | Exemple |
+|---|---|
+| Type et cible | Mise en quarantaine de `%TEMP%\abc.tmp` |
+| Risque | Faible, moyen, élevé |
+| Réversibilité | Réversible, partielle, irréversible |
+| Source | Règle et lien de référence |
+| État précédent | Empreinte, valeur du registre, état du service |
+
+### Cycle de vie
+
+```text
+Proposée > Confirmée > Préparée > Exécutée > Vérifiée
+                          |           |
+                          v           v
+                       Abandonnée   Échec > Restauration
+
+Vérifiée > Annulée
+```
+
+1. L'intention est écrite et validée dans le journal **avant** l'action.
+2. La sauvegarde est créée et contrôlée.
+3. La cible est revérifiée juste avant l'exécution : elle a pu changer depuis l'analyse.
+4. Le résultat est contrôlé puis journalisé.
+5. Au démarrage suivant, toute action restée « Préparée » est comparée à l'état réel, puis terminée ou restaurée avec l'accord de l'utilisateur.
+
+### Protection des chemins
+- Zones autorisées définies par les règles ; tout le reste est refusé.
+- Refus permanents : racines de disque, `Windows` hors zones précises, `Program Files`, Documents, Bureau, Images, dossiers synchronisés.
+- Liens symboliques et jonctions jamais suivis. Le chemin final est résolu à partir du fichier ouvert, pour limiter les substitutions entre contrôle et action.
+- Fichier verrouillé : ignoré et signalé, jamais forcé.
+
+### Méthodes de retour arrière
+
+| Action | Sauvegarde | Annulation |
+|---|---|---|
+| Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
+| Registre | Valeurs exactes avant modification | Réécriture des valeurs |
+| Démarrage, service, tâche | État précédent | Restauration de l'état |
+| Désinstallation, mise à jour | Point de restauration tenté, version notée | Partielle |
+| DISM, SFC, CHKDSK, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
+
+Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
+
+## 5. Droits administrateur
+
+L'interface n'est jamais élevée. Pour une action qui l'exige, l'exe relance une copie de lui-même avec l'UAC.
+
+- **Liste fermée** : par exemple `SetServiceStartMode` ou `RunSfc`, avec paramètres typés. Aucune commande libre.
+- **Canal privé** : nom aléatoire, accès limité à l'utilisateur, une connexion, identité du processus client contrôlée.
+- **Nouvelle validation** côté élevé. Les données de l'interface ne sont pas considérées comme fiables.
+- **Outils système** lancés par chemin absolu, sans interpréteur de commandes.
+- **Bibliothèques natives** : l'exe unique extrait les siennes dans un dossier temporaire modifiable par l'utilisateur. Le processus élevé ne doit en charger aucune depuis cet emplacement. Solution à trancher au lot 1, par exemple le SQLite fourni par Windows (`winsqlite3`).
+- **Durée de vie** : arrêt à la fin des actions ou à la fermeture de l'interface.
+
+### Capteurs
+La lecture complète exige des droits élevés. Trois modes :
+
+| Mode | Fonctionnement |
+|---|---|
+| Limité | Aucun droit ni pilote ; données fournies par Windows et les API accessibles |
+| Complet, portable | Une demande UAC par lancement |
+| Complet, installé | En option : tâche planifiée élevée à l'ouverture de session, créée avec accord. L'exe est dans `Program Files`, non modifiable sans droits admin |
+
+Le processus élevé de lecture et celui de maintenance acceptent des listes de commandes distinctes : le premier ne peut rien modifier.
+
+## 6. Données
+
+| Contenu | Version installée | Version portable |
+|---|---|---|
+| Réglages, historique, journal utilisateur | `%LOCALAPPDATA%\AxoKit` | Dossier `data` à côté de l'exe |
+| Journal et sauvegardes des actions admin | `%ProgramData%\AxoKit` | Identique |
+| Quarantaine | Dossier protégé sur le volume d'origine | Identique |
+
+Les sauvegardes admin ne sont modifiables que par un administrateur. Sinon, un programme malveillant pourrait remplacer une sauvegarde puis la faire restaurer dans une zone système. La version portable laisse donc des traces tant que la quarantaine n'est pas purgée ; l'application l'indique.
+
+### Tables principales
+- `sessions`, `actions`, `backups` : sécurité et annulation
+- `sensors`, `samples`, `samples_minute` : mesures et agrégats
+- `events` : installations, pilotes, mises à jour, crashs
+- `alerts`, `settings`
+
+### Conservation par défaut
+- Mesure toutes les 2 s, gardée 24 h
+- Min, max et moyenne par minute, gardés 90 jours
+- Boîte noire : écriture durable toutes les 5 s, donc jusqu'à environ 5 s perdues lors d'une coupure
+
+Le volume écrit sera mesuré au lot 2. L'intervalle sera allongé si l'effet sur le SSD n'est pas négligeable.
+
+## 7. Sources de « Qu'est-ce qui a changé ? »
+
+| Information | Source Windows |
+|---|---|
+| Applications | Inventaires successifs du registre de désinstallation |
+| Pilotes | Pilotes installés et journaux d'installation |
+| Mises à jour | Historique Windows Update |
+| Plantages | Journaux d'événements, rapports d'erreurs, minidumps |
+| Températures | Historique AxoPulse |
+| Actions AxoKit | Journal interne |
+
+Le moteur repère une proximité dans le temps. Le niveau de confiance augmente seulement avec des preuves directes, comme un pilote nommé dans un rapport de crash. Les événements antérieurs à l'installation d'AxoKit dépendent de ce que Windows a conservé.
+
+## 8. Règles de nettoyage
+Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque règle contient : identifiant, nom, chemins autorisés, exclusions, âge minimal, processus à fermer, risque, source et licence d'origine. Une règle incomplète fait échouer la compilation.
+
+## 9. Licences
+- **PawnIO** (GPL-2.0 avec exception) : non inclus dans AxoKit. Installé depuis winget après accord.
+- **LibreHardwareMonitor** (MPL-2.0) : utilisé sans modification, mention requise.
+- **Règles KUDU** (MIT) : attribution obligatoire.
+- **Licence d'AxoKit** : à choisir avant toute diffusion.
+
+## 10. Stratégie de test
+
+| Niveau | Contenu |
+|---|---|
+| Unitaires | Chemins piégés, jonctions, règles, agrégats, alertes |
+| Intégration | Quarantaine et annulation sur dossiers factices, registre dans une clé de test |
+| Coupure | Processus tué à chaque étape d'une action, puis reprise |
+| Processus élevé | Commandes inconnues, paramètres invalides, client non autorisé |
+| VM Windows 10 et 11 | Réparation, services, installateur, désinstallation |
+| Matériel réel | Comparaison des capteurs avec HWMonitor ou HWiNFO |

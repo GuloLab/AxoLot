@@ -1,0 +1,45 @@
+# Roadmap : AxoKit
+
+Version 1.0 · 17 décembre 2026 · Statut : à valider
+
+Aucune date n'est fixée : chaque version sort quand ses critères sont remplis. Le rythme dépendra surtout des essais en VM et sur du vrai matériel.
+
+| Version | Nom | Contenu | Lots |
+|---|---|---|---|
+| **0.1** | Fondations | Moteur de sécurité, journal, annulation | 0 et 1 |
+| **0.2** | Pulse | Monitoring complet, alertes, historique | 2 |
+| **0.3** | Care | Nettoyage, démarrage, analyse du disque | 3 |
+| **0.4** | Réunion | Lanceur, version portable, installateur | 4 |
+| **0.6** | Atelier | Réparation, mises à jour, pilotes, confidentialité | 5 |
+| **0.8** | Enquêteur | Chronologie, boîte noire, traducteur de pannes, carnet de santé | 6 |
+| **1.0** | Axolotl | Windows 10 et 11, stabilisé et documenté | 7 |
+
+## Après la 1.0
+
+### 1.x : Windows
+- Tendances d'usure, une fois assez d'historique accumulé
+- Doublons
+- Nouvelles règles de nettoyage selon tes usages
+- Windows ARM64, si l'un de tes PC l'exige
+
+### 2.0 : Linux
+- Distributions de départ : Debian, Ubuntu et Fedora, à confirmer
+- Capteurs par les interfaces du noyau (`hwmon`)
+- Paquets, journaux et services adaptés au système
+
+### 3.0 : macOS
+- Monitoring d'abord, avec des capteurs dépendant du modèle de Mac
+- Maintenance limitée à ce que macOS autorise
+- Signature et notarisation Apple à prévoir pour une diffusion
+
+## À décider plus tard
+
+| Sujet | Déclencheur |
+|---|---|
+| Diffusion publique, licence, signature, vérification juridique du nom | Après la 1.0 |
+| Anglais | Décision de diffusion publique |
+| Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
+| Contrôle des ventilateurs | Seulement sur demande, avec une étude de risque dédiée |
+
+## Règle de priorité
+En cas d'arbitrage : **sécurité des données, exactitude des mesures, clarté, puis nombre de fonctions.**

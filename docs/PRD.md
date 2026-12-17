@@ -1,0 +1,153 @@
+# PRD : AxoKit
+
+Version 1.0 · 17 décembre 2026 · Statut : à valider
+
+## 1. Vision
+**AxoKit entretient le PC, explique ce qui ne va pas et permet de revenir en arrière.**
+
+L'axolotl régénère ses membres : c'est la promesse du produit. Les nettoyeurs classiques suppriment puis affichent un chiffre flatteur. AxoKit mesure, montre ses preuves et conserve de quoi annuler.
+
+## 2. Produits
+
+| Exe | Rôle |
+|---|---|
+| `AxoKit.exe` | Lanceur : vue d'ensemble, AxoCare et AxoPulse dans une même fenêtre |
+| `AxoCare.exe` | Maintenance seule |
+| `AxoPulse.exe` | Monitoring seul |
+
+Chaque exe fonctionne sans les deux autres.
+
+## 3. Cible et périmètre
+
+| Sujet | Décision |
+|---|---|
+| Utilisateur | Particulier gérant ses propres PC, fixes ou portables, toutes marques |
+| Parc | Chaque PC est géré séparément |
+| Systèmes | Windows 10 22H2 et Windows 11 x64, puis Linux, puis macOS |
+| Distribution | Version portable et installateur |
+| Automatisation | Analyses automatiques, actions validées à la main |
+| Capteurs | Pilote PawnIO proposé, installé seulement après accord |
+| Ventilateurs | Lecture seule |
+| Interface | Sombre, moderne, vue simple et vue expert |
+| Langue | Français |
+
+**Hors périmètre de la 1.0 :** contrôle des ventilateurs, overclocking, gestion à distance, compte en ligne, antivirus maison, Windows ARM64, ancien matériel 32 bits.
+
+## 4. Positionnement face à KUDU
+Constat établi le 17 décembre 2026 à partir du README, de la documentation CLI et d'une lecture partielle du code de [KUDU](https://github.com/AdventDevInc/kudu). Ce n'est pas un audit exhaustif.
+
+| Sujet | KUDU | AxoKit |
+|---|---|---|
+| Nettoyage, démarrage, disque, mises à jour | Oui, très complet | Oui, couverture plus petite au départ |
+| Malware | Moteur YARA intégré | Pilotage de Microsoft Defender |
+| Sauvegardes | Reçus, journal, sauvegardes du registre, points de restauration | Journal commun à toutes les actions, avec annulation par action |
+| Température CPU sous Windows | Lue depuis un autre logiciel déjà lancé | Lecture directe de tous les capteurs |
+| Enregistrement des performances | Sessions à la demande | Boîte noire continue, en option |
+| Chronologie « Qu'est-ce qui a changé ? » | Non repérée | Oui |
+| Traduction des BSOD | Non repérée | Oui |
+| Tendances d'usure | Non repérée | Oui, après la 1.0 |
+
+## 5. Exigences fonctionnelles
+Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut glisser · **P2** après la 1.0.
+
+### Sécurité commune (SEC)
+| ID | Exigence | Priorité |
+|---|---|---|
+| SEC-1 | Aperçu complet avant toute action : cible, taille, risque, réversibilité, source de la règle | P0 |
+| SEC-2 | Quarantaine des fichiers, export des clés et de l'état des services avant modification | P0 |
+| SEC-3 | Journal de toutes les actions, y compris celles qui échouent | P0 |
+| SEC-4 | Annulation par action ou par session quand elle est possible | P0 |
+| SEC-5 | Reprise propre après une coupure pendant une action | P0 |
+| SEC-6 | Purge de quarantaine proposée après 7 jours, jamais automatique | P0 |
+| SEC-7 | Mode simulation permanent, activable dans les réglages | P1 |
+
+> **Conséquence à connaître :** un fichier en quarantaine occupe toujours le disque. L'interface affiche donc « espace récupérable après purge » séparément de « espace libéré ». Un bouton permet de purger tout de suite.
+
+### AxoCare (CARE)
+| ID | Exigence | Priorité |
+|---|---|---|
+| CARE-1 | Nettoyage des fichiers temporaires et caches de navigateurs, applications et jeux | P0 |
+| CARE-2 | Programmes au démarrage : liste, éditeur, signature, désactivation réversible | P0 |
+| CARE-3 | Analyse de l'espace disque et des gros fichiers | P0 |
+| CARE-4 | Réparation : DISM, SFC, CHKDSK, réseau, cache Windows Update | P0 |
+| CARE-5 | Mises à jour d'applications avec winget | P0 |
+| CARE-6 | État de sécurité : Defender, pare-feu, BitLocker, Secure Boot, mises à jour | P0 |
+| CARE-7 | Désinstallation et recherche de résidus | P1 |
+| CARE-8 | Pilotes : inventaire, sauvegarde, périphériques en erreur, lien fabricant | P1 |
+| CARE-9 | Services et tâches planifiées, en vue expert | P1 |
+| CARE-10 | Réglages de confidentialité documentés et réversibles | P1 |
+| CARE-11 | Planification des analyses, avec notification | P1 |
+| CARE-12 | Recherche de doublons par contenu, aucune sélection automatique | P2 |
+
+### AxoPulse (PULSE)
+| ID | Exigence | Priorité |
+|---|---|---|
+| PULSE-1 | Températures, tensions, fréquences, charges, puissances, ventilateurs | P0 |
+| PULSE-2 | CPU, GPU, RAM, carte mère, SSD/HDD et SMART, batterie, réseau | P0 |
+| PULSE-3 | Valeur actuelle, min, max, moyenne et remise à zéro | P0 |
+| PULSE-4 | Mode limité utilisable sans PawnIO, capteurs manquants clairement indiqués | P0 |
+| PULSE-5 | Graphiques et historique local | P0 |
+| PULSE-6 | Alertes réglables avec durée minimale, pour éviter les fausses alertes | P0 |
+| PULSE-7 | Export CSV | P1 |
+| PULSE-8 | Zone de notification et mini-fenêtre toujours visible | P1 |
+| PULSE-9 | Correction manuelle (décalage) par capteur, car un capteur réel peut dériver | P1 |
+
+### Fonctions signature (SIG)
+| ID | Fonction | Résultat attendu | Priorité |
+|---|---|---|---|
+| SIG-1 | **Machine à remonter** | Frise de toutes les actions AxoKit, avec bouton d'annulation | P0 |
+| SIG-2 | **Qu'est-ce qui a changé ?** | Chronologie croisant installations, pilotes, mises à jour, plantages et températures. Corrélation indiquée, jamais présentée comme une preuve | P0 |
+| SIG-3 | **Carnet de santé** | Rapport HTML autonome, avec option de masquage des données personnelles | P1 |
+| SIG-4 | **Boîte noire** | Dernières minutes de capteurs retrouvées après un crash. Activation volontaire | P1 |
+| SIG-5 | **Traducteur de pannes** | BSOD et erreurs Windows en français clair, avec preuves et niveau de confiance | P1 |
+| SIG-6 | **Avant/après** | Comparaison de mesures réelles : démarrage, espace, températures à charge comparable | P1 |
+| SIG-7 | **Tendances d'usure** | SSD, batterie et refroidissement. Aucun pronostic sans historique suffisant | P2 |
+
+### Lanceur (APP)
+| ID | Exigence | Priorité |
+|---|---|---|
+| APP-1 | Accueil : état du PC, problèmes classés par gravité, prochaine action conseillée | P0 |
+| APP-2 | Accès aux deux modules sans ouvrir une autre fenêtre | P0 |
+| APP-3 | Pas de score de santé opaque : chaque constat affiche sa preuve | P0 |
+
+## 6. Exigences non fonctionnelles
+Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
+
+| Domaine | Objectif |
+|---|---|
+| Intégrité | Zéro fichier touché hors des zones autorisées dans les tests |
+| Vie privée | Aucune donnée envoyée, aucun compte, aucune télémétrie |
+| Charge d'AxoPulse réduit | Moins de 1 % de CPU en moyenne, moins de 150 Mo de RAM |
+| Lancement | Fenêtre utilisable en moins de 3 s sur SSD |
+| Accessibilité | Clavier complet, contraste AA, jamais la couleur seule |
+| Robustesse | Un capteur ou une règle en erreur ne bloque pas le reste |
+
+## 7. Sources autorisées
+
+| Besoin | Source |
+|---|---|
+| Réparation, réglages, codes d'erreur | Microsoft Learn et support Microsoft |
+| Mises à jour système et pilotes | Windows Update, site du fabricant |
+| Applications | Source officielle `winget` |
+| Capteurs | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [PawnIO](https://pawnio.eu) |
+| Règles de nettoyage | Documentation des éditeurs. Règles KUDU (MIT) réutilisables après relecture, avec attribution |
+
+Signature ou empreinte vérifiée avant l'exécution de tout fichier téléchargé.
+
+## 8. Critères de sortie de la 1.0
+- Les trois exe fonctionnent séparément sur un PC sans .NET installé.
+- Toutes les exigences P0 sont livrées et testées.
+- Une session complète de nettoyage et de désactivation au démarrage est annulée sans perte.
+- Une coupure brutale pendant une action ne laisse aucun élément perdu ou non journalisé.
+- Essais réalisés sur au moins un fixe et un portable, en Windows 11, et sur une VM Windows 10.
+
+## 9. Risques
+
+| Risque | Réponse |
+|---|---|
+| « Ne rien casser » n'est pas garantissable à 100 % | Zones autorisées, sauvegarde, annulation, tests. DISM, SFC, CHKDSK et la purge restent irréversibles et sont annoncés ainsi |
+| Windows 10 22H2 n'est plus dans la [liste officielle de .NET 10](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md), hors éditions longue durée | Compatibilité testée mais sans garantie de Microsoft. Avertissement affiché |
+| Capteurs variables selon la carte mère | « Non disponible », correction manuelle, export d'un diagnostic |
+| PawnIO absent ou bloqué | Mode limité |
+| Exe non signé bloqué par SmartScreen | Acceptable pour un usage personnel. Certificat nécessaire avant diffusion publique |
+| Nom déjà utilisé | Aucun logiciel comparable trouvé lors d'une recherche rapide, mais quelques petits dépôts GitHub portent des noms identiques. Vérifier marques et domaines avant publication |

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../AxoKit.UI/AxoKit.UI.csproj" />
+  </ItemGroup>
+</Project>

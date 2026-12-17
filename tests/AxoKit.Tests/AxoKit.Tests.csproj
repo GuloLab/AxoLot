@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="../../src/AxoKit.Care/AxoKit.Care.csproj" />
+    <ProjectReference Include="../../src/AxoKit.Pulse/AxoKit.Pulse.csproj" />
+  </ItemGroup>
+</Project>
