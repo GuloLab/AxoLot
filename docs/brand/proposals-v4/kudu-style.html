@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AxoLot · AxoCare · AxoPulse — Suite complète style KUDU</title>
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-weight: 700;
+      font-style: normal;
+      src: url('../../../src/AxoLot.UI/Fonts/Outfit-Bold.ttf') format('truetype');
+    }
+
+    :root {
+      --bg-canvas: #090C12;
+      --bg-surface: #101520;
+      --bg-tile: #0D121C;
+      --bg-elevated: #171F2E;
+      --border-subtle: #243047;
+      --text-primary: #F2F5FA;
+      --text-secondary: #9AA8C2;
+      --brand-coral: #FF7E9B;
+      --brand-crimson: #D61F56;
+      --brand-mint: #5CE0B8;
+      --brand-mint-dark: #047857;
+      --brand-azur: #72C8F5;
+      --brand-azur-dark: #0369A1;
+      --brand-ink: #17132B;
+      --brand-pearl: #FFF1EC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 28px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+      background: rgba(255, 126, 155, 0.14);
+      border: 1px solid rgba(255, 126, 155, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 2.25rem;
+      margin: 0 0 6px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 72ch;
+      font-size: 0.96rem;
+    }
+
+    section {
+      margin-bottom: 42px;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sec-num {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--brand-coral);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    h2 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.48rem;
+      margin: 0;
+    }
+
+    .sec-desc {
+      margin: 3px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .bg-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .bg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .bg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px #334361;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      height: 256px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #090C12;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.15s ease;
+      padding: 18px;
+    }
+
+    .stage.bg-ink {
+      background: var(--brand-ink);
+    }
+
+    .stage.bg-surface {
+      background: #101520;
+    }
+
+    .stage.bg-white {
+      background: #FFFFFF;
+    }
+
+    .stage.bg-checker {
+      background-color: #161B26;
+      background-image:
+        linear-gradient(45deg, #212838 25%, transparent 25%),
+        linear-gradient(-45deg, #212838 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #212838 75%),
+        linear-gradient(-45deg, transparent 75%, #212838 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    .card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-body h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 700;
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .pill-tag {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .card-body p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .file-chip {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-tile);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    /* Section 2: App icons + scales + taskbar */
+    .icon-stage {
+      height: 224px;
+      background: #090C12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .scale-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 14px 12px;
+      background: var(--bg-tile);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+
+    .taskbar-box {
+      margin-top: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .win11-bar {
+      height: 48px;
+      background: #0D121C;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 18px;
+    }
+
+    .tb-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tb-btn.active {
+      background: rgba(242, 245, 250, 0.08);
+    }
+
+    .tb-btn.dot-coral::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      width: 16px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--brand-coral);
+    }
+
+    .tb-btn.dot-mint::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      width: 7px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--brand-mint);
+    }
+
+    .tb-btn.dot-azur::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      width: 7px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--brand-azur);
+    }
+
+    .tb-fake {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(154, 168, 194, 0.14);
+    }
+
+    /* Section 3: Lockups without box */
+    .lockup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .lockup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lockup-card {
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lockup-card.dark {
+      background: var(--brand-ink);
+    }
+
+    .lockup-card.light {
+      background: #FFFFFF;
+      border-color: #D0DAEA;
+    }
+
+    .wordmark {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 29px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: block;
+    }
+
+    .wordmark.dark {
+      color: var(--brand-pearl);
+    }
+
+    .wordmark.light {
+      color: var(--brand-ink);
+    }
+
+    .tagline-mini {
+      font-size: 11.5px;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .tagline-mini.dark {
+      color: #9AA8C2;
+    }
+
+    .tagline-mini.light {
+      color: #3E4C66;
+    }
+
+    /* Section 4: Recap */
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .recap-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .recap-card strong {
+      display: block;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 1rem;
+    }
+
+    .recap-card span {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 1020px) {
+
+      .grid-3,
+      .lockup-grid,
+      .recap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="kicker">Suite Complète AxoLot · Style KUDU</span>
+        <h1>Têtes détourées sans cadre &amp; déclinaisons AxoLot · AxoCare · AxoPulse</h1>
+        <p class="subtitle">
+          Chaque tête existe en PNG RGBA détourée sans fond ni bordure (utilisable librement sur tout support),
+          ainsi qu'en icône d'application encadrée sur tuile Encre <code>#17132B</code> pour Windows 11.
+        </p>
+      </div>
+    </header>
+
+    <!-- SECTION 1 : TÊTES DÉTOURÉES SANS FOND NI CADRE -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">01 · Têtes autonomes sans fond ni cadre</span>
+          <h2>Silhouettes détourées prêtes pour tout support</h2>
+          <p class="sec-desc">Testez les 3 têtes transparentes directement sur fond noir, encre, carte, blanc ou damier
+            de transparence.</p>
+        </div>
+        <div class="bg-switcher" role="group" aria-label="Fond de test détourage">
+          <button class="bg-btn active" data-bg="window">Fenêtre #090C12</button>
+          <button class="bg-btn" data-bg="ink">Encre #17132B</button>
+          <button class="bg-btn" data-bg="surface">Surface #101520</button>
+          <button class="bg-btn" data-bg="white">Blanc #FFFFFF</button>
+          <button class="bg-btn" data-bg="checker">Damier Alpha</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="stage" data-stage>
+            <img src="axolot-mark-nobg.png" width="212" height="212" alt="AxoLot tête sans fond" />
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>AxoLot</h3>
+              <span class="pill-tag" style="color:#FF7E9B;background:rgba(255,126,155,0.14)">Corail · Col
+                Menthe/Azur</span>
+            </div>
+            <p>Emblème maître réunissant les nuances du lanceur, de Care et de Pulse.</p>
+            <span class="file-chip">proposals-v4/axolot-mark-nobg.png</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="stage" data-stage>
+            <img src="axocare-mark-nobg.png" width="212" height="212" alt="AxoCare tête sans fond" />
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>AxoCare</h3>
+              <span class="pill-tag" style="color:#5CE0B8;background:rgba(92,224,184,0.14)">Menthe ·
+                Bouclier-croix</span>
+            </div>
+            <p>Maintenance &amp; retour arrière : bouclier-croix intégré au col, lisible hors couleur seule.</p>
+            <span class="file-chip">proposals-v4/axocare-mark-nobg.png</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="stage" data-stage>
+            <img src="axopulse-mark-nobg.png" width="212" height="212" alt="AxoPulse tête sans fond" />
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>AxoPulse</h3>
+              <span class="pill-tag" style="color:#72C8F5;background:rgba(114,200,245,0.14)">Azur · Onde ECG</span>
+            </div>
+            <p>Monitoring &amp; boîte noire : tracé de pouls lumineux intégré au col.</p>
+            <span class="file-chip">proposals-v4/axopulse-mark-nobg.png</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : ICÔNES APPLICATIVES & ÉCHELLES WINDOWS -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">02 · Icônes d'application encadrées</span>
+          <h2>AxoLot.exe · AxoCare.exe · AxoPulse.exe</h2>
+          <p class="sec-desc">Les mêmes têtes détourées montées sur tuile Encre <code>#17132B</code> avec liseré dégradé
+            dédié.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-stage">
+            <img src="axolot-kudu-icon.png" width="180" height="180" alt="Icône AxoLot" />
+          </div>
+          <div class="scale-row">
+            <div class="scale-item"><img src="axolot-kudu-icon.png" width="64" height="64" alt="" /><span>64 px</span>
+            </div>
+            <div class="scale-item"><img src="axolot-kudu-icon.png" width="48" height="48" alt="" /><span>48 px</span>
+            </div>
+            <div class="scale-item"><img src="axolot-kudu-icon.png" width="32" height="32" alt="" /><span>32 px</span>
+            </div>
+            <div class="scale-item"><img src="axolot-kudu-icon.png" width="16" height="16" alt="" /><span>16 px</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>AxoLot.exe</h3>
+            <span class="file-chip">proposals-v4/axolot-kudu-icon.png</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icon-stage">
+            <img src="axocare-kudu-icon.png" width="180" height="180" alt="Icône AxoCare" />
+          </div>
+          <div class="scale-row">
+            <div class="scale-item"><img src="axocare-kudu-icon.png" width="64" height="64" alt="" /><span>64 px</span>
+            </div>
+            <div class="scale-item"><img src="axocare-kudu-icon.png" width="48" height="48" alt="" /><span>48 px</span>
+            </div>
+            <div class="scale-item"><img src="axocare-kudu-icon.png" width="32" height="32" alt="" /><span>32 px</span>
+            </div>
+            <div class="scale-item"><img src="axocare-kudu-icon.png" width="16" height="16" alt="" /><span>16 px</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>AxoCare.exe</h3>
+            <span class="file-chip">proposals-v4/axocare-kudu-icon.png</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icon-stage">
+            <img src="axopulse-kudu-icon.png" width="180" height="180" alt="Icône AxoPulse" />
+          </div>
+          <div class="scale-row">
+            <div class="scale-item"><img src="axopulse-kudu-icon.png" width="64" height="64" alt="" /><span>64 px</span>
+            </div>
+            <div class="scale-item"><img src="axopulse-kudu-icon.png" width="48" height="48" alt="" /><span>48 px</span>
+            </div>
+            <div class="scale-item"><img src="axopulse-kudu-icon.png" width="32" height="32" alt="" /><span>32 px</span>
+            </div>
+            <div class="scale-item"><img src="axopulse-kudu-icon.png" width="16" height="16" alt="" /><span>16 px</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>AxoPulse.exe</h3>
+            <span class="file-chip">proposals-v4/axopulse-kudu-icon.png</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="taskbar-box">
+        <div>
+          <strong style="font-family:'Outfit',sans-serif;font-size:1rem;">Simulation barre des tâches Windows 11 (26
+            px)</strong>
+          <div style="font-size:0.84rem;color:var(--text-secondary);">Les 3 exécutables côte à côte dans la barre
+            Windows</div>
+        </div>
+        <div class="win11-bar">
+          <div class="tb-fake"></div>
+          <div class="tb-fake"></div>
+          <div class="tb-btn active dot-coral" title="AxoLot.exe"><img src="axolot-kudu-icon.png" width="26" height="26"
+              alt="" /></div>
+          <div class="tb-btn dot-mint" title="AxoCare.exe"><img src="axocare-kudu-icon.png" width="26" height="26"
+              alt="" /></div>
+          <div class="tb-btn dot-azur" title="AxoPulse.exe"><img src="axopulse-kudu-icon.png" width="26" height="26"
+              alt="" /></div>
+          <div class="tb-fake"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : LOCKUPS HORIZONTAUX SANS CADRE -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">03 · Lockups horizontaux sans cadre</span>
+          <h2>Usage en en-tête, site et rapport HTML</h2>
+          <p class="sec-desc">Association directe des têtes sans cadre avec la typographie officielle
+            <code>Outfit 700</code> (interlettrage −2 %).</p>
+        </div>
+      </div>
+
+      <div class="lockup-grid">
+        <div class="lockup-stack">
+          <div class="lockup-card dark">
+            <img src="axolot-mark-nobg.png" width="60" height="60" alt="" />
+            <div>
+              <span class="wordmark dark">Axo<span style="color:var(--brand-coral)">Lot</span></span>
+              <span class="tagline-mini dark">Entretenir. Comprendre. Revenir en arrière.</span>
+            </div>
+          </div>
+          <div class="lockup-card light">
+            <img src="axolot-mark-nobg.png" width="60" height="60" alt="" />
+            <div>
+              <span class="wordmark light">Axo<span style="color:var(--brand-crimson)">Lot</span></span>
+              <span class="tagline-mini light">Entretenir. Comprendre. Revenir en arrière.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lockup-stack">
+          <div class="lockup-card dark">
+            <img src="axocare-mark-nobg.png" width="60" height="60" alt="" />
+            <div>
+              <span class="wordmark dark">Axo<span style="color:var(--brand-mint)">Care</span></span>
+              <span class="tagline-mini dark">Nettoyage, démarrage et réparation réversible.</span>
+            </div>
+          </div>
+          <div class="lockup-card light">
+            <img src="axocare-mark-nobg.png" width="60" height="60" alt="" />
+            <div>
+              <span class="wordmark light">Axo<span style="color:var(--brand-mint-dark)">Care</span></span>
+              <span class="tagline-mini light">Nettoyage, démarrage et réparation réversible.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lockup-stack">
+          <div class="lockup-card dark">
+            <img src="axopulse-mark-nobg.png" width="60" height="60" alt="" />
+            <div>
+              <span class="wordmark dark">Axo<span style="color:var(--brand-azur)">Pulse</span></span>
+              <span class="tagline-mini dark">Capteurs matériels, alertes et boîte noire.</span>
+            </div>
+          </div>
+          <div class="lockup-card light">
+            <img src="axopulse-mark-nobg.png" width="60" height="60" alt="" />
+            <div>
+              <span class="wordmark light">Axo<span style="color:var(--brand-azur-dark)">Pulse</span></span>
+              <span class="tagline-mini light">Capteurs matériels, alertes et boîte noire.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : RAPPEL COMPARATIF -->
+    <section style="margin-bottom:0;">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">04 · Rappel de l'évolution</span>
+          <h2>Avant → Face KUDU → Suite 3/4 retenue</h2>
+        </div>
+      </div>
+      <div class="recap-grid">
+        <div class="recap-card">
+          <img src="../logos/axolot-icon.svg" width="64" height="64" alt="Avant v2.3" />
+          <div>
+            <strong>Avant (v2.3)</strong>
+            <span>Aplats kawaii, yeux anime, joues ovales.</span>
+          </div>
+        </div>
+        <div class="recap-card">
+          <img src="axolot-kudu-front.png" width="64" height="64" alt="Version de face KUDU" />
+          <div>
+            <strong>Alternative de face</strong>
+            <span>Version frontale symétrique façon KUDU.</span>
+          </div>
+        </div>
+        <div class="recap-card" style="border-color:rgba(255,126,155,0.45);">
+          <img src="axolot-kudu-icon.png" width="64" height="64" alt="Suite 3/4 retenue" />
+          <div>
+            <strong>Suite 3/4 KUDU (complète)</strong>
+            <span>3 têtes détourées sans cadre + 3 icônes app.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const stages = document.querySelectorAll('[data-stage]');
+      document.querySelectorAll('[data-bg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-bg]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.getAttribute('data-bg');
+          stages.forEach(s => {
+            s.classList.remove('bg-ink', 'bg-surface', 'bg-white', 'bg-checker');
+            if (mode !== 'window') s.classList.add('bg-' + mode);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

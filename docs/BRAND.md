@@ -1,47 +1,34 @@
 # Charte graphique : AxoLot
 
-Version 2.3 · 17 décembre 2026 · [Ouvrir la charte illustrée](brand/brand-book.html)
+Version 3.0 · 17 décembre 2026 · [Ouvrir la charte illustrée](brand/brand-book.html)
 
-Versions précédentes : [v1](brand/archive-v1/), [v2](brand/archive-v2/). Elles portent l'ancien nom, AxoKit.
+Versions précédentes : [v1](brand/archive-v1/), [v2](brand/archive-v2/) (AxoKit), [v2.3](brand/archive-v3/) (AxoLot plat).
 
 ## 1. Idée
-**Le nom :** axolotl + lot, plusieurs outils réunis en un. Il s'écrit AxoLot, avec un L majuscule, comme AxoCare et AxoPulse.
+**Le nom :** axolotl + lot, plusieurs outils réunis en un. Il s'écrit `AxoLot`, avec un `L` majuscule, comme `AxoCare` et `AxoPulse`.
 
-L'axolotl régénère ses membres : c'est la promesse d'AxoLot, remettre les choses en état ([PRD §1](PRD.md)). Le visage est calme et bienveillant. Les branchies à plumes viennent de l'animal, réduites à quelques lobes réguliers.
+L'axolotl régénère ses membres : c'est la promesse d'AxoLot, remettre les choses en état ([PRD §1](PRD.md)). L'emblème v3.0 adopte une tête sculptée en trois-quarts, composée de rubans de soie organiques et de branchies plumeuses nettes, pensée pour vivre **sans fond ni cadre imposé** directement sur les interfaces sombres ou claires et dans la barre des tâches Windows.
 
-**Signature :** Entretenir. Comprendre. Revenir en arrière.
+**Signature :** La maintenance système claire, propre et réversible.
 
-## 2. Logo
+## 2. Logo et déclinaisons
 
-| Produit | Signe | Couleur | Icône | Symbole seul | Logo fond clair | Logo fond sombre | Une couleur | Windows |
-|---|---|---|---|---|---|---|---|---|
-| AxoLot | Sourire | Corail | [SVG](brand/logos/axolot-icon.svg) | [SVG](brand/logos/axolot-mark.svg) | [SVG](brand/logos/axolot-lockup-light.svg) | [SVG](brand/logos/axolot-lockup-dark.svg) | [SVG](brand/logos/axolot-mono.svg) | [ICO](brand/logos/AxoLot.ico) |
-| AxoCare | Croix de soin | Menthe | [SVG](brand/logos/axocare-icon.svg) | [SVG](brand/logos/axocare-mark.svg) | [SVG](brand/logos/axocare-lockup-light.svg) | [SVG](brand/logos/axocare-lockup-dark.svg) | [SVG](brand/logos/axocare-mono.svg) | [ICO](brand/logos/AxoCare.ico) |
-| AxoPulse | Tracé de pouls | Azur | [SVG](brand/logos/axopulse-icon.svg) | [SVG](brand/logos/axopulse-mark.svg) | [SVG](brand/logos/axopulse-lockup-light.svg) | [SVG](brand/logos/axopulse-lockup-dark.svg) | [SVG](brand/logos/axopulse-mono.svg) | [ICO](brand/logos/AxoPulse.ico) |
+| Produit | Signe distinctif | Couleur | Emblème 1024 px | Emblème 256 px | Lockup fond clair | Lockup fond sombre | Icône Windows |
+|---|---|---|---|---|---|---|---|
+| AxoLot | Ruban tricolore corail / menthe / azur | Corail | [PNG](brand/logos/axolot-mark.png) | [PNG](brand/logos/axolot-mark-256.png) | [PNG](brand/logos/axolot-lockup-light.png) | [PNG](brand/logos/axolot-lockup-dark.png) | [ICO](brand/logos/AxoLot.ico) |
+| AxoCare | Écusson médical à croix de soin | Menthe | [PNG](brand/logos/axocare-mark.png) | [PNG](brand/logos/axocare-mark-256.png) | [PNG](brand/logos/axocare-lockup-light.png) | [PNG](brand/logos/axocare-lockup-dark.png) | [ICO](brand/logos/AxoCare.ico) |
+| AxoPulse | Onde ECG de télémétrie | Azur | [PNG](brand/logos/axopulse-mark.png) | [PNG](brand/logos/axopulse-mark-256.png) | [PNG](brand/logos/axopulse-lockup-light.png) | [PNG](brand/logos/axopulse-lockup-dark.png) | [ICO](brand/logos/AxoPulse.ico) |
 
-Image de partage : [axolot-partage.png](brand/logos/axolot-partage.png), 1280 × 640.
+Image de partage social : [axolot-partage.png](brand/logos/axolot-partage.png), `1280 × 640`.
 
-### Trois dessins selon la taille
+### Icônes Windows et barre latérale (`src/AxoLot.UI/Icons/`)
+Les trois fichiers `.ico` (`AxoLot.ico`, `AxoCare.ico`, `AxoPulse.ico`) sont synchronisés entre `docs/brand/logos/` et `src/AxoLot.UI/Icons/`. Chacun embarque **9 résolutions RGBA détourées sans cadre** : `16`, `20`, `24`, `32`, `40`, `48`, `64`, `128` et `256 px`, avec un léger renforcement des détails RVB (alpha intact) de `16` à `32 px` pour rester lisible dans la barre des tâches et dans la barre latérale de l'application (`36 × 36 px`).
 
-| Taille | Fichier | Dessin |
-|---|---|---|
-| 48 px et plus | `*-icon.svg` | Complet |
-| 20 à 40 px | `*-icon-small.svg` | Branchies pleines, yeux sans reflet |
-| 16 px | `*-icon-16.svg` | Dessin sur la grille de pixels, un seul signe : visage, croix ou pouls |
-
-Les `.ico` contiennent le bon dessin pour 16, 20, 24, 32, 40, 48, 64, 128 et 256 px.
-
-### Construction
-- Une moitié est dessinée, l'autre est son reflet.
-- Vide constant entre la tête et les branchies.
-- Sourire et tracé de pouls : même épaisseur. Croix : 20 % de plus, pour peser autant à l'œil.
-- Angles du nom légèrement arrondis, comme les bouts du symbole.
-
-### Règles
-- Zone de protection : la largeur d'un œil, de chaque côté.
-- Largeur minimale du logo complet : 120 px à l'écran, 30 mm à l'impression.
-- Ne pas déformer, incliner, recolorer, ni ajouter d'ombre ou de lueur.
-- Ne pas poser le logo sur un fond proche de sa couleur.
+### Règles d'utilisation
+- **Sans cadre obligatoire :** l'emblème est détouré sur fond transparent et s'affiche directement sur les surfaces sombres (`#090C12`, `#0D121C`, `#17132B`) comme sur fond blanc (`#FFFFFF`). Ne pas l'enfermer dans un carré ou une tuile arrondie superflue.
+- **Zone de protection :** dégagement minimal de **15 %** de la largeur de l'emblème sur les quatre côtés.
+- **Tailles minimales :** `16 px` pour l'emblème seul (barre des tâches, systray), `120 px` de largeur pour un lockup horizontal avec nom.
+- **Interdits :** ne pas déformer, incliner, recolorer artificiellement, ni ajouter d'ombre portée lourde autour du détourage. Ne pas poser un emblème sur un fond de teinte voisine (corail sur rose, menthe sur vert d'eau, azur sur cyan).
 
 ## 3. Couleurs
 
@@ -50,7 +37,7 @@ Les `.ico` contiennent le bon dessin pour 16, 20, 24, 32, 40, 48, 64, 128 et 256
 | AxoLot | Corail | `#FF7E9B` | 255, 126, 155 | 7,6:1 sur `#101520` |
 | AxoCare | Menthe | `#5CE0B8` | 92, 224, 184 | 11,1:1 sur `#101520` |
 | AxoPulse | Azur | `#72C8F5` | 114, 200, 245 | 9,8:1 sur `#101520` |
-| Tuile du logo | Encre | `#17132B` | 23, 19, 43 | 16,4:1 avec la nacre |
+| Tuile / Fond marque | Encre | `#17132B` | 23, 19, 43 | 16,4:1 avec la nacre |
 | Nom sur fond sombre | Nacre | `#FFF1EC` | 255, 241, 236 | 16,4:1 sur l'encre |
 | Fond de fenêtre | Fond | `#090C12` | 9, 12, 18 | 17,9:1 avec le texte |
 | Cartes | Surface | `#101520` | 16, 21, 32 | 16,7:1 avec le texte |
@@ -59,13 +46,13 @@ Les `.ico` contiennent le bon dessin pour 16, 20, 24, 32, 40, 48, 64, 128 et 256
 | Réversible en partie | Ambre | `#FBBF24` | 251, 191, 36 | 10,9:1 sur `#101520` |
 | Irréversible | Rouge orangé | `#FF8A5C` | 255, 138, 92 | 7,9:1 sur `#101520` |
 
-**Ombre et lumière du logo**, jamais pour du texte : corail `#D64F74` et `#FFC4D0`, menthe `#2BA583` et `#C5F6E6`, azur `#3C8FC9` et `#CFEDFC`.
+**Ombre et lumière de l'emblème**, jamais pour du texte : corail `#D64F74` et `#FFC4D0`, menthe `#2BA583` et `#C5F6E6`, azur `#3C8FC9` et `#CFEDFC`.
 
 **Textes et boutons sur fond clair :** corail `#D61F56` (5,0:1 sur blanc), menthe `#047857` (5,5:1), azur `#0369A1` (5,9:1). Les trois couleurs pastel sont trop claires sur blanc (2,4:1 au mieux).
 
 **À éviter pour du texte courant :** `#687794` (`AxoTextMuted`) n'atteint que 4,05:1 sur `#101520`, sous le seuil AA de 4,5:1. Utiliser `#9AA8C2`.
 
-Aucun dégradé. Jamais la couleur seule : `↺ Réversible`, `◐ Réversible en partie`, `⚠ Irréversible`, `— Non disponible`.
+**Interfaces plates, emblème sculpté :** le modelé soyeux en volume est réservé exclusivement à l'emblème (et à sa lueur très douce sur les visuels de présentation). Les écrans de l'application restent en aplats nets sans dégradés décoratifs. Jamais la couleur seule pour l'état d'une action : `↺ Réversible`, `◐ Réversible en partie`, `⚠ Irréversible`, `— Non disponible`.
 
 ## 4. Typographie
 
@@ -78,9 +65,9 @@ Aucun dégradé. Jamais la couleur seule : `↺ Réversible`, `◐ Réversible e
 Outfit et Inter sont libres, sous licence SIL OFL. Mesures en chiffres tabulaires : `58,4 °C`, `1 420 tr/min`.
 
 ## 5. Langage graphique
-- Coins arrondis de 6, 10 ou 16 px selon la taille de l'élément.
-- Icônes au trait de 2 px, bouts ronds. Aplats, sans ombre décorative ni lueur.
-- Transitions de 150 à 200 ms, aucune si Windows demande de réduire les animations.
+- Coins arrondis de `6`, `10` ou `16 px` selon la taille de l'élément d'interface.
+- Icônes fonctionnelles d'interface au trait de `2 px`, bouts ronds, en aplats nets sans ombre décorative ni lueur.
+- Transitions de `150` à `200 ms`, désactivées si Windows demande de réduire les animations.
 - Une courbe par graphique. Une mesure absente laisse un vide, jamais un zéro.
 
 ## 6. Ton
