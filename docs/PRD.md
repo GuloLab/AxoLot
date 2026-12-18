@@ -78,6 +78,8 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-10 | Réglages de confidentialité documentés et réversibles | P1 |
 | CARE-11 | Planification des analyses, avec notification | P1 |
 | CARE-12 | Recherche de doublons par contenu, aucune sélection automatique | P2 |
+| CARE-13 | Registre : seulement les entrées dont le fichier a disparu, dans cinq emplacements documentés, chacune annulable. Aucun gain de vitesse annoncé | P2 |
+| CARE-14 | Broyeur de fichiers choisis un par un, qui dit quand l'effacement n'est pas garanti | P2 |
 
 ### AxoPulse (PULSE)
 | ID | Exigence | Priorité |
@@ -129,6 +131,7 @@ Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
 | Réparation, réglages, codes d'erreur | Microsoft Learn et support Microsoft |
 | Mises à jour système et pilotes | Windows Update, site du fabricant |
 | Applications | Source officielle `winget` |
+| Effacement de fichiers | [NIST SP 800-88r2](https://csrc.nist.gov/pubs/sp/800/88/r2/final) |
 | Capteurs | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [PawnIO](https://pawnio.eu). Usure des SSD : norme NVM Express (journal de santé, page 02h). Batterie : rapport `powercfg /batteryreport` de Windows |
 | Usure des SSD Linux | Norme NVM Express (page 02h), par [l'interface NVMe du noyau](https://github.com/torvalds/linux/blob/master/include/uapi/linux/nvme_ioctl.h) |
 | Capteurs Linux | [Documentation du noyau](https://docs.kernel.org/hwmon/sysfs-interface.html) et [NVML](https://docs.nvidia.com/deploy/nvml-api/) de NVIDIA |

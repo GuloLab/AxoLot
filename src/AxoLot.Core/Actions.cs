@@ -10,6 +10,10 @@ public enum ActionKind
     UpdateDriver,
     /// <summary>Linux : programme lancé à l'ouverture de session. Cible : sa copie dans le dossier de l'utilisateur. Argument : « on » ou « off ».</summary>
     SetAutostart,
+    /// <summary>Entrée du registre dont le fichier a disparu. Cible : la clé, ou « clé|valeur ».</summary>
+    RemoveRegistryEntry,
+    /// <summary>Fichier choisi par l'utilisateur, écrasé puis supprimé. Sans retour possible.</summary>
+    ShredFile,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }

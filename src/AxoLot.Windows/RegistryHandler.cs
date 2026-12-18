@@ -113,7 +113,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
         return (RegistryKey.OpenBaseKey(hive, RegistryView.Registry64), key[5..], target[(bar + 1)..]);
     }
 
-    private static RegistryData FromRaw(RegistryValueKind kind, object value) => new(kind, value switch
+    internal static RegistryData FromRaw(RegistryValueKind kind, object value) => new(kind, value switch
     {
         byte[] bytes => [Convert.ToHexString(bytes)],
         string[] lines => lines,
@@ -123,7 +123,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
         _ => throw new SafetyException(Messages.ValueType),
     });
 
-    private static object ToRaw(RegistryData data) => data.Kind switch
+    internal static object ToRaw(RegistryData data) => data.Kind switch
     {
         RegistryValueKind.Binary => Convert.FromHexString(data.Data[0]),
         RegistryValueKind.MultiString => data.Data,

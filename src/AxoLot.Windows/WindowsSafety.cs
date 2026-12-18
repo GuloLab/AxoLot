@@ -39,6 +39,8 @@ public static class WindowsSafety
             new UpgradeHandler(),
             new UninstallHandler(),
             new ScanScheduleHandler(),
+            new RegistryEntryHandler(admin: false),
+            new ShredHandler(),
         ]) { Simulated = () => Simulation };
     }
 
@@ -54,6 +56,7 @@ public static class WindowsSafety
         new UpdateCacheHandler(),
         new TaskHandler(),
         new DriverHandler(AdminData),
+        new RegistryEntryHandler(admin: true),
     ];
 
     /// <summary>Actions admin. Liste fermée, à n'utiliser que dans le processus élevé.</summary>

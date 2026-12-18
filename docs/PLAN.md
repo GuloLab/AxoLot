@@ -621,6 +621,15 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 
 **Résultats :** sous Windows, les 20 écrans s'ouvrent dans le bon menu, fenêtre large et étroite ; 174 tests.
 
+## Registre et broyeur (demandé le 19 décembre 2026)
+- [x] Registre : recherche des entrées orphelines, choix une par une, retrait annulable
+- [x] Broyeur : fichiers choisis un par un, case « J'ai compris » puis confirmation, type de disque affiché
+- [ ] Essai du retrait pour tous les comptes (droits admin), en VM
+
+**Résultats :** 180 tests, sur une clé et des dossiers factices. Sur le PC réel, en lecture seule : une seule entrée proposée, contrôlée à la main et juste.
+
+**Limites :** aucun essai sur un vrai disque dur, les disques de ce PC sont des SSD.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

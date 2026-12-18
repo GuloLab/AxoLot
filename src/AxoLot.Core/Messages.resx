@@ -127,4 +127,10 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="PkexecMissing" xml:space="preserve"><value>pkexec est introuvable. Installe le paquet « pkexec » (Debian, Ubuntu) ou « polkit » (Fedora).</value></data>
   <data name="PkexecFailed" xml:space="preserve"><value>L’autorisation n’a pas été obtenue (code {0}) : mot de passe refusé, compte non administrateur, ou aucune fenêtre de mot de passe dans cette session. Rien n’a été modifié.</value></data>
   <data name="AdminGone" xml:space="preserve"><value>Le processus administrateur s’est arrêté. Ferme AxoCare puis rouvre-le.</value></data>
+  <data name="OrphanUsed" xml:space="preserve"><value>Cette entrée sert encore, ou son fichier est revenu. Rien n’a été retiré.</value></data>
+  <data name="OrphanComplex" xml:space="preserve"><value>Cette entrée a des droits ou un contenu particuliers qu’AxoLot ne saurait pas remettre à l’identique. Elle est laissée en place.</value></data>
+  <data name="ShredNoUndo" xml:space="preserve"><value>Un fichier broyé ne peut pas revenir.</value></data>
+  <data name="ShredReadOnly" xml:space="preserve"><value>Ce fichier est en lecture seule ou appartient au système : le broyeur n’y touche pas.</value></data>
+  <data name="ShredElsewhere" xml:space="preserve"><value>Ce fichier est compressé, chiffré ou gardé en ligne : l’écraser n’effacerait pas son ancien contenu. Supprime-le normalement.</value></data>
+  <data name="ShredLinked" xml:space="preserve"><value>Ce fichier a plusieurs noms sur le disque : le broyer détruirait aussi les autres.</value></data>
 </root>

@@ -67,6 +67,10 @@ internal static class NativeFile
             (FileAttributes)info.Attributes);
     }
 
+    /// <summary>Nombre de noms du fichier sur le disque.</summary>
+    public static uint Links(SafeFileHandle handle) =>
+        GetFileInformationByHandle(handle, out var info) ? info.Links : throw new Win32Exception(Marshal.GetLastPInvokeError());
+
     /// <summary>Renomme vers un dossier ouvert et contrôlé, sans jamais remplacer un fichier existant.</summary>
     public static void Move(SafeFileHandle file, SafeFileHandle directory, string name)
     {

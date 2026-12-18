@@ -127,4 +127,10 @@ To reinstall them, as administrator: pnputil /add-driver "{1}\*.inf" /subdirs /i
   <data name="PkexecMissing" xml:space="preserve"><value>pkexec was not found. Install the “pkexec” package (Debian, Ubuntu) or “polkit” (Fedora).</value></data>
   <data name="PkexecFailed" xml:space="preserve"><value>Permission was not granted (code {0}): wrong password, account that is not an administrator, or no password window in this session. Nothing was changed.</value></data>
   <data name="AdminGone" xml:space="preserve"><value>The administrator process has stopped. Close AxoCare, then open it again.</value></data>
+  <data name="OrphanUsed" xml:space="preserve"><value>This entry is still in use, or its file is back. Nothing was removed.</value></data>
+  <data name="OrphanComplex" xml:space="preserve"><value>This entry has special permissions or content that AxoLot could not restore exactly. It is left in place.</value></data>
+  <data name="ShredNoUndo" xml:space="preserve"><value>A shredded file cannot come back.</value></data>
+  <data name="ShredReadOnly" xml:space="preserve"><value>This file is read-only or belongs to the system: the shredder leaves it alone.</value></data>
+  <data name="ShredElsewhere" xml:space="preserve"><value>This file is compressed, encrypted or kept online: overwriting it would not erase its old content. Delete it normally.</value></data>
+  <data name="ShredLinked" xml:space="preserve"><value>This file has several names on the disk: shredding it would also destroy the others.</value></data>
 </root>

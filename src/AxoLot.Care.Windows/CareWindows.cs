@@ -9,6 +9,7 @@ public static class CareWindows
     [
         new(Strings.CleanTab, Icons.Clean, Menus.Clean, () => new CleaningView()),
         new(Strings.StartupTab, Icons.Startup, Menus.Clean, () => new StartupView()),
+        new(Strings.RegTab, Icons.Archive, Menus.Clean, () => new RegistryCleanView()),
         new(Strings.SecurityTab, Icons.Shield, Menus.Protection, () => new SecurityView()),
         new(Strings.PrivacyTab, Icons.Private, Menus.Protection, () => new PrivacyView()),
         new(Strings.UpdatesTab, Icons.Update, Menus.Software, () => new UpdatesView()),
@@ -17,6 +18,7 @@ public static class CareWindows
         new(Strings.DiskTab, Icons.Disk, Menus.Storage, () => new DiskView()),
         new(Strings.BigTab, Icons.File, Menus.Storage, () => new DiskView(filesOnly: true)),
         new(Strings.DupTab, Icons.Copy, Menus.Storage, () => new DuplicatesView()),
+        new(Strings.ShredTab, Icons.Trash, Menus.Storage, () => new ShredderView()),
         new(Strings.DiskCareTab, Icons.Wrench, Menus.Storage, () => new RepairView(Strings.DiskCareTab, Strings.DiskCareIntro, RepairTool.DiskScan, RepairTool.DiskFix)),
         new(Strings.RepairTab, Icons.Wrench, Menus.System, () => new RepairView(Strings.RepairTitle, Strings.RepairIntro, RepairTool.RestorePoint, RepairTool.WindowsImage, RepairTool.SystemFiles)),
         new(Strings.RepairNetwork, Icons.Network, Menus.System, () => new RepairView(Strings.NetworkTitle, Strings.NetworkIntro, RepairTool.Winsock, RepairTool.TcpIp)),

@@ -117,6 +117,12 @@ Vérifiée > Annulée
 - Liens symboliques et jonctions jamais suivis. Le chemin final est résolu à partir du fichier ouvert, pour limiter les substitutions entre contrôle et action.
 - Fichier verrouillé : ignoré et signalé, jamais forcé.
 
+### Registre et broyeur
+- **Orpheline** veut dire : Windows répond « introuvable » pour un fichier sur un disque interne présent. Disque absent, lien sur le chemin, accès refusé, dossier de Windows, commande ambiguë ou programme géré par Windows Installer : l'entrée n'est pas proposée.
+- Cinq emplacements seulement : App Paths, Applications (« Ouvrir avec »), Run, Uninstall et SharedDLLs. L'orphelinat est vérifié à nouveau juste avant le retrait.
+- Le broyeur écrit une seule passe de données aléatoires, jusqu'au bout du dernier bloc, puis renomme et supprime. Il refuse les fichiers compressés, chiffrés, en ligne ou à plusieurs noms, que cette méthode n'effacerait pas bien.
+- Il n'atteint ni les copies faites ailleurs par un SSD, ni les points de restauration, ni les petites informations jointes au fichier (comme l'adresse de téléchargement).
+
 ### Méthodes de retour arrière
 
 | Action | Sauvegarde | Annulation |
@@ -124,6 +130,8 @@ Vérifiée > Annulée
 | Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
 | Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
+| Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |
+| Fichier broyé | Aucune, par nature | Irréversible, annoncée avant confirmation |
 | Démarrage, service, tâche | État précédent | Restauration de l'état |
 | Analyse planifiée | Définition précédente de la tâche | Remise en place ou suppression |
 | Cache de Windows Update | Dossier renommé à côté de l'original | Remis en place, impossible dès qu'une purge a commencé |

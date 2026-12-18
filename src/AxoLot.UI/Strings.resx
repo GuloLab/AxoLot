@@ -1013,4 +1013,52 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="RecoveryOpen" xml:space="preserve"><value>Ouvrir</value></data>
   <data name="ScheduleIntro" xml:space="preserve"><value>Une analyse planifiée ne modifie jamais ton PC : elle prévient seulement.</value></data>
   <data name="SettingsTab" xml:space="preserve"><value>Préférences</value></data>
+  <data name="RegTab" xml:space="preserve"><value>Registre</value></data>
+  <data name="RegTitle" xml:space="preserve"><value>Nettoyer le registre</value></data>
+  <data name="RegIntro" xml:space="preserve"><value>Seulement les entrées dont le fichier a disparu. Cela range le registre, sans accélérer le PC.</value></data>
+  <data name="RegReadyText" xml:space="preserve"><value>AxoLot lit cinq emplacements documentés par Microsoft, et rien d’autre. Au moindre doute, l’entrée n’est pas proposée. Chaque retrait s’annule depuis l’historique.</value></data>
+  <data name="RegFound" xml:space="preserve"><value>{0} entrée(s) sans fichier.</value></data>
+  <data name="RegNone" xml:space="preserve"><value>Aucune entrée à retirer</value></data>
+  <data name="RegNoneText" xml:space="preserve"><value>AxoLot n’a trouvé aucune entrée dont le fichier a disparu avec certitude.</value></data>
+  <data name="RegAll" xml:space="preserve"><value>Tout cocher ou décocher</value></data>
+  <data name="RegMissing" xml:space="preserve"><value>Fichier disparu : {0}</value></data>
+  <data name="RegEveryone" xml:space="preserve"><value>Tous les comptes</value></data>
+  <data name="RegRemove" xml:space="preserve"><value>Retirer {0} entrée(s)</value></data>
+  <data name="RegAction" xml:space="preserve"><value>Entrée du registre retirée : {0}</value></data>
+  <data name="RegConfirm" xml:space="preserve"><value>Retirer {0} entrée(s) du registre :
+{1}
+
+Leur contenu complet est gardé dans l’historique, d’où tu peux les remettre.</value></data>
+  <data name="OrphanAppPath" xml:space="preserve"><value>Chemins d’applications</value></data>
+  <data name="OrphanAppPathText" xml:space="preserve"><value>Raccourcis de la commande Exécuter vers un programme absent.</value></data>
+  <data name="OrphanOpenWith" xml:space="preserve"><value>Menu « Ouvrir avec »</value></data>
+  <data name="OrphanOpenWithText" xml:space="preserve"><value>Programmes absents que Windows peut encore proposer.</value></data>
+  <data name="OrphanStartup" xml:space="preserve"><value>Démarrage</value></data>
+  <data name="OrphanStartupText" xml:space="preserve"><value>Programmes absents que Windows essaie encore de lancer.</value></data>
+  <data name="OrphanUninstall" xml:space="preserve"><value>Liste des programmes installés</value></data>
+  <data name="OrphanUninstallText" xml:space="preserve"><value>Programmes dont le dossier et le désinstalleur ont disparu.</value></data>
+  <data name="OrphanSharedDll" xml:space="preserve"><value>Bibliothèques partagées</value></data>
+  <data name="OrphanSharedDllText" xml:space="preserve"><value>Compteurs d’utilisation de fichiers absents.</value></data>
+  <data name="ShredTab" xml:space="preserve"><value>Broyeur</value></data>
+  <data name="ShredTitle" xml:space="preserve"><value>Broyer des fichiers</value></data>
+  <data name="ShredIntro" xml:space="preserve"><value>Écrase le contenu, puis supprime le fichier. Aucun retour en arrière n’est possible.</value></data>
+  <data name="ShredChoose" xml:space="preserve"><value>Choisir des fichiers</value></data>
+  <data name="ShredRun" xml:space="preserve"><value>Broyer définitivement</value></data>
+  <data name="ShredSure" xml:space="preserve"><value>J’ai compris : ces fichiers seront perdus pour toujours</value></data>
+  <data name="ShredLimits" xml:space="preserve"><value>Ce que le broyeur peut garantir</value></data>
+  <data name="ShredLimitsText" xml:space="preserve"><value>Disque dur : une seule réécriture suffit.
+SSD et clé USB : le disque peut garder l’ancien contenu ailleurs. Seul le chiffrement du disque entier protège vraiment.
+Partout : les copies, les sauvegardes et les points de restauration ne sont pas touchés.</value></data>
+  <data name="ShredEmpty" xml:space="preserve"><value>Aucun fichier choisi</value></data>
+  <data name="ShredEmptyText" xml:space="preserve"><value>Les fichiers se choisissent un par un. Windows, les programmes, AppData et OneDrive sont refusés.</value></data>
+  <data name="ShredHardDisk" xml:space="preserve"><value>Disque dur : fiable</value></data>
+  <data name="ShredFlash" xml:space="preserve"><value>SSD ou clé : sans garantie</value></data>
+  <data name="ShredUnknown" xml:space="preserve"><value>Disque inconnu : sans garantie</value></data>
+  <data name="ShredRemove" xml:space="preserve"><value>Retirer de la liste</value></data>
+  <data name="ShredAction" xml:space="preserve"><value>Fichier broyé : {0}</value></data>
+  <data name="ShredConfirm" xml:space="preserve"><value>Broyer {0} fichier(s) :
+{1}
+
+Aucune sauvegarde n’est faite et aucune annulation n’est possible.</value></data>
+  <data name="ShredConfirmFlash" xml:space="preserve"><value>Au moins un de ces fichiers n’est pas sur un disque dur : il sera supprimé, mais son ancien contenu peut rester dans le disque.</value></data>
 </root>

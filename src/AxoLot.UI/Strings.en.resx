@@ -1013,4 +1013,52 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="RecoveryOpen" xml:space="preserve"><value>Open</value></data>
   <data name="ScheduleIntro" xml:space="preserve"><value>A scheduled scan never changes your PC: it only notifies you.</value></data>
   <data name="SettingsTab" xml:space="preserve"><value>Preferences</value></data>
+  <data name="RegTab" xml:space="preserve"><value>Registry</value></data>
+  <data name="RegTitle" xml:space="preserve"><value>Clean the registry</value></data>
+  <data name="RegIntro" xml:space="preserve"><value>Only entries whose file is gone. This tidies the registry; it does not speed up the PC.</value></data>
+  <data name="RegReadyText" xml:space="preserve"><value>AxoLot reads five locations documented by Microsoft, and nothing else. If there is any doubt, the entry is not offered. Every removal can be undone from the history.</value></data>
+  <data name="RegFound" xml:space="preserve"><value>{0} entry(ies) without a file.</value></data>
+  <data name="RegNone" xml:space="preserve"><value>No entry to remove</value></data>
+  <data name="RegNoneText" xml:space="preserve"><value>AxoLot found no entry whose file is certainly gone.</value></data>
+  <data name="RegAll" xml:space="preserve"><value>Check or uncheck all</value></data>
+  <data name="RegMissing" xml:space="preserve"><value>Missing file: {0}</value></data>
+  <data name="RegEveryone" xml:space="preserve"><value>All accounts</value></data>
+  <data name="RegRemove" xml:space="preserve"><value>Remove {0} entry(ies)</value></data>
+  <data name="RegAction" xml:space="preserve"><value>Registry entry removed: {0}</value></data>
+  <data name="RegConfirm" xml:space="preserve"><value>Remove {0} registry entry(ies):
+{1}
+
+Their full content is kept in the history, where you can restore them.</value></data>
+  <data name="OrphanAppPath" xml:space="preserve"><value>Application paths</value></data>
+  <data name="OrphanAppPathText" xml:space="preserve"><value>Run command shortcuts to a missing program.</value></data>
+  <data name="OrphanOpenWith" xml:space="preserve"><value>“Open with” menu</value></data>
+  <data name="OrphanOpenWithText" xml:space="preserve"><value>Missing programs that Windows may still offer.</value></data>
+  <data name="OrphanStartup" xml:space="preserve"><value>Startup</value></data>
+  <data name="OrphanStartupText" xml:space="preserve"><value>Missing programs that Windows still tries to start.</value></data>
+  <data name="OrphanUninstall" xml:space="preserve"><value>Installed programs list</value></data>
+  <data name="OrphanUninstallText" xml:space="preserve"><value>Programs whose folder and uninstaller are gone.</value></data>
+  <data name="OrphanSharedDll" xml:space="preserve"><value>Shared libraries</value></data>
+  <data name="OrphanSharedDllText" xml:space="preserve"><value>Usage counts of missing files.</value></data>
+  <data name="ShredTab" xml:space="preserve"><value>Shredder</value></data>
+  <data name="ShredTitle" xml:space="preserve"><value>Shred files</value></data>
+  <data name="ShredIntro" xml:space="preserve"><value>Overwrites the content, then deletes the file. There is no way back.</value></data>
+  <data name="ShredChoose" xml:space="preserve"><value>Choose files</value></data>
+  <data name="ShredRun" xml:space="preserve"><value>Shred permanently</value></data>
+  <data name="ShredSure" xml:space="preserve"><value>I understand: these files will be lost forever</value></data>
+  <data name="ShredLimits" xml:space="preserve"><value>What the shredder can guarantee</value></data>
+  <data name="ShredLimitsText" xml:space="preserve"><value>Hard disk: a single overwrite is enough.
+SSD and USB stick: the drive may keep the old content elsewhere. Only full-disk encryption truly protects it.
+Everywhere: copies, backups and restore points are not touched.</value></data>
+  <data name="ShredEmpty" xml:space="preserve"><value>No file chosen</value></data>
+  <data name="ShredEmptyText" xml:space="preserve"><value>Files are chosen one by one. Windows, programs, AppData and OneDrive are refused.</value></data>
+  <data name="ShredHardDisk" xml:space="preserve"><value>Hard disk: reliable</value></data>
+  <data name="ShredFlash" xml:space="preserve"><value>SSD or stick: no guarantee</value></data>
+  <data name="ShredUnknown" xml:space="preserve"><value>Unknown drive: no guarantee</value></data>
+  <data name="ShredRemove" xml:space="preserve"><value>Remove from list</value></data>
+  <data name="ShredAction" xml:space="preserve"><value>File shredded: {0}</value></data>
+  <data name="ShredConfirm" xml:space="preserve"><value>Shred {0} file(s):
+{1}
+
+No backup is made and it cannot be undone.</value></data>
+  <data name="ShredConfirmFlash" xml:space="preserve"><value>At least one of these files is not on a hard disk: it will be deleted, but its old content may remain inside the drive.</value></data>
 </root>
