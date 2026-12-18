@@ -3,6 +3,13 @@
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)../../docs/LICENCES.txt;$(MSBuildThisFileDirectory)../../docs/guide.html" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- Lanceur natif des processus admin : compilé à côté de chaque application -->
+  <Target Name="BuildAdminLauncher" BeforeTargets="AssignTargetPaths" Inputs="$(MSBuildThisFileDirectory)../../native/AxoLotAdmin.c;$(MSBuildThisFileDirectory)../../native/build.ps1" Outputs="$(IntermediateOutputPath)native/AxoLotAdmin.exe">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)../../native/build.ps1&quot; -Out &quot;$(MSBuildProjectDirectory)/$(IntermediateOutputPath)native/AxoLotAdmin.exe&quot;" />
+    <ItemGroup>
+      <None Include="$(IntermediateOutputPath)native/AxoLotAdmin.exe" Link="AxoLotAdmin.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
   <!-- Symboles natifs de Skia et HarfBuzz : plus de 100 Mo inutiles à l'utilisateur -->
   <Target Name="RemovePdbFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
     <ItemGroup>

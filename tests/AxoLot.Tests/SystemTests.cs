@@ -94,12 +94,6 @@ public sealed class SystemTests : IDisposable
         Assert.Equal(ServiceStart.Automatic, ServiceHandler.Read("RpcSs"));
     }
 
-    [Fact]
-    public void Variables_qui_chargent_du_code_reconnues()
-    {
-        Assert.All(new[] { "CORECLR_PROFILER", "dotnet_GCPath", "COMPlus_GCName", "DOTNET_AltJit" }, v => Assert.Matches(ElevatedClient.LoadsCode(), v));
-        Assert.All(new[] { "DOTNET_ROOT", "DOTNET_CLI_TELEMETRY_OPTOUT", "Path", "TEMP" }, v => Assert.DoesNotMatch(ElevatedClient.LoadsCode(), v));
-    }
 
     [Fact]
     public void Dossier_admin_prepare_par_un_autre_compte_refuse()

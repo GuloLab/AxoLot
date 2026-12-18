@@ -1,4 +1,5 @@
 ﻿# Construit artifacts\AxoLot (les trois exe), la version portable et, si Inno Setup est installé, l'installateur.
+# Exige le SDK .NET 10 et les Build Tools Microsoft (outils C++ x64) pour AxoLotAdmin.exe.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $out = "$root\artifacts\AxoLot"

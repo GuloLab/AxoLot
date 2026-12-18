@@ -319,7 +319,7 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - Corrigé : en recréant un dossier à l'annulation, un lien posé au bon moment pouvait faire créer un dossier vide ailleurs
 - Corrigé : n'importe quel compte pouvait bloquer les actions admin en tenant ouvert `engine.lock`
 - Corrigé : le chemin de l'exe client est lu auprès du noyau, plus dans la mémoire du client ; le Planificateur de tâches est ouvert par son identifiant fixe
-- **Limite connue :** des variables d'environnement font charger une bibliothèque par .NET avant tout contrôle. AxoLot refuse de demander l'UAC quand elles existent (vérifié en VM), mais un programme hostile peut les poser juste après. Voir ARCHITECTURE §5
+- **Limite connue :** des variables d'environnement font charger une bibliothèque par .NET avant tout contrôle. AxoLot refuse de demander l'UAC quand elles existent (vérifié en VM), mais un programme hostile peut les poser juste après. Voir ARCHITECTURE §5. Fermée en 1.4 par le lanceur natif (lot 11)
 
 **Traduction :** 752 textes d'interface et 101 messages du moteur, en français et en anglais. Un test vérifie que les clés et les paramètres correspondent, qu'aucun accent ni mot français ne reste en anglais, et qu'aucune apostrophe droite ne reste en français. Les dates, nombres et unités suivent la langue. Les noms des capteurs restent ceux du matériel en anglais.
 
@@ -419,6 +419,25 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Les applications elles-mêmes après nettoyage : elles ne sont pas installées dans la VM, seuls leurs dossiers y ont été reproduits
 - [ ] Ta liste d'applications prioritaires, si d'autres te manquent
 
+## Lot 11 : Lanceur natif, version 1.4
+- [x] `AxoLotAdmin.exe` en C : seul programme visé par l'UAC, arguments vérifiés un par un, environnement reconstruit de zéro
+- [x] Compilé par la construction normale (`dotnet build`, `installer\build.ps1`) et livré à côté des trois exe
+- [x] L'interface lance ce programme au lieu de son propre exe ; l'ancienne vérification des variables disparaît
+
+**Validé quand :** une variable qui fait charger une bibliothèque par .NET n'atteint plus le processus élevé.
+
+**Résultats, version 1.4.0 (155 tests automatisés) :**
+- Binaire : dépend seulement de `kernel32`, `shell32` et `ole32` ; ASLR haute entropie, DEP, CFG et CET actifs
+- Sur ton PC, avec un faux AxoLot qui note ce qu'il reçoit : `DOTNET_GCPath`, `CORECLR_PROFILER_PATH`, `COMPlus_GCName`, un `Path`, un `SystemRoot` et un `TEMP` piégés sont absents ou remplacés par les vraies valeurs ; dossier courant `System32`. 7 appels malformés (application inconnue, drapeau, espace, guillemet, langue, argument en trop, chemin) refusés sans rien lancer
+- VM Windows 11, avec `DOTNET_GCPath` piégé : AxoLot lancé directement plante dans .NET (« GC initialization failed ») ; lancé par `AxoLotAdmin.exe`, il exécute son propre code et refuse proprement le canal factice (code 1)
+- VM Windows 11, parcours réel : « Lire les rapports de Windows » depuis Pannes, autorisation et lecture en 1 s ; sans `AxoLotAdmin.exe`, message clair et rien n'est lancé
+
+**Reste à vérifier :**
+- [ ] Une vraie demande UAC sur ton PC (relevés complets ou rapports de Windows)
+- [ ] Les relevés complets d'AxoPulse par le lanceur : PawnIO n'est pas installé dans la VM
+- [ ] L'installateur 1.4 : Inno Setup n'existe que dans la VM
+- [ ] Windows ARM64 : le lanceur est compilé pour x64 seulement
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.
@@ -435,3 +454,4 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 | Lot 3 | Une VM Windows 11, ou l'accord pour en créer une |
 | Lot 5 | Une VM Windows 10 |
 | Lot 7 | Essais sur un deuxième PC, idéalement portable |
+| Lot 11 | Accord pour les Build Tools Microsoft (donné) |

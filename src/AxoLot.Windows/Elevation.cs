@@ -8,7 +8,6 @@ using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Text.RegularExpressions;
 using AxoLot.Core;
 
 namespace AxoLot.Windows;
@@ -216,7 +215,7 @@ public static class ElevatedServer
 }
 
 /// <summary>Côté interface : une demande UAC, une opération, puis arrêt du processus élevé.</summary>
-public static partial class ElevatedClient
+public static class ElevatedClient
 {
     public static Task<IReadOnlyList<JournalEntry>> ExecuteAsync(Plan plan) => SendAsync(new ExecuteCommand(
         [.. plan.Items.Where(i => i.Snapshot is not null).Select(i => new ElevatedAction(i.Request, i.Snapshot!.Before))]), plan.Items.Count(i => i.Snapshot is not null));
@@ -241,34 +240,39 @@ public static partial class ElevatedClient
         return await ExchangeAsync(pipe, process.Id, command, CancellationToken.None);
     }
 
+    /// <summary>
+    /// Windows élève AxoLotAdmin, un lanceur natif : .NET chargerait une bibliothèque nommée par certaines variables
+    /// d'environnement (CORECLR_PROFILER, DOTNET_GCPath) avant la première ligne d'AxoLot. Le lanceur repart d'un
+    /// environnement neuf, lance le processus admin, puis rend son numéro comme code de sortie.
+    /// </summary>
     private static async Task<Process> LaunchAsync(string flag, string pipe)
     {
-        // Ces variables font charger une bibliothèque par .NET avant la première ligne d'AxoLot, donc avec les droits admin.
-        // ponytail: vérification avant l'UAC, pas une barrière : un programme hostile peut les poser juste après.
-        // Remède complet : un petit lanceur natif qui vide l'environnement, à faire si AxoLot est diffusé.
-        if (new[] { "Environment", "Volatile Environment" }.SelectMany(VariablesIn).FirstOrDefault(v => LoadsCode().IsMatch(v)) is { } variable)
-            throw new SafetyException(string.Format(Messages.EnvironmentUnsafe, variable));
-        var start = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = true, Verb = "runas" };
+        var launcher = Path.Combine(AppContext.BaseDirectory, "AxoLotAdmin.exe");
+        if (!File.Exists(launcher)) throw new SafetyException(Messages.AdminLauncherMissing);
+        var start = new ProcessStartInfo(launcher) { UseShellExecute = true, Verb = "runas" };
+        start.ArgumentList.Add(Path.GetFileNameWithoutExtension(Environment.ProcessPath!));
         foreach (var argument in ElevatedServer.Arguments(flag, pipe)) start.ArgumentList.Add(argument);
 
+        int pid;
         try
         {
-            return await Task.Run(() => Process.Start(start)) ?? throw new SafetyException(Messages.AdminNotStarted);
+            using var started = await Task.Run(() => Process.Start(start)) ?? throw new SafetyException(Messages.AdminNotStarted);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            await started.WaitForExitAsync(timeout.Token);
+            pid = started.ExitCode;
         }
         catch (Win32Exception e) when (e.NativeErrorCode == 1223)
         {
             throw new SafetyException(Messages.AdminRefusedNothing);
         }
+        catch (OperationCanceledException)
+        {
+            throw new SafetyException(Messages.AdminNotStarted);
+        }
+        // Le canal vérifie ensuite que son serveur est bien ce processus.
+        try { return pid > 0 ? Process.GetProcessById(pid) : throw new SafetyException(Messages.AdminNotStarted); }
+        catch (ArgumentException) { throw new SafetyException(Messages.AdminNotStarted); }
     }
-
-    private static string[] VariablesIn(string key)
-    {
-        using var variables = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(key);
-        return variables?.GetValueNames() ?? [];
-    }
-
-    [GeneratedRegex("^(CORECLR_|(DOTNET|COMPlus)_(GC|.*(Path|Name|Jit)))", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    internal static partial Regex LoadsCode();
 
     /// <summary>Relevés complets, jusqu'à l'annulation. Une demande UAC au départ.</summary>
     public static async IAsyncEnumerable<SensorFrame> ReadSensorsAsync([EnumeratorCancellation] CancellationToken cancel)

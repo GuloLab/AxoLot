@@ -40,7 +40,7 @@ Lancée le 17 décembre 2026, en lots 8 à 10 (voir le tableau et le PLAN).
 
 | Sujet | Déclencheur |
 |---|---|
-| Diffusion publique, licence, signature, vérification juridique du nom, lanceur natif qui vide l'environnement avant l'UAC | Après la 1.0 |
+| Diffusion publique, licence, signature, vérification juridique du nom | Après la 1.0 |
 | Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
 | Contrôle des ventilateurs | Seulement sur demande, avec une étude de risque dédiée |
 
