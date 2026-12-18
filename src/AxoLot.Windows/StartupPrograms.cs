@@ -7,30 +7,21 @@ using Microsoft.Win32;
 
 namespace AxoLot.Windows;
 
-public enum SignatureState { Unknown, Valid, Missing, Invalid }
-
-/// <param name="Admin">Concerne tous les comptes : la changer demande une autorisation.</param>
-/// <param name="File">Programme lancé, ou null s'il n'a pas pu être identifié.</param>
-/// <param name="Publisher">Éditeur certifié si la signature est valide, sinon celui que le fichier déclare.</param>
-public sealed record StartupProgram(string Name, string Command, string? File, bool FileExists, string? Publisher,
-    SignatureState Signature, bool Enabled, bool Admin, string StateTarget)
-{
-    /// <summary>Change le même interrupteur que le Gestionnaire des tâches. L'entrée elle-même n'est jamais touchée.</summary>
-    public ActionRequest Toggle(string description, string source)
-    {
-        // 02 : activé. 03 : désactivé, suivi de la date. Douze octets au total.
-        var data = new byte[12];
-        data[0] = (byte)(Enabled ? 3 : 2);
-        if (Enabled) BitConverter.TryWriteBytes(data.AsSpan(4), DateTime.UtcNow.ToFileTimeUtc());
-        return new(ActionKind.SetRegistryValue, StateTarget,
-            JsonSerializer.Serialize(new RegistryData(RegistryValueKind.Binary, [Convert.ToHexString(data)])), description, Risk.Low, source);
-    }
-}
-
 /// <summary>Lecture des programmes lancés à l'ouverture de session. Ne modifie rien.</summary>
 public static partial class StartupPrograms
 {
     private const string CurrentVersion = @"Software\Microsoft\Windows\CurrentVersion";
+
+    /// <summary>Change le même interrupteur que le Gestionnaire des tâches. L'entrée elle-même n'est jamais touchée.</summary>
+    public static ActionRequest Toggle(StartupProgram program, string description, string source)
+    {
+        // 02 : activé. 03 : désactivé, suivi de la date. Douze octets au total.
+        var data = new byte[12];
+        data[0] = (byte)(program.Enabled ? 3 : 2);
+        if (program.Enabled) BitConverter.TryWriteBytes(data.AsSpan(4), DateTime.UtcNow.ToFileTimeUtc());
+        return new(ActionKind.SetRegistryValue, program.StateTarget,
+            JsonSerializer.Serialize(new RegistryData(RegistryValueKind.Binary, [Convert.ToHexString(data)])), description, Risk.Low, source);
+    }
 
     public static List<StartupProgram> Read()
     {

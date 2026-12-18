@@ -518,12 +518,36 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Un pilote sur du vrai matériel : Windows Update n'en propose aucun pour ton PC aujourd'hui
 - [ ] Un pilote graphique (coupure de l'écran), un pilote qui exige un redémarrage, Windows 10
 
-## Lot 14 : AxoCare pour Linux
-- [ ] Caches, paquets (apt, dnf), journaux systemd et démarrage, avec le moteur de sécurité
-- [ ] Essais sur dossiers factices et machines de test
+## Lot 14 : AxoCare pour Linux, version 2.0.0-alpha.2
+- [x] Caches, paquets (apt, dnf), journaux systemd et démarrage, avec le moteur de sécurité
+- [x] Autorisation administrateur unique au lancement par `pkexec` (avancée du lot 15)
+- [x] Barre d'avancement réelle pour apt et dnf
+- [x] Essais sur dossiers factices et machines de test
+- [x] Archive portable `AxoCare-2.0.0-alpha.2-linux-x64.tar.gz`
+
+**Validé quand :** nettoyage, démarrage et mises à jour fonctionnent sur Ubuntu et Fedora, et chaque action réversible s'annule.
+
+**Résultats (174 tests sous Windows, 22 sous Linux), sur Ubuntu 24.04 et Fedora 44 dans WSL :**
+- 11 fichiers factices mis en quarantaine, puis tous remis (Ubuntu) ou purgés (Fedora)
+- Programme de démarrage du système désactivé puis rétabli, sans toucher à `/etc`
+- 168 paquets mis à jour avec apt, 150 avec dnf. Fenêtre tuée pendant dnf : l'installation se termine et l'historique l'indique
+- Caches d'apt et de dnf vidés, ancien journal retiré, mode simulation et anglais vérifiés
+- Relecture de sécurité : aucune élévation de droits trouvée. Corrigés : disque plein pendant une installation, dépôt dnf manquant passé sous silence, annonce de mise à jour trop rassurante, annulation du démarrage après la disparition du fichier du système
+- Windows : les 20 pages s'ouvrent après la séparation du code, sans droits admin. Les actions sont couvertes par les tests, pas rejouées à la main
+
+**Limites :**
+- Une mise à jour peut entraîner des paquets liés : ils sont annoncés en général, et listés seulement dans le rapport
+- Pas de flatpak, snap ni dnf 4 (RHEL et dérivés). Les services systemd ne sont pas dans la liste de démarrage
+- Pages Espace disque et Doublons réservées à Windows pour l'instant
+- Un autre compte du même PC peut bloquer l'écriture du journal admin, donc faire échouer une action ; il ne peut rien modifier
+
+**Reste à vérifier :**
+- [ ] Vraie fenêtre de mot de passe : les essais utilisaient une règle polkit sans mot de passe
+- [ ] Debian, vrais bureaux GNOME et KDE, ouverture d'un rapport, ARM64
+- [ ] Mise à jour d'un noyau ou d'un pilote NVIDIA sur du vrai matériel
 
 ## Lot 15 : AxoLot pour Linux
-- [ ] Lanceur, autorisation administrateur par `pkexec`, chronologie depuis les journaux du système
+- [ ] Lanceur, chronologie depuis les journaux du système
 - [ ] Paquets deb et rpm, guide pour Linux
 
 ## Définition de « terminé »

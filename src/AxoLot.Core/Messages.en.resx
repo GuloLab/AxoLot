@@ -119,4 +119,12 @@ To reinstall them, as administrator: pnputil /add-driver "{1}\*.inf" /subdirs /i
   <data name="DriverNoUndo" xml:space="preserve"><value>To go back: Device Manager, Properties, Driver, Roll Back Driver. Otherwise, use the restore point.</value></data>
   <data name="RestoreReused" xml:space="preserve"><value>Existing restore point: {0:g}.</value></data>
   <data name="DriverProblem" xml:space="preserve"><value>Driver installed, but Windows reports an error on {0} (code {1}). Restart the PC. If the error remains: Device Manager, Properties, Driver, Roll Back Driver, or the restore point.</value></data>
+  <data name="AutostartUnreadable" xml:space="preserve"><value>This startup file does not follow the standard: it is left as is.</value></data>
+  <data name="PackagesUnsupported" xml:space="preserve"><value>Neither apt nor dnf 5 on this PC: AxoCare cannot update this distribution.</value></data>
+  <data name="ToolFailed" xml:space="preserve"><value>{0} failed (code {1}).
+{2}</value></data>
+  <data name="RootWindow" xml:space="preserve"><value>Do not open AxoCare with sudo or as root: start it with your own account, it will ask for permission itself.</value></data>
+  <data name="PkexecMissing" xml:space="preserve"><value>pkexec was not found. Install the “pkexec” package (Debian, Ubuntu) or “polkit” (Fedora).</value></data>
+  <data name="PkexecFailed" xml:space="preserve"><value>Permission was not granted (code {0}): wrong password, account that is not an administrator, or no password window in this session. Nothing was changed.</value></data>
+  <data name="AdminGone" xml:space="preserve"><value>The administrator process has stopped. Close AxoCare, then open it again.</value></data>
 </root>

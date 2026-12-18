@@ -12,78 +12,6 @@ using AxoLot.Core;
 
 namespace AxoLot.Windows;
 
-/// <summary>Commandes acceptées par le processus élevé. Toute autre forme est refusée.</summary>
-[JsonPolymorphic(TypeDiscriminatorPropertyName = "op")]
-[JsonDerivedType(typeof(ExecuteCommand), "execute")]
-[JsonDerivedType(typeof(UndoCommand), "undo")]
-[JsonDerivedType(typeof(PurgeCommand), "purge")]
-[JsonDerivedType(typeof(ReportsCommand), "reports")]
-internal abstract record ElevatedCommand;
-
-/// <param name="Before">État vu par l'utilisateur dans l'aperçu : s'il a changé, l'action est refusée.</param>
-internal sealed record ElevatedAction(ActionRequest Request, string Before);
-
-internal sealed record ExecuteCommand(ElevatedAction[] Actions) : ElevatedCommand;
-internal sealed record UndoCommand(string[] Ids) : ElevatedCommand;
-internal sealed record PurgeCommand(string[] Ids) : ElevatedCommand;
-
-/// <summary>Lecture seule et sans paramètre : rapports d'écran bleu et durées de démarrage.</summary>
-internal sealed record ReportsCommand : ElevatedCommand;
-
-internal sealed record ElevatedReply(JournalEntry[]? Entries, string? Error, PcEvent[]? Reports = null, ActionProgress? Progress = null);
-
-/// <summary>
-/// Envoie l'avancement sans jamais retenir l'action : si l'interface ne lit pas encore le message précédent, celui-ci est sauté.
-/// </summary>
-internal sealed class ProgressSender(Stream stream, CancellationToken cancel) : IProgress<ActionProgress>
-{
-    private Task _sending = Task.CompletedTask;
-
-    public void Report(ActionProgress value)
-    {
-        if (_sending.IsCompletedSuccessfully) _sending = ElevatedProtocol.WriteAsync(stream, new ElevatedReply(null, null, Progress: value), cancel);
-    }
-
-    /// <summary>À attendre avant la réponse finale, pour ne pas mélanger deux messages. Lève IOException si l'interface est partie.</summary>
-    public Task Completion => _sending;
-}
-
-/// <summary>Messages JSON précédés de leur longueur.</summary>
-internal static class ElevatedProtocol
-{
-    private const int MaxMessage = 16 * 1024 * 1024;
-
-    private static readonly JsonSerializerOptions Options = new()
-    {
-        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-        RespectNullableAnnotations = true,
-        RespectRequiredConstructorParameters = true,
-        Converters = { new JsonStringEnumConverter(null, allowIntegerValues: false) },
-    };
-
-    public static async Task WriteAsync<T>(Stream stream, T message, CancellationToken cancel)
-    {
-        var body = JsonSerializer.SerializeToUtf8Bytes(message, Options);
-        if (body.Length > MaxMessage) throw new SafetyException(Messages.TooManyActions);
-        var header = new byte[4];
-        BinaryPrimitives.WriteInt32LittleEndian(header, body.Length);
-        await stream.WriteAsync(header, cancel);
-        await stream.WriteAsync(body, cancel);
-        await stream.FlushAsync(cancel);
-    }
-
-    public static async Task<T> ReadAsync<T>(Stream stream, CancellationToken cancel)
-    {
-        var header = new byte[4];
-        await stream.ReadExactlyAsync(header, cancel);
-        var length = BinaryPrimitives.ReadInt32LittleEndian(header);
-        if (length is <= 0 or > MaxMessage) throw new InvalidDataException("Message invalide.");
-        var body = new byte[length];
-        await stream.ReadExactlyAsync(body, cancel);
-        return JsonSerializer.Deserialize<T>(body, Options) ?? throw new InvalidDataException("Message vide.");
-    }
-}
-
 /// <summary>Côté admin : sert un seul processus, une connexion à la fois par canal, jusqu'à la fermeture de ce processus.</summary>
 public static class ElevatedServer
 {
@@ -204,54 +132,8 @@ public static class ElevatedServer
         using var server = await ListenAsync(pipe, clientPid, user, cancel);
         if (server is null) return true;
 
-        SafetyEngine? engine = null;
-        while (true)
-        {
-            ElevatedReply reply;
-            try
-            {
-                var command = await ElevatedProtocol.ReadAsync<ElevatedCommand>(server, cancel);
-                if (command is ReportsCommand)
-                {
-                    await ElevatedProtocol.WriteAsync(server, new ElevatedReply(null, null, [.. CrashDumps.Read(), .. EventCollector.Boots()]), cancel);
-                    continue;
-                }
-                using var busy = ClosingWindow.Busy();
-                if (engine is null)
-                {
-                    engine = createEngine();
-                    engine.Recover();
-                }
-                var progress = new ProgressSender(server, cancel);
-                try { reply = new([.. Run(engine, command, progress)], null); }
-                finally { await progress.Completion; }
-            }
-            catch (EndOfStreamException) { return true; }
-            catch (Exception e) when (e is JsonException or NotSupportedException or InvalidDataException)
-            {
-                await ElevatedProtocol.WriteAsync(server, new ElevatedReply(null, Messages.CommandRefused), cancel);
-                return false; // un client qui sort du protocole n'a pas de deuxième chance
-            }
-            catch (Exception e) when (e is SafetyException or IOException or UnauthorizedAccessException or Win32Exception
-                or Microsoft.Data.Sqlite.SqliteException)
-            {
-                reply = new(null, e.Message);
-            }
-            await ElevatedProtocol.WriteAsync(server, reply, cancel);
-        }
-    }
-
-    private static IReadOnlyList<JournalEntry> Run(SafetyEngine engine, ElevatedCommand command, IProgress<ActionProgress> progress)
-    {
-        switch (command)
-        {
-            case ExecuteCommand execute:
-                var expected = execute.Actions.Select(a => a.Before).ToArray();
-                return engine.Execute(engine.Preview(execute.Actions.Select(a => a.Request)).Expecting(expected).Confirm(), steps: progress);
-            case UndoCommand undo: return engine.Undo(undo.Ids);
-            case PurgeCommand purge: return engine.Purge(purge.Ids);
-            default: throw new InvalidDataException();
-        }
+        return await ElevatedLoop.RunAsync(server, server, createEngine, command => command is ReportsCommand
+            ? new(null, null, [.. CrashDumps.Read(), .. EventCollector.Boots()]) : null, ClosingWindow.Busy, cancel);
     }
 
     [DllImport("kernel32", SetLastError = true)]

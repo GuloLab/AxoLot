@@ -32,7 +32,7 @@ public static class Checks
         (Strings.WearTab, () => WearData.Checks(WearData.Read(DateTimeOffset.Now, cooling: false))),
         (Strings.CleanTab, () =>
         {
-            var files = CleaningRule.All.Where(r => r.Selected).SelectMany(r => CleaningScanner.Scan(r)).ToList();
+            var files = CleaningRules.All.Where(r => r.Selected).SelectMany(r => CleaningRules.Scan(r)).ToList();
             return [Cleaning(files.Count, files.Sum(f => f.Size))];
         }),
     ];

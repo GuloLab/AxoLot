@@ -886,7 +886,7 @@ Juste avant chaque déplacement, AxoLot compare la copie octet par octet avec ce
   <data name="UpdatesSearchingText" xml:space="preserve"><value>Programmes et pilotes</value></data>
   <data name="DriversSearching" xml:space="preserve"><value>Pilotes : Windows Update répond souvent en une demi-minute</value></data>
   <data name="Percent" xml:space="preserve"><value>{0} %</value></data>
-  <data name="PhasePreparing" xml:space="preserve"><value>Préparation et sauvegarde</value></data>
+  <data name="PhasePreparing" xml:space="preserve"><value>Préparation</value></data>
   <data name="PhaseDownloading" xml:space="preserve"><value>Téléchargement</value></data>
   <data name="PhaseInstalling" xml:space="preserve"><value>Installation</value></data>
   <data name="DriversAll" xml:space="preserve"><value>Tout installer</value></data>
@@ -909,4 +909,54 @@ Avant de commencer, AxoLot copie le pilote actuel et s’assure qu’un point de
 Enregistre ton travail et branche le PC sur secteur. L’écran, le son ou le réseau peuvent se couper un instant. N’éteins pas le PC pendant l’installation.
 
 Pour revenir en arrière : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente.</value></data>
+  <data name="RuleCategoryLinux" xml:space="preserve"><value>Système</value></data>
+  <data name="CategoryNoteLinux" xml:space="preserve"><value>Miniatures des images et vidéos</value></data>
+  <data name="Rule_thumbnails" xml:space="preserve"><value>Miniatures</value></data>
+  <data name="RuleNote_thumbnails" xml:space="preserve"><value>Petites images d’aperçu du gestionnaire de fichiers. Elles sont recréées à la demande.</value></data>
+  <data name="Rule_chromium" xml:space="preserve"><value>Chromium</value></data>
+  <data name="RuleNote_chromium" xml:space="preserve"><value>Cache uniquement : mots de passe, cookies, favoris et historique ne sont pas touchés.</value></data>
+  <data name="Rule_thunderbird" xml:space="preserve"><value>Thunderbird</value></data>
+  <data name="RuleNote_thunderbird" xml:space="preserve"><value>Cache uniquement : comptes, messages et carnets d’adresses ne sont pas touchés.</value></data>
+  <data name="StartupIntroLinux" xml:space="preserve"><value>Désactiver un programme ne le supprime pas : il ne se lance plus tout seul. Les composants internes du bureau, qui se déclarent comme tels, ne sont pas montrés.</value></data>
+  <data name="StartupSourceLinux" xml:space="preserve"><value>https://specifications.freedesktop.org/autostart-spec/latest/ : « Hidden=true » dans ton dossier personnel, le fichier du système n’est pas touché.</value></data>
+  <data name="StartupNoDescription" xml:space="preserve"><value>Sans description</value></data>
+  <data name="LinuxUpdatesIntro" xml:space="preserve"><value>Paquets de ta distribution, depuis les dépôts qu’elle a configurés, pilotes compris. La recherche utilise le réseau, seulement quand tu le demandes.</value></data>
+  <data name="LinuxUpdatesReady" xml:space="preserve"><value>Cherche les mises à jour de ton système : programmes, noyau et pilotes. Rien n’est installé sans ton accord.</value></data>
+  <data name="LinuxUpdatesNone" xml:space="preserve"><value>Tout est à jour</value></data>
+  <data name="LinuxUpdatesNoneText" xml:space="preserve"><value>Les dépôts de ta distribution ne proposent rien de plus récent.</value></data>
+  <data name="LinuxUpdatesWarning" xml:space="preserve"><value>Un dépôt n’a pas répondu : la liste peut être incomplète.</value></data>
+  <data name="LinuxUpdatesDrivers" xml:space="preserve"><value>Noyau et pilotes</value></data>
+  <data name="LinuxUpdatesOthers" xml:space="preserve"><value>Programmes et système</value></data>
+  <data name="LinuxUpdatesSearching" xml:space="preserve"><value>Lecture des dépôts de ta distribution</value></data>
+  <data name="LinuxUpdatesAction" xml:space="preserve"><value>Mise à jour de {0} paquets : {1}</value></data>
+  <data name="LinuxUpdatesConfirm" xml:space="preserve"><value>Mettre à jour {0} paquet(s) :
+{1}
+
+Les dépendances nécessaires seront ajoutées, et des paquets liés peuvent être mis à jour en même temps : le rapport les liste tous.
+{2}
+AxoLot ne sait pas revenir à l’ancienne version : elle est seulement notée dans l’historique.
+N’éteins pas le PC avant la fin. Fermer la fenêtre n’interrompt pas l’installation.</value></data>
+  <data name="LinuxUpdatesApt" xml:space="preserve"><value>Aucun paquet ne sera retiré, et tes fichiers de réglages modifiés sont gardés.</value></data>
+  <data name="LinuxUpdatesDnf" xml:space="preserve"><value>dnf peut retirer le plus ancien noyau, ou un paquet que la distribution a remplacé. Tes fichiers de réglages modifiés sont gardés ou copiés à côté.</value></data>
+  <data name="LinuxUpdatesMore" xml:space="preserve"><value>… et {0} autres</value></data>
+  <data name="LinuxRestart" xml:space="preserve"><value>Redémarre le PC</value></data>
+  <data name="LinuxRestartText" xml:space="preserve"><value>Le noyau, un pilote ou un composant du système a été mis à jour : il servira après un redémarrage.</value></data>
+  <data name="SpaceTab" xml:space="preserve"><value>Paquets et journaux</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Alléger le système</value></data>
+  <data name="SpaceIntro" xml:space="preserve"><value>Deux entretiens faits par les outils de ta distribution. Ils sont définitifs : rien ne passe par la quarantaine.</value></data>
+  <data name="SpaceNone" xml:space="preserve"><value>Rien à alléger sur ce système</value></data>
+  <data name="SpaceFacts" xml:space="preserve"><value>{0:N0} fichier(s), {1}</value></data>
+  <data name="SpaceClean" xml:space="preserve"><value>Vider</value></data>
+  <data name="SpaceReduce" xml:space="preserve"><value>Réduire</value></data>
+  <data name="SpaceConfirm" xml:space="preserve"><value>{0}
+
+{1}
+
+Espace libéré : {2}. Cette action est définitive.</value></data>
+  <data name="Space_apt-clean" xml:space="preserve"><value>Paquets déjà installés, gardés par apt</value></data>
+  <data name="SpaceNote_apt-clean" xml:space="preserve"><value>Fichiers téléchargés pour des installations passées. Les programmes installés ne changent pas ; une réinstallation retéléchargera son paquet.</value></data>
+  <data name="Space_dnf-clean" xml:space="preserve"><value>Paquets déjà installés, gardés par dnf</value></data>
+  <data name="SpaceNote_dnf-clean" xml:space="preserve"><value>Fichiers téléchargés pour des installations passées. Les programmes installés ne changent pas ; une réinstallation retéléchargera son paquet.</value></data>
+  <data name="Space_journal-vacuum" xml:space="preserve"><value>Anciens journaux du système</value></data>
+  <data name="SpaceNote_journal-vacuum" xml:space="preserve"><value>Journaux archivés dont le début a plus de 30 jours. Le journal en cours n’est pas touché. Ils ne servent qu’à comprendre un problème ancien.</value></data>
 </root>

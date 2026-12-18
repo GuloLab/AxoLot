@@ -38,7 +38,7 @@ public sealed class SafetyEngine
         {
             if (!handlers.TryGetValue(request.Kind, out var handler))
                 return new PlannedAction(request, Reversibility.None, null, Messages.ActionForbidden);
-            if (!seen.Add((request.Kind, request.Target.ToUpperInvariant())))
+            if (!seen.Add((request.Kind, OperatingSystem.IsWindows() ? request.Target.ToUpperInvariant() : request.Target)))
                 return new PlannedAction(request, handler.Reversibility, null, Messages.TargetTwice);
             // Windows s'arrête de lire au caractère nul : le nom contrôlé ne serait pas le nom utilisé.
             if (request.Target.Contains('\0') || request.Argument?.Contains('\0') == true)

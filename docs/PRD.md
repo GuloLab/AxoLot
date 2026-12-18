@@ -131,6 +131,7 @@ Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
 | Applications | Source officielle `winget` |
 | Capteurs | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [PawnIO](https://pawnio.eu). Usure des SSD : norme NVM Express (journal de santé, page 02h). Batterie : rapport `powercfg /batteryreport` de Windows |
 | Capteurs Linux | [Documentation du noyau](https://docs.kernel.org/hwmon/sysfs-interface.html) et [NVML](https://docs.nvidia.com/deploy/nvml-api/) de NVIDIA |
+| Maintenance Linux | Dépôts configurés par la distribution, documentation d'[apt](https://manpages.debian.org/stable/apt/apt-get.8.en.html), [dnf 5](https://dnf5.readthedocs.io/) et [systemd](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html), [normes freedesktop.org](https://specifications.freedesktop.org/autostart-spec/latest/) |
 | Règles de nettoyage | Documentation des éditeurs. Règles KUDU (MIT) réutilisables après relecture, avec attribution |
 
 Signature ou empreinte vérifiée avant l'exécution de tout fichier téléchargé.

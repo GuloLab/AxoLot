@@ -319,8 +319,14 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.5.1, )",
-          "AxoLot.Windows": "[1.5.1, )"
+          "AxoLot.UI": "[1.6.0, )"
+        }
+      },
+      "axolot.care.windows": {
+        "type": "Project",
+        "dependencies": {
+          "AxoLot.Care": "[1.6.0, )",
+          "AxoLot.Windows": "[1.6.0, )"
         }
       },
       "axolot.core": {
@@ -332,15 +338,15 @@
       "axolot.home": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care": "[1.5.1, )",
-          "AxoLot.Pulse": "[1.5.1, )"
+          "AxoLot.Care.Windows": "[1.6.0, )",
+          "AxoLot.Pulse": "[1.6.0, )"
         }
       },
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.5.1, )",
-          "AxoLot.UI": "[1.5.1, )"
+          "AxoLot.Core": "[1.6.0, )",
+          "AxoLot.UI": "[1.6.0, )"
         }
       },
       "axolot.ui": {
@@ -350,13 +356,13 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.5.1, )"
+          "AxoLot.Core": "[1.6.0, )"
         }
       },
       "axolot.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.5.1, )",
+          "AxoLot.Core": "[1.6.0, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
           "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )",
           "System.Diagnostics.EventLog": "[10.0.2, )",

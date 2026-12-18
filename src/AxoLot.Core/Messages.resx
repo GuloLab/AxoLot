@@ -119,4 +119,12 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="DriverNoUndo" xml:space="preserve"><value>Pour revenir en arrière : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente. Sinon, utilise le point de restauration.</value></data>
   <data name="RestoreReused" xml:space="preserve"><value>Point de restauration existant : {0:g}.</value></data>
   <data name="DriverProblem" xml:space="preserve"><value>Pilote installé, mais Windows signale une erreur sur {0} (code {1}). Redémarre le PC. Si l’erreur reste : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente, ou le point de restauration.</value></data>
+  <data name="AutostartUnreadable" xml:space="preserve"><value>Ce fichier de démarrage ne suit pas la norme : il est laissé tel quel.</value></data>
+  <data name="PackagesUnsupported" xml:space="preserve"><value>Ni apt ni dnf 5 sur ce PC : AxoCare ne sait pas mettre à jour cette distribution.</value></data>
+  <data name="ToolFailed" xml:space="preserve"><value>{0} a échoué (code {1}).
+{2}</value></data>
+  <data name="RootWindow" xml:space="preserve"><value>N’ouvre pas AxoCare avec sudo ou en root : lance-le avec ton compte, il demandera lui-même l’autorisation.</value></data>
+  <data name="PkexecMissing" xml:space="preserve"><value>pkexec est introuvable. Installe le paquet « pkexec » (Debian, Ubuntu) ou « polkit » (Fedora).</value></data>
+  <data name="PkexecFailed" xml:space="preserve"><value>L’autorisation n’a pas été obtenue (code {0}) : mot de passe refusé, compte non administrateur, ou aucune fenêtre de mot de passe dans cette session. Rien n’a été modifié.</value></data>
+  <data name="AdminGone" xml:space="preserve"><value>Le processus administrateur s’est arrêté. Ferme AxoCare puis rouvre-le.</value></data>
 </root>

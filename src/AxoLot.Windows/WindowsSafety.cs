@@ -17,19 +17,13 @@ public static class WindowsSafety
     /// <summary>SQLite fourni et mis à jour par Windows : aucune bibliothèque native à embarquer.</summary>
     public static void UseWindowsSqlite() => raw.SetProvider(new SQLite3Provider_winsqlite3());
 
-    /// <summary>Réglage commun à toutes les fenêtres, relu à chaque action : un fichier vide, présent quand la simulation est active.</summary>
-    public static bool Simulation
-    {
-        get => File.Exists(SimulationFile);
-        set
-        {
-            Directory.CreateDirectory(UserData);
-            if (value) File.WriteAllBytes(SimulationFile, []);
-            else File.Delete(SimulationFile);
-        }
-    }
+    private static readonly SimulationSwitch Switch = new(UserData);
 
-    private static string SimulationFile => Path.Combine(UserData, "simulation");
+    public static bool Simulation { get => Switch.On; set => Switch.On = value; }
+
+    /// <summary>Pour les écrans de maintenance communs à Windows et Linux.</summary>
+    public static CarePlatform Platform { get; } = new(Switch, () => CreateUserEngine(), PreviewAdmin, OpenAdminJournal,
+        ElevatedClient.ExecuteAsync, ElevatedClient.UndoAsync, ElevatedClient.PurgeAsync, CleaningRules.All, CleaningRules.Scan, StartupPrograms.Read, StartupPrograms.Toggle);
 
     /// <summary>Actions sans droits admin, dans le profil de l'utilisateur.</summary>
     /// <param name="leftovers">Dossiers d'un programme désinstallé, choisis un par un par l'utilisateur.</param>
@@ -38,7 +32,7 @@ public static class WindowsSafety
         UseWindowsSqlite();
         return new(UserData,
         [
-            new QuarantineHandler([.. CleaningRule.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
+            new QuarantineHandler([.. CleaningRules.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
             new QuarantineHandler(Duplicates.Zones, Path.Combine(UserData, "quarantine"), duplicates: true),
             new RegistryHandler([.. RegistryHandler.StartupKeys("HKCU"), .. PrivacySetting.Targets("HKCU")]),
             new PackageHandler(),

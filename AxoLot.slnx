@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AxoLot.Care/AxoLot.Care.csproj" />
+    <Project Path="src/AxoLot.Care.Linux/AxoLot.Care.Linux.csproj" />
+    <Project Path="src/AxoLot.Care.Windows/AxoLot.Care.Windows.csproj" />
     <Project Path="src/AxoLot.Core/AxoLot.Core.csproj" />
     <Project Path="src/AxoLot.Linux/AxoLot.Linux.csproj" />
     <Project Path="src/AxoLot.Home/AxoLot.Home.csproj" />
@@ -14,10 +16,12 @@
     <Project Path="src/Apps/AxoPulse/AxoPulse.csproj" />
   </Folder>
   <Folder Name="/src/AppsLinux/">
+    <Project Path="src/AppsLinux/AxoCare/AxoCare.csproj" />
     <Project Path="src/AppsLinux/AxoPulse/AxoPulse.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AxoLot.Harness/AxoLot.Harness.csproj" />
+    <Project Path="tests/AxoLot.Linux.Tests/AxoLot.Linux.Tests.csproj" />
     <Project Path="tests/AxoLot.Tests/AxoLot.Tests.csproj" />
   </Folder>
 </Solution>

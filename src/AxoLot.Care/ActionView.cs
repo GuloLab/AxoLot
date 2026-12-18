@@ -7,7 +7,6 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using AxoLot.Core;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
@@ -73,8 +72,8 @@ public abstract class ActionView : DockPanel
     /// <returns>Résultats, ou null si rien n'a été lancé.</returns>
     protected async Task<IReadOnlyList<JournalEntry>?> ApplyAsync(IReadOnlyList<ActionRequest> requests, bool admin, string details, Action<string> report)
     {
-        var engine = admin ? null : await Task.Run(() => WindowsSafety.CreateUserEngine());
-        var plan = await Task.Run(() => engine?.Preview(requests) ?? WindowsSafety.PreviewAdmin(requests));
+        var engine = admin ? null : await Task.Run(() => CareModule.Platform.CreateUserEngine());
+        var plan = await Task.Run(() => engine?.Preview(requests) ?? CareModule.Platform.PreviewAdmin(requests));
         var ready = plan.Items.Where(i => i.Refusal is null).ToList();
         if (ready.Count == 0)
         {
@@ -95,7 +94,7 @@ public abstract class ActionView : DockPanel
         var steps = ready[0].Request.Kind is ActionKind.UpgradePackage or ActionKind.UpdateDriver
             ? new Progress<ActionProgress>(step => { if (!finished) Progress.Show(step); }) : null;
         IReadOnlyList<JournalEntry> results;
-        try { results = engine is null ? await ElevatedClient.ExecuteAsync(plan, steps) : await ToTheEnd(() => engine.Execute(plan.Confirm(), steps: steps)); }
+        try { results = engine is null ? await CareModule.Platform.ExecuteAdmin(plan, steps) : await ToTheEnd(() => engine.Execute(plan.Confirm(), steps: steps)); }
         finally { finished = true; }
         var failed = results.Where(r => r.State != ActionState.Verified && r.Error is not null).ToList();
         var summary = CareText.Report(results, results.Count, ActionState.Verified);

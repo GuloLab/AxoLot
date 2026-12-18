@@ -12,7 +12,8 @@ internal static class Program
     {
         if (ElevatedServer.TryRun(args, actions: true, sensors: false, out var exitCode)) return exitCode;
         Language.Use();
+        CareModule.Platform = WindowsSafety.Platform;
         CareSettings.ShowNotice();
-        return AxoApp.Run(args, "AxoCare", () => ElevatedClient.Authorize(actions: true), [.. CareModule.Pages, AboutView.Page(CareSettings.Simulation, AboutView.Language)]);
+        return AxoApp.Run(args, "AxoCare", () => ElevatedClient.Authorize(actions: true), [.. CareWindows.Pages, AboutView.Page(CareSettings.Simulation, AboutView.Language)]);
     }
 }

@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="AxoLot.Tests" />
-    <ProjectReference Include="../AxoLot.Care/AxoLot.Care.csproj" />
+    <ProjectReference Include="../AxoLot.Care.Windows/AxoLot.Care.Windows.csproj" />
     <ProjectReference Include="../AxoLot.Pulse/AxoLot.Pulse.csproj" />
   </ItemGroup>
 </Project>

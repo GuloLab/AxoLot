@@ -1,0 +1,261 @@
+[
+  {
+    "id": "thumbnails",
+    "category": "Linux",
+    "paths": [
+      "%CACHE%/thumbnails"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://specifications.freedesktop.org/thumbnail-spec/latest/",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "chrome",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/google-chrome/*/Cache/Cache_Data",
+      "%CACHE%/google-chrome/*/Code Cache",
+      "%CONFIG%/google-chrome/*/GPUCache",
+      "%FLATPAK%/com.google.Chrome/cache/google-chrome/*/Cache/Cache_Data",
+      "%FLATPAK%/com.google.Chrome/cache/google-chrome/*/Code Cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "chrome"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "chromium",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/chromium/*/Cache/Cache_Data",
+      "%CACHE%/chromium/*/Code Cache",
+      "%CONFIG%/chromium/*/GPUCache",
+      "%SNAP%/chromium/common/.cache/chromium/*/Cache/Cache_Data",
+      "%SNAP%/chromium/common/.cache/chromium/*/Code Cache",
+      "%FLATPAK%/org.chromium.Chromium/cache/chromium/*/Cache/Cache_Data",
+      "%FLATPAK%/org.chromium.Chromium/cache/chromium/*/Code Cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "chromium",
+      "chromium-browser",
+      "chrome"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "edge",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/microsoft-edge/*/Cache/Cache_Data",
+      "%CACHE%/microsoft-edge/*/Code Cache",
+      "%CONFIG%/microsoft-edge/*/GPUCache",
+      "%FLATPAK%/com.microsoft.Edge/cache/microsoft-edge/*/Cache/Cache_Data",
+      "%FLATPAK%/com.microsoft.Edge/cache/microsoft-edge/*/Code Cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "msedge"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "brave",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/BraveSoftware/Brave-Browser/*/Cache/Cache_Data",
+      "%CACHE%/BraveSoftware/Brave-Browser/*/Code Cache",
+      "%CONFIG%/BraveSoftware/Brave-Browser/*/GPUCache",
+      "%FLATPAK%/com.brave.Browser/cache/BraveSoftware/Brave-Browser/*/Cache/Cache_Data",
+      "%FLATPAK%/com.brave.Browser/cache/BraveSoftware/Brave-Browser/*/Code Cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "brave"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "firefox",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/mozilla/firefox/*/cache2",
+      "%SNAP%/firefox/common/.cache/mozilla/firefox/*/cache2",
+      "%FLATPAK%/org.mozilla.firefox/cache/mozilla/firefox/*/cache2"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "firefox",
+      "firefox-bin",
+      "firefox-esr"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "thunderbird",
+    "category": "Apps",
+    "paths": [
+      "%CACHE%/thunderbird/*/cache2"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "thunderbird",
+      "thunderbird-bin"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "discord",
+    "category": "Apps",
+    "paths": [
+      "%CONFIG%/discord/Cache/Cache_Data",
+      "%CONFIG%/discord/Code Cache",
+      "%CONFIG%/discord/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Discord",
+      "discord"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "slack",
+    "category": "Apps",
+    "paths": [
+      "%CONFIG%/Slack/Cache/Cache_Data",
+      "%CONFIG%/Slack/Code Cache",
+      "%CONFIG%/Slack/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "slack"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "vscode",
+    "category": "Apps",
+    "paths": [
+      "%CONFIG%/Code/Cache/Cache_Data",
+      "%CONFIG%/Code/Code Cache",
+      "%CONFIG%/Code/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "code"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "claude-desktop",
+    "category": "Apps",
+    "paths": [
+      "%CONFIG%/Claude/Cache/Cache_Data",
+      "%CONFIG%/Claude/Code Cache",
+      "%CONFIG%/Claude/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "claude",
+      "claude-desktop"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://www.electronjs.org/docs/latest/api/app",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "pip",
+    "category": "Apps",
+    "paths": [
+      "%CACHE%/pip"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "pip",
+      "pip3"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://pip.pypa.io/en/stable/topics/caching/",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "steam",
+    "category": "Games",
+    "paths": [
+      "%DATA%/Steam/appcache/httpcache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "steam",
+      "steamwebhelper"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/linux/gaming.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "shaders",
+    "category": "Games",
+    "paths": [
+      "%CACHE%/mesa_shader_cache",
+      "%CACHE%/mesa_shader_cache_db",
+      "%CACHE%/nvidia/GLCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [],
+    "risk": "Low",
+    "selected": false,
+    "source": "https://docs.mesa3d.org/envvars.html",
+    "license": "Documentation, aucun contenu repris"
+  }
+]

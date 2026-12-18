@@ -5,21 +5,23 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using AxoLot.Core;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
 /// <summary>Programmes lancés à l'ouverture de session, avec un interrupteur réversible.</summary>
 public sealed class StartupView : DockPanel
 {
+    private static string Intro => OperatingSystem.IsWindows() ? Strings.StartupIntro : Strings.StartupIntroLinux;
+    private static string Source => OperatingSystem.IsWindows() ? Strings.StartupSource : Strings.StartupSourceLinux;
+
     private readonly StackPanel _list = new() { Spacing = 8 };
-    private readonly TextBlock _status = AxoTheme.Text(Strings.StartupIntro, 13, secondary: true);
+    private readonly TextBlock _status = AxoTheme.Text(Intro, 13, secondary: true);
     private readonly TextBlock _count = AxoTheme.Text("", 13);
 
     public StartupView()
     {
         var refresh = AxoTheme.Button(Strings.Refresh, Icons.Refresh);
-        refresh.Click += (_, _) => Run(() => Task.FromResult<string?>(Strings.StartupIntro));
+        refresh.Click += (_, _) => Run(() => Task.FromResult<string?>(Intro));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
         var header = AxoTheme.Header(Strings.StartupTitle, _status, refresh);
         _count.Margin = new Thickness(0, 0, 0, 12);
@@ -43,7 +45,7 @@ public sealed class StartupView : DockPanel
         catch (Exception e) when (CareText.IsExpected(e)) { _status.Text = e.Message; }
         try
         {
-            var programs = await Task.Run(StartupPrograms.Read);
+            var programs = await Task.Run(CareModule.Platform.Startup);
             _list.Children.Clear();
             foreach (var program in programs.OrderByDescending(p => p.Enabled)) _list.Children.Add(Build(program));
             _count.Text = programs.Count == 0 ? Strings.StartupEmpty
@@ -63,6 +65,7 @@ public sealed class StartupView : DockPanel
         {
             { File: null } => (Strings.StartupUnknownFile, "AxoTextSecondary"),
             { FileExists: false } => ("⚠ " + Strings.StartupMissingFile, "AxoStatusPartial"),
+            { Signature: SignatureState.NotApplicable } => ("", ""),
             { Signature: SignatureState.Valid } => (Strings.StartupSigned, "AxoStatusReversible"),
             { Signature: SignatureState.Missing } => (Strings.StartupUnsigned, "AxoTextSecondary"),
             _ => ("⚠ " + Strings.StartupBadSignature, "AxoStatusIrreversible"),
@@ -85,12 +88,12 @@ public sealed class StartupView : DockPanel
             Children =
             {
                 AxoTheme.Text(program.Name, 14, weight: FontWeight.SemiBold),
-                AxoTheme.Text((program.Publisher ?? Strings.StartupNoPublisher) + (program.Admin ? " · " + Strings.StartupAllUsers : ""), 12, secondary: true),
+                AxoTheme.Text((program.Publisher ?? (OperatingSystem.IsWindows() ? Strings.StartupNoPublisher : Strings.StartupNoDescription)) + (program.Admin ? " · " + Strings.StartupAllUsers : ""), 12, secondary: true),
                 command,
             },
         };
         var row = new Grid { ColumnDefinitions = new("Auto,*,Auto,Auto"), ColumnSpacing = 14 };
-        Control[] cells = [initial, text, AxoTheme.Badge(signature, color), toggle];
+        Control[] cells = [initial, text, signature.Length == 0 ? new Control() : AxoTheme.Badge(signature, color), toggle];
         for (var i = 0; i < cells.Length; i++)
         {
             Grid.SetColumn(cells[i], i);
@@ -104,13 +107,13 @@ public sealed class StartupView : DockPanel
     private async Task<string?> ToggleAsync(StartupProgram program)
     {
         var description = CareText.Format(program.Enabled ? Strings.StartupDisableAction : Strings.StartupEnableAction, program.Name);
-        var request = program.Toggle(description, Strings.StartupSource);
-        var engine = program.Admin ? null : await Task.Run(() => WindowsSafety.CreateUserEngine());
-        var plan = await Task.Run(() => engine?.Preview([request]) ?? WindowsSafety.PreviewAdmin([request]));
+        var request = CareModule.Platform.ToggleStartup(program, description, Source);
+        var engine = program.Admin ? null : await Task.Run(() => CareModule.Platform.CreateUserEngine());
+        var plan = await Task.Run(() => engine?.Preview([request]) ?? CareModule.Platform.PreviewAdmin([request]));
         if (plan.Items[0].Refusal is { } refusal) return refusal;
-        if (!await CareText.AskAsync(this, CareText.Format(Strings.StartupConfirm, description, program.Command, Strings.StartupSource)
+        if (!await CareText.AskAsync(this, CareText.Format(Strings.StartupConfirm, description, program.Command, Source)
             + (program.Admin ? Strings.AdminNotice : ""))) return null;
-        var results = engine is null ? await ElevatedClient.ExecuteAsync(plan) : await Task.Run(() => engine.Execute(plan.Confirm()));
+        var results = engine is null ? await CareModule.Platform.ExecuteAdmin(plan, null) : await Task.Run(() => engine.Execute(plan.Confirm()));
         return results[0].State == ActionState.Verified ? CareText.Format(Strings.StartupDone, description) : results[0].Error;
     }
 }

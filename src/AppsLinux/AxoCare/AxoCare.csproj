@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../AxoLot.Care.Linux/AxoLot.Care.Linux.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,3 +1,5 @@
+using AxoLot.UI;
+using System.Text.Json;
 using AxoLot.Core;
 using AxoLot.Linux;
 using Xunit;
@@ -145,4 +147,15 @@ public sealed class LinuxTests : IDisposable
 
     [Fact]
     public void Aucun_capteur_ne_plante_rien() => Assert.Empty(new LinuxSensors(_root).Read().Readings);
+
+    [Fact]
+    public void Regles_et_entretiens_linux_expliques()
+    {
+        using var rules = JsonDocument.Parse(typeof(LinuxRules).Assembly.GetManifestResourceStream("cleaning.json")!);
+        foreach (var rule in rules.RootElement.EnumerateArray())
+            foreach (var key in new[] { "Rule_" + rule.GetProperty("id"), "RuleNote_" + rule.GetProperty("id"), "RuleCategory" + rule.GetProperty("category"), "CategoryNote" + rule.GetProperty("category") })
+                Assert.NotNull(Strings.ResourceManager.GetString(key));
+        foreach (var tool in new[] { LinuxTools.AptCache, LinuxTools.DnfCache, LinuxTools.Journal })
+            Assert.All(new[] { "Space_", "SpaceNote_" }, prefix => Assert.NotNull(Strings.ResourceManager.GetString(prefix + tool)));
+    }
 }

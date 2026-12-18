@@ -1,9 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <WindowsOnly>true</WindowsOnly>
-  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../AxoLot.UI/AxoLot.UI.csproj" />
-    <ProjectReference Include="../AxoLot.Windows/AxoLot.Windows.csproj" />
+    <InternalsVisibleTo Include="AxoLot.Care.Windows" />
+    <InternalsVisibleTo Include="AxoLot.Care.Linux" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AxoLot.Care</RootNamespace>
+    <WindowsOnly>true</WindowsOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AxoLot.Care/AxoLot.Care.csproj" />
+    <ProjectReference Include="../AxoLot.Windows/AxoLot.Windows.csproj" />
+  </ItemGroup>
+</Project>

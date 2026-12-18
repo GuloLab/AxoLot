@@ -6,9 +6,6 @@ using AxoLot.Core;
 
 namespace AxoLot.Windows;
 
-/// <param name="Version">Version installée.</param>
-public sealed record PackageUpdate(string Name, string Id, string Version, string Available);
-
 /// <summary>Appels à winget, limités à sa source officielle : elle contrôle l'empreinte de chaque programme téléchargé.</summary>
 public static partial class Winget
 {

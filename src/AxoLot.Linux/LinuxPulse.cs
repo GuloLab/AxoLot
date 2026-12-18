@@ -19,9 +19,12 @@ public static class LinuxPulse
     });
 
     /// <summary>~/.local/share/AxoLot, ou le dossier choisi par XDG_DATA_HOME.</summary>
-    public static PulsePlatform Platform { get; } = new(
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "AxoLot"),
-        () => _ = Sqlite.Value, () => new LinuxSensors().Facts(), ReadAsync, Full: null);
+    internal static string UserData { get; } =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "AxoLot");
+
+    public static PulsePlatform Platform { get; } = new(UserData, UseSqlite, () => new LinuxSensors().Facts(), ReadAsync, Full: null);
+
+    internal static void UseSqlite() => _ = Sqlite.Value;
 
     internal static async IAsyncEnumerable<SensorFrame> ReadAsync([EnumeratorCancellation] CancellationToken cancel)
     {

@@ -8,6 +8,8 @@ public enum ActionKind
     QuarantineDuplicate,
     /// <summary>Pilote proposé par Windows Update. Argument : matériel visé.</summary>
     UpdateDriver,
+    /// <summary>Linux : programme lancé à l'ouverture de session. Cible : sa copie dans le dossier de l'utilisateur. Argument : « on » ou « off ».</summary>
+    SetAutostart,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }

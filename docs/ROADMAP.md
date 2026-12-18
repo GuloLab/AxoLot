@@ -21,6 +21,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.5** | Clé | Autorisation administrateur obligatoire, demandée une fois au lancement | 12 |
 | **1.6** | Pilote | Pilotes depuis Windows Update, barre d'avancement | 13 bis |
 | **2.0 alpha 1** | Pulse Linux | Monitoring sous Linux, sans droits root | 13 |
+| **2.0 alpha 2** | Care Linux | Nettoyage, démarrage, paquets et journaux sous Linux | 14 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 

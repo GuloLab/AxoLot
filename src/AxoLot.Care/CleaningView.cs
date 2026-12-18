@@ -6,7 +6,6 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using AxoLot.Core;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
@@ -28,7 +27,7 @@ public sealed class CleaningView : DockPanel
         _selected = AxoTheme.Text("", 16, weight: FontWeight.SemiBold);
     private List<Found> _found = [];
     private bool _narrow;
-    private string _category = CleaningRule.All[0].Category;
+    private string _category = CareModule.Platform.Rules[0].Category;
 
     public CleaningView()
     {
@@ -59,8 +58,8 @@ public sealed class CleaningView : DockPanel
     private async Task<string?> ScanAsync()
     {
         _status.Text = Strings.CleanScanning;
-        _found = await Task.Run(() => CleaningRule.All
-            .Select(r => new Found(r, CleaningScanner.Scan(r), r.RunningProcesses()))
+        _found = await Task.Run(() => CareModule.Platform.Rules
+            .Select(r => new Found(r, CareModule.Platform.Scan(r), r.RunningProcesses()))
             .Where(f => f.Files.Count > 0).ToList());
         Show();
         _scan.Classes.Remove("accent");
@@ -72,7 +71,7 @@ public sealed class CleaningView : DockPanel
     private void Show()
     {
         var left = new StackPanel { Spacing = 4 };
-        foreach (var category in CleaningRule.All.Select(r => r.Category).Distinct()) left.Children.Add(BuildCategory(category));
+        foreach (var category in CareModule.Platform.Rules.Select(r => r.Category).Distinct()) left.Children.Add(BuildCategory(category));
         (_total.Text, _totalFiles.Text) = (CareText.Size(_found.Sum(f => f.Size)), CareText.Format(Strings.CleanFiles, _found.Sum(f => f.Files.Count)));
         Detach(_total, _totalFiles, _selected, _rows);
         var total = AxoTheme.Card(new StackPanel
@@ -132,7 +131,7 @@ public sealed class CleaningView : DockPanel
 
     private static string Icon(string category) => category switch
     {
-        "Browsers" => Icons.Globe, "Apps" => Icons.App, "Games" => Icons.Games, _ => Icons.Windows,
+        "Browsers" => Icons.Globe, "Apps" => Icons.App, "Games" => Icons.Games, "Linux" => Icons.Disk, _ => Icons.Windows,
     };
 
     private void ShowRows()
@@ -232,7 +231,7 @@ public sealed class CleaningView : DockPanel
         // Aperçu du moteur de sécurité : chaque fichier est contrôlé et son état retenu avant la question.
         var (engine, plan) = await Task.Run(() =>
         {
-            var e = WindowsSafety.CreateUserEngine();
+            var e = CareModule.Platform.CreateUserEngine();
             e.Recover();
             return (e, e.Preview(selected.SelectMany(f => f.Files.Select(file => new ActionRequest(ActionKind.QuarantineFile, file.Path, null,
                 CareText.Format(Strings.CleanAction, CareText.Get("Rule_" + f.Rule.Id)), f.Rule.Risk, f.Rule.Source)))));

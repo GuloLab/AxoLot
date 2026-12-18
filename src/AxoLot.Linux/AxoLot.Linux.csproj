@@ -1,7 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Les tests Windows lisent ce projet (faux /proc et /sys) : il ne peut pas se déclarer réservé à Linux. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="SQLitePCLRaw.provider.sqlite3" />
     <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />
+    <EmbeddedResource Include="../../rules/linux/cleaning.json" LogicalName="cleaning.json" />
+    <InternalsVisibleTo Include="AxoLot.Linux.Tests" />
     <InternalsVisibleTo Include="AxoLot.Tests" />
   </ItemGroup>
 </Project>

@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Automation;
@@ -8,7 +7,6 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using AxoLot.Core;
 using AxoLot.UI;
-using AxoLot.Windows;
 using Microsoft.Data.Sqlite;
 
 namespace AxoLot.Care;
@@ -77,7 +75,7 @@ public sealed class HistoryView : DockPanel
         string? notice = null;
         if (engine is null)
         {
-            engine = WindowsSafety.CreateUserEngine();
+            engine = CareModule.Platform.CreateUserEngine();
             try
             {
                 var recovered = engine.Recover().Count;
@@ -90,7 +88,7 @@ public sealed class HistoryView : DockPanel
         Add(engine.Journal, false);
         try
         {
-            if (WindowsSafety.OpenAdminJournal() is { } admin) Add(admin, true);
+            if (CareModule.Platform.AdminJournal() is { } admin) Add(admin, true);
         }
         catch (Exception e) when (CareText.IsExpected(e)) { notice = CareText.Format(Strings.AdminUnreadable, e.Message); }
         return new(engine, [.. sessions.OrderByDescending(s => s.Summary.CreatedAt).Take(MaxSessions)], kept, notice);
@@ -155,11 +153,12 @@ public sealed class HistoryView : DockPanel
             SetDock(undo, Dock.Right);
             panel.Children.Add(undo);
         }
-        if (entry.Request.Kind is ActionKind.RunTool or ActionKind.UpdateDriver && File.Exists(entry.Backup))
+        if (entry.Request.Kind is ActionKind.RunTool or ActionKind.UpdateDriver or ActionKind.UpgradePackage && File.Exists(entry.Backup))
         {
-            var report = new Button { Content = Strings.OpenReport, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
+            var report = AxoTheme.OpenButton(Strings.OpenReport, entry.Backup!);
+            report.Classes.Add("link");
+            report.VerticalAlignment = VerticalAlignment.Center;
             AutomationProperties.SetName(report, $"{Strings.OpenReport}{Strings.Colon}{entry.Request.Description}");
-            report.Click += (_, _) => Process.Start(new ProcessStartInfo(entry.Backup!) { UseShellExecute = true })?.Dispose();
             SetDock(report, Dock.Right);
             panel.Children.Add(report);
         }
@@ -186,7 +185,7 @@ public sealed class HistoryView : DockPanel
     private async Task<string?> UndoSessionAsync(Session session)
     {
         // Relu en entier : l'écran ne montre que les premières actions.
-        var ids = await Task.Run(() => (session.Admin ? WindowsSafety.OpenAdminJournal() : _engine!.Journal)?
+        var ids = await Task.Run(() => (session.Admin ? CareModule.Platform.AdminJournal() : _engine!.Journal)?
             .InSession(session.Summary.Id).Where(e => e.CanUndo).Select(e => e.Id).ToList()) ?? [];
         return await UndoAsync(ids, session.Admin);
     }
@@ -194,7 +193,7 @@ public sealed class HistoryView : DockPanel
     private async Task<string?> UndoAsync(List<string> ids, bool admin)
     {
         if (!await CareText.AskAsync(this, CareText.Format(Strings.ConfirmUndo, ids.Count) + (admin ? Strings.AdminNotice : ""))) return null;
-        var results = admin ? await ElevatedClient.UndoAsync(ids) : await Task.Run(() => _engine!.Undo(ids));
+        var results = admin ? await CareModule.Platform.UndoAdmin(ids) : await Task.Run(() => _engine!.Undo(ids));
         return CareText.Report(results, ids.Count, ActionState.Undone);
     }
 
@@ -207,7 +206,7 @@ public sealed class HistoryView : DockPanel
             + (admin.Count > 0 ? Strings.AdminNotice : ""))) return null;
         var results = new List<JournalEntry>();
         if (own.Count > 0) results.AddRange(await Task.Run(() => _engine!.Purge(own)));
-        if (admin.Count > 0) results.AddRange(await ElevatedClient.PurgeAsync(admin));
+        if (admin.Count > 0) results.AddRange(await CareModule.Platform.PurgeAdmin(admin));
         return CareText.Report(results, rows.Count, ActionState.Purged);
     }
 }

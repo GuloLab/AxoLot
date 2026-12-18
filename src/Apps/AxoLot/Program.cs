@@ -16,8 +16,9 @@ internal static class Program
         Language.Use();
         PulseModule.Platform = WindowsPulse.Platform(Strings.PulseInstallDescription, Strings.PulseInstallSource);
         if (ScheduledScan.TryRun(args, out exitCode)) return exitCode;
+        CareModule.Platform = WindowsSafety.Platform;
         CareSettings.ShowNotice();
         return AxoApp.Run(args, "AxoLot", () => ElevatedClient.Authorize(actions: true),
-            [HomeModule.Page, .. CareModule.Pages, .. PulseModule.Pages, .. HomeModule.Understand, PulseModule.Settings(CareSettings.Simulation, CareSettings.Schedule, AboutView.Language)]);
+            [HomeModule.Page, .. CareWindows.Pages, .. PulseModule.Pages, .. HomeModule.Understand, PulseModule.Settings(CareSettings.Simulation, ScheduleSettings.Schedule, AboutView.Language)]);
     }
 }

@@ -43,7 +43,7 @@ public sealed class CareTests : IDisposable
     private string[] Scan(CleaningRule rule, string pattern) =>
         [.. CleaningScanner.Scan(rule, [Path.Combine(_root, pattern)], DateTime.UtcNow, TestContext.Current.CancellationToken).Select(f => Path.GetRelativePath(_root, f.Path)).Order()];
 
-    private static CleaningRule[] Parse(string json) => CleaningRule.Parse(new MemoryStream(Encoding.UTF8.GetBytes(json)));
+    private static CleaningRule[] Parse(string json) => CleaningRules.Parse(new MemoryStream(Encoding.UTF8.GetBytes(json)));
 
     /// <summary>Profil factice de chaque application : le cache est pris, ses données jamais.</summary>
     [Theory]
@@ -53,7 +53,7 @@ public sealed class CareTests : IDisposable
     [InlineData("pip", @"Local\pip", @"Cache\http-v2\a\b\c|Cache\wheels\ab\x-1.0-py3-none-any.whl", @"pip.ini")]
     public void Nouvelles_regles_ne_prennent_que_le_cache(string id, string app, string cache, string kept)
     {
-        var rule = CleaningRule.All.Single(r => r.Id == id);
+        var rule = CleaningRules.All.Single(r => r.Id == id);
         foreach (var file in cache.Split('|').Concat(kept.Split('|'))) Create(Path.Combine(app, file));
         var paths = rule.Paths.Select(p => Path.Combine(_root, p.Replace("%APPDATA%", "Roaming").Replace("%LOCALAPPDATA%", "Local")));
 
@@ -66,8 +66,8 @@ public sealed class CareTests : IDisposable
     [Fact]
     public void Regles_livrees_valides_et_expliquees()
     {
-        Assert.NotEmpty(CleaningRule.All);
-        foreach (var rule in CleaningRule.All)
+        Assert.NotEmpty(CleaningRules.All);
+        foreach (var rule in CleaningRules.All)
         {
             Assert.NotNull(Strings.ResourceManager.GetString("Rule_" + rule.Id));
             Assert.NotNull(Strings.ResourceManager.GetString("RuleNote_" + rule.Id));
