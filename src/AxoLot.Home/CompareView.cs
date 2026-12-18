@@ -4,7 +4,6 @@ using AxoLot.Care;
 using AxoLot.Core;
 using AxoLot.Pulse;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Home;
 
@@ -28,6 +27,7 @@ public sealed class CompareView : ActionView
 
     private CompareView(Button admin) : base(Strings.CompareTitle, Strings.CompareIntro, admin)
     {
+        admin.IsVisible = HomeModule.Platform.AdminReports is not null;
         admin.Click += (_, _) => Run(async () => CareText.Format(Strings.CompareBootsRead, (await Facts.ReadReportsAsync()).Boots));
         AutomationProperties.SetName(_change, Strings.CompareChange);
         AutomationProperties.SetName(_span, Strings.CompareSpan);
@@ -61,7 +61,7 @@ public sealed class CompareView : ActionView
         List.Children.Clear();
         if (_change.SelectedIndex < 0)
         {
-            List.Children.Add(AxoTheme.Empty(Icons.History, Strings.TimelineEmpty, Strings.TimelineEmptyText));
+            List.Children.Add(AxoTheme.Empty(Icons.History, Strings.TimelineEmpty, CareText.Os("TimelineEmptyText")));
             return;
         }
         var change = _changes[_change.SelectedIndex];
@@ -83,11 +83,11 @@ public sealed class CompareView : ActionView
         static string Degrees(double c) => SensorText.Value(SensorUnit.Temperature, (float)c);
 
         var boots = BeforeAfter.Compare(facts.Measures.Where(m => m.Kind == EventKind.Boot), at, span);
-        var lines = new List<CompareLine> { Line(Icons.Startup, Strings.CompareBoot, boots, Seconds, CareText.Format(Strings.CompareBootBasis, boots.BeforeCount, boots.AfterCount)) };
+        var lines = new List<CompareLine> { Line(Icons.Startup, Strings.CompareBoot, boots, Seconds, CareText.Format(CareText.Os("CompareBootBasis"), boots.BeforeCount, boots.AfterCount)) };
         foreach (var drive in facts.Measures.Where(m => m.Kind == EventKind.Space).GroupBy(m => m.Title).OrderBy(g => g.Key))
             lines.Add(Line(Icons.Disk, CareText.Format(Strings.CompareSpace, drive.Key), BeforeAfter.Nearest(drive, at, span), v => CareText.Size((long)v), Strings.CompareSpaceBasis));
 
-        var series = SensorArchive.Minutes(WindowsSafety.UserData, at - span, at + span, CrashView.Wanted);
+        var series = SensorArchive.Minutes(HomeModule.UserData, at - span, at + span, CrashView.Wanted);
         var measured = false;
         foreach (var temperature in series.Where(s => s.Unit == SensorUnit.Temperature))
         {

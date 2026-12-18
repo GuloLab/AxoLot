@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>AxoLot pour Linux : guide d’utilisation</title>
+<style>
+body{margin:0;background:#fff;color:#1b1f24;font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:21px;margin:40px 0 8px;border-bottom:2px solid #c2402f;padding-bottom:4px}
+h3{font-size:17px;margin:24px 0 4px}
+p,ul,ol{margin:8px 0}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #d8dee5}
+code{font-family:Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}
+a{color:#a33023}
+@media print{h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>AxoLot pour Linux : guide d’utilisation</h1>
+<p>Version 2.0 bêta, pour Ubuntu et Fedora</p>
+
+<p>AxoLot entretient ton PC, surveille son état et explique ses pannes. Il montre toujours ce qu’il va faire avant de le faire, et garde de quoi revenir en arrière quand c’est possible.</p>
+<p><strong>C’est une version d’essai.</strong> Elle a été testée sur Ubuntu 24.04 et Fedora 44, dans des systèmes virtuels. Garde une sauvegarde de tes documents, et commence par le mode simulation.</p>
+
+<nav aria-label="Sommaire">
+<ul>
+<li><a href="#installer">Installer AxoLot</a></li>
+<li><a href="#ouvrir">Ouvrir AxoLot</a></li>
+<li><a href="#place">Libérer de la place</a></li>
+<li><a href="#maj">Mettre le système et les pilotes à jour</a></li>
+<li><a href="#demarrage">Choisir ce qui se lance au démarrage</a></li>
+<li><a href="#annuler">Annuler une action</a></li>
+<li><a href="#capteurs">Surveiller les températures</a></li>
+<li><a href="#pannes">Comprendre une panne</a></li>
+<li><a href="#questions">Questions fréquentes</a></li>
+</ul>
+</nav>
+
+<h2 id="installer">Installer AxoLot</h2>
+<p>Il faut un PC 64 bits Intel ou AMD. Ouvre un terminal dans le dossier du fichier téléchargé, puis lance la commande de ta distribution :</p>
+<table>
+<tr><th scope="row">Ubuntu</th><td><code>sudo apt install ./axolot_2.0.0~beta.1_amd64.deb</code></td></tr>
+<tr><th scope="row">Fedora</th><td><code>sudo dnf install ./axolot-2.0.0~beta.1-1.x86_64.rpm</code></td></tr>
+</table>
+<p>Le fichier deb vise aussi Debian et Linux Mint, mais AxoLot n’y a pas été essayé.</p>
+<p>Avant d’installer, tu peux vérifier que le fichier est le bon. La commande <code>sha256sum</code>, suivie du nom du fichier, doit donner la même empreinte que <code>SHA256SUMS.txt</code>.</p>
+<p>Une archive <code>tar.gz</code> existe aussi, sans installation. Préfère le paquet : il place AxoLot dans un dossier que seul l’administrateur peut modifier.</p>
+
+<h2 id="ouvrir">Ouvrir AxoLot</h2>
+<p>Trois programmes apparaissent dans le menu des applications :</p>
+<table>
+<tr><th scope="row">AxoLot</th><td>Tout dans une seule fenêtre. Commence par lui.</td></tr>
+<tr><th scope="row">AxoCare</th><td>L’entretien seul.</td></tr>
+<tr><th scope="row">AxoPulse</th><td>Les températures et les autres mesures seules. Il ne demande aucun mot de passe.</td></tr>
+</table>
+<p>AxoLot et AxoCare demandent le mot de passe administrateur une fois, au lancement. Si tu refuses, ils ne s’ouvrent pas. Ensuite, chaque modification est encore annoncée, et attend ta confirmation.</p>
+<p>Pour découvrir sans risque, ouvre <strong>Réglages</strong> et active le <strong>mode simulation</strong> : rien n’est modifié.</p>
+
+<h2 id="place">Libérer de la place</h2>
+<ol>
+<li>Ouvre <strong>Nettoyage</strong>, puis clique sur <strong>Analyser</strong>.</li>
+<li>Choisis ce que tu veux nettoyer. « Fichiers et source » montre chaque fichier concerné.</li>
+<li>Clique sur <strong>Mettre en quarantaine</strong> et confirme.</li>
+<li>Utilise ton PC quelques jours. Si tout va bien, ouvre <strong>Historique</strong> et clique sur <strong>Purger la quarantaine</strong>.</li>
+</ol>
+<p><strong>La place n’est libérée qu’à la purge.</strong> Avant, tu peux remettre les fichiers. Après, ils sont perdus.</p>
+<p><strong>Paquets et journaux</strong> va plus loin : cet écran vide les paquets déjà installés que le système garde, et réduit les vieux journaux. Ces deux actions ne s’annulent pas. Réduire les journaux efface aussi des traces utiles pour comprendre une panne ancienne.</p>
+
+<h2 id="maj">Mettre le système et les pilotes à jour</h2>
+<ol>
+<li>Ferme tes programmes et branche le chargeur.</li>
+<li>Ouvre <strong>Mises à jour</strong> et clique sur <strong>Rechercher</strong>.</li>
+<li>Lis la liste, clique sur <strong>Tout mettre à jour</strong>, puis confirme.</li>
+<li>Attends la fin. Si AxoLot le demande, redémarre le PC.</li>
+</ol>
+<p>Les mises à jour viennent seulement des dépôts réglés dans ta distribution. Elles ne s’annulent pas depuis AxoLot. Si un nouveau noyau pose problème, choisis l’ancien dans le menu qui s’affiche au démarrage du PC.</p>
+<p>Les programmes installés avec Snap ou Flatpak ne sont pas dans cette liste : mets-les à jour depuis la logithèque.</p>
+
+<h2 id="demarrage">Choisir ce qui se lance au démarrage</h2>
+<p>Dans <strong>Démarrage</strong>, l’interrupteur empêche un programme de se lancer tout seul à l’ouverture de ta session. Il reste installé, et tu peux le rallumer.</p>
+
+<h2 id="annuler">Annuler une action</h2>
+<p>Ouvre <strong>Historique</strong>. Chaque action réversible a un bouton <strong>Annuler</strong>, et <strong>Tout annuler</strong> revient sur une opération entière.</p>
+<table>
+<tr><th scope="col">Action</th><th scope="col">Annulable ?</th></tr>
+<tr><td>Nettoyage, avant la purge</td><td>Oui</td></tr>
+<tr><td>Programme désactivé au démarrage</td><td>Oui</td></tr>
+<tr><td>Purge de la quarantaine</td><td>Non</td></tr>
+<tr><td>Mise à jour de paquets</td><td>Non</td></tr>
+<tr><td>Paquets gardés et vieux journaux</td><td>Non</td></tr>
+</table>
+<p>Si un fichier ou un réglage a changé entre-temps, AxoLot le laisse tel quel et indique « À vérifier ».</p>
+
+<h2 id="capteurs">Surveiller les températures</h2>
+<p><strong>Performance</strong> et <strong>Capteurs</strong> montrent les mesures que Linux fournit. Clique sur une ligne pour voir sa courbe et régler une alerte. AxoLot ne commande pas les ventilateurs.</p>
+<p>Un capteur absent s’affiche « Non disponible » : le noyau ne connaît pas toutes les cartes mères.</p>
+<p><strong>Usure</strong> montre l’état de ta batterie. Il faut 60 jours de relevés avant d’afficher une tendance. AxoLot ne lit pas encore l’usure des SSD sous Linux.</p>
+
+<h2 id="pannes">Comprendre une panne</h2>
+<p>AxoLot compare les arrêts du PC avec le journal du système. Si le journal s’interrompt sans demande d’arrêt, il signale un arrêt brutal : coupure de courant, surchauffe, batterie vide ou blocage complet.</p>
+<ol>
+<li>Ouvre <strong>Pannes</strong> et lis les preuves. « Confiance faible » signifie que les traces ne suffisent pas pour désigner une cause.</li>
+<li>Suis les conseils dans l’ordre.</li>
+<li>Ouvre <strong>Chronologie</strong> pour voir ce qui a changé avant : paquets, noyau, pilotes, erreurs de disque. Deux faits proches ne prouvent pas que l’un a causé l’autre.</li>
+</ol>
+<p>Si le PC s’éteint souvent sans explication, active la <strong>boîte noire</strong> dans Pannes et laisse AxoLot ouvert. Elle garde les dix dernières minutes de mesures avant l’arrêt.</p>
+<p>Pour demander de l’aide, <strong>Carnet de santé</strong> crée un fichier à transmettre. Laisse « Masquer les données personnelles » coché, puis relis le fichier avant de l’envoyer : les noms des programmes installés y restent.</p>
+
+<h2 id="questions">Questions fréquentes</h2>
+<h3>La fenêtre du mot de passe n’apparaît pas</h3>
+<p>Elle est affichée par ton bureau. GNOME et KDE la fournissent. Sur un bureau très léger, installe un agent polkit, puis ouvre une nouvelle session.</p>
+
+<h3>AxoLot envoie-t-il des données ?</h3>
+<p>Non. Il n’a ni compte ni télémétrie. Internet ne sert qu’à chercher et installer les mises à jour, quand tu le demandes.</p>
+
+<h3>Où sont mes données ?</h3>
+<p>Dans <code>~/.local/share/AxoLot</code> pour ton compte, et dans <code>/var/lib/axolot</code> pour les actions administrateur.</p>
+
+<h3>Comment désinstaller AxoLot ?</h3>
+<ol>
+<li>Dans <strong>Historique</strong>, annule les actions que tu veux défaire, puis purge la quarantaine.</li>
+<li>Ferme AxoLot, AxoCare et AxoPulse.</li>
+<li>Lance <code>sudo apt remove axolot</code> sur Ubuntu, ou <code>sudo dnf remove axolot</code> sur Fedora.</li>
+</ol>
+<p>Les deux dossiers de données restent en place. Tu peux ensuite les supprimer : l’historique et les fichiers encore en quarantaine disparaissent avec eux.</p>
+
+<h3>Que manque-t-il par rapport à Windows ?</h3>
+<p>Les doublons, la mesure de l’espace disque, la désinstallation, la confidentialité, les réparations, l’usure des SSD et l’analyse planifiée.</p>
+
+<h3>Est-ce que rien ne peut casser ?</h3>
+<p>Aucun logiciel ne peut le garantir. Garde une sauvegarde de tes documents sur un autre disque : AxoLot ne la remplace pas.</p>
+</main>
+</body>
+</html>

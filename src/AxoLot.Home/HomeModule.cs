@@ -5,6 +5,13 @@ namespace AxoLot.Home;
 
 public static class HomeModule
 {
+    private static HomePlatform? _platform;
+
+    /// <summary>À choisir en tête du programme, avant tout écran.</summary>
+    public static HomePlatform Platform { get => _platform ?? throw new InvalidOperationException("HomeModule.Platform"); set => _platform = value; }
+
+    internal static string UserData => PulseModule.Platform!.UserData;
+
     /// <summary>Écrans qui croisent maintenance et monitoring : ils n'existent que dans AxoLot.</summary>
     public static Page[] Understand =>
     [

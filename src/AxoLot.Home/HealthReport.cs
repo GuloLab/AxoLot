@@ -8,7 +8,6 @@ using AxoLot.Care;
 using AxoLot.Core;
 using AxoLot.Pulse;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Home;
 
@@ -57,7 +56,7 @@ internal static partial class HealthReport
     internal static Func<string, string> Masker(string machine, string profile, params string[] users)
     {
         // Les plus longs d'abord : « Paul-PC » ne doit pas devenir « [utilisateur]-PC ».
-        var names = users.Select(u => (From: u, To: Strings.ReportMaskUser)).Append((profile, "%USERPROFILE%")).Append((machine, Strings.ReportMaskPc))
+        var names = users.Select(u => (From: u, To: Strings.ReportMaskUser)).Append((profile, OperatingSystem.IsWindows() ? "%USERPROFILE%" : "~")).Append((machine, Strings.ReportMaskPc))
             .Where(n => n.Item1.Trim().Length > 1).DistinctBy(n => n.Item1.ToUpperInvariant()).OrderByDescending(n => n.Item1.Length).ToList();
         return text =>
         {
@@ -73,11 +72,11 @@ internal static partial class HealthReport
     public static List<ReportSection> Gather(IReadOnlyList<Check> checks, IReadOnlyList<(string Left, string Right)> sensors, string access)
     {
         var facts = Facts.Read();
-        var system = SystemInfo.Read();
+        var system = PulseModule.Platform!.Facts();
         var recent = facts.Events.Where(e => e.Time > DateTimeOffset.Now.AddDays(-30)).ToList();
         var stories = facts.Crashes.Take(10).Select(facts.Explain).ToList();
         var wear = WearData.Lines(WearData.Read(DateTimeOffset.Now));
-        var drives = DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady)
+        var drives = HomeModule.Platform.Drives()
             .Select(d => (d.Name, CareText.Format(Strings.HomeUsed, CareText.Size(d.TotalSize - d.TotalFreeSpace), CareText.Size(d.TotalSize))));
         var boots = facts.Measures.Where(m => m.Kind == EventKind.Boot).Take(5)
             .Select(m => (CareText.Format(Strings.ReportBoot, m.Time.LocalDateTime), CareText.Format(Strings.CompareSeconds, m.Value!.Value / 1000)));
@@ -86,19 +85,19 @@ internal static partial class HealthReport
             new(Strings.ReportPc, "",
             [
                 (Strings.ReportModel, system.Model ?? Strings.Unavailable), (Strings.KindCpu, system.Processor ?? Strings.Unavailable), (Strings.KindMemory, CareText.Size(system.Memory)),
-                ("Windows", system.System), ("BIOS", system.Bios ?? Strings.Unavailable), .. drives, .. boots,
+                (Strings.ReportSystem, system.System), ("BIOS", system.Bios ?? Strings.Unavailable), .. drives, .. boots,
             ]),
             new(Strings.ReportChecks, Strings.ReportChecksText, [.. checks.OrderBy(c => c.State).Select(c => (c.Title, $"{CareText.Get("Report" + c.State)} · {c.Proof}"))]),
             new(Strings.ReportSensors, access, sensors),
-            new(Strings.WearTab, CareText.Format(Strings.WearSources, SsdHealth.Source, BatteryHealth.Source), [.. wear.Select(w => (w.Title, $"{w.Badge} · {w.Details}"))]),
+            new(Strings.WearTab, CareText.Format(Strings.WearSources, SsdHealth.Source, HomeModule.Platform.BatterySource), [.. wear.Select(w => (w.Title, $"{w.Badge} · {w.Details}"))]),
             new(Strings.CrashTab, stories.Count == 0 ? Strings.CrashNone : Strings.ReportCrashes, [.. stories.Select(s => ($"{FactText.CrashTime(s.Crash)}\n{FactText.Title(s.Crash)}",
                 $"{FactText.Trust(s.Confidence)} · {FactText.Cause(s)}\n{string.Join("\n", FactText.Evidence(s))}"))]),
-            new(Strings.ReportTimeline, recent.Count > MaxEvents ? CareText.Format(Strings.TimelineLimit, recent.Count, MaxEvents) : Strings.TimelineIntro,
+            new(Strings.ReportTimeline, recent.Count > MaxEvents ? CareText.Format(Strings.TimelineLimit, recent.Count, MaxEvents) : CareText.Os("TimelineIntro"),
                 [.. recent.Take(MaxEvents).Select(e => ($"{FactText.When(e)}\n{FactText.Kind(e.Kind)}", $"{FactText.Title(e)}\n{FactText.Detail(e)}".Trim()))]),
         ];
     }
 
-    [GeneratedRegex(@"([a-z]:\\users\\)[^\\<>\n]+", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"([a-z]:\\users\\|(?<![\w.])/home/)[^\\/<>\n]+", RegexOptions.IgnoreCase)]
     private static partial Regex UserFolder();
 
     /// <summary>Adresses e-mail, identifiants de compte, adresses MAC et adresses du réseau local (192.168, 172.16).
@@ -139,11 +138,11 @@ public sealed class HealthReportView : ActionView
         if (file is null) return null;
         var mask = _mask.IsChecked == true ? HealthReport.Masker() : t => t;
         var monitor = _pulse.Monitor; // lu ici : ses listes n'appartiennent qu'au fil de l'interface
-        var live = Checks.Sensors(monitor.Sensors, monitor.Rule, monitor.IsFull, monitor.GpuPaused).ToList();
+        var live = Checks.Sensors(monitor.Sensors, monitor.Rule, monitor.IsFull || monitor.Platform.Full is null, monitor.GpuPaused).ToList();
         var sensors = monitor.Sensors.Where(s => !s.Reading.IsDetail && s.Reading.Unit is SensorUnit.Temperature or SensorUnit.Fan or SensorUnit.Level && s.Stats.Max is not null)
             .Select(s => ($"{SensorText.Name(s.Reading.Hardware)} · {SensorText.Name(s.Reading.Name)}", CareText.Format(Strings.ReportRange,
                 SensorText.Value(s.Reading.Unit, s.Reading.Value), SensorText.Value(s.Reading.Unit, s.Stats.Min), SensorText.Value(s.Reading.Unit, s.Stats.Max)))).ToList();
-        var access = monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited;
+        var access = monitor.Platform.Full is null ? Strings.PulseKernel : monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited;
         var html = await Task.Run(() => HealthReport.Build(HealthReport.Gather([.. live, .. Checks.RunAll()], sensors, access), DateTimeOffset.Now, mask));
         await using (var stream = await file.OpenWriteAsync())
         {

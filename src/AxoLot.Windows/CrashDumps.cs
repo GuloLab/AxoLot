@@ -75,12 +75,9 @@ public static class CrashDumps
     }
 }
 
-/// <summary>Identité d'un pilote nommé par un rapport.</summary>
-/// <param name="Company">null si le fichier n'est plus là.</param>
-public sealed record DriverFile(string Name, string? Company, string? Description, string? Version)
+/// <summary>Fichier d'un pilote nommé par un rapport.</summary>
+public static class DriverFiles
 {
-    public bool IsMicrosoft => Company?.Contains("Microsoft", StringComparison.OrdinalIgnoreCase) == true;
-
     public static DriverFile Find(string name)
     {
         if (name.Length == 0 || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return new(name, null, null, null);

@@ -338,8 +338,15 @@
       "axolot.home": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care.Windows": "[1.6.0, )",
+          "AxoLot.Care": "[1.6.0, )",
           "AxoLot.Pulse": "[1.6.0, )"
+        }
+      },
+      "axolot.home.windows": {
+        "type": "Project",
+        "dependencies": {
+          "AxoLot.Care.Windows": "[1.6.0, )",
+          "AxoLot.Home": "[1.6.0, )"
         }
       },
       "axolot.pulse": {

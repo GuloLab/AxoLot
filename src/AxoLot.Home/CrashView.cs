@@ -6,7 +6,6 @@ using AxoLot.Care;
 using AxoLot.Core;
 using AxoLot.Pulse;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Home;
 
@@ -23,6 +22,7 @@ public sealed class CrashView : ActionView
     private CrashView(PulseHost pulse, Button admin) : base(Strings.CrashTitle, Strings.CrashIntro, admin)
     {
         _pulse = pulse;
+        admin.IsVisible = HomeModule.Platform.AdminReports is not null;
         admin.Click += (_, _) => Run(async () =>
         {
             var (dumps, boots) = await Facts.ReadReportsAsync();
@@ -60,7 +60,7 @@ public sealed class CrashView : ActionView
             List.Children.Add(Row(Icons.Archive, "AxoPulseCyan", Strings.BlackBoxOffTitle, Strings.SettingsBlackBoxText, on));
         }
         var total = facts.Crashes.Count();
-        if (total == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", Strings.CrashNone, Strings.CrashNoneText));
+        if (total == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", Strings.CrashNone, CareText.Os("CrashNoneText")));
         else List.Children.Add(Section(CareText.Format(Strings.CrashCount, total)));
         if (total > MaxCrashes) List.Children.Add(AxoTheme.Text(CareText.Format(Strings.CrashLimit, MaxCrashes), 13, secondary: true));
         for (var i = 0; i < stories.Count; i++)
@@ -68,7 +68,7 @@ public sealed class CrashView : ActionView
 
         AddGroups(facts, Strings.CrashApps, e => e.Kind is EventKind.AppCrash or EventKind.AppHang, FactText.Detail);
         AddGroups(facts, Strings.CrashHardware, e => e.Kind is EventKind.Hardware or EventKind.Disk or EventKind.Display or EventKind.Heat,
-            e => CareText.Get("Meaning" + e.Kind) + "\n" + FactText.Detail(e));
+            e => CareText.Os("Meaning" + e.Kind) + "\n" + FactText.Detail(e));
     }
 
     /// <summary>Alertes qui n'ont pas arrêté le PC : regroupées, avec leur nombre et leur dernière date.</summary>
@@ -105,8 +105,8 @@ public sealed class CrashView : ActionView
             : [Strings.CrashNearbyText, .. story.Nearby.Take(8).Select(e => $"• {FactText.When(e)} · {FactText.Kind(e.Kind)} · {FactText.Title(e)}"),
                 .. story.Nearby.Count > 8 ? new[] { CareText.Format(Strings.CrashNearbyMore, story.Nearby.Count - 8) } : []]);
         body.Children.Add(Box(box));
-        var source = story.Code?.Source ?? EventCollector.UnexpectedSource;
-        body.Children.Add(Action(Strings.CrashOfficial, FactText.Title(story.Crash), () => Open(source)));
+        var source = story.Code?.Source ?? HomeModule.Platform.CrashSource;
+        body.Children.Add(Action(CareText.Os("CrashOfficial"), FactText.Title(story.Crash), () => Open(source)));
 
         var tile = AxoTheme.IconTile(Icons.Warning, "AxoStatusIrreversible", 36);
         var title = new StackPanel
@@ -133,8 +133,8 @@ public sealed class CrashView : ActionView
         try
         {
             // Les relevés peuvent dépasser de peu la dernière trace de Windows : ce sont eux les plus proches de l'arrêt.
-            var last = SensorArchive.LastTime(WindowsSafety.UserData, crash.Crash!.BootedAt);
-            return last is null || last < crash.Time.AddMinutes(-10) ? [] : SensorArchive.LastMinutes(WindowsSafety.UserData, last.Value, Wanted);
+            var last = SensorArchive.LastTime(HomeModule.UserData, crash.Crash!.BootedAt);
+            return last is null || last < crash.Time.AddMinutes(-10) ? [] : SensorArchive.LastMinutes(HomeModule.UserData, last.Value, Wanted);
         }
         catch (Microsoft.Data.Sqlite.SqliteException) { return []; }
     }

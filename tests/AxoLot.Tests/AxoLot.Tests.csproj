@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
-    <ProjectReference Include="../../src/AxoLot.Home/AxoLot.Home.csproj" />
+    <ProjectReference Include="../../src/AxoLot.Home.Windows/AxoLot.Home.Windows.csproj" />
     <ProjectReference Include="../../src/AxoLot.Linux/AxoLot.Linux.csproj" />
     <ProjectReference Include="../AxoLot.Harness/AxoLot.Harness.csproj" />
   </ItemGroup>

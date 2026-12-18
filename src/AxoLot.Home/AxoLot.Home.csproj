@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <WindowsOnly>true</WindowsOnly>
-  </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="AxoLot.Tests" />
-    <ProjectReference Include="../AxoLot.Care.Windows/AxoLot.Care.Windows.csproj" />
+    <InternalsVisibleTo Include="AxoLot.Linux.Tests" />
+    <InternalsVisibleTo Include="AxoLot.Home.Windows" />
+    <InternalsVisibleTo Include="AxoLot.Home.Linux" />
+    <ProjectReference Include="../AxoLot.Care/AxoLot.Care.csproj" />
     <ProjectReference Include="../AxoLot.Pulse/AxoLot.Pulse.csproj" />
   </ItemGroup>
 </Project>

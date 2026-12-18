@@ -959,4 +959,33 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="SpaceNote_dnf-clean" xml:space="preserve"><value>Files downloaded for past installations. Installed programs do not change; reinstalling one will download its package again.</value></data>
   <data name="Space_journal-vacuum" xml:space="preserve"><value>Old system logs</value></data>
   <data name="SpaceNote_journal-vacuum" xml:space="preserve"><value>Archived logs that begin more than 30 days ago. The current log is not touched. They are only useful to understand an old problem.</value></data>
+  <data name="ReportSystem" xml:space="preserve"><value>System</value></data>
+  <data name="CheckSystem" xml:space="preserve"><value>System support</value></data>
+  <data name="CheckSystemExtended" xml:space="preserve"><value>Unless this PC receives extended support from its distribution: AxoLot cannot check this.</value></data>
+  <data name="CheckServices" xml:space="preserve"><value>System services</value></data>
+  <data name="CheckServicesOk" xml:space="preserve"><value>No failed system service</value></data>
+  <data name="CheckServicesFailed" xml:space="preserve"><value>Failed system services: {0}</value></data>
+  <data name="CheckServicesProof" xml:space="preserve"><value>Source: systemctl --failed</value></data>
+  <data name="CheckCrashOkProofLinux" xml:space="preserve"><value>System journal for the last 7 days.</value></data>
+  <data name="CheckStartupProofLinux" xml:space="preserve"><value>{0} enabled, no missing file.</value></data>
+  <data name="CompareBootBasisLinux" xml:space="preserve"><value>Median of the boots measured by systemd: {0} before, {1} after.</value></data>
+  <data name="CrashNoneTextLinux" xml:space="preserve"><value>No sudden stop in the journal the system has kept.</value></data>
+  <data name="CrashOfficialLinux" xml:space="preserve"><value>Journal documentation</value></data>
+  <data name="CausePowerLinux" xml:space="preserve"><value>The PC turned off or restarted without the trace a normal shutdown leaves: power cut, empty battery, overheating, power supply, kernel stop or complete freeze.</value></data>
+  <data name="ProofNoCodeLinux" xml:space="preserve"><value>The journal stops without any shutdown or restart request.</value></data>
+  <data name="TimelineIntroLinux" xml:space="preserve"><value>Packages, kernel and drivers, crashes and overheating, in order. Two events close in time do not prove that one caused the other.</value></data>
+  <data name="TimelineUnreadLinux" xml:space="preserve"><value>Logs not read, the list is incomplete</value></data>
+  <data name="TimelineEmptyTextLinux" xml:space="preserve"><value>No event in this period with these filters. Before AxoLot was installed, the timeline depends on what the system has kept.</value></data>
+  <data name="Fact_correctedLinux" xml:space="preserve"><value>Error corrected by the hardware</value></data>
+  <data name="MeaningDisplayLinux" xml:space="preserve"><value>The graphics driver reported an error or stopped responding.</value></data>
+  <data name="HomeGoDiskLinux" xml:space="preserve"><value>Slim down the system</value></data>
+  <data name="HomeGoUpdateLinux" xml:space="preserve"><value>See updates</value></data>
+  <data name="WearSsdNoneTextLinux" xml:space="preserve"><value>AxoLot does not read SSD wear on Linux yet. The “smartctl” command, from the smartmontools package, shows it.</value></data>
+  <data name="Exception_SIGSEGV" xml:space="preserve"><value>Access to a forbidden memory area</value></data>
+  <data name="Exception_SIGBUS" xml:space="preserve"><value>Impossible memory access</value></data>
+  <data name="Exception_SIGABRT" xml:space="preserve"><value>The program stopped itself after an error</value></data>
+  <data name="Exception_SIGILL" xml:space="preserve"><value>Instruction unknown to the processor</value></data>
+  <data name="Exception_SIGFPE" xml:space="preserve"><value>Impossible calculation, such as a division by zero</value></data>
+  <data name="Exception_SIGTRAP" xml:space="preserve"><value>Program protection stop</value></data>
+  <data name="Exception_OOM" xml:space="preserve"><value>Stopped by the system, out of memory</value></data>
 </root>

@@ -2,7 +2,6 @@ using AxoLot.Care;
 using AxoLot.Core;
 using AxoLot.Pulse;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Home;
 
@@ -23,9 +22,9 @@ internal static class WearData
 {
     public static WearSheet Read(DateTimeOffset now, bool cooling = true)
     {
-        var ssds = WearReader.Ssds();
-        var batteries = WearReader.Batteries();
-        using var log = new WearLog(WindowsSafety.UserData);
+        var ssds = HomeModule.Platform.Ssds();
+        var batteries = HomeModule.Platform.Batteries();
+        using var log = new WearLog(HomeModule.UserData);
         var ssdWear = ssds.Select(s =>
         {
             var key = "ssd:" + (s.Serial.Length > 0 ? s.Serial : s.Name);
@@ -45,7 +44,7 @@ internal static class WearData
 
     private static List<CoolingWear> Cooling(DateTimeOffset now)
     {
-        var series = SensorArchive.Minutes(WindowsSafety.UserData, now - TimeSpan.FromDays(90), now, CrashView.Wanted);
+        var series = SensorArchive.Minutes(HomeModule.UserData, now - TimeSpan.FromDays(90), now, CrashView.Wanted);
         return [.. from temperature in series.Where(s => s.Unit == SensorUnit.Temperature)
             let load = series.Find(s => s.Unit == SensorUnit.Load && s.Hardware == temperature.Hardware)
             where load is not null
@@ -55,7 +54,7 @@ internal static class WearData
     /// <summary>Seuls les signaux définis par la norme NVMe déclenchent un avertissement. La batterie n'a pas de seuil reconnu : elle est seulement décrite.</summary>
     internal static IEnumerable<Check> Checks(WearSheet sheet)
     {
-        if (sheet.Ssds.Count == 0) yield return new(CheckState.Unavailable, Strings.WearSsdNone, Strings.WearSsdNoneText, Destination.Wear);
+        if (sheet.Ssds.Count == 0) yield return new(CheckState.Unavailable, Strings.WearSsdNone, CareText.Os("WearSsdNoneText"), Destination.Wear);
         foreach (var s in sheet.Ssds.Select(s => s.Health))
         {
             var proof = Facts(s) + "\n" + CareText.Format(Strings.WearSourceLine, SsdHealth.Source);
@@ -86,7 +85,7 @@ internal static class WearData
                 : s.Used >= 100 ? ("AxoStatusPartial", Strings.WearBadgeWorn) : ("AxoStatusReversible", Strings.WearBadgeOk);
             lines.Add(new(Icons.Disk, color, s.Name, details, badge));
         }
-        if (sheet.Ssds.Count == 0) lines.Add(new(Icons.Disk, "AxoTextSecondary", Strings.WearSsdNone, Strings.WearSsdNoneText, Strings.Unavailable));
+        if (sheet.Ssds.Count == 0) lines.Add(new(Icons.Disk, "AxoTextSecondary", Strings.WearSsdNone, CareText.Os("WearSsdNoneText"), Strings.Unavailable));
         foreach (var (b, capacity) in sheet.Batteries)
         {
             var details = Capacity(b) + "\n" + (Wear.Trend(capacity) is { } trend
@@ -137,6 +136,7 @@ public sealed class WearView : ActionView
         var sheet = await Task.Run(() => WearData.Read(DateTimeOffset.Now));
         List.Children.Clear();
         foreach (var line in WearData.Lines(sheet)) List.Children.Add(Row(line.Icon, line.Color, line.Title, line.Details, AxoTheme.Badge(line.Badge, line.Color)));
-        List.Children.Add(AxoTheme.Text(CareText.Format(Strings.WearSources, SsdHealth.Source, BatteryHealth.Source), 12, secondary: true));
+        List.Children.Add(AxoTheme.Text(OperatingSystem.IsWindows()
+            ? CareText.Format(Strings.WearSources, SsdHealth.Source, HomeModule.Platform.BatterySource) : CareText.Format(Strings.WearSourceLine, HomeModule.Platform.BatterySource), 12, secondary: true));
     }
 }

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AxoLot
+Comment=PC maintenance and monitoring
+Comment[fr]=Maintenance et monitoring du PC
+Exec=/usr/bin/axolot
+Icon=axolot
+StartupWMClass=AxoLot
+Terminal=false
+Categories=System;Utility;

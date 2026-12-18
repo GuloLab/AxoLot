@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN" "http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<!-- Ne donne aucun droit de plus : remplace seulement la phrase générale de pkexec par une phrase claire. Mot de passe demandé à chaque lancement.
+     https://www.freedesktop.org/software/polkit/docs/latest/pkexec.1.html -->
+<policyconfig>
+  <vendor>AxoLot</vendor>
+  <action id="axolot.admin.axolot">
+    <description>Run AxoLot maintenance actions</description>
+    <description xml:lang="fr">Lancer les actions de maintenance d’AxoLot</description>
+    <message>AxoLot asks for the administrator password at startup. No change is made without your confirmation.</message>
+    <message xml:lang="fr">AxoLot demande le mot de passe administrateur au démarrage. Rien n’est modifié sans ta confirmation.</message>
+    <icon_name>axolot</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/axolot/AxoLot</annotate>
+  </action>
+  <action id="axolot.admin.axocare">
+    <description>Run AxoCare maintenance actions</description>
+    <description xml:lang="fr">Lancer les actions de maintenance d’AxoCare</description>
+    <message>AxoCare asks for the administrator password at startup. No change is made without your confirmation.</message>
+    <message xml:lang="fr">AxoCare demande le mot de passe administrateur au démarrage. Rien n’est modifié sans ta confirmation.</message>
+    <icon_name>axocare</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/axolot/AxoCare</annotate>
+  </action>
+</policyconfig>

@@ -92,3 +92,19 @@ public sealed class WearLog : IDisposable
         cmd.ExecuteNonQuery();
     }
 }
+
+/// <summary>Journal de santé NVMe (page 02h), tel que le SSD le donne.</summary>
+/// <param name="Critical">Avertissements critiques, un bit par défaut. 0 : aucun.</param>
+/// <param name="Used">Part de la durée de vie prévue par le fabricant déjà consommée. Peut dépasser 100.</param>
+/// <param name="Spare">Réserve de cellules restante, et le seuil sous lequel le SSD se déclare en danger.</param>
+public sealed record SsdHealth(string Name, string Serial, byte Critical, int Used, int Spare, int SpareThreshold, double WrittenTb, long Hours, long MediaErrors)
+{
+    public const string Source = "NVM Express Base Specification, SMART / Health Information (Log Page 02h)";
+}
+
+public sealed record BatteryWeek(DateTimeOffset Time, long Design, long Full);
+
+/// <param name="Design">Capacité d'origine, en mWh.</param>
+/// <param name="Full">Capacité à pleine charge aujourd'hui, en mWh.</param>
+/// <param name="History">Une valeur par semaine, si le système les garde.</param>
+public sealed record BatteryHealth(string Name, long Design, long Full, int? Cycles, List<BatteryWeek> History);

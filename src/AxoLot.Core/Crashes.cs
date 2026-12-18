@@ -183,3 +183,10 @@ public static class BeforeAfter
         return values.Count % 2 == 1 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
     }
 }
+
+/// <summary>Identité d'un pilote nommé par un rapport.</summary>
+/// <param name="Company">null si le fichier n'est plus là.</param>
+public sealed record DriverFile(string Name, string? Company, string? Description, string? Version)
+{
+    public bool IsMicrosoft => Company?.Contains("Microsoft", StringComparison.OrdinalIgnoreCase) == true;
+}

@@ -2,12 +2,6 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
-      "Microsoft.NET.ILLink.Tasks": {
-        "type": "Direct",
-        "requested": "[10.0.16, )",
-        "resolved": "10.0.16",
-        "contentHash": "Q9Ipt6b/cL2Kf6bxu432xjUUccvzBcsUq/4Ki8a+ZcDvs2Vz4U4jmVzt/iOKfFooEXmiLS4NQPgp/GmOny8y/Q=="
-      },
       "Avalonia.Angle.Windows.Natives": {
         "type": "Transitive",
         "resolved": "2.1.27548.20260419",
@@ -172,15 +166,15 @@
       "axolot.linux": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.5.1, )",
+          "AxoLot.Core": "[1.6.0, )",
           "SQLitePCLRaw.provider.sqlite3": "[2.1.11, )"
         }
       },
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.5.1, )",
-          "AxoLot.UI": "[1.5.1, )"
+          "AxoLot.Core": "[1.6.0, )",
+          "AxoLot.UI": "[1.6.0, )"
         }
       },
       "axolot.ui": {
@@ -190,7 +184,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.5.1, )"
+          "AxoLot.Core": "[1.6.0, )"
         }
       },
       "Avalonia": {

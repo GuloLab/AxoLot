@@ -19,7 +19,7 @@ public sealed class TimelineView : ActionView
 
     public TimelineView() : this(AxoTheme.Button(Strings.Refresh, Icons.Refresh)) { }
 
-    private TimelineView(Button refresh) : base(Strings.TimelineTitle, Strings.TimelineIntro, refresh)
+    private TimelineView(Button refresh) : base(Strings.TimelineTitle, CareText.Os("TimelineIntro"), refresh)
     {
         refresh.Click += (_, _) => Run(async () => { await Task.Run(() => Facts.Read(force: true)); return null; });
         AutomationProperties.SetName(_period, Strings.TimelinePeriod);
@@ -50,8 +50,8 @@ public sealed class TimelineView : ActionView
                 && Contains(_search.Text, FactText.Title(e), e.Detail, e.Subject, FactText.Kind(e.Kind)))
             // Vingt lignes identiques le même jour en cachent une importante.
             .GroupBy(e => (e.Time.LocalDateTime.Date, e.Kind, FactText.Title(e))).Select(g => (Event: g.First(), Count: g.Count())).ToList();
-        if (_facts.Unread.Count > 0) List.Children.Add(Row(Icons.Unknown, "AxoTextSecondary", Strings.TimelineUnread, string.Join(", ", _facts.Unread)));
-        if (rows.Count == 0) List.Children.Add(AxoTheme.Empty(Icons.History, Strings.TimelineEmpty, Strings.TimelineEmptyText));
+        if (_facts.Unread.Count > 0) List.Children.Add(Row(Icons.Unknown, "AxoTextSecondary", CareText.Os("TimelineUnread"), string.Join(", ", _facts.Unread)));
+        if (rows.Count == 0) List.Children.Add(AxoTheme.Empty(Icons.History, Strings.TimelineEmpty, CareText.Os("TimelineEmptyText")));
         else List.Children.Add(AxoTheme.Text(CareText.Format(rows.Count > MaxRows ? Strings.TimelineLimit : Strings.TimelineCount, rows.Count, MaxRows), 13, secondary: true));
         foreach (var day in rows.Take(MaxRows).GroupBy(r => r.Event.Time.LocalDateTime.Date))
         {

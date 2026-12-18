@@ -190,7 +190,7 @@ public sealed class AdvancedTests : IDisposable
     [Fact]
     public void Accueil_classe_la_securite_sans_la_surestimer()
     {
-        var checks = Checks.Security([new("Antivirus", SecurityState.Bad), new("Firewall", SecurityState.Unknown), new("Encryption", SecurityState.Bad, "C:"), new("Uac", SecurityState.Good)]).ToList();
+        var checks = WindowsHome.Security([new("Antivirus", SecurityState.Bad), new("Firewall", SecurityState.Unknown), new("Encryption", SecurityState.Bad, "C:"), new("Uac", SecurityState.Good)]).ToList();
         Assert.Equal([CheckState.Important, CheckState.Unavailable, CheckState.Advice, CheckState.Ok], checks.Select(c => c.State));
         var found = ScheduledScan.Find([("a", () => checks), ("b", () => throw new InvalidOperationException())]);
         Assert.Equal([CheckState.Important, CheckState.Advice], found.Select(c => c.State));
@@ -215,9 +215,9 @@ public sealed class AdvancedTests : IDisposable
 
         var windows = WindowsSupport.For(26100, "Professional");
         DateOnly after = new(2026, 12, 17), before = new(2026, 1, 1);
-        Assert.Contains("TargetReleaseVersion", Checks.Support(windows, after, "24H2").Proof);
-        Assert.DoesNotContain("TargetReleaseVersion", Checks.Support(windows, after).Proof);
-        Assert.DoesNotContain("TargetReleaseVersion", Checks.Support(windows, before, "24H2").Proof);
+        Assert.Contains("TargetReleaseVersion", WindowsHome.Support(windows, after, "24H2").Proof);
+        Assert.DoesNotContain("TargetReleaseVersion", WindowsHome.Support(windows, after).Proof);
+        Assert.DoesNotContain("TargetReleaseVersion", WindowsHome.Support(windows, before, "24H2").Proof);
         Assert.Equal([SecurityState.Bad, SecurityState.Good], new[] { after, before }.Select(d => SecurityStatus.Support(windows, d).Item1));
     }
 }

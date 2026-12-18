@@ -959,4 +959,33 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="SpaceNote_dnf-clean" xml:space="preserve"><value>Fichiers téléchargés pour des installations passées. Les programmes installés ne changent pas ; une réinstallation retéléchargera son paquet.</value></data>
   <data name="Space_journal-vacuum" xml:space="preserve"><value>Anciens journaux du système</value></data>
   <data name="SpaceNote_journal-vacuum" xml:space="preserve"><value>Journaux archivés dont le début a plus de 30 jours. Le journal en cours n’est pas touché. Ils ne servent qu’à comprendre un problème ancien.</value></data>
+  <data name="ReportSystem" xml:space="preserve"><value>Système</value></data>
+  <data name="CheckSystem" xml:space="preserve"><value>Support du système</value></data>
+  <data name="CheckSystemExtended" xml:space="preserve"><value>Sauf si ce PC reçoit un support étendu de sa distribution : AxoLot ne peut pas le vérifier.</value></data>
+  <data name="CheckServices" xml:space="preserve"><value>Services du système</value></data>
+  <data name="CheckServicesOk" xml:space="preserve"><value>Aucun service du système en échec</value></data>
+  <data name="CheckServicesFailed" xml:space="preserve"><value>Services du système en échec : {0}</value></data>
+  <data name="CheckServicesProof" xml:space="preserve"><value>Source : systemctl --failed</value></data>
+  <data name="CheckCrashOkProofLinux" xml:space="preserve"><value>Journal du système des 7 derniers jours.</value></data>
+  <data name="CheckStartupProofLinux" xml:space="preserve"><value>{0} actif(s), aucun fichier manquant.</value></data>
+  <data name="CompareBootBasisLinux" xml:space="preserve"><value>Médiane des démarrages mesurés par systemd : {0} avant, {1} après.</value></data>
+  <data name="CrashNoneTextLinux" xml:space="preserve"><value>Aucune coupure dans le journal que le système a gardé.</value></data>
+  <data name="CrashOfficialLinux" xml:space="preserve"><value>Documentation du journal</value></data>
+  <data name="CausePowerLinux" xml:space="preserve"><value>Le PC s’est éteint ou a redémarré sans la trace que laisse un arrêt normal : coupure de courant, batterie vide, surchauffe, alimentation, arrêt du noyau ou blocage complet.</value></data>
+  <data name="ProofNoCodeLinux" xml:space="preserve"><value>Le journal s’interrompt sans demande d’arrêt ni de redémarrage.</value></data>
+  <data name="TimelineIntroLinux" xml:space="preserve"><value>Paquets, noyau et pilotes, plantages et surchauffes, dans l’ordre. Deux faits proches dans le temps ne prouvent pas que l’un a causé l’autre.</value></data>
+  <data name="TimelineUnreadLinux" xml:space="preserve"><value>Journaux non lus, la liste est incomplète</value></data>
+  <data name="TimelineEmptyTextLinux" xml:space="preserve"><value>Aucun fait sur cette période avec ces filtres. Avant l’installation d’AxoLot, la chronologie dépend de ce que le système a gardé.</value></data>
+  <data name="Fact_correctedLinux" xml:space="preserve"><value>Erreur corrigée par le matériel</value></data>
+  <data name="MeaningDisplayLinux" xml:space="preserve"><value>Le pilote graphique a signalé une erreur ou ne répondait plus.</value></data>
+  <data name="HomeGoDiskLinux" xml:space="preserve"><value>Alléger le système</value></data>
+  <data name="HomeGoUpdateLinux" xml:space="preserve"><value>Voir les mises à jour</value></data>
+  <data name="WearSsdNoneTextLinux" xml:space="preserve"><value>AxoLot ne lit pas encore l’usure des SSD sous Linux. La commande « smartctl », du paquet smartmontools, la donne.</value></data>
+  <data name="Exception_SIGSEGV" xml:space="preserve"><value>Accès à une zone de mémoire interdite</value></data>
+  <data name="Exception_SIGBUS" xml:space="preserve"><value>Accès à la mémoire impossible</value></data>
+  <data name="Exception_SIGABRT" xml:space="preserve"><value>Le programme s’est arrêté lui-même après une erreur</value></data>
+  <data name="Exception_SIGILL" xml:space="preserve"><value>Instruction inconnue du processeur</value></data>
+  <data name="Exception_SIGFPE" xml:space="preserve"><value>Calcul impossible, comme une division par zéro</value></data>
+  <data name="Exception_SIGTRAP" xml:space="preserve"><value>Arrêt de protection du programme</value></data>
+  <data name="Exception_OOM" xml:space="preserve"><value>Arrêté par le système, faute de mémoire</value></data>
 </root>

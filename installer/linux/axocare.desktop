@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AxoCare
+Comment=Cleaning, startup and updates, undoable
+Comment[fr]=Nettoyage, démarrage et mises à jour, annulables
+Exec=/usr/bin/axocare
+Icon=axocare
+StartupWMClass=AxoCare
+Terminal=false
+Categories=System;Utility;

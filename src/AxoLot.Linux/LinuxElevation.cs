@@ -44,6 +44,7 @@ public static class LinuxElevatedServer
     private static ElevatedReply? Read(ElevatedCommand command)
     {
         if (command is ReportsCommand) throw new InvalidDataException();
+        if (command is JournalCommand journal) return new(null, null, Reports: [.. LinuxEvents.Journal(journal.Since)]);
         if (command is not SearchPackagesCommand) return null;
         var packages = PackageManager.Search(out var warning);
         return new(null, null, Packages: [.. packages], Warning: warning);
@@ -104,6 +105,13 @@ public static class LinuxElevatedClient
     {
         var reply = await CommandAsync(new SearchPackagesCommand());
         return (reply.Packages ?? throw new SafetyException(Messages.ReplyInvalid), reply.Warning);
+    }
+
+    /// <summary>null si le processus admin est occupé ou absent : la chronologie n'attend pas la fin d'une installation.</summary>
+    public static async Task<IReadOnlyList<PcEvent>?> ReadJournalAsync(DateTimeOffset since)
+    {
+        if (_server is not { HasExited: false } || Sending.CurrentCount == 0) return null;
+        return (await CommandAsync(new JournalCommand(since))).Reports;
     }
 
     private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count, IProgress<ActionProgress>? progress = null)

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AxoPulse
+Comment=Temperatures, load and sensors
+Comment[fr]=Températures, charge et capteurs
+Exec=/usr/bin/axopulse
+Icon=axopulse
+StartupWMClass=AxoPulse
+Terminal=false
+Categories=System;Monitor;

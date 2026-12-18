@@ -33,7 +33,7 @@ public class HomeTests
     [InlineData(26100, "ServerStandard", "2026-12-17", CheckState.Unavailable)]
     [InlineData(99999, "Core", "2026-12-17", CheckState.Unavailable)]
     public void Support_de_Windows_selon_version_et_edition(int build, string edition, string today, CheckState expected) =>
-        Assert.Equal(expected, Checks.Support(WindowsSupport.For(build, edition), DateOnly.Parse(today, System.Globalization.CultureInfo.InvariantCulture)).State);
+        Assert.Equal(expected, WindowsHome.Support(WindowsSupport.For(build, edition), DateOnly.Parse(today, System.Globalization.CultureInfo.InvariantCulture)).State);
 
     [Fact]
     public void Demarrage_ignore_les_programmes_desactives()

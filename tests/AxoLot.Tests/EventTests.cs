@@ -51,6 +51,9 @@ public sealed class EventTests : IDisposable
 
         store.Collect([], [], Now.AddDays(3)); // lecture ratée : aucun programme ne « disparaît »
         Assert.DoesNotContain(store.Read(DateTimeOffset.UnixEpoch), e => e.Kind == EventKind.ProgramRemoved);
+
+        store.Collect([], [], Now.AddDays(9), complete: false); // journal illisible : la suite repart de la dernière collecte complète
+        Assert.Equal(Now.AddDays(3).ToUnixTimeMilliseconds(), store.LastCollect!.Value.ToUnixTimeMilliseconds());
     }
 
     [Fact]

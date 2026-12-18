@@ -96,7 +96,7 @@ public static partial class PackageManager
     [GeneratedRegex(@"^ (?<name>\S.*?)\s+(?!100%)(\?\?\?|\d{1,2})% \|", RegexOptions.Multiline)]
     private static partial Regex DnfRepository();
 
-    [GeneratedRegex(@"^(linux-(image|generic|headers|modules|firmware|hwe|oem|lowlatency)|kernel|nvidia|libnvidia|xserver-xorg-video|xorg-x11-drv|mesa|libgl1-mesa|libglx-mesa|akmod|intel-microcode|amd64-microcode|microcode_ctl|firmware-)|-(firmware|microcode)$")]
+    [GeneratedRegex(@"^(linux-(image|generic|headers|modules|firmware|hwe|oem|lowlatency)|kernel(?!-s?rpm-macros)|nvidia|libnvidia|xserver-xorg-video|xorg-x11-drv|mesa|libgl1-mesa|libglx-mesa|akmod|intel-microcode|amd64-microcode|microcode_ctl|firmware-)|-(firmware|microcode)$")]
     private static partial Regex Driver();
 }
 

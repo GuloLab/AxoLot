@@ -51,26 +51,31 @@ Les versions exactes sont figées au lot 0.
 src/
   AxoLot.Core/       modèles, moteur de sécurité, journal, SQLite ; aucun appel Windows
   AxoLot.Windows/    implémentation Windows et processus élevé
-  AxoLot.Linux/      capteurs, quarantaine, paquets et processus élevé de Linux
+  AxoLot.Linux/      capteurs, quarantaine, paquets, journaux et processus élevé de Linux
   AxoLot.UI/         thème, fenêtre commune et textes
   AxoLot.Care/       écrans de maintenance communs
   AxoLot.Care.Windows/  AxoLot.Care.Linux/    écrans propres à chaque système
   AxoLot.Pulse/      écrans et logique de monitoring, réglages communs
-  AxoLot.Home/       accueil du lanceur et constats
+  AxoLot.Home/       accueil du lanceur, chronologie, pannes, usure et carnet
+  AxoLot.Home.Windows/  AxoLot.Home.Linux/    contrôles et sources propres à chaque système
   Apps/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée minimes
   AppsLinux/
-    AxoCare/  AxoPulse/             points d'entrée Linux
+    AxoLot/  AxoCare/  AxoPulse/    points d'entrée Linux
 rules/windows/  rules/linux/        règles de nettoyage en JSON
 tests/AxoLot.Tests/  tests/AxoLot.Linux.Tests/ (à lancer sous Linux)
-installer/           construction, version portable et Inno Setup
+installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive
 ```
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation). macOS suivra.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). macOS suivra.
 
 **Capteurs Linux :** lecture de `/proc` et `/sys`, et de la bibliothèque NVML du pilote NVIDIA si elle est présente. Aucun outil lancé, aucune écriture. Une sonde en défaut ou débranchée donne « non disponible ».
+
+**Chronologie Linux :** `/var/log/apt/history.log` ou `dnf5 history`, puis le journal de systemd par `journalctl`. Les faits sont reconnus par leur identifiant de message, jamais par une phrase traduite. Un démarrage qui s'achève sans trace d'arrêt est un arrêt brutal. Un compte sans accès au journal passe par le processus élevé, en lecture seule ; s'il est occupé, la collecte suivante reprend à la même date.
+
+**Paquets Linux :** un seul dossier `/usr/lib/axolot` pour les trois programmes et une seule copie de .NET. Le fichier polkit change la phrase de la demande, pas les droits. Remplacer ou retirer AxoLot est refusé tant qu'il est ouvert. Les données restent après le retrait.
 
 ## 4. Moteur de sécurité
 
@@ -160,10 +165,10 @@ L'autorisation administrateur est obligatoire (1.5) : elle est demandée une foi
 - **Contrepartie de l'autorisation unique (1.5)** : un programme malveillant qui prendrait le contrôle de l'interface pourrait envoyer des commandes de la liste fermée sans nouvelle demande UAC, tant qu'AxoLot est ouvert. La confirmation d'AxoLot n'y change rien ; la liste fermée, la revalidation et les sauvegardes limitent les dégâts.
 - **Exception** : l'analyse planifiée, en lecture seule, tourne sans droits admin et sans demande.
 
-### Linux (2.0 alpha 2)
+### Linux (depuis la 2.0 alpha 2)
 - **Autorisation** : une fois au lancement, par `pkexec`. L'interface lancée en root est refusée.
 - **Canal** : l'entrée et la sortie du processus élevé, que seul son parent possède. Mêmes commandes typées que sous Windows, boucle commune dans `Elevated.cs`.
-- **Liste fermée** : recherche et mise à jour de paquets (nom et version exacts, revérifiés), cache d'apt ou de dnf, journaux de plus de 30 jours. Outils lancés par chemin absolu, sans interpréteur.
+- **Liste fermée** : recherche et mise à jour de paquets (nom et version exacts, revérifiés), cache d'apt ou de dnf, journaux de plus de 30 jours, lecture du journal depuis une date. Outils lancés par chemin absolu, sans interpréteur.
 - **Durée de vie** : celle de l'interface ; une installation commencée se termine, même si la fenêtre est tuée ou le disque plein.
 - **Données admin** : `/var/lib/axolot`, modifiable par root seul, lisible par tous pour l'historique. Limite : un autre compte peut y tenir un verrou de lecture et faire échouer une action.
 - **Quarantaine** : sans droits admin. `openat2` refuse tout lien, un bail du noyau repère un fichier ouvert, `renameat2` n'écrase rien ; même disque et même propriétaire exigés.

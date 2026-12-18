@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -42,7 +41,7 @@ public sealed class HomeView : DockPanel
             Children =
             {
                 Quick(Icons.Clean, Strings.CleanTab), Quick(Icons.Startup, Strings.StartupTab),
-                Quick(Icons.Update, Strings.UpdatesTab), Quick(Icons.Wrench, Strings.RepairTab),
+                Quick(Icons.Update, Strings.UpdatesTab), Quick(HomeModule.Platform.Quick.Icon, HomeModule.Platform.Quick.Page),
             },
         };
         Children.Add(AxoTheme.Scroll(new StackPanel
@@ -116,7 +115,7 @@ public sealed class HomeView : DockPanel
     private void ShowStorage()
     {
         _storage.Children.Clear();
-        foreach (var drive in DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady))
+        foreach (var drive in HomeModule.Platform.Drives())
         {
             var used = drive.TotalSize - drive.TotalFreeSpace;
             var value = AxoTheme.Text(CareText.Format(Strings.HomeUsed, CareText.Size(used), CareText.Size(drive.TotalSize)), 13, secondary: true);
@@ -129,7 +128,7 @@ public sealed class HomeView : DockPanel
                 Spacing = 8,
                 Children =
                 {
-                    new DockPanel { Children = { value, icon, AxoTheme.Text($"{drive.Name} {drive.VolumeLabel}", 13, weight: FontWeight.SemiBold) } },
+                    new DockPanel { Children = { value, icon, AxoTheme.Text(OperatingSystem.IsWindows() ? $"{drive.Name} {drive.VolumeLabel}" : drive.Name, 13, weight: FontWeight.SemiBold) } },
                     // Même seuil que le constat « disque presque plein », qui l'écrit aussi en toutes lettres.
                     AxoTheme.Meter(share, share > 0.9 ? "AxoStatusPartial" : "AxoStatusReversible"),
                 },
@@ -187,7 +186,7 @@ public sealed class HomeView : DockPanel
         }
 
         // Tri stable : à gravité égale, l'ordre des contrôles est conservé.
-        var checks = Checks.Sensors(monitor.Sensors, monitor.Rule, monitor.IsFull, monitor.GpuPaused)
+        var checks = Checks.Sensors(monitor.Sensors, monitor.Rule, monitor.IsFull || monitor.Platform.Full is null, monitor.GpuPaused)
             .Concat(_checks.SelectMany(c => c)).OrderBy(c => c.State).ToList();
         var issues = checks.Where(c => c.State < CheckState.Unavailable).ToList();
         var fine = checks.Where(c => c.State == CheckState.Ok).ToList();
@@ -258,24 +257,23 @@ public sealed class HomeView : DockPanel
     {
         Destination.Cleaning => Strings.HomeGoCleaning,
         Destination.Startup => Strings.HomeGoStartup,
-        Destination.Disk => Strings.HomeGoDisk,
+        Destination.Disk => CareText.Os("HomeGoDisk"),
         Destination.History => Strings.HomeGoHistory,
         Destination.Pulse => Strings.HomeGoPulse,
         Destination.Security => Strings.HomeGoSecurity,
         Destination.Crashes => Strings.TimelineExplain,
         Destination.Wear => Strings.HomeGoWear,
-        _ => Strings.HomeGoUpdate,
+        _ => CareText.Os("HomeGoUpdate"),
     };
 
     private static void Go(Destination open)
     {
-        // Page des Paramètres de Windows : AxoLot n'y change rien.
-        if (open == Destination.WindowsUpdate) Process.Start(new ProcessStartInfo("ms-settings:windowsupdate") { UseShellExecute = true })?.Dispose();
+        if (open == Destination.WindowsUpdate) HomeModule.Platform.OpenUpdates();
         else AxoApp.Open(open switch
         {
             Destination.Cleaning => Strings.CleanTab,
             Destination.Startup => Strings.StartupTab,
-            Destination.Disk => Strings.DiskTab,
+            Destination.Disk => OperatingSystem.IsWindows() ? Strings.DiskTab : Strings.SpaceTab,
             Destination.History => Strings.History,
             Destination.Security => Strings.SecurityTab,
             Destination.Crashes => Strings.CrashTab,

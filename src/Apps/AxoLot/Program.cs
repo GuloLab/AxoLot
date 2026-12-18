@@ -14,9 +14,10 @@ internal static class Program
     {
         if (ElevatedServer.TryRun(args, actions: true, sensors: true, out var exitCode)) return exitCode;
         Language.Use();
+        HomeModule.Platform = WindowsHome.Platform;
         PulseModule.Platform = WindowsPulse.Platform(Strings.PulseInstallDescription, Strings.PulseInstallSource);
-        if (ScheduledScan.TryRun(args, out exitCode)) return exitCode;
         CareModule.Platform = WindowsSafety.Platform;
+        if (ScheduledScan.TryRun(args, out exitCode)) return exitCode;
         CareSettings.ShowNotice();
         return AxoApp.Run(args, "AxoLot", () => ElevatedClient.Authorize(actions: true),
             [HomeModule.Page, .. CareWindows.Pages, .. PulseModule.Pages, .. HomeModule.Understand, PulseModule.Settings(CareSettings.Simulation, ScheduleSettings.Schedule, AboutView.Language)]);

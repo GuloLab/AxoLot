@@ -12,6 +12,7 @@ namespace AxoLot.Core;
 [JsonDerivedType(typeof(PurgeCommand), "purge")]
 [JsonDerivedType(typeof(ReportsCommand), "reports")]
 [JsonDerivedType(typeof(SearchPackagesCommand), "packages")]
+[JsonDerivedType(typeof(JournalCommand), "journal")]
 internal abstract record ElevatedCommand;
 
 /// <param name="Before">État vu par l'utilisateur dans l'aperçu : s'il a changé, l'action est refusée.</param>
@@ -26,6 +27,9 @@ internal sealed record ReportsCommand : ElevatedCommand;
 
 /// <summary>Linux : rafraîchit l'index des dépôts de la distribution, puis liste les mises à jour. N'installe rien.</summary>
 internal sealed record SearchPackagesCommand : ElevatedCommand;
+
+/// <summary>Linux : faits du journal du système depuis une date, pour un compte qui n'a pas le droit de le lire. Lecture seule.</summary>
+internal sealed record JournalCommand(DateTimeOffset Since) : ElevatedCommand;
 
 /// <param name="Version">Version installée.</param>
 public sealed record PackageUpdate(string Name, string Id, string Version, string Available);

@@ -193,7 +193,7 @@ public sealed class CareLinuxTests : IDisposable
         Assert.Empty(PackageManager.ParseDnf("{}"));
         Assert.Equal("NetworkManager-1:1.56.1-2.fc44.x86_64", LinuxUpgradeHandler.Nevra("NetworkManager.x86_64", "1:1.56.1-2.fc44"));
         Assert.All(["linux-image-generic", "nvidia-driver-580", "kernel-core", "linux-firmware", "mesa-vulkan-drivers"], n => Assert.True(PackageManager.IsDriver(n)));
-        Assert.All(["bash", "linux-libc-dev", "firefox"], n => Assert.False(PackageManager.IsDriver(n)));
+        Assert.All(["bash", "linux-libc-dev", "kernel-srpm-macros", "firefox"], n => Assert.False(PackageManager.IsDriver(n)));
 
         Assert.Equal("D0 D18 D100 I0 I7", Follow("dlstatus:1:0.0000:Retrieving", "Get:1 http://x", "dlstatus:1:18.7574:Retrieving", "dlstatus:3:100.0000:x", "pmstatus:dpkg-exec:0.0000:Running", "pmstatus:libc6:i386:7.6923:x"));
         Assert.Equal("D D25 D100 I10 I100", Follow("Total size of inbound packages is 186 KiB. Need to download 186 KiB.", "[1/4] libacl 100% |", "[4/4] Total 100%", "Running transaction", "[ 1/10] Verify", "[10/10] Removing"));

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Remplacer les fichiers d'un programme ouvert pourrait interrompre une action en cours : on demande de le fermer.
+set -e
+for exe in /proc/[0-9]*/exe; do
+    case "$(readlink "$exe" 2>/dev/null || true)" in
+        /usr/lib/axolot/*) echo "AxoLot est ouvert : ferme AxoLot, AxoCare et AxoPulse, puis recommence. / AxoLot is running: close it, then try again." >&2; exit 1 ;;
+    esac
+done

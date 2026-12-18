@@ -546,9 +546,30 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Debian, vrais bureaux GNOME et KDE, ouverture d'un rapport, ARM64
 - [ ] Mise à jour d'un noyau ou d'un pilote NVIDIA sur du vrai matériel
 
-## Lot 15 : AxoLot pour Linux
-- [ ] Lanceur, chronologie depuis les journaux du système
-- [ ] Paquets deb et rpm, guide pour Linux
+## Lot 15 : AxoLot pour Linux, version 2.0.0-beta.1
+- [x] Lanceur : accueil, entretien, mesures, chronologie, pannes, avant/après, usure et carnet
+- [x] Chronologie depuis l'historique d'apt ou de dnf et le journal de systemd ; arrêts brutaux, plantages, erreurs de disque, de matériel et de pilote graphique
+- [x] Contrôles propres à Linux : fin de support, services en échec, redémarrage en attente
+- [x] Paquets deb et rpm, archive portable, demande polkit en français et en anglais
+- [x] Guide pour Linux, ouvert depuis « À propos »
+
+**Validé quand :** les paquets s'installent, se lancent et se retirent sur Ubuntu et Fedora, et un arrêt brutal est retrouvé dans le journal.
+
+**Résultats (174 tests sous Windows, 28 sous Linux), sur Ubuntu 24.04 et Fedora 44 dans WSL :**
+- Installation, lancement par les commandes `axolot`, `axocare` et `axopulse`, remplacement et retrait réussis. Remplacement ou retrait refusés tant qu'AxoLot est ouvert
+- Faux journal sur Ubuntu : deux coupures sur deux trouvées, dont une en veille, l'arrêt normal ignoré, et les erreurs de disque, de mémoire et de pilote affichées
+- Carnet de santé enregistré sans nom de compte ni nom de PC
+- Autorisation refusée ou mauvais mot de passe : AxoLot ne s'ouvre pas et l'explique
+- Windows inchangé : ses 20 pages s'ouvrent après la séparation de l'accueil
+
+**Non testé :**
+- Vrai PC sous Linux : températures, vraie coupure, vraie batterie, mise à jour du noyau ou de NVIDIA
+- Menu des applications et fenêtre de mot de passe de GNOME ou KDE, avec le bon mot de passe : WSL n'a pas de session de bureau
+- Debian, Linux Mint, ARM64
+
+**Limites :**
+- Usure des SSD et analyse planifiée absentes sous Linux
+- Paquets non signés. L'adresse du mainteneur est fictive : à régler avant une diffusion publique
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.

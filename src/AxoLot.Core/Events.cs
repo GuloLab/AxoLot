@@ -62,7 +62,8 @@ public sealed class EventStore : IDisposable
     }
 
     /// <summary>Tout ou rien : une collecte interrompue est reprise depuis le même point.</summary>
-    public void Collect(IEnumerable<PcEvent> events, IReadOnlyList<InstalledItem> programs, DateTimeOffset now)
+    /// <param name="complete">false si un journal n'a pas pu être lu : la collecte suivante repart de la même date.</param>
+    public void Collect(IEnumerable<PcEvent> events, IReadOnlyList<InstalledItem> programs, DateTimeOffset now, bool complete = true)
     {
         using var transaction = _db.BeginTransaction();
         Write(events);
@@ -70,7 +71,7 @@ public sealed class EventStore : IDisposable
         Run("DELETE FROM programs");
         foreach (var p in programs) Run("INSERT OR REPLACE INTO programs VALUES ($0,$1,$2,$3)", p.Key, p.Name, p.ShortName, p.Version);
         Run("DELETE FROM events WHERE time < $0", (now - Age).ToUnixTimeMilliseconds());
-        LastCollect = now;
+        if (complete) LastCollect = now;
         transaction.Commit();
     }
 

@@ -2,7 +2,6 @@ using AxoLot.Care;
 using AxoLot.Core;
 using AxoLot.Pulse;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Home;
 
@@ -20,19 +19,17 @@ public static class Checks
     private const long WorthCleaning = 500L * 1024 * 1024;
 
     /// <summary>Chaque contrôle est indépendant : un échec s'affiche « non vérifié » sans bloquer les autres.</summary>
-    public static IReadOnlyList<(string Name, Func<IEnumerable<Check>> Run)> All { get; } =
+    public static IReadOnlyList<(string Name, Func<IEnumerable<Check>> Run)> All =>
     [
-        (Strings.CheckDisk, () => DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady)
-            .Select(d => Disk(d.Name, d.TotalFreeSpace, d.TotalSize))),
-        (Strings.CheckWindows, () => [Support(WindowsSupport.Current(), DateOnly.FromDateTime(DateTime.Now), WindowsSupport.PinnedVersion())]),
-        (Strings.SecurityTab, () => Security([.. SecurityStatus.Read().Where(i => i.Id != "Support")])),
-        (Strings.CheckStartup, () => Startup(StartupPrograms.Read())),
+        (Strings.CheckDisk, () => HomeModule.Platform.Drives().Select(d => Disk(d.Name, d.TotalFreeSpace, d.TotalSize))),
+        .. HomeModule.Platform.Checks,
+        (Strings.CheckStartup, () => Startup(CareModule.Platform.Startup())),
         (Strings.History, ReadJournals),
         (Strings.CrashTab, () => Crashes(Facts.Read().Crashes, DateTimeOffset.Now)),
         (Strings.WearTab, () => WearData.Checks(WearData.Read(DateTimeOffset.Now, cooling: false))),
         (Strings.CleanTab, () =>
         {
-            var files = CleaningRules.All.Where(r => r.Selected).SelectMany(r => CleaningRules.Scan(r)).ToList();
+            var files = CareModule.Platform.Rules.Where(r => r.Selected).SelectMany(CareModule.Platform.Scan).ToList();
             return [Cleaning(files.Count, files.Sum(f => f.Size))];
         }),
     ];
@@ -49,7 +46,7 @@ public static class Checks
     {
         var recent = crashes.Where(c => c.Time > now.AddDays(-7)).ToList();
         yield return recent.Count == 0
-            ? new(CheckState.Ok, Strings.CheckCrashOk, Strings.CheckCrashOkProof, Destination.Crashes)
+            ? new(CheckState.Ok, Strings.CheckCrashOk, CareText.Os("CheckCrashOkProof"), Destination.Crashes)
             : new(recent.Count > 1 ? CheckState.Important : CheckState.Warning, CareText.Format(Strings.CheckCrash, recent.Count),
                 $"{FactText.When(recent[0])} · {FactText.Title(recent[0])}", Destination.Crashes);
     }
@@ -63,37 +60,6 @@ public static class Checks
             : new(share < 0.05 ? CheckState.Important : CheckState.Warning, CareText.Format(Strings.CheckDiskLow, name), proof, Destination.Disk);
     }
 
-    internal static Check Support(WindowsSupport windows, DateOnly today, string? pinned = null)
-    {
-        if (windows.End is not { } end) return new(CheckState.Unavailable, Strings.CheckWindows, CareText.Format(Strings.CheckWindowsUnknown, windows.Name));
-        var proof = CareText.Format(Strings.CheckWindowsProof, windows.Name, end.ToDateTime(default), WindowsSupport.Source);
-        // Sans ce rappel, « Ouvrir Windows Update » mènerait à un écran qui ne propose rien.
-        if (pinned is not null && today.AddDays(60) > end) proof += "\n" + CareText.Format(Strings.CheckWindowsPinned, pinned);
-        if (today > end)
-        {
-            // Une inscription aux mises à jour étendues n'est pas visible d'ici : le doute est écrit plutôt que tranché.
-            var extended = windows.IsWindows10 && today <= WindowsSupport.ExtendedEnd;
-            return new(extended ? CheckState.Warning : CheckState.Important, CareText.Format(Strings.CheckWindowsEnded, windows.Name),
-                extended ? proof + "\n" + CareText.Format(Strings.CheckWindowsExtended, WindowsSupport.ExtendedEnd.ToDateTime(default)) : proof, Destination.WindowsUpdate);
-        }
-        return today.AddDays(60) > end
-            ? new(CheckState.Advice, CareText.Format(Strings.CheckWindowsSoon, windows.Name), proof, Destination.WindowsUpdate)
-            : new(CheckState.Ok, CareText.Format(Strings.CheckWindowsOk, windows.Name), proof);
-    }
-
-    /// <summary>Un état inconnu reste « non vérifié ». Le chiffrement et le démarrage sécurisé sont des conseils : bien des PC fixes s'en passent.</summary>
-    internal static IEnumerable<Check> Security(IReadOnlyList<SecurityItem> items) => items.Select(item => new Check(item.State switch
-    {
-        SecurityState.Good => CheckState.Ok,
-        SecurityState.Unknown => CheckState.Unavailable,
-        _ => item.Id switch
-        {
-            "Antivirus" or "Firewall" or "Uac" => CheckState.Important,
-            "Encryption" or "SecureBoot" or "Restart" => CheckState.Advice,
-            _ => CheckState.Warning,
-        },
-    }, SecurityView.Title(item), SecurityView.Text(item), Destination.Security));
-
     internal static IEnumerable<Check> Startup(IReadOnlyList<StartupProgram> programs)
     {
         var active = programs.Where(p => p.Enabled).ToList();
@@ -103,7 +69,7 @@ public static class Checks
         if (missing.Count > 0) yield return new(CheckState.Advice, Strings.CheckStartupMissing, Names(missing), Destination.Startup);
         if (altered.Count + missing.Count == 0)
             yield return new(CheckState.Ok, Strings.CheckStartupOk,
-                CareText.Format(Strings.CheckStartupProof, active.Count, active.Count(p => p.Signature != SignatureState.Valid)), Destination.Startup);
+                CareText.Format(CareText.Os("CheckStartupProof"), active.Count, active.Count(p => p.Signature != SignatureState.Valid)), Destination.Startup);
 
         static string Names(List<StartupProgram> list) => string.Join("\n", list.Select(p => $"{p.Name}{Strings.Colon}{p.File}"));
     }
@@ -121,11 +87,11 @@ public static class Checks
     /// <summary>Journal de l'utilisateur et journal administrateur, s'ils existent.</summary>
     internal static List<Journal> Journals()
     {
-        WindowsSafety.UseWindowsSqlite();
-        var path = Path.Combine(WindowsSafety.UserData, "journal.db");
+        PulseModule.Platform!.UseSqlite();
+        var path = Path.Combine(HomeModule.UserData, "journal.db");
         var journals = new List<Journal>();
         if (File.Exists(path)) journals.Add(new(path, readOnly: true));
-        if (WindowsSafety.OpenAdminJournal() is { } admin) journals.Add(admin);
+        if (CareModule.Platform.AdminJournal() is { } admin) journals.Add(admin);
         return journals;
     }
 
