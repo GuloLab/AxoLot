@@ -51,12 +51,15 @@ Les versions exactes sont figées au lot 0.
 src/
   AxoLot.Core/       modèles, moteur de sécurité, journal, SQLite ; aucun appel Windows
   AxoLot.Windows/    implémentation Windows et processus élevé
+  AxoLot.Linux/      capteurs Linux, en lecture seule
   AxoLot.UI/         thème, fenêtre commune et textes
   AxoLot.Care/       écrans et logique de maintenance
   AxoLot.Pulse/      écrans et logique de monitoring, réglages communs
   AxoLot.Home/       accueil du lanceur et constats
   Apps/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée minimes
+  AppsLinux/
+    AxoPulse/                       point d'entrée Linux
 rules/windows/       règles de nettoyage en JSON
 tests/AxoLot.Tests/
 installer/           construction, version portable et Inno Setup
@@ -64,7 +67,9 @@ installer/           construction, version portable et Inno Setup
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** Linux et macOS recevront chacun leur projet au moment du portage. Aucune abstraction spéculative n'est créée avant ; la seule contrainte immédiate est que `Core` reste indépendant de Windows.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). AxoCare et macOS suivront au moment de leur portage.
+
+**Capteurs Linux :** lecture de `/proc` et `/sys`, et de la bibliothèque NVML du pilote NVIDIA si elle est présente. Aucun outil lancé, aucune écriture. Une sonde en défaut ou débranchée donne « non disponible ».
 
 ## 4. Moteur de sécurité
 

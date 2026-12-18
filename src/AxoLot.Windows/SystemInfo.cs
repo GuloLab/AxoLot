@@ -1,14 +1,13 @@
 using System.Runtime.InteropServices;
+using AxoLot.Core;
 using Microsoft.Win32;
 
 namespace AxoLot.Windows;
 
 /// <summary>Carte d'identité du PC, lue dans le registre de Windows. Un champ absent est null.</summary>
-public sealed record SystemInfo(string? Model, string? Processor, int Threads, long Memory, string Windows, string? Bios)
+public static class SystemInfo
 {
-    public static TimeSpan Uptime => TimeSpan.FromMilliseconds(Environment.TickCount64);
-
-    public static SystemInfo Read()
+    public static SystemFacts Read()
     {
         using var board = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS");
         using var cpu = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");

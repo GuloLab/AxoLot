@@ -1,10 +1,8 @@
-using System.Diagnostics;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Pulse;
 
@@ -13,13 +11,12 @@ public sealed class SettingsView : DockPanel
 {
     public SettingsView(PulseMonitor monitor, params Control[] extra)
     {
-        var open = AxoTheme.Button(Strings.SettingsOpenFolder, Icons.Folder);
-        open.Click += (_, _) =>
-        {
-            Directory.CreateDirectory(WindowsSafety.UserData);
-            Process.Start(new ProcessStartInfo(WindowsSafety.UserData) { UseShellExecute = true })?.Dispose();
-        };
-        var path = AxoTheme.Text(WindowsSafety.UserData, 13);
+        var data = monitor.Platform.UserData;
+        Directory.CreateDirectory(data);
+        var open = AxoTheme.OpenButton(Strings.SettingsOpenFolder, data, Icons.Folder);
+        var tray = Option(monitor, Strings.PulseTray, Strings.SettingsTrayText, s => s.MinimizeToTray, (s, v) => s.MinimizeToTray = v);
+        tray.IsVisible = PulseHost.HasTray;
+        var path = AxoTheme.Text(data, 13);
         path.FontFamily = AxoTheme.CodeFont;
         var header = AxoTheme.Header(Strings.Settings, AxoTheme.Text(Strings.SettingsIntro, 13, secondary: true));
         SetDock(header, Dock.Top);
@@ -30,8 +27,8 @@ public sealed class SettingsView : DockPanel
             Children =
             {
                 AboutView.Section(Strings.Pulse,
-                    AxoTheme.Text(SensorReader.IsPawnIoInstalled ? Strings.SettingsDriverOn : Strings.SettingsDriverOff, 13, secondary: true),
-                    Option(monitor, Strings.PulseTray, Strings.SettingsTrayText, s => s.MinimizeToTray, (s, v) => s.MinimizeToTray = v),
+                    AxoTheme.Text(monitor.Platform.Full is not { } full ? Strings.PulseKernel : full.DriverInstalled() ? Strings.SettingsDriverOn : Strings.SettingsDriverOff, 13, secondary: true),
+                    tray,
                     Option(monitor, Strings.SettingsBlackBox, Strings.SettingsBlackBoxText, s => s.BlackBox, (s, v) => s.BlackBox = v)),
                 AboutView.Section(Strings.SettingsData, path, AxoTheme.Text(Strings.SettingsDataText, 13, secondary: true), open),
                 AboutView.Card(),

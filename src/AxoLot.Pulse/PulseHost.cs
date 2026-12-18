@@ -5,7 +5,6 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Platform.Storage;
 using AxoLot.Core;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Pulse;
 
@@ -18,13 +17,17 @@ public sealed class PulseHost
     private TrayIcon? _tray;
     private bool _installing;
 
-    public PulseHost()
+    public PulseHost(PulsePlatform platform)
     {
+        Monitor = new(platform);
         Monitor.Updated += UpdateTray;
         Monitor.AlertRaised += alert => new NoticeWindow("AxoPulse", Strings.PulseAlertTitle, SensorText.Alert(alert), TimeSpan.FromSeconds(20)).Show();
     }
 
-    public PulseMonitor Monitor { get; } = new();
+    /// <summary>GNOME n'affiche pas de zone de notification : une fenêtre cachée y serait introuvable.</summary>
+    internal static bool HasTray => OperatingSystem.IsWindows();
+
+    public PulseMonitor Monitor { get; }
 
     /// <summary>Capteur choisi depuis un autre écran, montré à l'ouverture de la page Capteurs.</summary>
     internal SensorState? Selected { get; set; }
@@ -38,7 +41,7 @@ public sealed class PulseHost
         _window = window;
         window.PropertyChanged += (_, change) =>
         {
-            if (change.Property == Window.WindowStateProperty && window.WindowState == WindowState.Minimized && Monitor.Settings.MinimizeToTray)
+            if (change.Property == Window.WindowStateProperty && window.WindowState == WindowState.Minimized && HasTray && Monitor.Settings.MinimizeToTray)
                 HideToTray();
         };
         window.Closed += (_, _) =>
@@ -66,13 +69,13 @@ public sealed class PulseHost
         var starting = false;
         void Refresh()
         {
-            full.IsVisible = !Monitor.IsFull;
+            full.IsVisible = !Monitor.IsFull && Monitor.Platform.Full is not null;
             full.IsEnabled = !Monitor.IsStartingFull && !_installing;
             if (starting != Monitor.IsStartingFull)
                 AxoTheme.SetContent(full, (starting = Monitor.IsStartingFull) ? Strings.PulseGoingFull : Strings.PulseGoFull, Icons.Shield);
             string?[] lines =
             [
-                Monitor.Sensors.Count == 0 ? Strings.PulseStarting : Monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited,
+                Monitor.Sensors.Count == 0 ? Strings.PulseStarting : Monitor.Platform.Full is null ? Strings.PulseKernel : Monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited,
                 Monitor.GpuPaused ? Strings.PulseGpuPaused : null, Monitor.Message, _notice,
             ];
             status.Text = string.Join("\n", lines.Where(s => s is not null));
@@ -126,12 +129,12 @@ public sealed class PulseHost
     private async void GoFull()
     {
         Notify(null);
-        if (!SensorReader.IsPawnIoInstalled && !await InstallDriverAsync()) return;
+        if (Monitor.Platform.Full is not { } full || (!full.DriverInstalled() && !await InstallDriverAsync(full))) return;
         await Monitor.StartFullAsync();
     }
 
     /// <summary>Passe par le moteur de sécurité : confirmation, journal et désinstallation depuis l'historique.</summary>
-    private async Task<bool> InstallDriverAsync()
+    private async Task<bool> InstallDriverAsync(FullReadings full)
     {
         if (!await ConfirmDialog.AskAsync(_window!, Strings.PulseInstallDriver)) return false;
         _installing = true;
@@ -139,12 +142,7 @@ public sealed class PulseHost
         string? error = null;
         try
         {
-            var result = await Task.Run(() =>
-            {
-                var engine = WindowsSafety.CreateUserEngine();
-                return engine.Execute(engine.Preview([new(ActionKind.InstallPackage, SensorReader.PawnIoPackage, null,
-                    Strings.PulseInstallDescription, Risk.Medium, Strings.PulseInstallSource)]).Confirm())[0];
-            });
+            var result = await Task.Run(full.Install);
             error = result.Error;
             return result.State == ActionState.Verified;
         }

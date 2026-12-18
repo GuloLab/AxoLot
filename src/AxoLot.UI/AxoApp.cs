@@ -60,6 +60,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             .UsePlatformDetect()
             // Le rendu logiciel suffit à ces écrans : près de 70 Mo de RAM en moins, et la carte graphique reste en veille.
             .With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software] })
+            .With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] })
             .WithInterFont()
             .StartWithClassicDesktopLifetime(args);
 

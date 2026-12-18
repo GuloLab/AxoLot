@@ -86,7 +86,7 @@ internal static partial class HealthReport
             new(Strings.ReportPc, "",
             [
                 (Strings.ReportModel, system.Model ?? Strings.Unavailable), (Strings.KindCpu, system.Processor ?? Strings.Unavailable), (Strings.KindMemory, CareText.Size(system.Memory)),
-                ("Windows", system.Windows), ("BIOS", system.Bios ?? Strings.Unavailable), .. drives, .. boots,
+                ("Windows", system.System), ("BIOS", system.Bios ?? Strings.Unavailable), .. drives, .. boots,
             ]),
             new(Strings.ReportChecks, Strings.ReportChecksText, [.. checks.OrderBy(c => c.State).Select(c => (c.Title, $"{CareText.Get("Report" + c.State)} · {c.Proof}"))]),
             new(Strings.ReportSensors, access, sensors),

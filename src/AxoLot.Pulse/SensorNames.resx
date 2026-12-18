@@ -96,4 +96,9 @@
   <data name="Degradation Level" xml:space="preserve"><value>Usure</value></data>
   <data name="D3D Shared Memory Total" xml:space="preserve"><value>Mémoire partagée totale</value></data>
   <data name="D3D Shared Memory Free" xml:space="preserve"><value>Mémoire partagée libre</value></data>
+  <data name="Voltage #{0}" xml:space="preserve"><value>Tension {0}</value></data>
+  <data name="Current #{0}" xml:space="preserve"><value>Courant {0}</value></data>
+  <data name="Power #{0}" xml:space="preserve"><value>Puissance {0}</value></data>
+  <data name="Clock #{0}" xml:space="preserve"><value>Fréquence {0}</value></data>
+  <data name="Cycle Count" xml:space="preserve"><value>Cycles de charge</value></data>
 </root>

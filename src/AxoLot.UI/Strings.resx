@@ -70,6 +70,7 @@ Cette action utilise les droits administrateur accordés au lancement.</value></
   <data name="PulseStarting" xml:space="preserve"><value>Recherche des capteurs…</value></data>
   <data name="PulseLimited" xml:space="preserve"><value>Relevés limités : températures du processeur, tensions et disques demandent les relevés complets.</value></data>
   <data name="PulseFull" xml:space="preserve"><value>Relevés complets, en lecture seule.</value></data>
+  <data name="PulseKernel" xml:space="preserve"><value>Relevés fournis par Linux, en lecture seule et sans droits root.</value></data>
   <data name="PulseGoFull" xml:space="preserve"><value>Activer les relevés complets</value></data>
   <data name="PulseGoingFull" xml:space="preserve"><value>Activation en cours…</value></data>
   <data name="PulseInstallDriver" xml:space="preserve"><value>Les relevés complets utilisent PawnIO, un pilote système signé et ouvert.
@@ -277,6 +278,7 @@ Source : {2}</value></data>
   <data name="SettingsData" xml:space="preserve"><value>Données</value></data>
   <data name="SettingsDataText" xml:space="preserve"><value>Journal, quarantaine, mesures et réglages restent sur ce PC, même en version portable : une annulation n’a de sens que là où l’action a eu lieu.</value></data>
   <data name="SettingsOpenFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="OpenFailed" xml:space="preserve"><value>Aucune application pour ouvrir {0}</value></data>
   <data name="SettingsAbout" xml:space="preserve"><value>À propos, version {0}</value></data>
   <data name="SettingsPrivacy" xml:space="preserve"><value>Tout reste sur ce PC : aucun compte, aucune télémétrie.</value></data>
   <data name="SettingsCredits" xml:space="preserve"><value>LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), polices Inter et Outfit (SIL OFL), icônes Lucide (ISC). Règles de nettoyage en partie issues de KUDU (MIT).</value></data>
@@ -813,7 +815,7 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="ReportFile" xml:space="preserve"><value>AxoLot-carnet-{0:yyyy-MM-dd}</value></data>
   <data name="LanguageTitle" xml:space="preserve"><value>Langue</value></data>
   <data name="LanguageText" xml:space="preserve"><value>Le changement s’applique à la prochaine ouverture. Les actions déjà dans l’historique gardent leur texte d’origine.</value></data>
-  <data name="LanguageAuto" xml:space="preserve"><value>Comme Windows</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Comme le système</value></data>
   <data name="DayLong" xml:space="preserve"><value>{0:dddd d MMMM yyyy}</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>Guide d’utilisation</value></data>
   <data name="DupTab" xml:space="preserve"><value>Doublons</value></data>

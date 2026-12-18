@@ -1,0 +1,6 @@
+<Project>
+  <Import Project="../../Directory.Build.targets" />
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../../docs/LICENCES.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

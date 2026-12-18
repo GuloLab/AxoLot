@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -98,6 +100,18 @@ public static class AxoTheme
         var button = new Button();
         SetContent(button, text, icon);
         if (accent) button.Classes.Add("accent");
+        return button;
+    }
+
+    /// <summary>Ouvre un dossier ou un document avec l'application du système. Un Linux sans bureau complet peut n'en avoir aucune.</summary>
+    public static Button OpenButton(string text, string path, string? icon = null)
+    {
+        var button = Button(text, icon);
+        button.Click += (_, _) =>
+        {
+            try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true })?.Dispose(); }
+            catch (Exception e) when (e is Win32Exception or FileNotFoundException) { SetContent(button, string.Format(Strings.OpenFailed, path), icon); }
+        };
         return button;
     }
 

@@ -5,7 +5,6 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using AxoLot.Core;
 using AxoLot.UI;
-using AxoLot.Windows;
 
 namespace AxoLot.Pulse;
 
@@ -46,7 +45,7 @@ public sealed class PerformanceView : DockPanel
 
     private Border BuildStrip()
     {
-        var info = SystemInfo.Read();
+        var info = _monitor.Platform.Facts();
         var strip = new WrapPanel { ItemSpacing = 28, LineSpacing = 10 };
         void Add(string icon, string label, TextBlock value) => strip.Children.Add(new StackPanel
         {
@@ -57,7 +56,7 @@ public sealed class PerformanceView : DockPanel
         Fact(Icons.Board, Strings.InfoModel, info.Model);
         Fact(Icons.Cpu, Strings.KindCpu, info.Processor is null ? null : SensorText.Format(Strings.InfoThreads, info.Processor, info.Threads));
         Fact(Icons.Memory, Strings.KindMemory, info.Memory > 0 ? SensorText.Format("{0:0.#} {1}", info.Memory / 1073741824d, Strings.SymGb) : null);
-        Fact(Icons.Windows, Strings.InfoWindows, info.Windows);
+        Fact(Icons.Windows, Strings.InfoWindows, info.System);
         Fact(Icons.File, Strings.InfoBios, info.Bios);
         Add(Icons.Clock, Strings.InfoUptime, _uptime);
         return AxoTheme.Card(strip);
@@ -65,7 +64,7 @@ public sealed class PerformanceView : DockPanel
 
     private void Refresh()
     {
-        var up = SystemInfo.Uptime;
+        var up = TimeSpan.FromMilliseconds(Environment.TickCount64);
         _uptime.Text = SensorText.Format(Strings.InfoUptimeValue, (int)up.TotalDays, up.Hours, up.Minutes);
         if (_monitor.Alerts.FirstOrDefault() is { } last && last != _lastAlert)
         {
@@ -116,7 +115,7 @@ public sealed class PerformanceView : DockPanel
         }
         var fans = Cards.Fans(_monitor.Sensors);
         _cards.Children.Add(BuildCard(Icons.Fan, Strings.KindFans, null, fans,
-            fans.Count > 0 ? null : _monitor.IsFull ? Strings.PulseNoFan : Strings.PulseNeedsFull));
+            fans.Count > 0 ? null : _monitor.IsFull || _monitor.Platform.Full is null ? Strings.PulseNoFan : Strings.PulseNeedsFull));
     }
 
     private Button BuildGauge(Card card, SensorState load, Func<string> detail)

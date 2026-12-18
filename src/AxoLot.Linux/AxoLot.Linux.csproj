@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="SQLitePCLRaw.provider.sqlite3" />
+    <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />
+    <InternalsVisibleTo Include="AxoLot.Tests" />
+  </ItemGroup>
+</Project>

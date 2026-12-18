@@ -468,6 +468,40 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - Désinstallation : code 0, dossier et raccourcis retirés, données gardées
 - Essais en mode silencieux seulement : les écrans de l'assistant n'ont pas été rejoués
 
+## Lot 13 : AxoPulse pour Linux, version 2.0.0-alpha.1
+- [x] Relevés par les interfaces du noyau : processeur, mémoire, disques, réseau, batterie, ventilateurs, tensions et cartes graphiques AMD, Intel et NVIDIA
+- [x] Aucun droit root, aucune autorisation demandée : AxoPulse ne fait que lire. La règle « admin obligatoire » concerne Windows ; elle reviendra avec AxoCare
+- [x] Même interface, mêmes réglages, historique et alertes que sous Windows
+- [x] Archive portable `AxoPulse-2.0.0-alpha.1-linux-x64.tar.gz`
+
+**Validé quand :** AxoPulse s'ouvre avec un compte ordinaire et ses valeurs correspondent à celles du système.
+
+**Résultats (164 tests automatisés), sur Ubuntu 24.04 et Fedora 44 sous WSL :**
+- Ouverture en moins de 2 s, environ 75 Mo de mémoire propre et 1 % d'un cœur
+- 85 capteurs lus. Température et puissance de la carte NVIDIA cohérentes avec `nvidia-smi`
+- Interface en français (Ubuntu) et en anglais (Fedora), mini-fenêtre, historique et réglages vérifiés
+- AxoPulse pour Windows relancé sans droits admin après la refonte : écrans Performance et Réglages inchangés
+
+**Corrigé pendant l'essai :**
+- Sans `xdg-open`, « Ouvrir le dossier » fermait AxoPulse. Un message s'affiche maintenant
+- GNOME n'a pas de zone de notification : une fenêtre réduite y serait devenue introuvable. Cette option est réservée à Windows
+- Rendu logiciel, comme sous Windows, pour laisser la carte graphique en veille
+
+**Reste à vérifier, WSL ne donnant pas accès au matériel :**
+- [ ] Températures du processeur, ventilateurs, tensions, SSD, cartes AMD et Intel : testés seulement sur des fichiers factices
+- [ ] Consommation du processeur : réservée à root par le noyau, donc « non disponible » pour un compte ordinaire
+- [ ] Debian, vrais bureaux GNOME et KDE (réduction de la fenêtre comprise), ARM64
+
+**Bibliothèques requises :** libX11, libICE, libSM, fontconfig, ICU et SQLite. Les paquets du lot 15 les déclareront.
+
+## Lot 14 : AxoCare pour Linux
+- [ ] Caches, paquets (apt, dnf), journaux systemd et démarrage, avec le moteur de sécurité
+- [ ] Essais sur dossiers factices et machines de test
+
+## Lot 15 : AxoLot pour Linux
+- [ ] Lanceur, autorisation administrateur par `pkexec`, chronologie depuis les journaux du système
+- [ ] Paquets deb et rpm, guide pour Linux
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

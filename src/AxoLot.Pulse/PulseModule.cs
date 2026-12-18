@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using AxoLot.Core;
 using AxoLot.UI;
 using Page = AxoLot.UI.Page;
 
@@ -6,7 +7,10 @@ namespace AxoLot.Pulse;
 
 public static class PulseModule
 {
-    private static readonly Lazy<PulseHost> Shared = new(() => new());
+    private static readonly Lazy<PulseHost> Shared = new(() => new(Platform ?? throw new InvalidOperationException("PulseModule.Platform")));
+
+    /// <summary>À choisir en tête du programme, avant tout écran.</summary>
+    public static PulsePlatform? Platform { private get; set; }
 
     /// <summary>Un seul lecteur de capteurs, partagé par l'accueil, le monitoring et les réglages.</summary>
     public static PulseHost Host => Shared.Value;

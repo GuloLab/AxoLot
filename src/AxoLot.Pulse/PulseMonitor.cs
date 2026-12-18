@@ -1,6 +1,5 @@
 using AxoLot.Core;
 using AxoLot.UI;
-using AxoLot.Windows;
 using Microsoft.Data.Sqlite;
 
 namespace AxoLot.Pulse;
@@ -30,7 +29,7 @@ public sealed record PulseAlert(DateTimeOffset Time, Reading Reading, AlertRule 
 /// <summary>Relevés en direct, statistiques, alertes et historique. À n'utiliser que depuis le fil de l'interface.</summary>
 public sealed class PulseMonitor : IDisposable
 {
-    private readonly string _settingsPath = Path.Combine(WindowsSafety.UserData, "pulse.json");
+    private readonly string _settingsPath;
     private readonly Dictionary<string, SensorState> _byId = [];
     private CancellationTokenSource? _limited, _full;
     private Task _writing = Task.CompletedTask;
@@ -39,17 +38,15 @@ public sealed class PulseMonitor : IDisposable
     private DateTimeOffset _nextHistory;
     private bool _started, _disposed, _sourceChanged;
 
-    private readonly Func<CancellationToken, IAsyncEnumerable<SensorFrame>> _readLimited, _readFull;
-
-    public PulseMonitor() : this(SensorReader.ReadLocalAsync, ElevatedClient.ReadSensorsAsync) { }
-
-    internal PulseMonitor(Func<CancellationToken, IAsyncEnumerable<SensorFrame>> limited, Func<CancellationToken, IAsyncEnumerable<SensorFrame>> full)
+    public PulseMonitor(PulsePlatform platform)
     {
-        (_readLimited, _readFull) = (limited, full);
+        Platform = platform;
+        _settingsPath = Path.Combine(platform.UserData, "pulse.json");
         _settingsTime = File.GetLastWriteTimeUtc(_settingsPath);
         Settings = PulseSettings.Load(_settingsPath);
     }
 
+    public PulsePlatform Platform { get; }
     public PulseSettings Settings { get; private set; }
     public List<SensorState> Sensors { get; } = [];
     public List<PulseAlert> Alerts { get; } = [];
@@ -67,9 +64,9 @@ public sealed class PulseMonitor : IDisposable
     {
         if (_started) return;
         _started = true;
-        WindowsSafety.UseWindowsSqlite();
+        Platform.UseSqlite();
         // Accès complet dès le départ : l'interface ne charge pas elle-même les bibliothèques de capteurs, d'où moins de mémoire.
-        var full = SensorReader.IsPawnIoInstalled;
+        var full = Platform.Full?.DriverInstalled() == true;
         if (!full) RunLimited();
         await OpenHistoryAsync();
         if (full) await StartFullAsync();
@@ -78,14 +75,14 @@ public sealed class PulseMonitor : IDisposable
     /// <summary>Demande l'accès complet. Les relevés limités continuent tant qu'il n'a pas abouti.</summary>
     public async Task StartFullAsync()
     {
-        if (IsFull || IsStartingFull) return;
+        if (IsFull || IsStartingFull || Platform.Full is not { } source) return;
         IsStartingFull = true;
         Message = null;
         Updated?.Invoke();
         using var cancel = _full = new CancellationTokenSource();
         try
         {
-            await foreach (var frame in _readFull(cancel.Token))
+            await foreach (var frame in source.Read(cancel.Token))
             {
                 if (!IsFull)
                 {
@@ -189,7 +186,7 @@ public sealed class PulseMonitor : IDisposable
         _sourceChanged = true;
         try
         {
-            await foreach (var frame in _readLimited(cancel.Token))
+            await foreach (var frame in Platform.Read(cancel.Token))
             {
                 // Un relevé déjà lancé se termine après l'arrêt : l'appliquer ferait réapparaître les disques sous leur ancien nom.
                 if (cancel.IsCancellationRequested) break;
@@ -211,7 +208,7 @@ public sealed class PulseMonitor : IDisposable
         _nextHistory = DateTimeOffset.Now.AddSeconds(30);
         try
         {
-            var history = await Task.Run(() => SensorHistory.TryOpen(WindowsSafety.UserData));
+            var history = await Task.Run(() => SensorHistory.TryOpen(Platform.UserData));
             if (_disposed) history?.Dispose();
             else _history = history;
             if (history is null) Message = Strings.PulseHistoryElsewhere;

@@ -14,6 +14,7 @@ internal static class Program
     {
         if (ElevatedServer.TryRun(args, actions: true, sensors: true, out var exitCode)) return exitCode;
         Language.Use();
+        PulseModule.Platform = WindowsPulse.Platform(Strings.PulseInstallDescription, Strings.PulseInstallSource);
         if (ScheduledScan.TryRun(args, out exitCode)) return exitCode;
         CareSettings.ShowNotice();
         return AxoApp.Run(args, "AxoLot", () => ElevatedClient.Authorize(actions: true),

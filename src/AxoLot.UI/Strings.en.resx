@@ -70,6 +70,7 @@ This action uses the administrator rights granted at launch.</value></data>
   <data name="PulseStarting" xml:space="preserve"><value>Looking for sensors…</value></data>
   <data name="PulseLimited" xml:space="preserve"><value>Limited readings: processor temperatures, voltages and drives need full readings.</value></data>
   <data name="PulseFull" xml:space="preserve"><value>Full readings, read-only.</value></data>
+  <data name="PulseKernel" xml:space="preserve"><value>Readings provided by Linux, read-only and without root rights.</value></data>
   <data name="PulseGoFull" xml:space="preserve"><value>Turn on full readings</value></data>
   <data name="PulseGoingFull" xml:space="preserve"><value>Turning on…</value></data>
   <data name="PulseInstallDriver" xml:space="preserve"><value>Full readings use PawnIO, a signed, open-source system driver.
@@ -277,6 +278,7 @@ Source: {2}</value></data>
   <data name="SettingsData" xml:space="preserve"><value>Data</value></data>
   <data name="SettingsDataText" xml:space="preserve"><value>Journal, quarantine, readings and settings stay on this PC, even with the portable version: undoing only makes sense where the action took place.</value></data>
   <data name="SettingsOpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="OpenFailed" xml:space="preserve"><value>No application to open {0}</value></data>
   <data name="SettingsAbout" xml:space="preserve"><value>About, version {0}</value></data>
   <data name="SettingsPrivacy" xml:space="preserve"><value>Everything stays on this PC: no account, no telemetry.</value></data>
   <data name="SettingsCredits" xml:space="preserve"><value>LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), Inter and Outfit fonts (SIL OFL), Lucide icons (ISC). Some cleaning rules come from KUDU (MIT).</value></data>
@@ -813,7 +815,7 @@ Reversible: yes, from the history</value></data>
   <data name="ReportFile" xml:space="preserve"><value>AxoLot-health-report-{0:yyyy-MM-dd}</value></data>
   <data name="LanguageTitle" xml:space="preserve"><value>Language</value></data>
   <data name="LanguageText" xml:space="preserve"><value>The change applies the next time you open the app. Actions already in the history keep their original wording.</value></data>
-  <data name="LanguageAuto" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Same as the system</value></data>
   <data name="DayLong" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy}</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>User guide (in French)</value></data>
   <data name="DupTab" xml:space="preserve"><value>Duplicates</value></data>

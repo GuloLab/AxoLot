@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using System.Reflection;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -26,7 +26,8 @@ public sealed class AboutView : DockPanel
     public static Border Card()
     {
         var files = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Document(Strings.AboutGuide, "guide.html"), Document(Strings.AboutLicences, "LICENCES.txt") } };
-        var version = typeof(AboutView).Assembly.GetName().Version!.ToString(3);
+        // Version de l'application lancée : Linux et Windows n'avancent pas ensemble.
+        var version = Assembly.GetEntryAssembly()?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0];
         return Section(string.Format(Strings.SettingsAbout, version),
             AxoTheme.Text(Strings.SettingsPrivacy, 13), AxoTheme.Text(Strings.SettingsCredits, 13, secondary: true), files);
     }
@@ -54,8 +55,8 @@ public sealed class AboutView : DockPanel
     private static Button Document(string text, string file)
     {
         var path = Path.Combine(AppContext.BaseDirectory, file);
-        var button = new Button { Content = text, IsEnabled = File.Exists(path) };
-        button.Click += (_, _) => Process.Start(new ProcessStartInfo(path) { UseShellExecute = true })?.Dispose();
+        var button = AxoTheme.OpenButton(text, path);
+        button.IsVisible = File.Exists(path);
         return button;
     }
 }

@@ -130,6 +130,7 @@ Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
 | Mises à jour système et pilotes | Windows Update, site du fabricant |
 | Applications | Source officielle `winget` |
 | Capteurs | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [PawnIO](https://pawnio.eu). Usure des SSD : norme NVM Express (journal de santé, page 02h). Batterie : rapport `powercfg /batteryreport` de Windows |
+| Capteurs Linux | [Documentation du noyau](https://docs.kernel.org/hwmon/sysfs-interface.html) et [NVML](https://docs.nvidia.com/deploy/nvml-api/) de NVIDIA |
 | Règles de nettoyage | Documentation des éditeurs. Règles KUDU (MIT) réutilisables après relecture, avec attribution |
 
 Signature ou empreinte vérifiée avant l'exécution de tout fichier téléchargé.

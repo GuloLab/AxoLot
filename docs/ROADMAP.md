@@ -19,6 +19,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.3** | Sur mesure | Règles de nettoyage pour tes applications | 10 |
 | **1.4** | Sas | Lanceur natif qui vide l'environnement avant l'autorisation administrateur | 11 |
 | **1.5** | Clé | Autorisation administrateur obligatoire, demandée une fois au lancement | 12 |
+| **2.0 alpha 1** | Pulse Linux | Monitoring sous Linux, sans droits root | 13 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
@@ -29,6 +30,7 @@ Lancée le 17 décembre 2026, en lots 8 à 12 (voir le tableau et le PLAN).
 - Windows ARM64 : pas de lot tant qu'aucun de tes PC ne l'exige
 
 ### 2.0 : Linux
+Lancée le 18 décembre 2026, en trois lots : AxoPulse (13), AxoCare (14), AxoLot et paquets (15).
 - Distributions de départ : Debian, Ubuntu et Fedora, à confirmer
 - Capteurs par les interfaces du noyau (`hwmon`)
 - Paquets, journaux et services adaptés au système

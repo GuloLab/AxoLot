@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../AxoLot.Pulse/AxoLot.Pulse.csproj" />
+    <ProjectReference Include="../../AxoLot.Linux/AxoLot.Linux.csproj" />
+  </ItemGroup>
+</Project>

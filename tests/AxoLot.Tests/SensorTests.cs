@@ -216,7 +216,7 @@ public sealed class SensorTests : IDisposable
             yield return Frame("/nvme/0");
             throw new OperationCanceledException();
         }
-        using var monitor = new AxoLot.Pulse.PulseMonitor(Limited, Full);
+        using var monitor = new AxoLot.Pulse.PulseMonitor(new(Path.Combine(Path.GetTempPath(), "axolot-aucun-reglage"), () => { }, () => throw new NotSupportedException(), Limited, new(Full, () => true, () => throw new NotSupportedException())));
         monitor.RunLimited();
         Assert.Equal("/disk/a/load/0", Assert.Single(monitor.Sensors).Reading.Id);
         var full = monitor.StartFullAsync();
