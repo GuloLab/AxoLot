@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -9,6 +10,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
+using AxoLot.Core;
 
 namespace AxoLot.UI;
 
@@ -22,7 +24,22 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
     private static Shell? _shell;
     private static string? _notice;
 
-    public static int Run(string[] args, string title, params Page[] pages) => Start(() => new(title, pages), args);
+    /// <param name="authorize">Demande l'autorisation administrateur. Sans elle, l'application ne s'ouvre pas.</param>
+    public static int Run(string[] args, string title, Action authorize, params Page[] pages)
+    {
+        try { authorize(); }
+        catch (SafetyException e)
+        {
+            RunNotice(title, () =>
+            {
+                var retry = new Button { Content = Strings.AdminRetry, Classes = { "accent" } };
+                retry.Click += (_, _) => Process.Start(Environment.ProcessPath!)?.Dispose();
+                return new NoticeWindow(title, string.Format(Strings.AdminRequired, title), e.Message + "\n\n" + Strings.AdminRequiredText, null, retry);
+            });
+            return 1;
+        }
+        return Start(() => new(title, pages), args);
+    }
 
     /// <summary>Affiche un seul message, sans la fenêtre principale.</summary>
     public static int RunNotice(string title, Func<Window> window) => Start(() => new(title, [], window), []);

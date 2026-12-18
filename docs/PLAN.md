@@ -438,6 +438,29 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] L'installateur 1.4 : Inno Setup n'existe que dans la VM
 - [ ] Windows ARM64 : le lanceur est compilé pour x64 seulement
 
+## Lot 12 : Autorisation administrateur obligatoire, version 1.5
+- [x] Une seule demande UAC, au lancement d'AxoLot, AxoCare ou AxoPulse ; un refus affiche un message avec « Réessayer » et l'application ne s'ouvre pas
+- [x] Un processus admin unique sert actions, rapports et relevés jusqu'à la fermeture, sans autre demande
+- [x] Relevés complets automatiques si PawnIO est installé ; l'option « à chaque démarrage », devenue inutile, est retirée
+- [x] L'interface reste sans droits admin (règle 6)
+
+**Validé quand :** aucune fenêtre principale ne s'ouvre sans autorisation, et aucune deuxième demande n'apparaît pour une action d'AxoLot.
+
+**Résultats, version 1.5.0 (157 tests automatisés), en VM Windows 11 :**
+- Deux lectures des rapports et une vérification CHKDSK (10 s) sans nouveau lancement du processus admin
+- Vrai refus (demande laissée sans réponse, fermée par Windows après 2 min) : message affiché, aucun processus admin, « Réessayer » ouvre l'application
+- Fermeture normale ou forcée : le processus admin s'arrête. AxoPulse et AxoCare : même comportement. Analyse planifiée : aucune demande
+
+**Corrigé pendant l'essai :** si la demande UAC était interrompue autrement que par un refus, AxoLot se fermait sans message.
+
+**Contreparties :** un compte sans mot de passe administrateur ne peut plus ouvrir AxoLot. Voir aussi ARCHITECTURE §5 pour l'autorisation qui reste active.
+
+**Reste à vérifier :**
+- [ ] Une vraie demande UAC sur ton PC
+- [ ] Les relevés complets automatiques avec PawnIO : il n'est pas installé dans la VM
+- [ ] Un compte standard qui saisit le mot de passe d'un autre compte administrateur
+- [ ] L'installateur 1.5
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

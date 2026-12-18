@@ -10,7 +10,6 @@ public sealed record SensorSettings(float Offset, AlertRule? Rule);
 
 public sealed class PulseSettings
 {
-    public bool FullAtStart { get; set; }
     public bool MinimizeToTray { get; set; } = true;
 
     /// <summary>Boîte noire : activation volontaire, car elle écrit plus souvent sur le disque.</summary>

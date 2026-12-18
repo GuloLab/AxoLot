@@ -29,7 +29,10 @@
 Cette action est irréversible.</value></data>
   <data name="AdminNotice" xml:space="preserve"><value>
 
-Windows demandera une autorisation administrateur.</value></data>
+Cette action utilise les droits administrateur accordés au lancement.</value></data>
+  <data name="AdminRequired" xml:space="preserve"><value>{0} a besoin de ton autorisation</value></data>
+  <data name="AdminRequiredText" xml:space="preserve"><value>L’autorisation administrateur est obligatoire pour ouvrir l’application. Elle est demandée une seule fois, au lancement.</value></data>
+  <data name="AdminRetry" xml:space="preserve"><value>Réessayer</value></data>
   <data name="AdminTag" xml:space="preserve"><value>administrateur</value></data>
   <data name="ResultOk" xml:space="preserve"><value>{0} action(s) réussie(s).</value></data>
   <data name="ResultPartial" xml:space="preserve"><value>{0} action(s) réussie(s), {1} non effectuée(s). Le détail est dans la liste.</value></data>
@@ -65,10 +68,10 @@ Windows demandera une autorisation administrateur.</value></data>
   <data name="KindFans" xml:space="preserve"><value>Ventilateurs</value></data>
   <data name="PulseTitle" xml:space="preserve"><value>Le pouls de ton PC</value></data>
   <data name="PulseStarting" xml:space="preserve"><value>Recherche des capteurs…</value></data>
-  <data name="PulseLimited" xml:space="preserve"><value>Relevés limités : températures du processeur, tensions et disques demandent une autorisation administrateur.</value></data>
+  <data name="PulseLimited" xml:space="preserve"><value>Relevés limités : températures du processeur, tensions et disques demandent les relevés complets.</value></data>
   <data name="PulseFull" xml:space="preserve"><value>Relevés complets, en lecture seule.</value></data>
   <data name="PulseGoFull" xml:space="preserve"><value>Activer les relevés complets</value></data>
-  <data name="PulseGoingFull" xml:space="preserve"><value>Autorisation en cours…</value></data>
+  <data name="PulseGoingFull" xml:space="preserve"><value>Activation en cours…</value></data>
   <data name="PulseInstallDriver" xml:space="preserve"><value>Les relevés complets utilisent PawnIO, un pilote système signé et ouvert.
 
 Installer PawnIO depuis winget, la source officielle ?
@@ -76,7 +79,6 @@ Installer PawnIO depuis winget, la source officielle ?
 Windows demandera une autorisation administrateur. Il pourra être désinstallé depuis l’historique d’AxoLot ou les paramètres Windows.</value></data>
   <data name="PulseInstallDescription" xml:space="preserve"><value>Installer le pilote de capteurs PawnIO</value></data>
   <data name="PulseInstallSource" xml:space="preserve"><value>winget : namazso.PawnIO, https://pawnio.eu</value></data>
-  <data name="PulseFullAtStart" xml:space="preserve"><value>Demander les relevés complets à chaque démarrage</value></data>
   <data name="PulseTray" xml:space="preserve"><value>Réduire dans la zone de notification</value></data>
   <data name="PulseMini" xml:space="preserve"><value>Mini-fenêtre</value></data>
   <data name="PulseExport" xml:space="preserve"><value>Exporter 24 h (CSV)</value></data>
@@ -266,11 +268,11 @@ Source : {2}</value></data>
   <data name="CheckSensorProof" xml:space="preserve"><value>{0}. Alerte : {1} pendant {2} s.</value></data>
   <data name="CheckNoTemperature" xml:space="preserve"><value>{0} : température</value></data>
   <data name="CheckNoSensor" xml:space="preserve"><value>Aucun capteur lisible sur ce PC.</value></data>
-  <data name="CheckNeedsFull" xml:space="preserve"><value>Demande les relevés complets, avec une autorisation administrateur.</value></data>
+  <data name="CheckNeedsFull" xml:space="preserve"><value>Demande les relevés complets, à activer dans Performance.</value></data>
   <data name="Settings" xml:space="preserve"><value>Réglages</value></data>
   <data name="SettingsIntro" xml:space="preserve"><value>Ces réglages sont communs à AxoLot et AxoPulse. Un changement est suivi par toutes les fenêtres ouvertes.</value></data>
   <data name="SettingsBusy" xml:space="preserve"><value>Une autre fenêtre modifie les réglages. Réessaie.</value></data>
-  <data name="SettingsDriverOn" xml:space="preserve"><value>Pilote PawnIO installé : les relevés complets sont possibles.</value></data>
+  <data name="SettingsDriverOn" xml:space="preserve"><value>Pilote PawnIO installé : les relevés complets démarrent avec l’application.</value></data>
   <data name="SettingsDriverOff" xml:space="preserve"><value>Pilote PawnIO non installé : son installation te sera proposée avec les relevés complets.</value></data>
   <data name="SettingsData" xml:space="preserve"><value>Données</value></data>
   <data name="SettingsDataText" xml:space="preserve"><value>Journal, quarantaine, mesures et réglages restent sur ce PC, même en version portable : une annulation n’a de sens que là où l’action a eu lieu.</value></data>
@@ -676,7 +678,7 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="ProofDriver" xml:space="preserve"><value>Le rapport {1} place l’adresse de l’erreur dans {0}.</value></data>
   <data name="ProofWindowsDriver" xml:space="preserve"><value>Le rapport {1} place l’adresse de l’erreur dans {0}, un composant de Windows. Windows a souvent détecté l’erreur d’un autre : cela ne désigne pas de coupable.</value></data>
   <data name="ProofDriverChanged" xml:space="preserve"><value>Ce pilote a été installé peu avant, le {0} : {1}.</value></data>
-  <data name="ProofNeedsAdmin" xml:space="preserve"><value>Le rapport détaillé n’est pas encore lu. « Lire les rapports de Windows » peut donner le nom du pilote, avec ton accord administrateur.</value></data>
+  <data name="ProofNeedsAdmin" xml:space="preserve"><value>Le rapport détaillé n’est pas encore lu. « Lire les rapports de Windows » peut donner le nom du pilote.</value></data>
   <data name="ProofButton" xml:space="preserve"><value>Windows a enregistré un appui long sur le bouton d’alimentation, sans code d’arrêt.</value></data>
   <data name="ProofNoCode" xml:space="preserve"><value>Windows n’a enregistré aucun code d’arrêt ni appui sur le bouton d’alimentation.</value></data>
   <data name="ProofSource" xml:space="preserve"><value>Journaux : {0}. Redémarrage le {1}.</value></data>

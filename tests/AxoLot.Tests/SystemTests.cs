@@ -149,6 +149,37 @@ public sealed class SystemTests : IDisposable
         Assert.False(Directory.Exists(_root)); // le moteur n'a même pas été créé
     }
 
+    /// <summary>Une seule autorisation au lancement : le même processus admin sert plusieurs demandes, puis s'arrête avec l'interface.</summary>
+    [Fact]
+    public async Task Processus_admin_sert_toute_la_session()
+    {
+        var pipe = Guid.NewGuid().ToString("N");
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        var server = ElevatedServer.ServeSessionAsync(pipe, Environment.ProcessId, WindowsIdentity.GetCurrent().User!, Engine, sensors: true, stop.Token);
+        Task<IReadOnlyList<JournalEntry>> Send(ElevatedCommand command) => ElevatedClient.ExchangeAsync(pipe, Environment.ProcessId, command, stop.Token);
+
+        var entry = (await Send(new ExecuteCommand([new(Set("v", new(RegistryValueKind.DWord, ["1"])), """{"KeyExists":false,"Value":null}""")]))).Single();
+        for (var i = 0; i < 2; i++) // relevés coupés puis repris, pendant la même session
+            await foreach (var _ in ElevatedClient.ReceiveSensorsAsync(ElevatedServer.SensorPipe(pipe), Environment.ProcessId, stop.Token)) break;
+        Assert.Equal(ActionState.Undone, (await Send(new UndoCommand([entry.Id]))).Single().State);
+
+        Assert.False(server.IsCompleted);
+        stop.Cancel();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => server.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
+    public async Task Processus_admin_arrete_la_session_hors_protocole()
+    {
+        var pipe = Guid.NewGuid().ToString("N");
+        var server = ElevatedServer.ServeSessionAsync(pipe, Environment.ProcessId, WindowsIdentity.GetCurrent().User!, Engine, sensors: false, TestContext.Current.CancellationToken);
+        using var client = new NamedPipeClientStream(".", pipe, PipeDirection.InOut, PipeOptions.Asynchronous);
+        await client.ConnectAsync(5000, TestContext.Current.CancellationToken);
+        await client.WriteAsync(new byte[] { 2, 0, 0, 0, (byte)'n', (byte)'o' }, TestContext.Current.CancellationToken);
+        Assert.NotNull((await ElevatedProtocol.ReadAsync<ElevatedReply>(client, TestContext.Current.CancellationToken)).Error);
+        await server.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+    }
+
     private (Task Server, NamedPipeClientStream Client) Connect(int expectedClient)
     {
         var pipe = Guid.NewGuid().ToString("N");

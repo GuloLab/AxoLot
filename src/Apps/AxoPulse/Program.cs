@@ -12,6 +12,6 @@ internal static class Program
     {
         if (ElevatedServer.TryRun(args, actions: false, sensors: true, out var exitCode)) return exitCode;
         Language.Use();
-        return AxoApp.Run(args, "AxoPulse", [.. PulseModule.Pages, PulseModule.Settings(AboutView.Language)]);
+        return AxoApp.Run(args, "AxoPulse", () => ElevatedClient.Authorize(actions: false), [.. PulseModule.Pages, PulseModule.Settings(AboutView.Language)]);
     }
 }

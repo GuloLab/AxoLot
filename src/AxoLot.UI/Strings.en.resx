@@ -29,7 +29,10 @@
 This action is irreversible.</value></data>
   <data name="AdminNotice" xml:space="preserve"><value>
 
-Windows will ask for administrator permission.</value></data>
+This action uses the administrator rights granted at launch.</value></data>
+  <data name="AdminRequired" xml:space="preserve"><value>{0} needs your permission</value></data>
+  <data name="AdminRequiredText" xml:space="preserve"><value>Administrator permission is required to open the app. It is requested only once, at launch.</value></data>
+  <data name="AdminRetry" xml:space="preserve"><value>Try again</value></data>
   <data name="AdminTag" xml:space="preserve"><value>administrator</value></data>
   <data name="ResultOk" xml:space="preserve"><value>{0} action(s) succeeded.</value></data>
   <data name="ResultPartial" xml:space="preserve"><value>{0} action(s) succeeded, {1} not done. Details are in the list.</value></data>
@@ -65,10 +68,10 @@ Windows will ask for administrator permission.</value></data>
   <data name="KindFans" xml:space="preserve"><value>Fans</value></data>
   <data name="PulseTitle" xml:space="preserve"><value>Your PC’s pulse</value></data>
   <data name="PulseStarting" xml:space="preserve"><value>Looking for sensors…</value></data>
-  <data name="PulseLimited" xml:space="preserve"><value>Limited readings: processor temperatures, voltages and drives need administrator permission.</value></data>
+  <data name="PulseLimited" xml:space="preserve"><value>Limited readings: processor temperatures, voltages and drives need full readings.</value></data>
   <data name="PulseFull" xml:space="preserve"><value>Full readings, read-only.</value></data>
   <data name="PulseGoFull" xml:space="preserve"><value>Turn on full readings</value></data>
-  <data name="PulseGoingFull" xml:space="preserve"><value>Waiting for permission…</value></data>
+  <data name="PulseGoingFull" xml:space="preserve"><value>Turning on…</value></data>
   <data name="PulseInstallDriver" xml:space="preserve"><value>Full readings use PawnIO, a signed, open-source system driver.
 
 Install PawnIO from winget, the official source?
@@ -76,7 +79,6 @@ Install PawnIO from winget, the official source?
 Windows will ask for administrator permission. You can uninstall it from AxoLot’s history or from Windows Settings.</value></data>
   <data name="PulseInstallDescription" xml:space="preserve"><value>Install the PawnIO sensor driver</value></data>
   <data name="PulseInstallSource" xml:space="preserve"><value>winget: namazso.PawnIO, https://pawnio.eu</value></data>
-  <data name="PulseFullAtStart" xml:space="preserve"><value>Ask for full readings at every launch</value></data>
   <data name="PulseTray" xml:space="preserve"><value>Minimize to the notification area</value></data>
   <data name="PulseMini" xml:space="preserve"><value>Mini window</value></data>
   <data name="PulseExport" xml:space="preserve"><value>Export 24 h (CSV)</value></data>
@@ -266,11 +268,11 @@ Source: {2}</value></data>
   <data name="CheckSensorProof" xml:space="preserve"><value>{0}. Alert: {1} for {2} s.</value></data>
   <data name="CheckNoTemperature" xml:space="preserve"><value>{0}: temperature</value></data>
   <data name="CheckNoSensor" xml:space="preserve"><value>No readable sensor on this PC.</value></data>
-  <data name="CheckNeedsFull" xml:space="preserve"><value>Needs full readings, with administrator permission.</value></data>
+  <data name="CheckNeedsFull" xml:space="preserve"><value>Needs full readings, available in Performance.</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="SettingsIntro" xml:space="preserve"><value>These settings are shared by AxoLot and AxoPulse. Every open window follows a change.</value></data>
   <data name="SettingsBusy" xml:space="preserve"><value>Another window is changing the settings. Try again.</value></data>
-  <data name="SettingsDriverOn" xml:space="preserve"><value>PawnIO driver installed: full readings are possible.</value></data>
+  <data name="SettingsDriverOn" xml:space="preserve"><value>PawnIO driver installed: full readings start with the app.</value></data>
   <data name="SettingsDriverOff" xml:space="preserve"><value>PawnIO driver not installed: you will be offered it along with full readings.</value></data>
   <data name="SettingsData" xml:space="preserve"><value>Data</value></data>
   <data name="SettingsDataText" xml:space="preserve"><value>Journal, quarantine, readings and settings stay on this PC, even with the portable version: undoing only makes sense where the action took place.</value></data>
@@ -676,7 +678,7 @@ Reversible: yes, from the history</value></data>
   <data name="ProofDriver" xml:space="preserve"><value>Report {1} places the address of the error in {0}.</value></data>
   <data name="ProofWindowsDriver" xml:space="preserve"><value>Report {1} places the address of the error in {0}, a Windows component. Windows often detected someone else’s error: this does not point to a culprit.</value></data>
   <data name="ProofDriverChanged" xml:space="preserve"><value>This driver was installed shortly before, on {0}: {1}.</value></data>
-  <data name="ProofNeedsAdmin" xml:space="preserve"><value>The detailed report has not been read yet. “Read Windows reports” may give the driver’s name, with your administrator approval.</value></data>
+  <data name="ProofNeedsAdmin" xml:space="preserve"><value>The detailed report has not been read yet. “Read Windows reports” may give the driver’s name.</value></data>
   <data name="ProofButton" xml:space="preserve"><value>Windows recorded a long press on the power button, with no stop code.</value></data>
   <data name="ProofNoCode" xml:space="preserve"><value>Windows recorded neither a stop code nor a press on the power button.</value></data>
   <data name="ProofSource" xml:space="preserve"><value>Logs: {0}. Restarted on {1}.</value></data>

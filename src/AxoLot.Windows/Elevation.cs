@@ -68,7 +68,7 @@ internal static class ElevatedProtocol
     }
 }
 
-/// <summary>Côté admin : une seule connexion, d'un seul processus, puis arrêt.</summary>
+/// <summary>Côté admin : sert un seul processus, une connexion à la fois par canal, jusqu'à la fermeture de ce processus.</summary>
 public static class ElevatedServer
 {
     internal const string ActionsFlag = "--elevated", SensorsFlag = "--sensors";
@@ -96,8 +96,8 @@ public static class ElevatedServer
             using var stop = new CancellationTokenSource();
             _ = client.WaitForExitAsync(stop.Token).ContinueWith(_ => stop.Cancel(), TaskScheduler.Default);
             var serve = args[0] == ActionsFlag
-                ? ServeAsync(args[1], pid, user, WindowsSafety.CreateAdminEngine, stop.Token)
-                : ServeSensorsAsync(args[1], pid, user, stop.Token);
+                ? ServeSessionAsync(args[1], pid, user, WindowsSafety.CreateAdminEngine, sensors, stop.Token)
+                : ServeSensorSessionAsync(args[1], pid, user, stop.Token);
             serve.GetAwaiter().GetResult();
             exitCode = 0;
         }
@@ -123,6 +123,31 @@ public static class ElevatedServer
         [flag, pipe, Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture),
             WindowsIdentity.GetCurrent().User!.Value, Language.Current];
 
+    internal static string SensorPipe(string pipe) => pipe + "-capteurs";
+
+    /// <summary>Actions, et relevés en parallèle. Seules les actions sont attendues : une action commencée se termine toujours.</summary>
+    internal static async Task ServeSessionAsync(string pipe, int clientPid, SecurityIdentifier user,
+        Func<SafetyEngine> createEngine, bool sensors, CancellationToken cancel)
+    {
+        // ponytail: un seul processus pour les deux ; une bibliothèque de capteurs qui planterait en natif couperait aussi une action (le journal la reprend). Deux processus si cela arrive.
+        if (sensors) _ = Task.Run(() => ServeSensorSessionAsync(pipe, clientPid, user, cancel), cancel);
+        while (true)
+        {
+            try { if (!await ServeAsync(pipe, clientPid, user, createEngine, cancel)) return; }
+            catch (IOException) { await Task.Delay(200, cancel); } // client parti avant sa réponse
+        }
+    }
+
+    internal static async Task ServeSensorSessionAsync(string pipe, int clientPid, SecurityIdentifier user, CancellationToken cancel)
+    {
+        while (true)
+        {
+            try { await ServeSensorsAsync(SensorPipe(pipe), clientPid, user, cancel); }
+            // Client parti, ou échec d'une bibliothèque tierce : le canal est rouvert pour la prochaine demande.
+            catch (Exception e) when (e is not (OperationCanceledException or OutOfMemoryException)) { await Task.Delay(200, cancel); }
+        }
+    }
+
     /// <summary>Lecture seule : envoie les relevés et n'écoute aucune commande.</summary>
     internal static async Task ServeSensorsAsync(string pipe, int clientPid, SecurityIdentifier user, CancellationToken cancel)
     {
@@ -143,9 +168,7 @@ public static class ElevatedServer
 
         try
         {
-            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-            timeout.CancelAfter(TimeSpan.FromSeconds(30));
-            await server.WaitForConnectionAsync(timeout.Token);
+            await server.WaitForConnectionAsync(cancel); // annulé à la fermeture du client
             if (GetNamedPipeClientProcessId(server.SafePipeHandle, out var actual) && actual == clientPid) return server;
         }
         catch
@@ -157,11 +180,12 @@ public static class ElevatedServer
         return null;
     }
 
-    internal static async Task ServeAsync(string pipe, int clientPid, SecurityIdentifier user,
+    /// <returns>Faux si le client est sorti du protocole : la session s'arrête.</returns>
+    internal static async Task<bool> ServeAsync(string pipe, int clientPid, SecurityIdentifier user,
         Func<SafetyEngine> createEngine, CancellationToken cancel)
     {
         using var server = await ListenAsync(pipe, clientPid, user, cancel);
-        if (server is null) return;
+        if (server is null) return true;
 
         SafetyEngine? engine = null;
         while (true)
@@ -182,11 +206,11 @@ public static class ElevatedServer
                 }
                 reply = new([.. Run(engine, command)], null);
             }
-            catch (EndOfStreamException) { return; }
+            catch (EndOfStreamException) { return true; }
             catch (Exception e) when (e is JsonException or NotSupportedException or InvalidDataException)
             {
                 await ElevatedProtocol.WriteAsync(server, new ElevatedReply(null, Messages.CommandRefused), cancel);
-                return; // un client qui sort du protocole n'a pas de deuxième chance
+                return false; // un client qui sort du protocole n'a pas de deuxième chance
             }
             catch (Exception e) when (e is SafetyException or IOException or UnauthorizedAccessException or Win32Exception
                 or Microsoft.Data.Sqlite.SqliteException)
@@ -214,9 +238,56 @@ public static class ElevatedServer
     private static extern bool GetNamedPipeClientProcessId(SafeHandle pipe, out uint pid);
 }
 
-/// <summary>Côté interface : une demande UAC, une opération, puis arrêt du processus élevé.</summary>
+/// <summary>Côté interface : une demande UAC au lancement, puis un processus admin gardé jusqu'à la fermeture.</summary>
 public static class ElevatedClient
 {
+    private static readonly SemaphoreSlim Opening = new(1), Sending = new(1);
+    private static (string Pipe, int Pid)? _session;
+    private static string _flag = ElevatedServer.ActionsFlag;
+
+    /// <summary>À appeler avant d'ouvrir la fenêtre. Lève SafetyException si l'autorisation est refusée.</summary>
+    /// <param name="actions">Faux pour AxoPulse : son processus admin ne sait que lire les capteurs.</param>
+    public static void Authorize(bool actions)
+    {
+        _flag = actions ? ElevatedServer.ActionsFlag : ElevatedServer.SensorsFlag;
+        OpenAsync().GetAwaiter().GetResult();
+    }
+
+    /// <summary>Session en cours. Si son processus s'est arrêté, Windows redemande l'autorisation.</summary>
+    private static async Task<(string Pipe, int Pid)> OpenAsync()
+    {
+        await Opening.WaitAsync();
+        try
+        {
+            if (_session is { } current && IsAlive(current.Pid)) return current;
+            var pipe = Guid.NewGuid().ToString("N");
+            using var process = await LaunchAsync(_flag, pipe);
+            var opened = (pipe, process.Id);
+            _session = opened;
+            return opened;
+        }
+        finally { Opening.Release(); }
+    }
+
+    /// <summary>Sans ouvrir le processus : l'interface n'en a pas toujours le droit. Le canal vérifie ensuite le numéro de son serveur.</summary>
+    private static bool IsAlive(int pid)
+    {
+        try { using var process = Process.GetProcessById(pid); return true; }
+        catch (ArgumentException) { return false; }
+    }
+
+    /// <summary>Une commande à la fois : la suivante attend, même derrière une réparation de plusieurs minutes.</summary>
+    private static async Task<ElevatedReply> CommandAsync(ElevatedCommand command)
+    {
+        await Sending.WaitAsync();
+        try
+        {
+            var (pipe, pid) = await OpenAsync();
+            return await ReplyAsync(pipe, pid, command, CancellationToken.None);
+        }
+        finally { Sending.Release(); }
+    }
+
     public static Task<IReadOnlyList<JournalEntry>> ExecuteAsync(Plan plan) => SendAsync(new ExecuteCommand(
         [.. plan.Items.Where(i => i.Snapshot is not null).Select(i => new ElevatedAction(i.Request, i.Snapshot!.Before))]), plan.Items.Count(i => i.Snapshot is not null));
 
@@ -225,19 +296,13 @@ public static class ElevatedClient
     public static Task<IReadOnlyList<JournalEntry>> PurgeAsync(IReadOnlyCollection<string> ids) => SendAsync(new PurgeCommand([.. ids]), ids.Count);
 
     /// <summary>Ce que Windows ne montre qu'à un administrateur. Ne modifie rien, donc permis en mode simulation.</summary>
-    public static async Task<IReadOnlyList<PcEvent>> ReadReportsAsync()
-    {
-        var pipe = Guid.NewGuid().ToString("N");
-        using var process = await LaunchAsync(ElevatedServer.ActionsFlag, pipe);
-        return (await ReplyAsync(pipe, process.Id, new ReportsCommand(), CancellationToken.None)).Reports ?? throw new SafetyException(Messages.ReplyInvalid);
-    }
+    public static async Task<IReadOnlyList<PcEvent>> ReadReportsAsync() =>
+        (await CommandAsync(new ReportsCommand())).Reports ?? throw new SafetyException(Messages.ReplyInvalid);
 
     private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count)
     {
         if (WindowsSafety.Simulation) throw new SafetyException(SafetyEngine.SimulationNotice(count));
-        var pipe = Guid.NewGuid().ToString("N");
-        using var process = await LaunchAsync(ElevatedServer.ActionsFlag, pipe);
-        return await ExchangeAsync(pipe, process.Id, command, CancellationToken.None);
+        return (await CommandAsync(command)).Entries ?? throw new SafetyException(Messages.ReplyInvalid);
     }
 
     /// <summary>
@@ -265,7 +330,7 @@ public static class ElevatedClient
         {
             throw new SafetyException(Messages.AdminRefusedNothing);
         }
-        catch (OperationCanceledException)
+        catch (Exception e) when (e is Win32Exception or OperationCanceledException)
         {
             throw new SafetyException(Messages.AdminNotStarted);
         }
@@ -274,12 +339,11 @@ public static class ElevatedClient
         catch (ArgumentException) { throw new SafetyException(Messages.AdminNotStarted); }
     }
 
-    /// <summary>Relevés complets, jusqu'à l'annulation. Une demande UAC au départ.</summary>
+    /// <summary>Relevés complets, jusqu'à l'annulation.</summary>
     public static async IAsyncEnumerable<SensorFrame> ReadSensorsAsync([EnumeratorCancellation] CancellationToken cancel)
     {
-        var pipe = Guid.NewGuid().ToString("N");
-        using var process = await LaunchAsync(ElevatedServer.SensorsFlag, pipe);
-        await foreach (var frame in ReceiveSensorsAsync(pipe, process.Id, cancel)) yield return frame;
+        var (pipe, pid) = await OpenAsync();
+        await foreach (var frame in ReceiveSensorsAsync(ElevatedServer.SensorPipe(pipe), pid, cancel)) yield return frame;
     }
 
     internal static async IAsyncEnumerable<SensorFrame> ReceiveSensorsAsync(string pipe, int serverPid, [EnumeratorCancellation] CancellationToken cancel)

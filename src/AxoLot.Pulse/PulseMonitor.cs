@@ -69,7 +69,7 @@ public sealed class PulseMonitor : IDisposable
         _started = true;
         WindowsSafety.UseWindowsSqlite();
         // Accès complet dès le départ : l'interface ne charge pas elle-même les bibliothèques de capteurs, d'où moins de mémoire.
-        var full = Settings.FullAtStart && SensorReader.IsPawnIoInstalled;
+        var full = SensorReader.IsPawnIoInstalled;
         if (!full) RunLimited();
         await OpenHistoryAsync();
         if (full) await StartFullAsync();

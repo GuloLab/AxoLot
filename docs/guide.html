@@ -106,11 +106,11 @@ a{color:#a33023}
 <p>Les outils réseau coupent la connexion quelques instants et demandent un redémarrage. <strong>Réinitialiser TCP/IP</strong> est le dernier recours.</p>
 
 <h2 id="capteurs">Surveiller les températures</h2>
-<p>Sans autorisation particulière, AxoLot montre la charge du processeur, la mémoire, les disques et la carte graphique. Les températures du processeur et les tensions demandent les <strong>relevés complets</strong> :</p>
+<p>Sans le pilote PawnIO, AxoLot montre la charge du processeur, la mémoire, les disques et la carte graphique. Les températures du processeur et les tensions demandent les <strong>relevés complets</strong> :</p>
 <ol>
 <li>Ouvre <strong>Performance</strong> et clique sur <strong>Activer les relevés complets</strong>.</li>
 <li>La première fois, accepte l’installation de PawnIO. Ce pilote signé permet de lire les capteurs.</li>
-<li>Accepte la demande d’autorisation de Windows.</li>
+<li>Accepte la demande d’autorisation de Windows pour cette installation. Ensuite, les relevés complets démarrent avec AxoLot.</li>
 </ol>
 <p>Un capteur que ton PC ne fournit pas s’affiche « Non disponible ». Beaucoup de portables ne communiquent pas la vitesse de leurs ventilateurs.</p>
 <p>Dans <strong>Capteurs</strong>, clique sur une ligne pour voir sa courbe et régler une alerte. AxoLot ne commande pas les ventilateurs.</p>
@@ -119,7 +119,7 @@ a{color:#a33023}
 <h2 id="pannes">Comprendre une panne</h2>
 <ol>
 <li>Après un écran bleu ou un arrêt brutal, ouvre <strong>Pannes</strong>.</li>
-<li>Clique sur <strong>Lire les rapports de Windows</strong>. Avec ton autorisation, AxoLot peut souvent nommer le pilote en cause.</li>
+<li>Clique sur <strong>Lire les rapports de Windows</strong>. AxoLot peut souvent nommer le pilote en cause.</li>
 <li>Regarde le niveau de confiance. « Faible » signifie que les traces ne suffisent pas pour conclure.</li>
 <li>Suis les conseils dans l’ordre, du plus simple au plus lourd.</li>
 </ol>
@@ -136,7 +136,7 @@ a{color:#a33023}
 
 <h2 id="questions">Questions fréquentes</h2>
 <h3>Pourquoi Windows me demande-t-il une autorisation ?</h3>
-<p>Certaines actions touchent tout le PC. AxoLot l’annonce avant, et la demande porte toujours son nom. Refuse une demande que tu n’as pas provoquée.</p>
+<p>AxoLot a besoin des droits administrateur pour s’ouvrir. Windows les demande une seule fois, au lancement, au nom d’AxoLotAdmin. Si tu refuses, AxoLot ne s’ouvre pas. Chaque modification reste annoncée et confirmée dans AxoLot. L’installation d’un programme ou du pilote PawnIO peut afficher sa propre demande. Refuse une demande que tu n’as pas provoquée.</p>
 
 <h3>AxoLot envoie-t-il des données ?</h3>
 <p>Non. Il n’a ni compte ni télémétrie. Il n’utilise Internet que pour les mises à jour, l’installation de PawnIO et la réparation de Windows, quand tu les lances.</p>

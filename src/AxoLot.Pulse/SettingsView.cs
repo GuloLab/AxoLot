@@ -30,8 +30,7 @@ public sealed class SettingsView : DockPanel
             Children =
             {
                 AboutView.Section(Strings.Pulse,
-                    Option(monitor, Strings.PulseFullAtStart, SensorReader.IsPawnIoInstalled ? Strings.SettingsDriverOn : Strings.SettingsDriverOff,
-                        s => s.FullAtStart, (s, v) => s.FullAtStart = v),
+                    AxoTheme.Text(SensorReader.IsPawnIoInstalled ? Strings.SettingsDriverOn : Strings.SettingsDriverOff, 13, secondary: true),
                     Option(monitor, Strings.PulseTray, Strings.SettingsTrayText, s => s.MinimizeToTray, (s, v) => s.MinimizeToTray = v),
                     Option(monitor, Strings.SettingsBlackBox, Strings.SettingsBlackBoxText, s => s.BlackBox, (s, v) => s.BlackBox = v)),
                 AboutView.Section(Strings.SettingsData, path, AxoTheme.Text(Strings.SettingsDataText, 13, secondary: true), open),

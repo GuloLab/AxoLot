@@ -38,11 +38,11 @@ public sealed class SensorTests : IDisposable
         var path = Path.Combine(Path.GetTempPath(), "AxoLot.Tests", Guid.NewGuid().ToString("N"), "pulse.json");
         try
         {
-            AxoLot.Pulse.PulseSettings.Update(path, s => (s.FullAtStart, s.MinimizeToTray) = (true, false));
+            AxoLot.Pulse.PulseSettings.Update(path, s => (s.BlackBox, s.MinimizeToTray) = (true, false));
             // Vingt fenêtres changent chacune un capteur en même temps : aucun réglage ne doit se perdre.
             Parallel.For(0, 20, i => AxoLot.Pulse.PulseSettings.Update(path, s => s.Sensors["/cpu/" + i] = new(i - 2.5f, new(90, null, 30))));
             var read = AxoLot.Pulse.PulseSettings.Load(path);
-            Assert.True(read is { FullAtStart: true, MinimizeToTray: false });
+            Assert.True(read is { BlackBox: true, MinimizeToTray: false });
             Assert.Equal(20, read.Sensors.Count);
             Assert.Equal(new(-2.5f, new(90, null, 30)), read.Sensors["/cpu/0"]);
         }

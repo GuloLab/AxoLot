@@ -122,7 +122,7 @@ Les outils de réparation forment une liste fermée : l'interface envoie un nom,
 
 ### Simulation et analyse planifiée
 
-Le mode simulation est un fichier vide, `AppData\Local\AxoLot\simulation`, relu à chaque action. Le moteur refuse alors d'exécuter, d'annuler et de purger, et aucun processus élevé n'est lancé. L'analyse planifiée lance `AxoLot.exe --analyse` sans droits admin : elle lit, affiche un avis s'il y a lieu, et ne modifie rien.
+Le mode simulation est un fichier vide, `AppData\Local\AxoLot\simulation`, relu à chaque action. Le moteur refuse alors d'exécuter, d'annuler et de purger, et l'interface n'envoie aucune action au processus élevé. L'analyse planifiée lance `AxoLot.exe --analyse` sans droits admin : elle lit, affiche un avis s'il y a lieu, et ne modifie rien.
 
 ### Protection CET désactivée
 
@@ -130,7 +130,7 @@ Le mode simulation est un fichier vide, `AppData\Local\AxoLot\simulation`, relu 
 
 ## 5. Droits administrateur
 
-L'interface n'est jamais élevée. Pour une action qui l'exige, l'exe relance une copie de lui-même avec l'UAC.
+L'autorisation administrateur est obligatoire (1.5) : elle est demandée une fois, au lancement, et un refus empêche l'ouverture. L'interface n'est jamais élevée elle-même : un deuxième processus, lancé avec l'UAC, garde les droits et sert toutes les demandes jusqu'à la fermeture.
 
 - **Liste fermée** : par exemple `SetServiceStartMode` ou `RunSfc`, avec paramètres typés. Aucune commande libre.
 - **Canal privé** : nom aléatoire, accès limité à l'utilisateur, une connexion, identité du processus client contrôlée.
@@ -141,7 +141,9 @@ L'interface n'est jamais élevée. Pour une action qui l'exige, l'exe relance un
 - **Bibliothèques natives** : livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
 - **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe avant la demande UAC. La version installée dans `Program Files` réduit ce risque.
 - **Lanceur natif (1.4)** : .NET charge une bibliothèque nommée par `CORECLR_PROFILER`, `DOTNET_GCPath` et d'autres variables avant la première ligne de code. L'UAC ne vise donc jamais l'exe .NET mais `AxoLotAdmin.exe`, un petit programme C sans dépendance hors de Windows ([native/AxoLotAdmin.c](../native/AxoLotAdmin.c)). Il n'accepte que `<AxoLot|AxoCare|AxoPulse> <--elevated|--sensors> <canal> <pid> <sid> <fr|en>`, lance l'exe voisin avec un environnement reconstruit de zéro (dossiers Windows calculés par l'API, aucune valeur héritée) et rend le numéro du processus lancé, que l'interface vérifie ensuite comme avant. Compilé par les Build Tools Microsoft avec ASLR, DEP, CFG et CET.
-- **Durée de vie** : arrêt à la fin des actions ou à la fermeture de l'interface.
+- **Durée de vie** : celle de l'interface, même fermée brutalement ; une action commencée se termine. Si le processus admin s'arrête avant, la demande suivante rouvre l'UAC.
+- **Contrepartie de l'autorisation unique (1.5)** : un programme malveillant qui prendrait le contrôle de l'interface pourrait envoyer des commandes de la liste fermée sans nouvelle demande UAC, tant qu'AxoLot est ouvert. La confirmation d'AxoLot n'y change rien ; la liste fermée, la revalidation et les sauvegardes limitent les dégâts.
+- **Exception** : l'analyse planifiée, en lecture seule, tourne sans droits admin et sans demande.
 
 ### Capteurs
 La lecture complète exige des droits élevés. Deux modes :
@@ -149,7 +151,7 @@ La lecture complète exige des droits élevés. Deux modes :
 | Mode | Fonctionnement |
 |---|---|
 | Limité | Aucun droit ni pilote ; données fournies par Windows et les API accessibles |
-| Complet | Une demande UAC par lancement |
+| Complet | Automatique à l'ouverture si PawnIO est installé, avec l'autorisation du lancement |
 
 **Abandonné au lot 7 :** une tâche planifiée élevée à l'ouverture de session, qui aurait évité la demande UAC. Avec la limite ci-dessus, elle donnerait les droits admin sans aucun accord à un programme malveillant.
 
@@ -158,7 +160,7 @@ La lecture complète exige des droits élevés. Deux modes :
 - **Sur batterie** : la carte graphique dédiée n'est pas interrogée si le PC en a une intégrée, car chaque lecture la réveillerait.
 - **PawnIO** : installé par `winget` au travers du moteur de sécurité, limité à ce seul paquet, et désinstallable depuis l'historique.
 
-Le processus élevé de lecture et celui de maintenance acceptent des listes de commandes distinctes : le premier ne peut rien modifier.
+Dans AxoLot, un même processus élevé sert deux canaux : les actions, et les relevés, qui n'acceptent aucune commande. Celui d'AxoPulse n'a que le canal des relevés : il ne peut rien modifier.
 
 ## 6. Données
 
