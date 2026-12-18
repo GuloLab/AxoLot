@@ -11,8 +11,8 @@ namespace AxoLot.Care;
 /// <summary>Programmes lancés à l'ouverture de session, avec un interrupteur réversible.</summary>
 public sealed class StartupView : DockPanel
 {
-    private static string Intro => OperatingSystem.IsWindows() ? Strings.StartupIntro : Strings.StartupIntroLinux;
-    private static string Source => OperatingSystem.IsWindows() ? Strings.StartupSource : Strings.StartupSourceLinux;
+    private static string Intro => CareText.Os("StartupIntro");
+    private static string Source => CareText.Os("StartupSource");
 
     private readonly StackPanel _list = new() { Spacing = 8 };
     private readonly TextBlock _status = AxoTheme.Text(Intro, 13, secondary: true);

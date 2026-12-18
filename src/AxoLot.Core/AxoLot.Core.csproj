@@ -5,6 +5,7 @@
     <InternalsVisibleTo Include="AxoLot.Linux" />
     <InternalsVisibleTo Include="AxoLot.Mac" />
     <InternalsVisibleTo Include="AxoLot.Linux.Tests" />
+    <InternalsVisibleTo Include="AxoLot.Mac.Tests" />
     <InternalsVisibleTo Include="AxoLot.Tests" />
     <InternalsVisibleTo Include="AxoLot.Harness" />
     <EmbeddedResource Update="Messages.resx">

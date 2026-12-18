@@ -989,4 +989,12 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="Exception_SIGTRAP" xml:space="preserve"><value>Arrêt de protection du programme</value></data>
   <data name="Exception_OOM" xml:space="preserve"><value>Arrêté par le système, faute de mémoire</value></data>
   <data name="PulseKernelMac" xml:space="preserve"><value>Relevés fournis par macOS, en lecture seule et sans mot de passe. Les températures du processeur et les ventilateurs ne sont pas disponibles : Apple ne documente pas leur lecture.</value></data>
+  <data name="StartupIntroMac" xml:space="preserve"><value>Désactiver un programme ne le supprime pas : il ne se lance plus tout seul. Ceux d’Apple ne sont pas montrés. Les éléments d’ouverture se règlent dans Réglages Système, Général.</value></data>
+  <data name="StartupSourceMac" xml:space="preserve"><value>Apple, pages de manuel launchctl(1) et launchd.plist(5) : « launchctl disable », pour ton compte seulement. Le fichier du programme n’est pas touché.</value></data>
+  <data name="RuleCategoryMac" xml:space="preserve"><value>macOS</value></data>
+  <data name="CategoryNoteMac" xml:space="preserve"><value>Rapports de plantage</value></data>
+  <data name="Rule_mac-reports" xml:space="preserve"><value>Rapports de plantage</value></data>
+  <data name="RuleNote_mac-reports" xml:space="preserve"><value>Plus de 30 jours. Utiles seulement pour analyser le plantage d’une application.</value></data>
+  <data name="Rule_homebrew" xml:space="preserve"><value>Cache de Homebrew</value></data>
+  <data name="RuleNote_homebrew" xml:space="preserve"><value>Téléchargements de plus de 7 jours : les programmes installés ne sont pas touchés.</value></data>
 </root>

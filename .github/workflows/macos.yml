@@ -21,13 +21,17 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet run --project tests/AxoLot.Mac.Tests -c Release
-      - run: bash installer/mac/bundle.sh arm64
-      - run: bash installer/mac/bundle.sh x64
-      # Version Intel, par la traduction Rosetta
-      - run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-x64.dmg artifacts/mac/captures/intel
-      - run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-arm64.dmg artifacts/mac/captures
       - if: always()
-        run: cp ~/Library/Logs/DiagnosticReports/AxoPulse* artifacts/mac/captures/ 2>/dev/null || true
+        run: for app in AxoPulse AxoCare; do for arch in arm64 x64; do bash installer/mac/bundle.sh $app $arch; done; done
+      - if: always()
+        run: bash tests/AxoLot.Mac.Tests/essai-care.sh artifacts/mac/AxoCare-*-arm64.dmg artifacts/mac/captures/care
+      # Version Intel, par la traduction Rosetta
+      - if: always()
+        run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-x64.dmg artifacts/mac/captures/intel
+      - if: always()
+        run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-arm64.dmg artifacts/mac/captures
+      - if: always()
+        run: cp ~/Library/Logs/DiagnosticReports/Axo* artifacts/mac/captures/ 2>/dev/null || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -35,4 +39,4 @@ jobs:
           path: |
             artifacts/mac/*.dmg
             artifacts/mac/captures
-          retention-days: 5
+          retention-days: 1

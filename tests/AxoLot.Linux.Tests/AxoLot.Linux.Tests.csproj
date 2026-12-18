@@ -10,6 +10,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <Compile Include="../Unix/UnixQuarantineTests.cs" />
+    <Using Include="AxoLot.Linux.LinuxFile" Alias="NativeFile" />
+    <Using Include="AxoLot.Linux.LinuxPulse" Alias="NativePulse" />
     <ProjectReference Include="../../src/AxoLot.Home.Linux/AxoLot.Home.Linux.csproj" />
   </ItemGroup>
 </Project>

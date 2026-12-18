@@ -1,0 +1,226 @@
+[
+  {
+    "id": "mac-reports",
+    "category": "Mac",
+    "paths": [
+      "%LOGS%/DiagnosticReports"
+    ],
+    "exclude": [],
+    "minAgeDays": 30,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://developer.apple.com/documentation/xcode/acquiring-crash-reports-and-diagnostic-logs",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "chrome",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/Google/Chrome/*/Cache/Cache_Data",
+      "%CACHE%/Google/Chrome/*/Code Cache",
+      "%SUPPORT%/Google/Chrome/*/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Google Chrome"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "chromium",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/Chromium/*/Cache/Cache_Data",
+      "%CACHE%/Chromium/*/Code Cache",
+      "%SUPPORT%/Chromium/*/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Chromium"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "edge",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/Microsoft Edge/*/Cache/Cache_Data",
+      "%CACHE%/Microsoft Edge/*/Code Cache",
+      "%SUPPORT%/Microsoft Edge/*/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Microsoft Edge"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/darwin/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "brave",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/BraveSoftware/Brave-Browser/*/Cache/Cache_Data",
+      "%CACHE%/BraveSoftware/Brave-Browser/*/Code Cache",
+      "%SUPPORT%/BraveSoftware/Brave-Browser/*/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Brave Browser"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/darwin/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "firefox",
+    "category": "Browsers",
+    "paths": [
+      "%CACHE%/Firefox/Profiles/*/cache2"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "firefox"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/darwin/browsers.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "discord",
+    "category": "Apps",
+    "paths": [
+      "%SUPPORT%/discord/Cache/Cache_Data",
+      "%SUPPORT%/discord/Code Cache",
+      "%SUPPORT%/discord/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Discord"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/darwin/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "slack",
+    "category": "Apps",
+    "paths": [
+      "%SUPPORT%/Slack/Cache/Cache_Data",
+      "%SUPPORT%/Slack/Code Cache",
+      "%SUPPORT%/Slack/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Slack"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/darwin/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "vscode",
+    "category": "Apps",
+    "paths": [
+      "%SUPPORT%/Code/Cache/Cache_Data",
+      "%SUPPORT%/Code/Code Cache",
+      "%SUPPORT%/Code/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Code",
+      "Electron"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/darwin/apps.json",
+    "license": "MIT, KUDU"
+  },
+  {
+    "id": "claude-desktop",
+    "category": "Apps",
+    "paths": [
+      "%SUPPORT%/Claude/Cache/Cache_Data",
+      "%SUPPORT%/Claude/Code Cache",
+      "%SUPPORT%/Claude/GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Claude"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://www.electronjs.org/docs/latest/api/app",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "pip",
+    "category": "Apps",
+    "paths": [
+      "%CACHE%/pip"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "pip",
+      "pip3"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://pip.pypa.io/en/stable/topics/caching/",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "homebrew",
+    "category": "Apps",
+    "paths": [
+      "%CACHE%/Homebrew"
+    ],
+    "exclude": [],
+    "minAgeDays": 7,
+    "processes": [
+      "brew"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://docs.brew.sh/Manpage",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "steam",
+    "category": "Games",
+    "paths": [
+      "%SUPPORT%/Steam/appcache/httpcache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "steam_osx"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://github.com/AdventDevInc/kudu/blob/a8c3dc16856c98771e88f2f7925101ec2cfe58f7/rules/darwin/gaming.json",
+    "license": "MIT, KUDU"
+  }
+]

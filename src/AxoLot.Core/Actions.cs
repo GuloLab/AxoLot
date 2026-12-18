@@ -8,7 +8,7 @@ public enum ActionKind
     QuarantineDuplicate,
     /// <summary>Pilote proposé par Windows Update. Argument : matériel visé.</summary>
     UpdateDriver,
-    /// <summary>Linux : programme lancé à l'ouverture de session. Cible : sa copie dans le dossier de l'utilisateur. Argument : « on » ou « off ».</summary>
+    /// <summary>Programme lancé à l'ouverture de session. Cible : sous Linux, sa copie dans le dossier de l'utilisateur ; sous macOS, son fichier launchd. Argument : « on » ou « off ».</summary>
     SetAutostart,
 }
 
