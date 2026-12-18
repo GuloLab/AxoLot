@@ -494,6 +494,30 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 
 **Bibliothèques requises :** libX11, libICE, libSM, fontconfig, ICU et SQLite. Les paquets du lot 15 les déclareront.
 
+## Lot 13 bis : Pilotes Windows et avancement, version 1.6 (demandé le 18 décembre 2026)
+- [x] Recherche commune : programmes par winget, pilotes par Windows Update
+- [x] Installation d'un pilote ou de tous, après copie de l'ancien et point de restauration
+- [x] Pilote plus ancien que l'actuel : signalé, et exclu de « Tout installer »
+- [x] Barre d'avancement comme KUDU : étape, numéro, pourcentage réel et nom, pour les programmes et les pilotes
+- [x] BIOS et microprogrammes écartés ; réglage « pas de pilotes par Windows Update » respecté
+
+**Validé quand :** un pilote s'installe depuis AxoCare avec ses sauvegardes, et la barre suit le vrai téléchargement.
+
+**Résultats (173 tests automatisés), en VM Windows 11 avec de faux périphériques et de vrais pilotes de Microsoft :**
+- Trois pilotes Intel installés ensemble en 17 s, relus et notés « Effectuée »
+- Quatre pilotes (BenQ, Dell, Lenovo, Realtek) installés sur un matériel absent : erreur détectée, « À vérifier » dans l'historique
+- Copie d'un pilote ajouté, création et réutilisation d'un point de restauration vérifiées. Protection du système coupée : refus, rien n'est installé
+- Git 2.45 vers 2.56 : téléchargement suivi de 1 à 91 %, puis installation
+- Fenêtre fermée pendant la mise à jour de 7-Zip : elle se termine quand même
+
+**Limites :**
+- L'installeur d'un programme ne dit pas où il en est : la barre défile pendant cette étape
+- Les petits pilotes passent trop vite pour afficher un pourcentage
+
+**Reste à vérifier :**
+- [ ] Un pilote sur du vrai matériel : Windows Update n'en propose aucun pour ton PC aujourd'hui
+- [ ] Un pilote graphique (coupure de l'écran), un pilote qui exige un redémarrage, Windows 10
+
 ## Lot 14 : AxoCare pour Linux
 - [ ] Caches, paquets (apt, dnf), journaux systemd et démarrage, avec le moteur de sécurité
 - [ ] Essais sur dossiers factices et machines de test

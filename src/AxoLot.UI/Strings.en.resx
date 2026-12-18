@@ -372,15 +372,15 @@ Source: {2}</value></data>
   <data name="ActionRefused" xml:space="preserve"><value>Not included:</value></data>
   <data name="OpenReport" xml:space="preserve"><value>Report</value></data>
   <data name="UpdatesTab" xml:space="preserve"><value>Updates</value></data>
-  <data name="UpdatesTitle" xml:space="preserve"><value>Keep your programs up to date</value></data>
-  <data name="UpdatesIntro" xml:space="preserve"><value>AxoLot queries winget, Microsoft’s official source, only when you ask it to.</value></data>
+  <data name="UpdatesTitle" xml:space="preserve"><value>Keep your PC up to date</value></data>
+  <data name="UpdatesIntro" xml:space="preserve"><value>Programs through winget, drivers through Windows Update: two Microsoft sources, queried only when you ask.</value></data>
   <data name="UpdatesSearch" xml:space="preserve"><value>Search</value></data>
   <data name="UpdatesWindows" xml:space="preserve"><value>Windows Update</value></data>
   <data name="UpdatesAll" xml:space="preserve"><value>Update all</value></data>
   <data name="UpdatesOne" xml:space="preserve"><value>Update</value></data>
   <data name="UpdatesReady" xml:space="preserve"><value>Ready to search</value></data>
-  <data name="UpdatesNone" xml:space="preserve"><value>No updates found</value></data>
-  <data name="UpdatesReadyText" xml:space="preserve"><value>winget checks each program’s hash before installing it. Programs it does not know update themselves.</value></data>
+  <data name="UpdatesNone" xml:space="preserve"><value>Programs up to date</value></data>
+  <data name="UpdatesReadyText" xml:space="preserve"><value>winget checks each program’s hash, and Windows checks each driver’s signature. The search takes about a minute.</value></data>
   <data name="UpdatesCount" xml:space="preserve"><value>{0} update(s) available.</value></data>
   <data name="UpdatesUnreadable" xml:space="preserve"><value>{0} program(s) have a name too long to be read with certainty. Update them from their own menu.</value></data>
   <data name="UpdatesAction" xml:space="preserve"><value>Update {0}: {1} → {2}</value></data>
@@ -538,7 +538,6 @@ Reversible: yes, from the history</value></data>
   <data name="SystemNoProblemText" xml:space="preserve"><value>According to Device Manager. Devices you disabled yourself are not counted.</value></data>
   <data name="SystemDriverHelp" xml:space="preserve"><value>Update a driver</value></data>
   <data name="SystemDriverHelpText" xml:space="preserve"><value>Only from Windows Update or the PC’s manufacturer, and only if something is not working properly.</value></data>
-  <data name="SystemDriverUpdate" xml:space="preserve"><value>Optional updates</value></data>
   <data name="SystemMakerSite" xml:space="preserve"><value>Manufacturer’s site</value></data>
   <data name="SimulationTitle" xml:space="preserve"><value>Simulation mode</value></data>
   <data name="SimulationText" xml:space="preserve"><value>Scans and previews work, but no action is carried out, in any AxoLot or AxoCare window.</value></data>
@@ -880,4 +879,34 @@ Just before each move, AxoLot compares the copy byte by byte with the one you ke
   <data name="RuleNote_whatsapp" xml:space="preserve"><value>Cache only: messages, media and account are not touched. WhatsApp must be closed.</value></data>
   <data name="Rule_pip" xml:space="preserve"><value>pip cache (Python)</value></data>
   <data name="RuleNote_pip" xml:space="preserve"><value>Downloaded packages kept to reinstall faster: installed packages are not touched.</value></data>
+  <data name="UpdatesNoneText" xml:space="preserve"><value>winget does not know every program. The others update themselves.</value></data>
+  <data name="UpdatesPrograms" xml:space="preserve"><value>Programs</value></data>
+  <data name="UpdatesFailed" xml:space="preserve"><value>Search failed</value></data>
+  <data name="UpdatesSearching" xml:space="preserve"><value>Searching for updates</value></data>
+  <data name="UpdatesSearchingText" xml:space="preserve"><value>Programs and drivers</value></data>
+  <data name="DriversSearching" xml:space="preserve"><value>Drivers: Windows Update often answers within half a minute</value></data>
+  <data name="Percent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="PhasePreparing" xml:space="preserve"><value>Preparation and backup</value></data>
+  <data name="PhaseDownloading" xml:space="preserve"><value>Download</value></data>
+  <data name="PhaseInstalling" xml:space="preserve"><value>Installation in progress</value></data>
+  <data name="DriversAll" xml:space="preserve"><value>Install all</value></data>
+  <data name="DriversInstall" xml:space="preserve"><value>Install</value></data>
+  <data name="DriversNone" xml:space="preserve"><value>No driver offered</value></data>
+  <data name="DriversNoneText" xml:space="preserve"><value>Windows Update has nothing newer for this PC. The manufacturer may offer a newer version, especially for the graphics card.</value></data>
+  <data name="DriversFirmware" xml:space="preserve"><value>{0} firmware update(s) (BIOS…) left to Windows Update or the manufacturer: a failure there could not be undone.</value></data>
+  <data name="DriversOlder" xml:space="preserve"><value>Older than the current one</value></data>
+  <data name="DriversMissing" xml:space="preserve"><value>No driver</value></data>
+  <data name="DriversSize" xml:space="preserve"><value>{0} at most</value></data>
+  <data name="DriversOff" xml:space="preserve"><value>Drivers are excluded from Windows Update on this PC by a Windows setting. AxoLot respects that choice.</value></data>
+  <data name="DriversRestart" xml:space="preserve"><value>Restart the PC</value></data>
+  <data name="DriversRestartText" xml:space="preserve"><value>Windows will finish the installation at the next startup.</value></data>
+  <data name="DriversAction" xml:space="preserve"><value>Driver: {0}</value></data>
+  <data name="DriversConfirm" xml:space="preserve"><value>Install:
+{0}
+
+Before starting, AxoLot copies the current driver and makes sure a restore point less than 24 hours old exists. If either fails, nothing is installed.
+
+Save your work and plug the PC in. The screen, sound or network may cut out briefly. Do not turn the PC off during the installation.
+
+To go back: Device Manager, Properties, Driver, Roll Back Driver.</value></data>
 </root>

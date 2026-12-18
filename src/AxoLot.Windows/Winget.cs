@@ -58,10 +58,22 @@ public static partial class Winget
     [GeneratedRegex(@"^(?<name>.+?)\s+(?<id>[A-Za-z0-9][\w+-]*(?:\.[\w+-]+)+)\s+(?<version>(?:[<>] )?\w*\d[\w.+-]*)\s+(?<available>\w*\d[\w.+-]*)$")]
     private static partial Regex Row();
 
+    private static string Program => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\WindowsApps\winget.exe");
+
+    private static string[] Official(string[] arguments) => [.. arguments, "--source", "winget", "--disable-interactivity", "--accept-source-agreements"];
+
+    /// <summary>Même appel, dans une console invisible : winget n'affiche son avancement que là.</summary>
+    internal static void Follow(string[] arguments, Action<ActionPhase, int?> report)
+    {
+        if (!File.Exists(Program)) throw new SafetyException(Messages.WingetMissing);
+        var progress = new WingetProgress(report);
+        var code = PseudoConsole.Run(Program, Official(arguments), progress.Add);
+        if (code != 0) throw new SafetyException(string.Format(Messages.WingetFailed, code));
+    }
+
     internal static string Run(string[] arguments, params int[] accepted)
     {
-        var winget = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\WindowsApps\winget.exe");
-        var start = new ProcessStartInfo(winget, [.. arguments, "--source", "winget", "--disable-interactivity", "--accept-source-agreements"])
+        var start = new ProcessStartInfo(Program, Official(arguments))
         {
             CreateNoWindow = true, RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8,
         };
@@ -83,6 +95,36 @@ public static partial class Winget
     }
 }
 
+/// <summary>
+/// Avancement que winget envoie à la barre des tâches : « 9;4;état;pourcentage », le même dans toutes les langues.
+/// https://learn.microsoft.com/windows/terminal/tutorials/progress-bar-sequences
+/// </summary>
+internal sealed partial class WingetProgress(Action<ActionPhase, int?> report)
+{
+    private string _rest = "";
+    private int _last;
+    private bool _downloaded;
+
+    public void Add(string text)
+    {
+        text = _rest + text;
+        var end = 0;
+        foreach (Match match in Code().Matches(text))
+        {
+            end = match.Index + match.Length;
+            var percent = match.Groups["state"].Value == "1" ? int.Parse(match.Groups["percent"].ValueSpan, System.Globalization.CultureInfo.InvariantCulture) : 0;
+            if (percent is > 0 and <= 100 && percent > _last && !_downloaded) report(ActionPhase.Downloading, _last = percent);
+            if (_last != 100 || _downloaded) continue;
+            _downloaded = true;
+            report(ActionPhase.Installing, null); // l'installeur de l'éditeur ne dit pas où il en est
+        }
+        _rest = text[Math.Max(end, text.Length - 32)..]; // un code peut être coupé entre deux lectures
+    }
+
+    [GeneratedRegex(@"\x1b\]9;4;(?<state>\d);(?<percent>\d{1,3})(?:\x1b\\|\x07)")]
+    private static partial Regex Code();
+}
+
 /// <summary>Met à jour un programme. L'ancienne version n'est pas conservée : irréversible.</summary>
 internal sealed partial class UpgradeHandler : IActionHandler
 {
@@ -98,8 +140,10 @@ internal sealed partial class UpgradeHandler : IActionHandler
 
     public string? Prepare(string id, ActionRequest request) => null;
 
-    public void Execute(JournalEntry entry) => Winget.Run(
-        ["upgrade", "--id", entry.Request.Target, "--exact", "--version", entry.Request.Argument!, "--silent", "--accept-package-agreements"]);
+    public void Execute(JournalEntry entry) => Execute(entry, (_, _) => { });
+
+    public void Execute(JournalEntry entry, Action<ActionPhase, int?> report) => Winget.Follow(
+        ["upgrade", "--id", entry.Request.Target, "--exact", "--version", entry.Request.Argument!, "--silent", "--accept-package-agreements"], report);
 
     public void Undo(JournalEntry entry) => throw new SafetyException(Messages.UpdateNoUndo);
 

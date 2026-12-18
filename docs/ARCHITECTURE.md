@@ -117,9 +117,17 @@ Vérifiée > Annulée
 | Analyse planifiée | Définition précédente de la tâche | Remise en place ou suppression |
 | Cache de Windows Update | Dossier renommé à côté de l'original | Remis en place, impossible dès qu'une purge a commencé |
 | Désinstallation, mise à jour | Version notée | Irréversible, annoncée avant confirmation |
+| Pilote de Windows Update | Copie du pilote actuel s'il a été ajouté à Windows, et point de restauration de moins de 24 heures. Sans l'un ou l'autre, rien n'est installé | Irréversible depuis AxoLot, annoncée ; le rapport indique comment revenir en arrière |
 | DISM, SFC, CHKDSK, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
+
+### Pilotes et avancement (version 1.6)
+- Le processus admin ne reçoit qu'un identifiant Windows Update et un nom de matériel. Il retrouve lui-même la mise à jour, de type « pilote », et refuse si le matériel ne correspond pas. Les microprogrammes (BIOS…) sont toujours refusés.
+- « Réussi » pour Windows Update ne suffit pas : AxoLot relit le périphérique, et une erreur donne l'état « À vérifier ».
+- Le pourcentage vient de Windows Update ou de winget, jamais d'une estimation. Sans pourcentage, la barre défile.
+- winget ne donne son avancement qu'à un écran : il est lancé dans une [pseudo-console](https://learn.microsoft.com/windows/console/creating-a-pseudoconsole-session) invisible.
+- L'avancement ne retient jamais une action : un message que l'interface n'a pas lu est sauté. Fermer la fenêtre n'interrompt pas une installation commencée.
 
 ### Outils de Microsoft
 

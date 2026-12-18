@@ -80,6 +80,7 @@ a{color:#a33023}
 <tr><td>Réglage de confidentialité, service, tâche planifiée</td><td>Oui</td></tr>
 <tr><td>Purge de la quarantaine</td><td>Non</td></tr>
 <tr><td>Désinstallation ou mise à jour d’un programme</td><td>Non</td></tr>
+<tr><td>Installation d’un pilote</td><td>Pas depuis AxoLot. Dans le Gestionnaire de périphériques : Propriétés, Pilote, Version précédente</td></tr>
 <tr><td>Outils de réparation de Windows</td><td>Non, sauf la remise à neuf du cache de Windows Update</td></tr>
 </table>
 <p>Si un fichier ou un réglage a changé entre-temps, AxoLot le laisse tel quel et indique « À vérifier ».</p>
@@ -88,7 +89,8 @@ a{color:#a33023}
 <ul>
 <li><strong>Démarrage</strong> : l’interrupteur empêche un programme de se lancer tout seul. Il reste installé.</li>
 <li><strong>Programmes</strong> : AxoLot lance le désinstalleur de l’éditeur, puis montre les dossiers restants. Ne les mets en quarantaine que si tu ne comptes pas réinstaller le programme.</li>
-<li><strong>Mises à jour</strong> : la recherche passe par winget, la source de Microsoft. Ferme les programmes concernés avant de les mettre à jour.</li>
+<li><strong>Mises à jour des programmes</strong> : la recherche passe par winget, la source de Microsoft. Ferme les programmes concernés avant de les mettre à jour.</li>
+<li><strong>Pilotes</strong> : AxoLot montre ceux que Windows Update propose pour ton PC, et aucune autre source. Avant d’en installer un, il copie l’ancien et s’assure qu’un point de restauration récent existe. Si l’un des deux manque, rien n’est installé. Si tout fonctionne bien, tu peux t’en passer.</li>
 <li><strong>Sécurité</strong> : cet écran montre l’état de l’antivirus, du pare-feu et du chiffrement. Il ne modifie rien.</li>
 <li><strong>Confidentialité</strong> : chaque interrupteur allumé réduit les données envoyées à Microsoft.</li>
 <li><strong>Système</strong> : réservé à ceux qui savent ce qu’ils changent. Les services indispensables sont verrouillés.</li>

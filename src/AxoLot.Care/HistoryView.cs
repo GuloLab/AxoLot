@@ -155,7 +155,7 @@ public sealed class HistoryView : DockPanel
             SetDock(undo, Dock.Right);
             panel.Children.Add(undo);
         }
-        if (entry.Request.Kind == ActionKind.RunTool && File.Exists(entry.Backup))
+        if (entry.Request.Kind is ActionKind.RunTool or ActionKind.UpdateDriver && File.Exists(entry.Backup))
         {
             var report = new Button { Content = Strings.OpenReport, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(report, $"{Strings.OpenReport}{Strings.Colon}{entry.Request.Description}");

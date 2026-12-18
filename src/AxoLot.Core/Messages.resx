@@ -107,4 +107,16 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="WindowsUntil" xml:space="preserve"><value>{0} : {1}</value></data>
   <data name="DuplicateNoCopy" xml:space="preserve"><value>La copie gardée n’est plus identique, ou n’est plus là : rien n’a été déplacé.</value></data>
   <data name="AdminLauncherMissing" xml:space="preserve"><value>Rien n’a été lancé : le lanceur administrateur AxoLotAdmin.exe manque à côté d’AxoLot. Réinstalle AxoLot.</value></data>
+  <data name="DriverGone" xml:space="preserve"><value>Windows Update ne propose plus ce pilote. Refais une recherche.</value></data>
+  <data name="DriverLicence" xml:space="preserve"><value>Ce pilote demande d’accepter une licence : installe-le depuis Windows Update.</value></data>
+  <data name="DriverBusy" xml:space="preserve"><value>Windows installe déjà une mise à jour. Réessaie plus tard.</value></data>
+  <data name="DriverSearchFailed" xml:space="preserve"><value>La recherche de Windows Update n’a pas abouti. Vérifie la connexion, puis réessaie.</value></data>
+  <data name="DriverNotDownloaded" xml:space="preserve"><value>Le téléchargement du pilote a échoué (code {0}). Rien n’a été installé.</value></data>
+  <data name="DriverNotInstalled" xml:space="preserve"><value>Windows n’a pas installé ce pilote (code {0}).</value></data>
+  <data name="DriverRestartFirst" xml:space="preserve"><value>Windows attend déjà un redémarrage. Redémarre le PC avant d’installer un pilote.</value></data>
+  <data name="DriverNoDevice" xml:space="preserve"><value>Le matériel visé n’est plus branché.</value></data>
+  <data name="DriversOff" xml:space="preserve"><value>Les pilotes sont exclus de Windows Update sur ce PC, par un réglage de Windows. AxoLot respecte ce choix.</value></data>
+  <data name="DriverNoUndo" xml:space="preserve"><value>Pour revenir en arrière : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente. Sinon, utilise le point de restauration.</value></data>
+  <data name="RestoreReused" xml:space="preserve"><value>Point de restauration existant : {0:g}.</value></data>
+  <data name="DriverProblem" xml:space="preserve"><value>Pilote installé, mais Windows signale une erreur sur {0} (code {1}). Redémarre le PC. Si l’erreur reste : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente, ou le point de restauration.</value></data>
 </root>

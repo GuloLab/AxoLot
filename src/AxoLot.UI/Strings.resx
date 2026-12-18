@@ -372,15 +372,15 @@ Source : {2}</value></data>
   <data name="ActionRefused" xml:space="preserve"><value>Non concerné :</value></data>
   <data name="OpenReport" xml:space="preserve"><value>Rapport</value></data>
   <data name="UpdatesTab" xml:space="preserve"><value>Mises à jour</value></data>
-  <data name="UpdatesTitle" xml:space="preserve"><value>Garder tes programmes à jour</value></data>
-  <data name="UpdatesIntro" xml:space="preserve"><value>AxoLot interroge winget, la source officielle de Microsoft, seulement quand tu le demandes.</value></data>
+  <data name="UpdatesTitle" xml:space="preserve"><value>Garder ton PC à jour</value></data>
+  <data name="UpdatesIntro" xml:space="preserve"><value>Programmes par winget, pilotes par Windows Update : deux sources de Microsoft, interrogées seulement quand tu le demandes.</value></data>
   <data name="UpdatesSearch" xml:space="preserve"><value>Rechercher</value></data>
   <data name="UpdatesWindows" xml:space="preserve"><value>Windows Update</value></data>
   <data name="UpdatesAll" xml:space="preserve"><value>Tout mettre à jour</value></data>
   <data name="UpdatesOne" xml:space="preserve"><value>Mettre à jour</value></data>
   <data name="UpdatesReady" xml:space="preserve"><value>Prêt à chercher</value></data>
-  <data name="UpdatesNone" xml:space="preserve"><value>Aucune mise à jour trouvée</value></data>
-  <data name="UpdatesReadyText" xml:space="preserve"><value>winget contrôle l’empreinte de chaque programme avant de l’installer. Les programmes qu’il ne connaît pas se mettent à jour eux-mêmes.</value></data>
+  <data name="UpdatesNone" xml:space="preserve"><value>Programmes à jour</value></data>
+  <data name="UpdatesReadyText" xml:space="preserve"><value>winget contrôle l’empreinte de chaque programme, et Windows la signature de chaque pilote. La recherche dure environ une minute.</value></data>
   <data name="UpdatesCount" xml:space="preserve"><value>{0} mise(s) à jour disponible(s).</value></data>
   <data name="UpdatesUnreadable" xml:space="preserve"><value>{0} programme(s) ont un nom trop long pour être lus avec certitude. Mets-les à jour depuis leur propre menu.</value></data>
   <data name="UpdatesAction" xml:space="preserve"><value>Mise à jour de {0} : {1} → {2}</value></data>
@@ -538,7 +538,6 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="SystemNoProblemText" xml:space="preserve"><value>D’après le Gestionnaire de périphériques. Ceux que tu as désactivés toi-même ne sont pas comptés.</value></data>
   <data name="SystemDriverHelp" xml:space="preserve"><value>Mettre à jour un pilote</value></data>
   <data name="SystemDriverHelpText" xml:space="preserve"><value>Seulement depuis Windows Update ou le fabricant du PC, et seulement si quelque chose fonctionne mal.</value></data>
-  <data name="SystemDriverUpdate" xml:space="preserve"><value>Mises à jour facultatives</value></data>
   <data name="SystemMakerSite" xml:space="preserve"><value>Site du fabricant</value></data>
   <data name="SimulationTitle" xml:space="preserve"><value>Mode simulation</value></data>
   <data name="SimulationText" xml:space="preserve"><value>Les analyses et les aperçus fonctionnent, mais aucune action n’est exécutée, dans aucune fenêtre AxoLot ou AxoCare.</value></data>
@@ -880,4 +879,34 @@ Juste avant chaque déplacement, AxoLot compare la copie octet par octet avec ce
   <data name="RuleNote_whatsapp" xml:space="preserve"><value>Cache uniquement : messages, médias et compte ne sont pas touchés. WhatsApp doit être fermé.</value></data>
   <data name="Rule_pip" xml:space="preserve"><value>Cache de pip (Python)</value></data>
   <data name="RuleNote_pip" xml:space="preserve"><value>Paquets téléchargés gardés pour réinstaller plus vite : les paquets installés ne sont pas touchés.</value></data>
+  <data name="UpdatesNoneText" xml:space="preserve"><value>winget ne connaît pas tous les programmes. Les autres se mettent à jour eux-mêmes.</value></data>
+  <data name="UpdatesPrograms" xml:space="preserve"><value>Programmes</value></data>
+  <data name="UpdatesFailed" xml:space="preserve"><value>Recherche impossible</value></data>
+  <data name="UpdatesSearching" xml:space="preserve"><value>Recherche des mises à jour</value></data>
+  <data name="UpdatesSearchingText" xml:space="preserve"><value>Programmes et pilotes</value></data>
+  <data name="DriversSearching" xml:space="preserve"><value>Pilotes : Windows Update répond souvent en une demi-minute</value></data>
+  <data name="Percent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="PhasePreparing" xml:space="preserve"><value>Préparation et sauvegarde</value></data>
+  <data name="PhaseDownloading" xml:space="preserve"><value>Téléchargement</value></data>
+  <data name="PhaseInstalling" xml:space="preserve"><value>Installation</value></data>
+  <data name="DriversAll" xml:space="preserve"><value>Tout installer</value></data>
+  <data name="DriversInstall" xml:space="preserve"><value>Installer</value></data>
+  <data name="DriversNone" xml:space="preserve"><value>Aucun pilote proposé</value></data>
+  <data name="DriversNoneText" xml:space="preserve"><value>Windows Update n’a rien de plus récent pour ce PC. Le fabricant peut proposer une version plus récente, surtout pour la carte graphique.</value></data>
+  <data name="DriversFirmware" xml:space="preserve"><value>{0} microprogramme(s) (BIOS…) laissés à Windows Update ou au fabricant : une erreur y serait impossible à annuler.</value></data>
+  <data name="DriversOlder" xml:space="preserve"><value>Plus ancien que l’actuel</value></data>
+  <data name="DriversMissing" xml:space="preserve"><value>Sans pilote</value></data>
+  <data name="DriversSize" xml:space="preserve"><value>{0} au maximum</value></data>
+  <data name="DriversOff" xml:space="preserve"><value>Les pilotes sont exclus de Windows Update sur ce PC, par un réglage de Windows. AxoLot respecte ce choix.</value></data>
+  <data name="DriversRestart" xml:space="preserve"><value>Redémarre le PC</value></data>
+  <data name="DriversRestartText" xml:space="preserve"><value>Windows terminera l’installation au prochain démarrage.</value></data>
+  <data name="DriversAction" xml:space="preserve"><value>Pilote : {0}</value></data>
+  <data name="DriversConfirm" xml:space="preserve"><value>Installer :
+{0}
+
+Avant de commencer, AxoLot copie le pilote actuel et s’assure qu’un point de restauration de moins de 24 heures existe. Si l’un des deux échoue, rien n’est installé.
+
+Enregistre ton travail et branche le PC sur secteur. L’écran, le son ou le réseau peuvent se couper un instant. N’éteins pas le PC pendant l’installation.
+
+Pour revenir en arrière : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente.</value></data>
 </root>

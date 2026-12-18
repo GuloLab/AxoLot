@@ -19,6 +19,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.3** | Sur mesure | Règles de nettoyage pour tes applications | 10 |
 | **1.4** | Sas | Lanceur natif qui vide l'environnement avant l'autorisation administrateur | 11 |
 | **1.5** | Clé | Autorisation administrateur obligatoire, demandée une fois au lancement | 12 |
+| **1.6** | Pilote | Pilotes depuis Windows Update, barre d'avancement | 13 bis |
 | **2.0 alpha 1** | Pulse Linux | Monitoring sous Linux, sans droits root | 13 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.

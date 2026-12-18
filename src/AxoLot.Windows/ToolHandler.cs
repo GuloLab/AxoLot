@@ -19,6 +19,8 @@ public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, Disk
 internal sealed class ToolHandler(string data) : IActionHandler
 {
     private const string Done = "AxoLot: OK", Failure = "AxoLot: not OK";
+    /// <summary>Types d'opération de l'API de restauration : réglage modifié, pilote installé.</summary>
+    internal const uint SettingsChange = 12, DriverInstall = 10;
     private const long DriverSpace = 10L * 1024 * 1024 * 1024;
 
     public ActionKind Kind => ActionKind.RunTool;
@@ -132,7 +134,7 @@ internal sealed class ToolHandler(string data) : IActionHandler
                 Directory.CreateDirectory(folder);
                 if (Launch(report, "pnputil.exe", "/export-driver", "*", folder) is var export and not 0) return string.Format(Messages.DriversFailed, export);
                 return Say(report, string.Format(Messages.DriversCopied, folder, folder));
-            case RepairTool.RestorePoint: return RestorePoint(report);
+            case RepairTool.RestorePoint: return RestorePoint(report, SettingsChange);
             default: throw new SafetyException(Messages.ToolForbidden);
         }
     }
@@ -143,7 +145,7 @@ internal sealed class ToolHandler(string data) : IActionHandler
         return null;
     }
 
-    private static int Launch(TextWriter report, string tool, params string[] arguments)
+    internal static int Launch(TextWriter report, string tool, params string[] arguments)
     {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         // Relevé sur Windows 10 et 11 : SFC écrit en UTF-16, PnPUtil en ANSI, CHKDSK aussi mais seulement sous Windows 11, les autres en OEM ou en UTF-8.
@@ -197,14 +199,14 @@ internal sealed class ToolHandler(string data) : IActionHandler
         return Manage(() => (uint)volume.InvokeMethod("Chkdsk", [true, true, false, false, false, true]));
     }
 
-    private static string? RestorePoint(TextWriter report)
+    internal static string? RestorePoint(TextWriter report, uint type)
     {
         using var restore = new ManagementClass(@"root\default:SystemRestore");
         uint Last() => restore.GetInstances().Cast<ManagementBaseObject>().Select(p => (uint)p["SequenceNumber"]).DefaultIfEmpty().Max();
         var before = Manage(Last);
         var code = Manage(() =>
         {
-            try { return Convert.ToUInt32(restore.InvokeMethod("CreateRestorePoint", ["AxoLot", 12u, 100u]), CultureInfo.InvariantCulture); }
+            try { return Convert.ToUInt32(restore.InvokeMethod("CreateRestorePoint", ["AxoLot", type, 100u]), CultureInfo.InvariantCulture); }
             catch (COMException e) when ((uint)e.HResult == 0x80070422) { return 1058u; } // même refus, sous une autre forme
         });
         if (code == 1058) return Messages.RestoreOff;

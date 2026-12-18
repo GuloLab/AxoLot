@@ -21,6 +21,9 @@ public abstract class ActionView : DockPanel
 
     protected StackPanel List { get; } = new() { Spacing = 8 };
 
+    /// <summary>Sous le titre, visible seulement pendant un travail qui sait dire où il en est.</summary>
+    private protected ProgressCard Progress { get; } = new();
+
     protected ActionView(string title, string intro, params Control[] actions)
     {
         _intro = intro;
@@ -29,6 +32,8 @@ public abstract class ActionView : DockPanel
         var header = AxoTheme.Header(title, _status, actions);
         SetDock(header, Dock.Top);
         Children.Add(header);
+        SetDock(Progress, Dock.Top);
+        Children.Add(Progress);
     }
 
     /// <summary>Lit l'état hors du fil d'affichage, puis met l'écran à jour.</summary>
@@ -56,6 +61,7 @@ public abstract class ActionView : DockPanel
         try { await LoadAsync(); }
         catch (Exception e) when (CareText.IsExpected(e)) { message ??= e.Message; }
         timer.Stop();
+        Progress.IsVisible = false;
         _status.Text = message ?? _intro;
         IsEnabled = true;
         _running = false;
@@ -84,12 +90,30 @@ public abstract class ActionView : DockPanel
         _watch.Start();
         if (!agreed) return null;
 
-        var results = engine is null ? await ElevatedClient.ExecuteAsync(plan) : await Task.Run(() => engine.Execute(plan.Confirm()));
+        // Les autres actions sont courtes, ou lancent un outil qui ne dit pas où il en est.
+        var finished = false;
+        var steps = ready[0].Request.Kind is ActionKind.UpgradePackage or ActionKind.UpdateDriver
+            ? new Progress<ActionProgress>(step => { if (!finished) Progress.Show(step); }) : null;
+        IReadOnlyList<JournalEntry> results;
+        try { results = engine is null ? await ElevatedClient.ExecuteAsync(plan, steps) : await ToTheEnd(() => engine.Execute(plan.Confirm(), steps: steps)); }
+        finally { finished = true; }
         var failed = results.Where(r => r.State != ActionState.Verified && r.Error is not null).ToList();
         var summary = CareText.Report(results, results.Count, ActionState.Verified);
         report(failed.Count == 0 ? summary : results.Count == 1 ? failed[0].Error!
             : summary + "\n" + string.Join("\n", failed.Select(f => $"{f.Request.Description}{Strings.Colon}{f.Error}")));
         return results;
+    }
+
+    /// <summary>Fermer la fenêtre n'interrompt pas une installation : le processus attend ce fil, puis s'arrête.</summary>
+    private static Task<T> ToTheEnd<T>(Func<T> action)
+    {
+        var result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        new Thread(() =>
+        {
+            try { result.SetResult(action()); }
+            catch (Exception e) { result.SetException(e); }
+        }) { IsBackground = false }.Start();
+        return result.Task;
     }
 
     /// <summary>Raccourci quand seul le message compte.</summary>

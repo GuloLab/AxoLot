@@ -63,7 +63,7 @@ public static class Inventory
         [.. Query("SELECT Name, DeviceID, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE ConfigManagerErrorCode <> 0", o =>
             new DeviceProblem(o["Name"] as string ?? (string)o["DeviceID"], (uint)o["ConfigManagerErrorCode"])).Where(p => p.Code is not (22 or 45))];
 
-    private static List<T> Query<T>(string query, Func<ManagementBaseObject, T> read) => ToolHandler.Manage(() =>
+    internal static List<T> Query<T>(string query, Func<ManagementBaseObject, T> read) => ToolHandler.Manage(() =>
     {
         using var search = new ManagementObjectSearcher(query);
         using var found = search.Get();

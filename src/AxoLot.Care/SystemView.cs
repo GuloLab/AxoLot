@@ -115,7 +115,7 @@ public sealed class SystemView : ActionView
             List.Children.Add(Row(Icons.Warning, "AxoStatusPartial", problem.Name, CareText.Format(Strings.SystemProblem, problem.Code),
                 Action(Strings.SystemExplain, problem.Name, () => Open(Inventory.DeviceCodes))));
         if (_problems.Count == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", Strings.SystemNoProblem, Strings.SystemNoProblemText));
-        var update = Action(Strings.SystemDriverUpdate, "Windows Update", () => Open("ms-settings:windowsupdate-optionalupdates"));
+        var update = Action(Strings.UpdatesSearch, "Windows Update", () => AxoApp.Open(Strings.UpdatesTab));
         Control[] links = Inventory.Maker() is { } maker ? [Action(Strings.SystemMakerSite, maker.Maker, () => Open(maker.Url)), update] : [update];
         List.Children.Add(Row(Icons.Update, "AxoAccent", Strings.SystemDriverHelp, Strings.SystemDriverHelpText, links));
     }

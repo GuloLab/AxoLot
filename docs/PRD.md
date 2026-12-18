@@ -73,7 +73,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-5 | Mises à jour d'applications avec winget | P0 |
 | CARE-6 | État de sécurité : Defender, pare-feu, BitLocker, Secure Boot, mises à jour | P0 |
 | CARE-7 | Désinstallation et recherche de résidus | P1 |
-| CARE-8 | Pilotes : inventaire, sauvegarde, périphériques en erreur, lien fabricant | P1 |
+| CARE-8 | Pilotes : inventaire, sauvegarde, périphériques en erreur, lien fabricant, installation depuis Windows Update seulement | P1 |
 | CARE-9 | Services et tâches planifiées, en vue expert | P1 |
 | CARE-10 | Réglages de confidentialité documentés et réversibles | P1 |
 | CARE-11 | Planification des analyses, avec notification | P1 |

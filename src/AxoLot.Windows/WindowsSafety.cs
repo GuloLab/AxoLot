@@ -59,6 +59,7 @@ public static class WindowsSafety
         new ToolHandler(AdminData),
         new UpdateCacheHandler(),
         new TaskHandler(),
+        new DriverHandler(AdminData),
     ];
 
     /// <summary>Actions admin. Liste fermée, à n'utiliser que dans le processus élevé.</summary>

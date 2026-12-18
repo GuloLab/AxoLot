@@ -54,21 +54,29 @@ public sealed class SafetyEngine
         })]);
     }
 
-    public IReadOnlyList<JournalEntry> Execute(ConfirmedPlan plan, IProgress<int>? progress = null)
+    public IReadOnlyList<JournalEntry> Execute(ConfirmedPlan plan, IProgress<int>? progress = null, IProgress<ActionProgress>? steps = null)
     {
         if (Simulated()) throw new SafetyException(SimulationNotice(plan.Items.Count(i => i.Snapshot is not null)));
         using var guard = Lock();
         var session = NewId();
         var results = new List<JournalEntry>();
+        var total = plan.Items.Count(i => i.Snapshot is not null);
+        var (preparing, running) = (0, 0);
         foreach (var batch in plan.Items.Chunk(BatchSize))
         {
-            var entries = batch.Select(item => Prepare(session, item)).ToArray();
+            var entries = batch.Select(item =>
+            {
+                if (item.Snapshot is not null) steps?.Report(new(++preparing, total, item.Request.Description, ActionPhase.Preparing, null));
+                return Prepare(session, item);
+            }).ToArray();
             Journal.Add(entries);
             Checkpoint?.Invoke("prepared");
             for (var i = 0; i < entries.Length; i++)
             {
+                if (batch[i].Snapshot is not null) running++;
                 if (entries[i].State != ActionState.Prepared) continue;
-                entries[i] = Run(entries[i]);
+                var (index, description) = (running, entries[i].Request.Description);
+                entries[i] = Run(entries[i], (phase, percent) => steps?.Report(new(index, total, description, phase, percent)));
                 Checkpoint?.Invoke("executed");
             }
             Journal.SetState(entries);
@@ -147,10 +155,10 @@ public sealed class SafetyEngine
             : entry with { Error = error };
     }
 
-    private JournalEntry Run(JournalEntry entry)
+    private JournalEntry Run(JournalEntry entry, Action<ActionPhase, int?> report)
     {
         var handler = _handlers[entry.Request.Kind];
-        var error = Try(() => handler.Execute(entry));
+        var error = Try(() => handler.Execute(entry, report));
         var actual = Inspect(handler, entry);
         if (error is null && actual == ActualState.After) return entry with { State = ActionState.Verified };
 

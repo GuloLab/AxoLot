@@ -6,7 +6,14 @@ public enum ActionKind
     UpgradePackage, UninstallProgram, RunTool, ResetUpdateCache, SetTaskEnabled, SetScanSchedule,
     /// <summary>Copie en trop d'un fichier personnel. Argument : la copie gardée, comparée octet par octet au moment de l'action.</summary>
     QuarantineDuplicate,
+    /// <summary>Pilote proposé par Windows Update. Argument : matériel visé.</summary>
+    UpdateDriver,
 }
+
+public enum ActionPhase { Preparing, Downloading, Installing }
+
+/// <param name="Percent">Donné par l'outil qui travaille, ou null s'il n'en donne pas : jamais estimé.</param>
+public sealed record ActionProgress(int Index, int Total, string Description, ActionPhase Phase, int? Percent);
 
 public enum Risk { Low, Medium, High }
 
@@ -64,6 +71,10 @@ public interface IActionHandler
     string? Prepare(string id, ActionRequest request);
 
     void Execute(JournalEntry entry);
+
+    /// <summary>Pour les actions longues qui savent dire où elles en sont.</summary>
+    void Execute(JournalEntry entry, Action<ActionPhase, int?> report) => Execute(entry);
+
     void Undo(JournalEntry entry);
 
     /// <summary>Détruit définitivement la sauvegarde.</summary>

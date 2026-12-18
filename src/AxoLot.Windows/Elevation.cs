@@ -30,7 +30,23 @@ internal sealed record PurgeCommand(string[] Ids) : ElevatedCommand;
 /// <summary>Lecture seule et sans paramètre : rapports d'écran bleu et durées de démarrage.</summary>
 internal sealed record ReportsCommand : ElevatedCommand;
 
-internal sealed record ElevatedReply(JournalEntry[]? Entries, string? Error, PcEvent[]? Reports = null);
+internal sealed record ElevatedReply(JournalEntry[]? Entries, string? Error, PcEvent[]? Reports = null, ActionProgress? Progress = null);
+
+/// <summary>
+/// Envoie l'avancement sans jamais retenir l'action : si l'interface ne lit pas encore le message précédent, celui-ci est sauté.
+/// </summary>
+internal sealed class ProgressSender(Stream stream, CancellationToken cancel) : IProgress<ActionProgress>
+{
+    private Task _sending = Task.CompletedTask;
+
+    public void Report(ActionProgress value)
+    {
+        if (_sending.IsCompletedSuccessfully) _sending = ElevatedProtocol.WriteAsync(stream, new ElevatedReply(null, null, Progress: value), cancel);
+    }
+
+    /// <summary>À attendre avant la réponse finale, pour ne pas mélanger deux messages. Lève IOException si l'interface est partie.</summary>
+    public Task Completion => _sending;
+}
 
 /// <summary>Messages JSON précédés de leur longueur.</summary>
 internal static class ElevatedProtocol
@@ -206,7 +222,9 @@ public static class ElevatedServer
                     engine = createEngine();
                     engine.Recover();
                 }
-                reply = new([.. Run(engine, command)], null);
+                var progress = new ProgressSender(server, cancel);
+                try { reply = new([.. Run(engine, command, progress)], null); }
+                finally { await progress.Completion; }
             }
             catch (EndOfStreamException) { return true; }
             catch (Exception e) when (e is JsonException or NotSupportedException or InvalidDataException)
@@ -223,13 +241,13 @@ public static class ElevatedServer
         }
     }
 
-    private static IReadOnlyList<JournalEntry> Run(SafetyEngine engine, ElevatedCommand command)
+    private static IReadOnlyList<JournalEntry> Run(SafetyEngine engine, ElevatedCommand command, IProgress<ActionProgress> progress)
     {
         switch (command)
         {
             case ExecuteCommand execute:
                 var expected = execute.Actions.Select(a => a.Before).ToArray();
-                return engine.Execute(engine.Preview(execute.Actions.Select(a => a.Request)).Expecting(expected).Confirm());
+                return engine.Execute(engine.Preview(execute.Actions.Select(a => a.Request)).Expecting(expected).Confirm(), steps: progress);
             case UndoCommand undo: return engine.Undo(undo.Ids);
             case PurgeCommand purge: return engine.Purge(purge.Ids);
             default: throw new InvalidDataException();
@@ -279,19 +297,19 @@ public static class ElevatedClient
     }
 
     /// <summary>Une commande à la fois : la suivante attend, même derrière une réparation de plusieurs minutes.</summary>
-    private static async Task<ElevatedReply> CommandAsync(ElevatedCommand command)
+    private static async Task<ElevatedReply> CommandAsync(ElevatedCommand command, IProgress<ActionProgress>? progress = null)
     {
         await Sending.WaitAsync();
         try
         {
             var (pipe, pid) = await OpenAsync();
-            return await ReplyAsync(pipe, pid, command, CancellationToken.None);
+            return await ReplyAsync(pipe, pid, command, CancellationToken.None, progress);
         }
         finally { Sending.Release(); }
     }
 
-    public static Task<IReadOnlyList<JournalEntry>> ExecuteAsync(Plan plan) => SendAsync(new ExecuteCommand(
-        [.. plan.Items.Where(i => i.Snapshot is not null).Select(i => new ElevatedAction(i.Request, i.Snapshot!.Before))]), plan.Items.Count(i => i.Snapshot is not null));
+    public static Task<IReadOnlyList<JournalEntry>> ExecuteAsync(Plan plan, IProgress<ActionProgress>? progress = null) => SendAsync(new ExecuteCommand(
+        [.. plan.Items.Where(i => i.Snapshot is not null).Select(i => new ElevatedAction(i.Request, i.Snapshot!.Before))]), plan.Items.Count(i => i.Snapshot is not null), progress);
 
     public static Task<IReadOnlyList<JournalEntry>> UndoAsync(IReadOnlyCollection<string> ids) => SendAsync(new UndoCommand([.. ids]), ids.Count);
 
@@ -301,10 +319,10 @@ public static class ElevatedClient
     public static async Task<IReadOnlyList<PcEvent>> ReadReportsAsync() =>
         (await CommandAsync(new ReportsCommand())).Reports ?? throw new SafetyException(Messages.ReplyInvalid);
 
-    private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count)
+    private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count, IProgress<ActionProgress>? progress = null)
     {
         if (WindowsSafety.Simulation) throw new SafetyException(SafetyEngine.SimulationNotice(count));
-        return (await CommandAsync(command)).Entries ?? throw new SafetyException(Messages.ReplyInvalid);
+        return (await CommandAsync(command, progress)).Entries ?? throw new SafetyException(Messages.ReplyInvalid);
     }
 
     /// <summary>
@@ -382,7 +400,7 @@ public static class ElevatedClient
     }
 
     /// <returns>Une réponse sans erreur.</returns>
-    internal static async Task<ElevatedReply> ReplyAsync(string pipe, int serverPid, ElevatedCommand command, CancellationToken cancel)
+    internal static async Task<ElevatedReply> ReplyAsync(string pipe, int serverPid, ElevatedCommand command, CancellationToken cancel, IProgress<ActionProgress>? progress = null)
     {
         // Identification seule : le serveur ne peut pas agir au nom de l'utilisateur.
         using var client = new NamedPipeClientStream(".", pipe, PipeDirection.InOut, PipeOptions.Asynchronous, TokenImpersonationLevel.Identification);
@@ -390,7 +408,8 @@ public static class ElevatedClient
         {
             await ConnectAsync(client, serverPid, cancel);
             await ElevatedProtocol.WriteAsync(client, command, cancel);
-            var reply = await ElevatedProtocol.ReadAsync<ElevatedReply>(client, cancel);
+            ElevatedReply reply;
+            while ((reply = await ElevatedProtocol.ReadAsync<ElevatedReply>(client, cancel)).Progress is { } step) progress?.Report(step);
             return reply.Error is null ? reply : throw new SafetyException(reply.Error);
         }
         catch (Exception e) when (e is IOException or TimeoutException or JsonException)
