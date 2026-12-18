@@ -585,6 +585,34 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 
 **Constat sur Fedora :** retirer AxoLot pendant qu'il est ouvert le laisse en place, mais dnf enlève quand même ses dépendances devenues inutiles. Il faut le fermer et relancer le retrait, comme le dit le guide.
 
+## Lot 16 : AxoPulse pour macOS, version 3.0.0-alpha.1
+- [x] Processeur par cœur, mémoire, puce graphique, disques, batterie et réseau, par les interfaces publiques du noyau et IOKit, sans mot de passe
+- [x] Application et image disque pour puce Apple et pour Intel
+- [x] Essais automatiques sur un Mac de GitHub, à chaque envoi de la branche `macos`
+
+**Validé quand :** AxoPulse s'installe depuis l'image disque, s'ouvre et affiche de vraies mesures sur macOS.
+
+**Résultats, sur une machine virtuelle macOS 15.8.3 (puce M2 Pro virtuelle) :**
+- 5 tests sur 5. Processeur, mémoire, disque et réseau mesurés ; historique écrit avec le SQLite de macOS
+- Version Apple, et version Intel par la traduction Rosetta : installées, ouvertes en français, Performance, Capteurs et Réglages affichés au clic, puis fermées sans plantage
+- Mémoire : 219 à 251 Mo relevés par `ps`
+- Après la mise en commun du code des capteurs : 174 tests sous Windows, 28 sur Ubuntu et 28 sur Fedora
+
+**Non testé :**
+- Un vrai Mac : batterie, charge de la puce graphique (la machine virtuelle ne la donne pas), disques externes, veille
+- Un vrai Mac Intel, macOS 26 et 27
+- L'avertissement de macOS au premier lancement, et la mini-fenêtre
+
+**Limites :**
+- Ni température du processeur ni ventilateurs : Apple ne documente pas leur lecture
+- Application non notarisée par Apple : au premier lancement, l'autoriser dans Réglages Système, Confidentialité et sécurité. La notarisation demande un compte développeur Apple payant
+- Pas de réduction dans la barre des menus, ni de guide pour Mac
+- La machine virtuelle a montré une fois une seconde carte graphique « Unknown Unknown », sans valeur
+
+## Lots suivants pour macOS (proposés, non commencés)
+- Lot 17 : AxoCare pour macOS (caches, démarrage, quarantaine et annulation ; les mises à jour restent à Apple)
+- Lot 18 : AxoLot pour macOS (accueil, chronologie, pannes, guide)
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

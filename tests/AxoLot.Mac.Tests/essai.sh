@@ -8,6 +8,7 @@ defaults write -g AppleLanguages -array fr-FR en-US; defaults write -g AppleLoca
 rm -rf /Applications/AxoPulse.app
 hdiutil attach -quiet "$1"; cp -R /Volumes/AxoPulse/AxoPulse.app /Applications/; hdiutil detach -quiet /Volumes/AxoPulse
 # « open » transmet la langue du terminal ; le Finder, lui, n'en transmet pas.
+click 500 12 # souris hors de la fenêtre : une infobulle passerait pour la fenêtre principale
 echo "LANG=${LANG:-} LC_ALL=${LC_ALL:-}"
 env -u LANG -u LC_ALL open /Applications/AxoPulse.app; sleep 12
 lipo -archs /Applications/AxoPulse.app/Contents/MacOS/AxoPulse
@@ -17,7 +18,6 @@ read -r x y < <(osascript -e 'tell application "System Events" to tell process "
 x=${x:-0} y=${y:-28}; echo "fenêtre en $x,$y"
 osascript -e 'tell application "System Events" to get name of first process whose frontmost is true'
 click $((x + 110)) $((y + 28 + 169)); shot 2-capteurs
-click $((x + 110)) $((y + 28 + 169)) 4; shot 2-capteurs-second-clic
 click $((x + 110)) $((y + ${BAS:-650})); shot 3-reglages
 ps -axo pid,rss,%cpu,comm | grep "[A]xoPulse"
 ls -la ~/Library/Application\ Support/AxoLot

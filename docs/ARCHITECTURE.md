@@ -62,14 +62,19 @@ src/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée minimes
   AppsLinux/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée Linux
+  AxoLot.Mac/  AppsMac/AxoPulse/   capteurs et point d'entrée macOS
 rules/windows/  rules/linux/        règles de nettoyage en JSON
-tests/AxoLot.Tests/  tests/AxoLot.Linux.Tests/ (à lancer sous Linux)
-installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive
+tests/AxoLot.Tests/  tests/AxoLot.Linux.Tests/ (à lancer sous Linux)  tests/AxoLot.Mac.Tests/ (à lancer sous macOS)
+installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive ; mac/ : application et image disque
 ```
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). macOS suivra.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Pour macOS, seul AxoPulse existe.
+
+**Capteurs macOS :** compteurs Mach, `sysctl` et registre IOKit, en lecture seule, sans outil lancé. `SensorCollector` (Core) calcule les débits pour Linux et macOS.
+
+**Essais macOS :** `.github/workflows/macos.yml` teste, construit, ouvre et photographie AxoPulse sur un Mac de GitHub, seulement sur la branche `macos`, car chaque minute compte dans le crédit du compte.
 
 **Capteurs Linux :** lecture de `/proc` et `/sys`, et de la bibliothèque NVML du pilote NVIDIA si elle est présente. Aucun outil lancé, aucune écriture. Une sonde en défaut ou débranchée donne « non disponible ».
 
