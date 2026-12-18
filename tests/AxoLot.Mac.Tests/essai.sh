@@ -5,14 +5,18 @@ shots=$2; mkdir -p "$shots"
 click() { osascript -l JavaScript -e "ObjC.import('CoreGraphics'); for (const t of [$.kCGEventLeftMouseDown, $.kCGEventLeftMouseUp]) { $.CGEventPost($.kCGHIDEventTap, $.CGEventCreateMouseEvent(null, t, {x: $1, y: $2}, 0)); delay(0.05) }"; sleep "${3:-2}"; }
 shot() { screencapture -x "$shots/$1.png"; }
 defaults write -g AppleLanguages -array fr-FR en-US; defaults write -g AppleLocale fr_FR
+rm -rf /Applications/AxoPulse.app
 hdiutil attach -quiet "$1"; cp -R /Volumes/AxoPulse/AxoPulse.app /Applications/; hdiutil detach -quiet /Volumes/AxoPulse
-open /Applications/AxoPulse.app; sleep 12
+# « open » transmet la langue du terminal ; le Finder, lui, n'en transmet pas.
+echo "LANG=${LANG:-} LC_ALL=${LC_ALL:-}"
+env -u LANG -u LC_ALL open /Applications/AxoPulse.app; sleep 12
+lipo -archs /Applications/AxoPulse.app/Contents/MacOS/AxoPulse
 osascript -e 'tell application "System Events" to tell process "AxoPulse" to get {position, size} of window 1' -e 'tell application "System Events" to get name of menu bar items of menu bar 1 of process "AxoPulse"'
 shot 1-performance
 read -r x y < <(osascript -e 'tell application "System Events" to tell process "AxoPulse" to set {a, b} to position of window 1' -e 'return (a as text) & " " & (b as text)')
 x=${x:-0} y=${y:-28}
 click $((x + 110)) $((y + 28 + 169)); shot 2-capteurs
-click $((x + 110)) $((y + ${BAS:-700})); shot 3-reglages
+click $((x + 110)) $((y + ${BAS:-650})); shot 3-reglages
 ps -axo pid,rss,%cpu,comm | grep "[A]xoPulse"
 ls -la ~/Library/Application\ Support/AxoLot
 osascript -e 'quit app "AxoPulse"'; sleep 3; pgrep -x AxoPulse && echo "ENCORE OUVERT"; true
