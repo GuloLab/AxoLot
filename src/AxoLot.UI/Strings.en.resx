@@ -980,7 +980,7 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="MeaningDisplayLinux" xml:space="preserve"><value>The graphics driver reported an error or stopped responding.</value></data>
   <data name="HomeGoDiskLinux" xml:space="preserve"><value>Slim down the system</value></data>
   <data name="HomeGoUpdateLinux" xml:space="preserve"><value>See updates</value></data>
-  <data name="WearSsdNoneTextLinux" xml:space="preserve"><value>AxoLot does not read SSD wear on Linux yet. The “smartctl” command, from the smartmontools package, shows it.</value></data>
+  <data name="WearSsdNoneTextLinux" xml:space="preserve"><value>No NVMe SSD could be read: this PC may not have one, or an administrator action is running. Wear of SATA drives is not read.</value></data>
   <data name="Exception_SIGSEGV" xml:space="preserve"><value>Access to a forbidden memory area</value></data>
   <data name="Exception_SIGBUS" xml:space="preserve"><value>Impossible memory access</value></data>
   <data name="Exception_SIGABRT" xml:space="preserve"><value>The program stopped itself after an error</value></data>

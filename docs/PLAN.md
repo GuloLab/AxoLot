@@ -568,8 +568,22 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - Debian, Linux Mint, ARM64
 
 **Limites :**
-- Usure des SSD et analyse planifiée absentes sous Linux
+- Analyse planifiée absente sous Linux. Usure des SSD ajoutée au lot 15 bis
 - Paquets non signés. L'adresse du mainteneur est fictive : à régler avant une diffusion publique
+
+## Lot 15 bis : usure des SSD sous Linux, version 2.0.0-beta.2 (demandé le 18 décembre 2026)
+- [x] Journal de santé NVMe lu par le processus admin, avec une commande sans paramètre et en lecture seule
+- [x] Mêmes constats, tendances et alertes que sous Windows
+
+**Validé quand :** AxoLot lit un SSD NVMe sous Linux et signale un défaut annoncé par le disque.
+
+**Résultats :** le programme livré, lancé dans une machine QEMU avec le noyau d'Ubuntu 6.8, lit deux SSD NVMe émulés. Le volume écrit est exact, et l'avertissement critique simulé est remonté.
+
+**Non testé :** un vrai SSD, et l'affichage d'un SSD dans la fenêtre Linux (elle partage son code avec Windows).
+
+**Limite :** SSD NVMe seulement. L'usure des disques SATA dépend du fabricant et n'est pas lue, comme sous Windows.
+
+**Constat sur Fedora :** retirer AxoLot pendant qu'il est ouvert le laisse en place, mais dnf enlève quand même ses dépendances devenues inutiles. Il faut le fermer et relancer le retrait, comme le dit le guide.
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.

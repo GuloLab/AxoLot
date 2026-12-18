@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Globalization;
 using Microsoft.Data.Sqlite;
 
@@ -100,6 +101,14 @@ public sealed class WearLog : IDisposable
 public sealed record SsdHealth(string Name, string Serial, byte Critical, int Used, int Spare, int SpareThreshold, double WrittenTb, long Hours, long MediaErrors)
 {
     public const string Source = "NVM Express Base Specification, SMART / Health Information (Log Page 02h)";
+
+    /// <param name="log">Les 512 octets de la page.</param>
+    internal static SsdHealth Parse(byte[] log, string name, string serial)
+    {
+        // Compteurs de 128 bits : les 64 bits bas suffisent pour des millions de To.
+        long Counter(int at) => (long)Math.Min(BinaryPrimitives.ReadUInt64LittleEndian(log.AsSpan(at)), long.MaxValue);
+        return new(name, serial, log[0], log[5], log[3], log[4], Counter(48) * 512_000.0 / 1e12, Counter(128), Counter(160));
+    }
 }
 
 public sealed record BatteryWeek(DateTimeOffset Time, long Design, long Full);

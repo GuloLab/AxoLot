@@ -980,7 +980,7 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="MeaningDisplayLinux" xml:space="preserve"><value>Le pilote graphique a signalé une erreur ou ne répondait plus.</value></data>
   <data name="HomeGoDiskLinux" xml:space="preserve"><value>Alléger le système</value></data>
   <data name="HomeGoUpdateLinux" xml:space="preserve"><value>Voir les mises à jour</value></data>
-  <data name="WearSsdNoneTextLinux" xml:space="preserve"><value>AxoLot ne lit pas encore l’usure des SSD sous Linux. La commande « smartctl », du paquet smartmontools, la donne.</value></data>
+  <data name="WearSsdNoneTextLinux" xml:space="preserve"><value>Aucun SSD NVMe n’a pu être lu : ce PC n’en a peut-être pas, ou une action administrateur est en cours. L’usure des disques SATA n’est pas lue.</value></data>
   <data name="Exception_SIGSEGV" xml:space="preserve"><value>Accès à une zone de mémoire interdite</value></data>
   <data name="Exception_SIGBUS" xml:space="preserve"><value>Accès à la mémoire impossible</value></data>
   <data name="Exception_SIGABRT" xml:space="preserve"><value>Le programme s’est arrêté lui-même après une erreur</value></data>

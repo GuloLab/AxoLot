@@ -25,16 +25,9 @@ public static class WearReader
             using var disk = CreateFileW(@"\\.\PhysicalDrive" + i.ToString(CultureInfo.InvariantCulture), 0, 3, 0, 3, 0, 0);
             if (disk.IsInvalid) continue;
             var (name, serial) = Describe(disk);
-            if (HealthLog(disk) is { } log) drives.Add(Parse(log, name, serial));
+            if (HealthLog(disk) is { } log) drives.Add(SsdHealth.Parse(log, name, serial));
         }
         return drives;
-    }
-
-    internal static SsdHealth Parse(byte[] log, string name, string serial)
-    {
-        // Compteurs de 128 bits : les 64 bits bas suffisent pour des millions de To.
-        long Counter(int at) => (long)Math.Min(BinaryPrimitives.ReadUInt64LittleEndian(log.AsSpan(at)), long.MaxValue);
-        return new(name, serial, log[0], log[5], log[3], log[4], Counter(48) * 512_000.0 / 1e12, Counter(128), Counter(160));
     }
 
     private static byte[]? HealthLog(SafeFileHandle disk)

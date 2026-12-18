@@ -13,6 +13,7 @@ namespace AxoLot.Core;
 [JsonDerivedType(typeof(ReportsCommand), "reports")]
 [JsonDerivedType(typeof(SearchPackagesCommand), "packages")]
 [JsonDerivedType(typeof(JournalCommand), "journal")]
+[JsonDerivedType(typeof(SsdsCommand), "ssds")]
 internal abstract record ElevatedCommand;
 
 /// <param name="Before">État vu par l'utilisateur dans l'aperçu : s'il a changé, l'action est refusée.</param>
@@ -31,12 +32,15 @@ internal sealed record SearchPackagesCommand : ElevatedCommand;
 /// <summary>Linux : faits du journal du système depuis une date, pour un compte qui n'a pas le droit de le lire. Lecture seule.</summary>
 internal sealed record JournalCommand(DateTimeOffset Since) : ElevatedCommand;
 
+/// <summary>Linux : journal de santé des SSD NVMe, que le noyau réserve à root. Lecture seule et sans paramètre.</summary>
+internal sealed record SsdsCommand : ElevatedCommand;
+
 /// <param name="Version">Version installée.</param>
 public sealed record PackageUpdate(string Name, string Id, string Version, string Available);
 
 /// <param name="Warning">Avertissement de l'outil, quand la liste des paquets peut être incomplète.</param>
 internal sealed record ElevatedReply(JournalEntry[]? Entries, string? Error, PcEvent[]? Reports = null, ActionProgress? Progress = null,
-    PackageUpdate[]? Packages = null, string? Warning = null);
+    PackageUpdate[]? Packages = null, string? Warning = null, SsdHealth[]? Ssds = null);
 
 /// <summary>
 /// Envoie l'avancement sans jamais retenir l'action : si l'interface ne lit pas encore le message précédent, celui-ci est sauté.

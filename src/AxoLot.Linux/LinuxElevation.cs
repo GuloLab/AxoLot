@@ -45,6 +45,7 @@ public static class LinuxElevatedServer
     {
         if (command is ReportsCommand) throw new InvalidDataException();
         if (command is JournalCommand journal) return new(null, null, Reports: [.. LinuxEvents.Journal(journal.Since)]);
+        if (command is SsdsCommand) return new(null, null, Ssds: [.. LinuxSsd.Read()]);
         if (command is not SearchPackagesCommand) return null;
         var packages = PackageManager.Search(out var warning);
         return new(null, null, Packages: [.. packages], Warning: warning);
@@ -108,10 +109,21 @@ public static class LinuxElevatedClient
     }
 
     /// <summary>null si le processus admin est occupé ou absent : la chronologie n'attend pas la fin d'une installation.</summary>
-    public static async Task<IReadOnlyList<PcEvent>?> ReadJournalAsync(DateTimeOffset since)
+    public static async Task<IReadOnlyList<PcEvent>?> ReadJournalAsync(DateTimeOffset since) => (await TryReadAsync(new JournalCommand(since)))?.Reports;
+
+    /// <summary>Liste vide si le processus admin est occupé, absent ou en échec : la batterie et le reste s'affichent quand même.</summary>
+    public static List<SsdHealth> Ssds()
     {
-        if (_server is not { HasExited: false } || Sending.CurrentCount == 0) return null;
-        return (await CommandAsync(new JournalCommand(since))).Reports;
+        try { return [.. TryReadAsync(new SsdsCommand()).GetAwaiter().GetResult()?.Ssds ?? []]; }
+        catch (SafetyException) { return []; }
+    }
+
+    /// <summary>Dix secondes suffisent pour laisser finir une autre lecture, pas pour attendre une installation.</summary>
+    private static async Task<ElevatedReply?> TryReadAsync(ElevatedCommand command)
+    {
+        if (_server is not { HasExited: false } || !await Sending.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false)) return null;
+        try { return await SendOneAsync(command, null).ConfigureAwait(false); }
+        finally { Sending.Release(); }
     }
 
     private static async Task<IReadOnlyList<JournalEntry>> SendAsync(ElevatedCommand command, int count, IProgress<ActionProgress>? progress = null)
@@ -124,13 +136,12 @@ public static class LinuxElevatedClient
     private static async Task<ElevatedReply> CommandAsync(ElevatedCommand command, IProgress<ActionProgress>? progress = null)
     {
         await Sending.WaitAsync();
-        try
-        {
-            if (_server is not { HasExited: false } server) throw new SafetyException(Messages.AdminGone);
-            return await ExchangeAsync(server.StandardOutput.BaseStream, server.StandardInput.BaseStream, command, progress);
-        }
+        try { return await SendOneAsync(command, progress); }
         finally { Sending.Release(); }
     }
+
+    private static Task<ElevatedReply> SendOneAsync(ElevatedCommand command, IProgress<ActionProgress>? progress) => _server is { HasExited: false } server
+        ? ExchangeAsync(server.StandardOutput.BaseStream, server.StandardInput.BaseStream, command, progress) : throw new SafetyException(Messages.AdminGone);
 
     internal static async Task<ElevatedReply> ExchangeAsync(Stream input, Stream output, ElevatedCommand command, IProgress<ActionProgress>? progress = null)
     {

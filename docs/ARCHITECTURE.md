@@ -168,7 +168,7 @@ L'autorisation administrateur est obligatoire (1.5) : elle est demandée une foi
 ### Linux (depuis la 2.0 alpha 2)
 - **Autorisation** : une fois au lancement, par `pkexec`. L'interface lancée en root est refusée.
 - **Canal** : l'entrée et la sortie du processus élevé, que seul son parent possède. Mêmes commandes typées que sous Windows, boucle commune dans `Elevated.cs`.
-- **Liste fermée** : recherche et mise à jour de paquets (nom et version exacts, revérifiés), cache d'apt ou de dnf, journaux de plus de 30 jours, lecture du journal depuis une date. Outils lancés par chemin absolu, sans interpréteur.
+- **Liste fermée** : recherche et mise à jour de paquets (nom et version exacts, revérifiés), cache d'apt ou de dnf, journaux de plus de 30 jours, lecture du journal depuis une date, journal de santé des SSD NVMe (page 02h, seule commande envoyée au disque). Outils lancés par chemin absolu, sans interpréteur.
 - **Durée de vie** : celle de l'interface ; une installation commencée se termine, même si la fenêtre est tuée ou le disque plein.
 - **Données admin** : `/var/lib/axolot`, modifiable par root seul, lisible par tous pour l'historique. Limite : un autre compte peut y tenir un verrou de lecture et faire échouer une action.
 - **Quarantaine** : sans droits admin. `openat2` refuse tout lien, un bail du noyau repère un fichier ouvert, `renameat2` n'écrase rien ; même disque et même propriétaire exigés.

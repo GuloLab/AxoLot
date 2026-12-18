@@ -136,7 +136,6 @@ public sealed class WearView : ActionView
         var sheet = await Task.Run(() => WearData.Read(DateTimeOffset.Now));
         List.Children.Clear();
         foreach (var line in WearData.Lines(sheet)) List.Children.Add(Row(line.Icon, line.Color, line.Title, line.Details, AxoTheme.Badge(line.Badge, line.Color)));
-        List.Children.Add(AxoTheme.Text(OperatingSystem.IsWindows()
-            ? CareText.Format(Strings.WearSources, SsdHealth.Source, HomeModule.Platform.BatterySource) : CareText.Format(Strings.WearSourceLine, HomeModule.Platform.BatterySource), 12, secondary: true));
+        List.Children.Add(AxoTheme.Text(CareText.Format(Strings.WearSources, SsdHealth.Source, HomeModule.Platform.BatterySource), 12, secondary: true));
     }
 }

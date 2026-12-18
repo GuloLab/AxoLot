@@ -235,6 +235,8 @@ public sealed class CareLinuxTests : IDisposable
         var tool = await LinuxElevatedClient.ExchangeAsync(input, output, new ExecuteCommand([new(new(ActionKind.RunTool, "rm", "-rf /", "", Risk.Low, ""), "")]));
         Assert.Equal(ActionState.Abandoned, tool.Entries!.Single().State);
 
+        Assert.NotNull((await LinuxElevatedClient.ExchangeAsync(input, output, new SsdsCommand())).Ssds); // vide sans NVMe, jamais une erreur
+
         await output.WriteAsync(new byte[] { 8, 0, 0, 0 }.Concat("rm -rf /"u8.ToArray()).ToArray(), TestContext.Current.CancellationToken);
         Assert.NotNull((await ElevatedProtocol.ReadAsync<ElevatedReply>(input, TestContext.Current.CancellationToken)).Error);
         await server.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken); // pas de deuxième chance

@@ -88,7 +88,7 @@ public sealed class WearTests
         BitConverter.GetBytes(422UL).CopyTo(log, 128);
         BitConverter.GetBytes(2UL).CopyTo(log, 160);
 
-        var s = WearReader.Parse(log, "SAMSUNG", "S1");
+        var s = SsdHealth.Parse(log, "SAMSUNG", "S1");
         Assert.Equal((0, 4, 97, 10, 422L, 2L), (s.Critical, s.Used, s.Spare, s.SpareThreshold, s.Hours, s.MediaErrors));
         Assert.InRange(s.WrittenTb, 6.49, 6.5);
     }

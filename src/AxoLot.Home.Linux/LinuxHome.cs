@@ -11,7 +11,7 @@ public static class LinuxHome
         Programs: () => [], // apt et dnf datent eux-mêmes leurs opérations
         AdminReports: null, // le processus admin lit déjà ce que le compte ne peut pas lire
         Driver: name => new(name, null, null, null),
-        Ssds: () => [], // ponytail: le journal de santé NVMe demande une commande root au disque ; à ajouter quand un vrai SSD pourra servir d'essai
+        LinuxElevatedClient.Ssds,
         new LinuxSystem().Batteries, LinuxSystem.BatterySource, LinuxSystem.Drives,
         [
             (Strings.CheckSystem, () => [Support(new LinuxSystem().Support(), DateOnly.FromDateTime(DateTime.Now))]),

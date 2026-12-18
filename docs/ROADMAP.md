@@ -23,6 +23,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **2.0 alpha 1** | Pulse Linux | Monitoring sous Linux, sans droits root | 13 |
 | **2.0 alpha 2** | Care Linux | Nettoyage, démarrage, paquets et journaux sous Linux | 14 |
 | **2.0 bêta 1** | Linux | AxoLot complet, chronologie et pannes, paquets deb et rpm, guide | 15 |
+| **2.0 bêta 2** | Usure Linux | Santé et usure des SSD NVMe sous Linux | 15 bis |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
@@ -35,7 +36,7 @@ Lancée le 17 décembre 2026, en lots 8 à 12 (voir le tableau et le PLAN).
 ### 2.0 : Linux
 Lancée le 18 décembre 2026, en trois lots : AxoPulse (13), AxoCare (14), AxoLot et paquets (15).
 - Distributions essayées : Ubuntu 24.04 et Fedora 44. Debian et Linux Mint visées, pas encore essayées
-- 2.0 finale : après des essais sur de vrais PC. Usure des SSD à ajouter
+- 2.0 finale : après des essais sur de vrais PC.
 - Capteurs par les interfaces du noyau (`hwmon`)
 - Paquets, journaux et services adaptés au système
 
