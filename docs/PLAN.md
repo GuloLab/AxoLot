@@ -595,7 +595,7 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 **Résultats, sur une machine virtuelle macOS 15.8.3 (puce M2 Pro virtuelle) :**
 - 5 tests sur 5. Processeur, mémoire, disque et réseau mesurés ; historique écrit avec le SQLite de macOS
 - Version Apple, et version Intel par la traduction Rosetta : installées, ouvertes en français, Performance, Capteurs et Réglages affichés au clic, puis fermées sans plantage
-- Mémoire : 219 à 251 Mo relevés par `ps`
+- Mémoire : 219 à 258 Mo relevés par `ps`
 - Après la mise en commun du code des capteurs : 174 tests sous Windows, 28 sur Ubuntu et 28 sur Fedora
 
 **Non testé :**
