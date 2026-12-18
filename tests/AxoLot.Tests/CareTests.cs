@@ -45,6 +45,24 @@ public sealed class CareTests : IDisposable
 
     private static CleaningRule[] Parse(string json) => CleaningRule.Parse(new MemoryStream(Encoding.UTF8.GetBytes(json)));
 
+    /// <summary>Profil factice de chaque application : le cache est pris, ses données jamais.</summary>
+    [Theory]
+    [InlineData("antigravity", @"Roaming\Antigravity IDE", @"Cache\Cache_Data\f_000001|Code Cache\js\index|GPUCache\data_0", @"User\settings.json|User\workspaceStorage\a\state.vscdb|Local Storage\leveldb\000003.log|CachedExtensionVSIXs\x.vsix")]
+    [InlineData("claude-desktop", @"Roaming\Claude", @"Cache\Cache_Data\f_000001|Code Cache\wasm\index|GPUCache\data_1", @"claude_desktop_config.json|Local Storage\leveldb\000005.ldb|IndexedDB\https_claude.ai_0.indexeddb.leveldb\000003.log")]
+    [InlineData("whatsapp", @"Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalCache\EBWebView", @"Default\Cache\Cache_Data\f_000002|Default\Code Cache\js\index", @"Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb\000003.log|Default\Local Storage\leveldb\000003.log|Local State")]
+    [InlineData("pip", @"Local\pip", @"Cache\http-v2\a\b\c|Cache\wheels\ab\x-1.0-py3-none-any.whl", @"pip.ini")]
+    public void Nouvelles_regles_ne_prennent_que_le_cache(string id, string app, string cache, string kept)
+    {
+        var rule = CleaningRule.All.Single(r => r.Id == id);
+        foreach (var file in cache.Split('|').Concat(kept.Split('|'))) Create(Path.Combine(app, file));
+        var paths = rule.Paths.Select(p => Path.Combine(_root, p.Replace("%APPDATA%", "Roaming").Replace("%LOCALAPPDATA%", "Local")));
+
+        var found = CleaningScanner.Scan(rule, paths, DateTime.UtcNow, TestContext.Current.CancellationToken).Select(f => Path.GetRelativePath(Path.Combine(_root, app), f.Path)).Order();
+
+        Assert.Equal(cache.Split('|').Order(), found);
+        Assert.False(string.IsNullOrEmpty(rule.Source));
+    }
+
     [Fact]
     public void Regles_livrees_valides_et_expliquees()
     {

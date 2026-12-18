@@ -170,6 +170,74 @@
     "license": "MIT, KUDU"
   },
   {
+    "id": "antigravity",
+    "category": "Apps",
+    "paths": [
+      "%APPDATA%\\Antigravity IDE\\Cache\\Cache_Data",
+      "%APPDATA%\\Antigravity IDE\\Code Cache",
+      "%APPDATA%\\Antigravity IDE\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "Antigravity IDE"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://www.electronjs.org/docs/latest/api/app",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "claude-desktop",
+    "category": "Apps",
+    "paths": [
+      "%APPDATA%\\Claude\\Cache\\Cache_Data",
+      "%APPDATA%\\Claude\\Code Cache",
+      "%APPDATA%\\Claude\\GPUCache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "claude"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://www.electronjs.org/docs/latest/api/app",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "whatsapp",
+    "category": "Apps",
+    "paths": [
+      "%LOCALAPPDATA%\\Packages\\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\\LocalCache\\EBWebView\\*\\Cache\\Cache_Data",
+      "%LOCALAPPDATA%\\Packages\\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\\LocalCache\\EBWebView\\*\\Code Cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "WhatsApp",
+      "WhatsApp.Root"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://learn.microsoft.com/microsoft-edge/webview2/concepts/user-data-folder",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "pip",
+    "category": "Apps",
+    "paths": [
+      "%LOCALAPPDATA%\\pip\\Cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://pip.pypa.io/en/stable/topics/caching/",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
     "id": "steam",
     "category": "Games",
     "paths": [

@@ -390,12 +390,34 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] SSD qui signale réellement un défaut : seulement en test
 
 ## Lot 10 : Règles de nettoyage sur mesure, version 1.3
-- [ ] Liste des applications installées dont les caches ne sont couverts par aucune règle
-- [ ] Nouvelles règles écrites d'après la documentation de chaque éditeur, avec leur source
+- [x] Liste des applications installées dont les caches ne sont couverts par aucune règle
+- [x] Nouvelles règles écrites d'après la documentation de chaque éditeur, avec leur source
 
 **Validé quand :** chaque nouvelle règle cite sa source et a été essayée en VM.
 
-**Besoin :** la liste des applications que tu veux voir nettoyées en priorité.
+**Inventaire du 18 décembre 2026 sur ton PC, en lecture seule :** Antigravity IDE (≈ 180 Mo), uv (136 Mo), WhatsApp (≈ 105 Mo), Claude (45 Mo), pip (44 Mo), DeepL (195 Mo), autopsy (88 Mo). Faute de liste de ta part, les règles suivent cet inventaire.
+
+| Règle | Dossiers | Source |
+|---|---|---|
+| Antigravity IDE | `Cache\Cache_Data`, `Code Cache`, `GPUCache` sous `%APPDATA%\Antigravity IDE` | [Electron, `app.getPath`](https://www.electronjs.org/docs/latest/api/app) : le cache disque est dans `sessionData`, par défaut le dossier de l'application |
+| Claude, application de bureau | les mêmes, sous `%APPDATA%\Claude` | Même source |
+| WhatsApp | `Cache\Cache_Data` et `Code Cache` de son dossier WebView2 | [Microsoft Learn, dossier de données WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/user-data-folder) : effaçable une fois l'application fermée |
+| Cache de pip | `%LOCALAPPDATA%\pip\Cache` | [Documentation de pip](https://pip.pypa.io/en/stable/topics/caching/) : emplacement, et `pip cache purge` le vide entièrement |
+
+**Écartés :**
+- **uv** : sa documentation dit qu'il n'est jamais sûr de toucher son cache directement. La commande `uv cache clean` est la seule voie
+- **DeepL et autopsy** : aucune documentation de l'éditeur sur leur cache
+- **Dossiers « Service Worker » et `CachedExtensionVSIXs`** : données d'application ou extensions, pas du cache documenté
+
+**Résultats, version 1.3.0 (156 tests automatisés) :**
+- Un test par règle, sur un profil factice où chaque application a son cache et ses vraies données (réglages, conversations, base de messages, `pip.ini`) : seul le cache est pris
+- VM Windows 11, avec ces dossiers recréés à leur vrai emplacement : 9 fichiers de cache mis en quarantaine depuis l'écran, 7 fichiers de données intacts, annulation depuis l'historique sans aucun écart sur les 16 fichiers
+
+**Écart :** l'annulation en VM a aussi annulé deux anciennes actions « analyse planifiée » du lot 5, restées dans l'historique de la VM.
+
+**Reste à vérifier :**
+- [ ] Les applications elles-mêmes après nettoyage : elles ne sont pas installées dans la VM, seuls leurs dossiers y ont été reproduits
+- [ ] Ta liste d'applications prioritaires, si d'autres te manquent
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.

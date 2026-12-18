@@ -868,4 +868,12 @@ Just before each move, AxoLot compares the copy byte by byte with the one you ke
   <data name="WearBadgeMeasured" xml:space="preserve"><value>Measured</value></data>
   <data name="WearSources" xml:space="preserve"><value>Sources: {0}; {1}. 100% wear is the manufacturer’s estimate, not a failure.</value></data>
   <data name="WearPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="Rule_antigravity" xml:space="preserve"><value>Antigravity IDE</value></data>
+  <data name="RuleNote_antigravity" xml:space="preserve"><value>Cache only: projects, extensions and settings are not touched.</value></data>
+  <data name="Rule_claude-desktop" xml:space="preserve"><value>Claude (desktop app)</value></data>
+  <data name="RuleNote_claude-desktop" xml:space="preserve"><value>Cache only: conversations, account and settings are not touched.</value></data>
+  <data name="Rule_whatsapp" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="RuleNote_whatsapp" xml:space="preserve"><value>Cache only: messages, media and account are not touched. WhatsApp must be closed.</value></data>
+  <data name="Rule_pip" xml:space="preserve"><value>pip cache (Python)</value></data>
+  <data name="RuleNote_pip" xml:space="preserve"><value>Downloaded packages kept to reinstall faster: installed packages are not touched.</value></data>
 </root>
