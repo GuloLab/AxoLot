@@ -61,11 +61,13 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             // Le rendu logiciel suffit à ces écrans : près de 70 Mo de RAM en moins, et la carte graphique reste en veille.
             .With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software] })
             .With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] })
+            .With(new AvaloniaNativePlatformOptions { RenderingMode = [AvaloniaNativeRenderingMode.Software] })
             .WithInterFont()
             .StartWithClassicDesktopLifetime(args);
 
     public override void Initialize()
     {
+        Name = title; // menu de macOS
         Resources.MergedDictionaries.Add(new ResourceInclude((Uri?)null) { Source = new("avares://AxoLot.UI/AxoBrandTokens.axaml") });
         var accent = (Color)this.FindResource(title switch { "AxoCare" => "AxoCareMintColor", "AxoPulse" => "AxoPulseCyanColor", _ => "AxoBrandCoralColor" })!;
         Resources["AxoAccent"] = new SolidColorBrush(accent);

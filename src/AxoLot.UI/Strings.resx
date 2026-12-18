@@ -988,4 +988,5 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="Exception_SIGFPE" xml:space="preserve"><value>Calcul impossible, comme une division par zéro</value></data>
   <data name="Exception_SIGTRAP" xml:space="preserve"><value>Arrêt de protection du programme</value></data>
   <data name="Exception_OOM" xml:space="preserve"><value>Arrêté par le système, faute de mémoire</value></data>
+  <data name="PulseKernelMac" xml:space="preserve"><value>Relevés fournis par macOS, en lecture seule et sans mot de passe. Les températures du processeur et les ventilateurs ne sont pas disponibles : Apple ne documente pas leur lecture.</value></data>
 </root>

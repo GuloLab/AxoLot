@@ -3,6 +3,7 @@
     <PackageReference Include="Microsoft.Data.Sqlite.Core" />
     <InternalsVisibleTo Include="AxoLot.Windows" />
     <InternalsVisibleTo Include="AxoLot.Linux" />
+    <InternalsVisibleTo Include="AxoLot.Mac" />
     <InternalsVisibleTo Include="AxoLot.Linux.Tests" />
     <InternalsVisibleTo Include="AxoLot.Tests" />
     <InternalsVisibleTo Include="AxoLot.Harness" />

@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using AxoLot.Core;
@@ -14,15 +13,12 @@ namespace AxoLot.Linux;
 /// </summary>
 /// <param name="root">« / », ou une copie factice pour les tests.</param>
 /// <param name="clock">Secondes écoulées.</param>
-internal sealed partial class LinuxSensors(string root = "/", Func<double>? clock = null)
+internal sealed partial class LinuxSensors(string root = "/", Func<double>? clock = null) : SensorCollector(clock)
 {
     private static readonly HashSet<string> CpuChips = ["coretemp", "k10temp", "zenpower", "cpu_thermal"];
     private static readonly HashSet<string> ReadElsewhere = [.. CpuChips, "nvme", "drivetemp", "amdgpu", "radeon", "nouveau"];
 
-    private readonly Func<double> _clock = clock ?? (() => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency);
-    private readonly Dictionary<string, (double Time, double[] Values)> _previous = [];
     private readonly Dictionary<string, string> _gpuNames = [];
-    private readonly List<Reading> _readings = [];
     private string? _cpuName;
     private bool _gpuPaused;
 
@@ -353,23 +349,6 @@ internal sealed partial class LinuxSensors(string root = "/", Func<double>? cloc
             .Select(n => int.TryParse(n, NumberStyles.None, CultureInfo.InvariantCulture, out var i) ? i : -1).Where(i => i >= 0).Order().ToList()
             .Select(i => (i, Text($"{chip}/{type}{i}_label") is { Length: > 0 } label ? label : null,
                 Text($"{chip}/{type}{i}_fault") == "1" ? null : Number($"{chip}/{type}{i}_input")));
-
-    private void Add(string device, string hardware, HardwareKind kind, string sensor, SensorUnit unit, double? value)
-    {
-        var first = $"{device}/{unit}/{sensor.Replace(' ', '-').Replace('/', '-')}".ToLowerInvariant();
-        var id = first;
-        for (var n = 2; _readings.Exists(r => r.Id == id); n++) id = $"{first}:{n}"; // deux sondes au même nom restent distinctes
-        _readings.Add(new(id, hardware, kind, sensor, unit, Reading.Clean(kind, unit, (float?)value)));
-    }
-
-    /// <returns>Écart depuis le relevé précédent, ou null au premier.</returns>
-    private (double Seconds, double[] Change)? Delta(string key, double[] values)
-    {
-        var now = _clock();
-        var known = _previous.TryGetValue(key, out var before);
-        _previous[key] = (now, values);
-        return known && now > before.Time ? (now - before.Time, [.. values.Zip(before.Values, (a, b) => a - b)]) : null;
-    }
 
     private string At(string path) => Path.Combine(root, path);
 

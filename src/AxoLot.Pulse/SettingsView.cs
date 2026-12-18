@@ -27,7 +27,7 @@ public sealed class SettingsView : DockPanel
             Children =
             {
                 AboutView.Section(Strings.Pulse,
-                    AxoTheme.Text(monitor.Platform.Full is not { } full ? Strings.PulseKernel : full.DriverInstalled() ? Strings.SettingsDriverOn : Strings.SettingsDriverOff, 13, secondary: true),
+                    AxoTheme.Text(monitor.Platform.Full is not { } full ? PulseModule.Kernel : full.DriverInstalled() ? Strings.SettingsDriverOn : Strings.SettingsDriverOff, 13, secondary: true),
                     tray,
                     Option(monitor, Strings.SettingsBlackBox, Strings.SettingsBlackBoxText, s => s.BlackBox, (s, v) => s.BlackBox = v)),
                 AboutView.Section(Strings.SettingsData, path, AxoTheme.Text(Strings.SettingsDataText, 13, secondary: true), open),

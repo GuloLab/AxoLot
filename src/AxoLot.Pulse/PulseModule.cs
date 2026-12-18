@@ -12,6 +12,9 @@ public static class PulseModule
     /// <summary>À choisir en tête du programme, avant tout écran.</summary>
     public static PulsePlatform? Platform { get; set; }
 
+    /// <summary>D'où viennent les relevés, quand le système donne déjà tout ce qu'il peut.</summary>
+    public static string Kernel => OperatingSystem.IsMacOS() ? Strings.PulseKernelMac : Strings.PulseKernel;
+
     /// <summary>Un seul lecteur de capteurs, partagé par l'accueil, le monitoring et les réglages.</summary>
     public static PulseHost Host => Shared.Value;
 

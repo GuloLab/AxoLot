@@ -75,7 +75,7 @@ public sealed class PulseHost
                 AxoTheme.SetContent(full, (starting = Monitor.IsStartingFull) ? Strings.PulseGoingFull : Strings.PulseGoFull, Icons.Shield);
             string?[] lines =
             [
-                Monitor.Sensors.Count == 0 ? Strings.PulseStarting : Monitor.Platform.Full is null ? Strings.PulseKernel : Monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited,
+                Monitor.Sensors.Count == 0 ? Strings.PulseStarting : Monitor.Platform.Full is null ? PulseModule.Kernel : Monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited,
                 Monitor.GpuPaused ? Strings.PulseGpuPaused : null, Monitor.Message, _notice,
             ];
             status.Text = string.Join("\n", lines.Where(s => s is not null));

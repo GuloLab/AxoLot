@@ -988,4 +988,5 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="Exception_SIGFPE" xml:space="preserve"><value>Impossible calculation, such as a division by zero</value></data>
   <data name="Exception_SIGTRAP" xml:space="preserve"><value>Program protection stop</value></data>
   <data name="Exception_OOM" xml:space="preserve"><value>Stopped by the system, out of memory</value></data>
+  <data name="PulseKernelMac" xml:space="preserve"><value>Readings provided by macOS, read-only and without a password. Processor temperatures and fans are not available: Apple does not document how to read them.</value></data>
 </root>

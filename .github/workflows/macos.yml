@@ -1,0 +1,36 @@
+# Essais sur un vrai macOS. Seulement sur la branche « macos » : chaque minute compte dans le crédit du compte.
+name: macOS
+on:
+  push:
+    branches: [macos]
+permissions:
+  contents: read
+concurrency:
+  group: macos
+  cancel-in-progress: true
+jobs:
+  essai:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet run --project tests/AxoLot.Mac.Tests -c Release
+      - run: bash installer/mac/bundle.sh arm64
+      - run: bash installer/mac/bundle.sh x64
+      - run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-arm64.dmg artifacts/mac/captures
+      - if: always()
+        run: cp ~/Library/Logs/DiagnosticReports/AxoPulse* artifacts/mac/captures/ 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            artifacts/mac/*.dmg
+            artifacts/mac/captures
+          retention-days: 5

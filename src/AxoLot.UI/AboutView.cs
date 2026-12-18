@@ -55,6 +55,7 @@ public sealed class AboutView : DockPanel
     private static Button Document(string text, string file)
     {
         var path = Path.Combine(AppContext.BaseDirectory, file);
+        if (OperatingSystem.IsMacOS()) path = Path.Combine(AppContext.BaseDirectory, "..", "Resources", file);
         var button = AxoTheme.OpenButton(text, path);
         button.IsVisible = File.Exists(path);
         return button;

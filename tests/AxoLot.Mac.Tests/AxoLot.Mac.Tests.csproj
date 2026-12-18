@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- À lancer sur un Mac : voir .github/workflows/macos.yml. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="../../src/AxoLot.Mac/AxoLot.Mac.csproj" />
+    <ProjectReference Include="../../src/AxoLot.Pulse/AxoLot.Pulse.csproj" />
+  </ItemGroup>
+</Project>
