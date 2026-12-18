@@ -180,6 +180,14 @@ public sealed class SystemTests : IDisposable
         await server.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
     }
 
+    /// <summary>L'installateur peut fermer le processus admin, mais pas au milieu d'une action.</summary>
+    [Fact]
+    public void Processus_admin_refuse_la_fermeture_pendant_une_action()
+    {
+        using (ClosingWindow.Busy()) Assert.Equal(0, ClosingWindow.Handle(0, 0x11, 0, 0));
+        Assert.Equal(1, ClosingWindow.Handle(0, 0x11, 0, 0));
+    }
+
     private (Task Server, NamedPipeClientStream Client) Connect(int expectedClient)
     {
         var pipe = Guid.NewGuid().ToString("N");

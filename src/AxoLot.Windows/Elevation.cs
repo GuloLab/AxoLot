@@ -95,6 +95,7 @@ public static class ElevatedServer
 
             using var stop = new CancellationTokenSource();
             _ = client.WaitForExitAsync(stop.Token).ContinueWith(_ => stop.Cancel(), TaskScheduler.Default);
+            ClosingWindow.Start();
             var serve = args[0] == ActionsFlag
                 ? ServeSessionAsync(args[1], pid, user, WindowsSafety.CreateAdminEngine, sensors, stop.Token)
                 : ServeSensorSessionAsync(args[1], pid, user, stop.Token);
@@ -199,6 +200,7 @@ public static class ElevatedServer
                     await ElevatedProtocol.WriteAsync(server, new ElevatedReply(null, null, [.. CrashDumps.Read(), .. EventCollector.Boots()]), cancel);
                     continue;
                 }
+                using var busy = ClosingWindow.Busy();
                 if (engine is null)
                 {
                     engine = createEngine();
