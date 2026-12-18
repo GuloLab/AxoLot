@@ -15,9 +15,9 @@ internal static class Program
         // Aucune autorisation : tout se passe dans le compte de l'utilisateur.
         return AxoApp.Run(args, "AxoCare", () => { },
         [
-            new(Strings.CleanTab, Icons.Clean, Strings.Care, () => new CleaningView()),
-            new(Strings.StartupTab, Icons.Startup, Strings.Care, () => new StartupView()),
-            new(Strings.History, Icons.History, Strings.Care, () => new HistoryView()),
+            new(Strings.CleanTab, Icons.Clean, Menus.Clean, () => new CleaningView()),
+            new(Strings.StartupTab, Icons.Startup, Menus.Clean, () => new StartupView()),
+            new(Strings.History, Icons.History, Menus.Activity, () => new HistoryView()),
             AboutView.Page(CareSettings.Simulation, AboutView.Language),
         ]);
     }
