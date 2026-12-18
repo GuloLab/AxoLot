@@ -14,8 +14,10 @@ lipo -archs /Applications/AxoPulse.app/Contents/MacOS/AxoPulse
 osascript -e 'tell application "System Events" to tell process "AxoPulse" to get {position, size} of window 1' -e 'tell application "System Events" to get name of menu bar items of menu bar 1 of process "AxoPulse"'
 shot 1-performance
 read -r x y < <(osascript -e 'tell application "System Events" to tell process "AxoPulse" to set {a, b} to position of window 1' -e 'return (a as text) & " " & (b as text)')
-x=${x:-0} y=${y:-28}
+x=${x:-0} y=${y:-28}; echo "fenêtre en $x,$y"
+osascript -e 'tell application "System Events" to get name of first process whose frontmost is true'
 click $((x + 110)) $((y + 28 + 169)); shot 2-capteurs
+click $((x + 110)) $((y + 28 + 169)) 4; shot 2-capteurs-second-clic
 click $((x + 110)) $((y + ${BAS:-650})); shot 3-reglages
 ps -axo pid,rss,%cpu,comm | grep "[A]xoPulse"
 ls -la ~/Library/Application\ Support/AxoLot

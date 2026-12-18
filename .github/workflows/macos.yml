@@ -23,9 +23,9 @@ jobs:
       - run: dotnet run --project tests/AxoLot.Mac.Tests -c Release
       - run: bash installer/mac/bundle.sh arm64
       - run: bash installer/mac/bundle.sh x64
-      - run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-arm64.dmg artifacts/mac/captures
       # Version Intel, par la traduction Rosetta
       - run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-x64.dmg artifacts/mac/captures/intel
+      - run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-arm64.dmg artifacts/mac/captures
       - if: always()
         run: cp ~/Library/Logs/DiagnosticReports/AxoPulse* artifacts/mac/captures/ 2>/dev/null || true
       - if: always()
