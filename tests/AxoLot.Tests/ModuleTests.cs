@@ -13,5 +13,8 @@ public class ModuleTests
         Assert.Equal("Nettoyer", CareWindows.Pages[0].Menu!.Name);
         Assert.Equal("Monitoring", PulseModule.Pages[0].Menu!.Name);
         Assert.False(string.IsNullOrWhiteSpace(Strings.HomeTitle));
+        // Deux écrans du même nom se remplaceraient dans la barre latérale.
+        string[] names = [.. CareWindows.Pages.Concat(PulseModule.Pages).Concat(PulseModule.Settings()).Append(ScheduleSettings.Page).Select(p => p.Name)];
+        Assert.Equal(names, names.Distinct());
     }
 }

@@ -10,8 +10,19 @@ namespace AxoLot.Care;
 /// <summary>Analyses planifiées, quand l'exe sait les faire.</summary>
 public static class ScheduleSettings
 {
+    public static AxoLot.UI.Page Page => new(Strings.ScheduleTitle, Icons.Clock, Menus.Clean, () => new DockPanel
+    {
+        Children = { Top(AxoTheme.Header(Strings.ScheduleTitle, AxoTheme.Text(Strings.ScheduleIntro, 13, secondary: true))), AxoTheme.Scroll(Schedule()) },
+    });
+
+    private static Control Top(Control header)
+    {
+        DockPanel.SetDock(header, Dock.Top);
+        return header;
+    }
+
     /// <summary>La tâche passe par le moteur de sécurité : confirmée, journalisée et annulable.</summary>
-    public static Border Schedule()
+    private static Border Schedule()
     {
         ScanFrequency?[] values = [null, ScanFrequency.Daily, ScanFrequency.Weekly];
         var choice = new ComboBox { ItemsSource = new[] { Strings.ScheduleNever, Strings.ScheduleDaily, Strings.ScheduleWeekly }, MinWidth = 170, VerticalAlignment = VerticalAlignment.Center };

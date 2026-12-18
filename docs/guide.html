@@ -68,7 +68,7 @@ a{color:#a33023}
 <li>Utilise ton PC quelques jours. Si tout va bien, ouvre <strong>Historique</strong> et clique sur <strong>Purger la quarantaine</strong>.</li>
 </ol>
 <p><strong>La place n’est libérée qu’à la purge.</strong> Avant, les fichiers sont seulement mis de côté et tu peux les remettre. Après, ils sont perdus.</p>
-<p>Pour savoir ce qui remplit le disque, ouvre <strong>Espace disque</strong> et clique sur <strong>Mesurer</strong>. Cet écran ne supprime rien.</p>
+<p>Pour savoir ce qui remplit le disque, ouvre <strong>Espace disque</strong> ou <strong>Gros fichiers</strong> et clique sur <strong>Mesurer</strong>. Ces écrans ne suppriment rien.</p>
 <p>Pour retrouver les fichiers en plusieurs exemplaires, ouvre <strong>Doublons</strong> et clique sur <strong>Chercher</strong>. AxoLot lit tes Documents, ton Bureau, tes Images, ta Musique, tes Vidéos, tes Téléchargements et OneDrive, et compare le contenu des fichiers d’au moins 1 Mo. Rien n’est coché à ta place : coche les copies dont tu n’as pas besoin. La dernière copie d’un fichier ne peut pas être cochée, et AxoLot compare encore les fichiers juste avant de déplacer une copie. Les copies partent en quarantaine, comme pour le nettoyage.</p>
 
 <h2 id="annuler">Annuler une action</h2>
@@ -89,11 +89,11 @@ a{color:#a33023}
 <ul>
 <li><strong>Démarrage</strong> : l’interrupteur empêche un programme de se lancer tout seul. Il reste installé.</li>
 <li><strong>Programmes</strong> : AxoLot lance le désinstalleur de l’éditeur, puis montre les dossiers restants. Ne les mets en quarantaine que si tu ne comptes pas réinstaller le programme.</li>
-<li><strong>Mises à jour des programmes</strong> : la recherche passe par winget, la source de Microsoft. Ferme les programmes concernés avant de les mettre à jour.</li>
-<li><strong>Pilotes</strong> : AxoLot montre ceux que Windows Update propose pour ton PC, et aucune autre source. Avant d’en installer un, il copie l’ancien et s’assure qu’un point de restauration récent existe. Si l’un des deux manque, rien n’est installé. Si tout fonctionne bien, tu peux t’en passer.</li>
+<li><strong>Logiciels, Mises à jour</strong> : la recherche passe par winget, la source de Microsoft. Ferme les programmes concernés avant de les mettre à jour.</li>
+<li><strong>Logiciels, Pilotes</strong> : AxoLot montre ceux que Windows Update propose pour ton PC, et aucune autre source. Avant d’en installer un, il copie l’ancien et s’assure qu’un point de restauration récent existe. Si l’un des deux manque, rien n’est installé. Si tout fonctionne bien, tu peux t’en passer.</li>
 <li><strong>Sécurité</strong> : cet écran montre l’état de l’antivirus, du pare-feu et du chiffrement. Il ne modifie rien.</li>
 <li><strong>Confidentialité</strong> : chaque interrupteur allumé réduit les données envoyées à Microsoft.</li>
-<li><strong>Système</strong> : réservé à ceux qui savent ce qu’ils changent. Les services indispensables sont verrouillés.</li>
+<li><strong>Système, Services</strong> et <strong>Tâches planifiées</strong> : réservés à ceux qui savent ce qu’ils changent. Les services indispensables sont verrouillés.</li>
 </ul>
 
 <h2 id="reparer">Réparer Windows</h2>
@@ -102,10 +102,10 @@ a{color:#a33023}
 <li><strong>Créer un point de restauration</strong>.</li>
 <li><strong>Image de Windows</strong>, qui demande une connexion Internet.</li>
 <li><strong>Fichiers système</strong>.</li>
-<li><strong>Vérifier les disques</strong>, si des fichiers sont abîmés ou si Windows est très lent.</li>
+<li><strong>Stockage, Entretien du disque, Vérifier les disques</strong>, si des fichiers sont abîmés ou si Windows est très lent.</li>
 </ol>
 <p>N’éteins pas le PC pendant ces opérations. Le rapport complet reste dans l’historique.</p>
-<p>Les outils réseau coupent la connexion quelques instants et demandent un redémarrage. <strong>Réinitialiser TCP/IP</strong> est le dernier recours.</p>
+<p>Les outils de <strong>Système, Réseau</strong> coupent la connexion quelques instants et demandent un redémarrage. <strong>Réinitialiser TCP/IP</strong> est le dernier recours.</p>
 
 <h2 id="capteurs">Surveiller les températures</h2>
 <p>Sans le pilote PawnIO, AxoLot montre la charge du processeur, la mémoire, les disques et la carte graphique. Les températures du processeur et les tensions demandent les <strong>relevés complets</strong> :</p>

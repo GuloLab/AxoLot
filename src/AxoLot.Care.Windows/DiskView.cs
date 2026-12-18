@@ -21,8 +21,12 @@ public sealed class DiskView : DockPanel
     private readonly StackPanel _content = new() { Spacing = 12 };
     private CancellationTokenSource? _cancel;
 
-    public DiskView()
+    private readonly bool _filesOnly;
+
+    /// <param name="filesOnly">Écran des plus gros fichiers du lecteur, sans les dossiers.</param>
+    public DiskView(bool filesOnly = false)
     {
+        _filesOnly = filesOnly;
         _stop.IsVisible = false;
         var drives = DriveInfo.GetDrives().Where(d => d.IsReady && d.DriveType is DriveType.Fixed or DriveType.Removable).ToList();
         _drives.ItemsSource = drives.Select(d => CareText.Format(Strings.DiskDrive, d.Name, CareText.Size(d.TotalFreeSpace), CareText.Size(d.TotalSize))).ToArray();
@@ -32,10 +36,10 @@ public sealed class DiskView : DockPanel
         _start.Click += (_, _) => Measure(drives[_drives.SelectedIndex].Name);
         _stop.Click += (_, _) => _cancel?.Cancel();
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(Strings.DiskTitle, _status, _drives, _start, _stop);
+        var header = AxoTheme.Header(filesOnly ? Strings.BigTitle : Strings.DiskTitle, _status, _drives, _start, _stop);
         SetDock(header, Dock.Top);
         Children.Add(header);
-        _content.Children.Add(AxoTheme.Empty(Icons.Disk, Strings.DiskStart, Strings.DiskStartText));
+        _content.Children.Add(AxoTheme.Empty(filesOnly ? Icons.File : Icons.Disk, Strings.DiskStart, filesOnly ? Strings.BigStartText : Strings.DiskStartText));
         Children.Add(AxoTheme.Scroll(_content));
     }
 
@@ -99,10 +103,10 @@ public sealed class DiskView : DockPanel
             own.Margin = new Thickness(8, 5);
             folders.Children.Add(own);
         }
-        _content.Children.Add(AxoTheme.Card(folders));
+        if (!_filesOnly) _content.Children.Add(AxoTheme.Card(folders));
 
         var prefix = folder.Path.TrimEnd('\\') + '\\';
-        var largest = report.Largest.Where(f => f.Path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).Take(30).ToList();
+        var largest = report.Largest.Where(f => f.Path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).Take(_filesOnly ? report.Largest.Count : 30).ToList();
         if (largest.Count == 0) return;
         var files = new StackPanel { Spacing = 6, Children = { AxoTheme.Text(Strings.DiskLargest, 16, weight: FontWeight.SemiBold) } };
         foreach (var file in largest)

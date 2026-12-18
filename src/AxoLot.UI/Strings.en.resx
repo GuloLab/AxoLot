@@ -372,14 +372,14 @@ Source: {2}</value></data>
   <data name="OpenReport" xml:space="preserve"><value>Report</value></data>
   <data name="UpdatesTab" xml:space="preserve"><value>Updates</value></data>
   <data name="UpdatesTitle" xml:space="preserve"><value>Keep your PC up to date</value></data>
-  <data name="UpdatesIntro" xml:space="preserve"><value>Programs through winget, drivers through Windows Update: two Microsoft sources, queried only when you ask.</value></data>
+  <data name="UpdatesIntro" xml:space="preserve"><value>Programs updated through winget, Microsoft’s source, queried only when you ask.</value></data>
   <data name="UpdatesSearch" xml:space="preserve"><value>Search</value></data>
   <data name="UpdatesWindows" xml:space="preserve"><value>Windows Update</value></data>
   <data name="UpdatesAll" xml:space="preserve"><value>Update all</value></data>
   <data name="UpdatesOne" xml:space="preserve"><value>Update</value></data>
   <data name="UpdatesReady" xml:space="preserve"><value>Ready to search</value></data>
   <data name="UpdatesNone" xml:space="preserve"><value>Programs up to date</value></data>
-  <data name="UpdatesReadyText" xml:space="preserve"><value>winget checks each program’s hash, and Windows checks each driver’s signature. The search takes about a minute.</value></data>
+  <data name="UpdatesReadyText" xml:space="preserve"><value>winget checks each program’s hash. The search can take a minute.</value></data>
   <data name="UpdatesCount" xml:space="preserve"><value>{0} update(s) available.</value></data>
   <data name="UpdatesUnreadable" xml:space="preserve"><value>{0} program(s) have a name too long to be read with certainty. Update them from their own menu.</value></data>
   <data name="UpdatesAction" xml:space="preserve"><value>Update {0}: {1} → {2}</value></data>
@@ -387,7 +387,7 @@ Source: {2}</value></data>
 {0}
 
 Close these programs before you start. Some will ask for administrator permission themselves. The old version is noted in the history but not kept.</value></data>
-  <data name="ProgramsTab" xml:space="preserve"><value>Programs</value></data>
+  <data name="ProgramsTab" xml:space="preserve"><value>Uninstall</value></data>
   <data name="ProgramsTitle" xml:space="preserve"><value>Uninstall cleanly</value></data>
   <data name="ProgramsIntro" xml:space="preserve"><value>AxoLot runs the publisher’s uninstaller, checks the result, then looks for folders left behind in your profile.</value></data>
   <data name="ProgramsSearch" xml:space="preserve"><value>Search for a program</value></data>
@@ -421,7 +421,7 @@ Reversible: yes, from the history</value></data>
   <data name="RepairTitle" xml:space="preserve"><value>Repair Windows</value></data>
   <data name="RepairIntro" xml:space="preserve"><value>Microsoft tools only, from the gentlest to the most drastic. Run one only if you have a problem to fix.</value></data>
   <data name="RepairRun" xml:space="preserve"><value>Run</value></data>
-  <data name="RepairBefore" xml:space="preserve"><value>Before repairing</value></data>
+  <data name="RepairBefore" xml:space="preserve"><value>Make a backup</value></data>
   <data name="RepairWindows" xml:space="preserve"><value>Windows and its updates</value></data>
   <data name="RepairDisk" xml:space="preserve"><value>Disk</value></data>
   <data name="RepairNetwork" xml:space="preserve"><value>Network</value></data>
@@ -508,8 +508,6 @@ Reversible: yes, from the history</value></data>
   <data name="PrivacyFeedback" xml:space="preserve"><value>Feedback requests</value></data>
   <data name="PrivacyFeedbackText" xml:space="preserve"><value>Windows no longer asks for your opinion.</value></data>
   <data name="SystemTab" xml:space="preserve"><value>System</value></data>
-  <data name="SystemTitle" xml:space="preserve"><value>Expert view</value></data>
-  <data name="SystemIntro" xml:space="preserve"><value>Services, tasks and drivers. Only change what you know: every service or task change can be undone from the history.</value></data>
   <data name="SystemServices" xml:space="preserve"><value>Services</value></data>
   <data name="SystemTasks" xml:space="preserve"><value>Scheduled tasks</value></data>
   <data name="SystemDrivers" xml:space="preserve"><value>Drivers</value></data>
@@ -881,8 +879,7 @@ Just before each move, AxoLot compares the copy byte by byte with the one you ke
   <data name="UpdatesPrograms" xml:space="preserve"><value>Programs</value></data>
   <data name="UpdatesFailed" xml:space="preserve"><value>Search failed</value></data>
   <data name="UpdatesSearching" xml:space="preserve"><value>Searching for updates</value></data>
-  <data name="UpdatesSearchingText" xml:space="preserve"><value>Programs and drivers</value></data>
-  <data name="DriversSearching" xml:space="preserve"><value>Drivers: Windows Update often answers within half a minute</value></data>
+  <data name="DriversSearching" xml:space="preserve"><value>Windows Update often answers within half a minute</value></data>
   <data name="Percent" xml:space="preserve"><value>{0}%</value></data>
   <data name="PhasePreparing" xml:space="preserve"><value>Preparing</value></data>
   <data name="PhaseDownloading" xml:space="preserve"><value>Download</value></data>
@@ -992,4 +989,28 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="MenuStorage" xml:space="preserve"><value>Storage</value></data>
   <data name="MenuActivity" xml:space="preserve"><value>Activity and crashes</value></data>
   <data name="MenuManage" xml:space="preserve"><value>Manage</value></data>
+  <data name="DriversIntro" xml:space="preserve"><value>Drivers offered by Windows Update, the only source used, and drivers already installed.</value></data>
+  <data name="DriversOffered" xml:space="preserve"><value>Offered by Windows Update</value></data>
+  <data name="DriversInstalled" xml:space="preserve"><value>Installed drivers</value></data>
+  <data name="DriversReadyText" xml:space="preserve"><value>Click “Search”. Windows checks each driver’s signature before installing it.</value></data>
+  <data name="ServicesIntro" xml:space="preserve"><value>Only change what you know. Every change can be undone from the history.</value></data>
+  <data name="TasksIntro" xml:space="preserve"><value>Tasks added by programs. Every change can be undone from the history.</value></data>
+  <data name="BigTab" xml:space="preserve"><value>Large files</value></data>
+  <data name="BigTitle" xml:space="preserve"><value>The largest files</value></data>
+  <data name="BigStartText" xml:space="preserve"><value>AxoLot shows the drive’s 100 largest files and opens their location. On a well-filled disk, this takes a few minutes.</value></data>
+  <data name="DiskCareTab" xml:space="preserve"><value>Disk care</value></data>
+  <data name="DiskCareIntro" xml:space="preserve"><value>File system check and repair with CHKDSK, Microsoft’s tool.</value></data>
+  <data name="NetworkTitle" xml:space="preserve"><value>Repair the network</value></data>
+  <data name="NetworkIntro" xml:space="preserve"><value>Use only if the connection has problems, in this order. Then restart the PC.</value></data>
+  <data name="RecoveryTab" xml:space="preserve"><value>Recovery</value></data>
+  <data name="RecoveryTitle" xml:space="preserve"><value>Being able to go back</value></data>
+  <data name="RecoveryIntro" xml:space="preserve"><value>Create a backup before a change, or return to the previous state.</value></data>
+  <data name="RecoveryBack" xml:space="preserve"><value>Go back</value></data>
+  <data name="RecoveryJournal" xml:space="preserve"><value>Undo an AxoLot action</value></data>
+  <data name="RecoveryJournalText" xml:space="preserve"><value>The history keeps every change and restores what can be restored.</value></data>
+  <data name="RecoveryWindows" xml:space="preserve"><value>Windows recovery options</value></data>
+  <data name="RecoveryWindowsText" xml:space="preserve"><value>Opens Windows Settings: go back to the previous version, advanced startup or reset.</value></data>
+  <data name="RecoveryOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="ScheduleIntro" xml:space="preserve"><value>A scheduled scan never changes your PC: it only notifies you.</value></data>
+  <data name="SettingsTab" xml:space="preserve"><value>Preferences</value></data>
 </root>

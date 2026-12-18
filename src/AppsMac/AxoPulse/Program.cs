@@ -12,6 +12,6 @@ internal static class Program
         Language.Use();
         PulseModule.Platform = MacPulse.Platform;
         // Aucune autorisation : macOS donne ces relevés à tout programme.
-        return AxoApp.Run(args, "AxoPulse", () => { }, [.. PulseModule.Pages, PulseModule.Settings(AboutView.Language)]);
+        return AxoApp.Run(args, "AxoPulse", () => { }, [.. PulseModule.Pages, .. PulseModule.Settings(AboutView.Language)]);
     }
 }

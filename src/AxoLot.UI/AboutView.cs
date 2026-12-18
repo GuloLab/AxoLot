@@ -19,11 +19,11 @@ public sealed class AboutView : DockPanel
         Children.Add(AxoTheme.Scroll(sections));
     }
 
-    /// <summary>Pour AxoCare, dont les quelques réglages tiennent sur cet écran.</summary>
+    /// <param name="extra">Réglages d'AxoCare, trop peu nombreux pour un écran à part.</param>
     public static Page Page(params Func<Control>[] extra) =>
-        new(Strings.AboutTab, Icons.Info, null, () => new AboutView([.. extra.Select(e => e())]), AtBottom: true);
+        new(Strings.AboutTab, Icons.Info, Menus.Settings, () => new AboutView([.. extra.Select(e => e())]));
 
-    public static Border Card()
+    private static Border Card()
     {
         var files = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Document(Strings.AboutGuide, "guide.html"), Document(Strings.AboutLicences, "LICENCES.txt") } };
         // Version de l'application lancée : Linux et Windows n'avancent pas ensemble.

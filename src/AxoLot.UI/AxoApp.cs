@@ -17,8 +17,7 @@ namespace AxoLot.UI;
 
 /// <summary>Un écran de la barre latérale, créé à sa première visite.</summary>
 /// <param name="Menu">Menu déroulant qui contient l'écran, ou null en tête de barre.</param>
-/// <param name="AtBottom">Rangé en bas de la barre, comme les réglages.</param>
-public sealed record Page(string Name, string Icon, PageMenu? Menu, Func<Control> CreateView, bool AtBottom = false);
+public sealed record Page(string Name, string Icon, PageMenu? Menu, Func<Control> CreateView);
 
 public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>? notice = null) : Application
 {
@@ -132,7 +131,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
 
             var top = new StackPanel { Spacing = 2 };
             var bottom = new StackPanel { Spacing = 2 };
-            foreach (var page in pages.Where(p => !p.AtBottom && p.Menu is null)) top.Children.Add(Entry(page));
+            foreach (var page in pages.Where(p => p.Menu is null)) top.Children.Add(Entry(page));
             string? above = null;
             foreach (var menu in Menus.All)
             {
@@ -145,10 +144,8 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                     _labels.Add(heading);
                     top.Children.Add(heading);
                 }
-                if (inside.Count == 1) top.Children.Add(Entry(inside[0]));
-                else top.Children.Add(Dropdown(menu, inside));
+                (menu == Menus.Settings ? bottom : top).Children.Add(inside.Count == 1 ? Entry(inside[0]) : Dropdown(menu, inside));
             }
-            foreach (var page in pages.Where(p => p.AtBottom)) bottom.Children.Add(Entry(page));
             DockPanel.SetDock(brand, Dock.Top);
             DockPanel.SetDock(bottom, Dock.Bottom);
             Children.Add(new Border

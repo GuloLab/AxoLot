@@ -31,7 +31,6 @@ public sealed class SettingsView : DockPanel
                     tray,
                     Option(monitor, Strings.SettingsBlackBox, Strings.SettingsBlackBoxText, s => s.BlackBox, (s, v) => s.BlackBox = v)),
                 AboutView.Section(Strings.SettingsData, path, AxoTheme.Text(Strings.SettingsDataText, 13, secondary: true), open),
-                AboutView.Card(),
             },
         };
         sections.Children.InsertRange(1, extra);

@@ -372,14 +372,14 @@ Source : {2}</value></data>
   <data name="OpenReport" xml:space="preserve"><value>Rapport</value></data>
   <data name="UpdatesTab" xml:space="preserve"><value>Mises à jour</value></data>
   <data name="UpdatesTitle" xml:space="preserve"><value>Garder ton PC à jour</value></data>
-  <data name="UpdatesIntro" xml:space="preserve"><value>Programmes par winget, pilotes par Windows Update : deux sources de Microsoft, interrogées seulement quand tu le demandes.</value></data>
+  <data name="UpdatesIntro" xml:space="preserve"><value>Programmes mis à jour par winget, la source de Microsoft, interrogée seulement quand tu le demandes.</value></data>
   <data name="UpdatesSearch" xml:space="preserve"><value>Rechercher</value></data>
   <data name="UpdatesWindows" xml:space="preserve"><value>Windows Update</value></data>
   <data name="UpdatesAll" xml:space="preserve"><value>Tout mettre à jour</value></data>
   <data name="UpdatesOne" xml:space="preserve"><value>Mettre à jour</value></data>
   <data name="UpdatesReady" xml:space="preserve"><value>Prêt à chercher</value></data>
   <data name="UpdatesNone" xml:space="preserve"><value>Programmes à jour</value></data>
-  <data name="UpdatesReadyText" xml:space="preserve"><value>winget contrôle l’empreinte de chaque programme, et Windows la signature de chaque pilote. La recherche dure environ une minute.</value></data>
+  <data name="UpdatesReadyText" xml:space="preserve"><value>winget contrôle l’empreinte de chaque programme. La recherche peut prendre une minute.</value></data>
   <data name="UpdatesCount" xml:space="preserve"><value>{0} mise(s) à jour disponible(s).</value></data>
   <data name="UpdatesUnreadable" xml:space="preserve"><value>{0} programme(s) ont un nom trop long pour être lus avec certitude. Mets-les à jour depuis leur propre menu.</value></data>
   <data name="UpdatesAction" xml:space="preserve"><value>Mise à jour de {0} : {1} → {2}</value></data>
@@ -387,7 +387,7 @@ Source : {2}</value></data>
 {0}
 
 Ferme ces programmes avant de commencer. Certains demanderont eux-mêmes une autorisation administrateur. L’ancienne version est notée dans l’historique, mais pas conservée.</value></data>
-  <data name="ProgramsTab" xml:space="preserve"><value>Programmes</value></data>
+  <data name="ProgramsTab" xml:space="preserve"><value>Désinstaller</value></data>
   <data name="ProgramsTitle" xml:space="preserve"><value>Désinstaller proprement</value></data>
   <data name="ProgramsIntro" xml:space="preserve"><value>AxoLot lance le désinstalleur de l’éditeur, vérifie le résultat, puis cherche les dossiers restants dans ton profil.</value></data>
   <data name="ProgramsSearch" xml:space="preserve"><value>Rechercher un programme</value></data>
@@ -421,7 +421,7 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="RepairTitle" xml:space="preserve"><value>Réparer Windows</value></data>
   <data name="RepairIntro" xml:space="preserve"><value>Uniquement des outils de Microsoft, du plus prudent au plus radical. N’en lance un que si tu as un problème à régler.</value></data>
   <data name="RepairRun" xml:space="preserve"><value>Lancer</value></data>
-  <data name="RepairBefore" xml:space="preserve"><value>Avant de réparer</value></data>
+  <data name="RepairBefore" xml:space="preserve"><value>Faire une sauvegarde</value></data>
   <data name="RepairWindows" xml:space="preserve"><value>Windows et ses mises à jour</value></data>
   <data name="RepairDisk" xml:space="preserve"><value>Disque</value></data>
   <data name="RepairNetwork" xml:space="preserve"><value>Réseau</value></data>
@@ -508,8 +508,6 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="PrivacyFeedback" xml:space="preserve"><value>Demandes d’avis</value></data>
   <data name="PrivacyFeedbackText" xml:space="preserve"><value>Windows ne te demande plus ton avis.</value></data>
   <data name="SystemTab" xml:space="preserve"><value>Système</value></data>
-  <data name="SystemTitle" xml:space="preserve"><value>Vue expert</value></data>
-  <data name="SystemIntro" xml:space="preserve"><value>Services, tâches et pilotes. Ne change que ce que tu connais : chaque changement de service ou de tâche s’annule depuis l’historique.</value></data>
   <data name="SystemServices" xml:space="preserve"><value>Services</value></data>
   <data name="SystemTasks" xml:space="preserve"><value>Tâches planifiées</value></data>
   <data name="SystemDrivers" xml:space="preserve"><value>Pilotes</value></data>
@@ -881,8 +879,7 @@ Juste avant chaque déplacement, AxoLot compare la copie octet par octet avec ce
   <data name="UpdatesPrograms" xml:space="preserve"><value>Programmes</value></data>
   <data name="UpdatesFailed" xml:space="preserve"><value>Recherche impossible</value></data>
   <data name="UpdatesSearching" xml:space="preserve"><value>Recherche des mises à jour</value></data>
-  <data name="UpdatesSearchingText" xml:space="preserve"><value>Programmes et pilotes</value></data>
-  <data name="DriversSearching" xml:space="preserve"><value>Pilotes : Windows Update répond souvent en une demi-minute</value></data>
+  <data name="DriversSearching" xml:space="preserve"><value>Windows Update répond souvent en une demi-minute</value></data>
   <data name="Percent" xml:space="preserve"><value>{0} %</value></data>
   <data name="PhasePreparing" xml:space="preserve"><value>Préparation</value></data>
   <data name="PhaseDownloading" xml:space="preserve"><value>Téléchargement</value></data>
@@ -992,4 +989,28 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="MenuStorage" xml:space="preserve"><value>Stockage</value></data>
   <data name="MenuActivity" xml:space="preserve"><value>Activité et pannes</value></data>
   <data name="MenuManage" xml:space="preserve"><value>Gérer</value></data>
+  <data name="DriversIntro" xml:space="preserve"><value>Pilotes proposés par Windows Update, la seule source utilisée, et pilotes déjà installés.</value></data>
+  <data name="DriversOffered" xml:space="preserve"><value>Proposés par Windows Update</value></data>
+  <data name="DriversInstalled" xml:space="preserve"><value>Pilotes installés</value></data>
+  <data name="DriversReadyText" xml:space="preserve"><value>Clique sur « Rechercher ». Windows contrôle la signature de chaque pilote avant de l’installer.</value></data>
+  <data name="ServicesIntro" xml:space="preserve"><value>Ne change que ce que tu connais. Chaque changement s’annule depuis l’historique.</value></data>
+  <data name="TasksIntro" xml:space="preserve"><value>Tâches ajoutées par les programmes. Chaque changement s’annule depuis l’historique.</value></data>
+  <data name="BigTab" xml:space="preserve"><value>Gros fichiers</value></data>
+  <data name="BigTitle" xml:space="preserve"><value>Les plus gros fichiers</value></data>
+  <data name="BigStartText" xml:space="preserve"><value>AxoLot montre les 100 plus gros fichiers du lecteur et ouvre leur emplacement. Sur un disque bien rempli, cela prend quelques minutes.</value></data>
+  <data name="DiskCareTab" xml:space="preserve"><value>Entretien du disque</value></data>
+  <data name="DiskCareIntro" xml:space="preserve"><value>Contrôle et réparation du système de fichiers par CHKDSK, l’outil de Microsoft.</value></data>
+  <data name="NetworkTitle" xml:space="preserve"><value>Réparer le réseau</value></data>
+  <data name="NetworkIntro" xml:space="preserve"><value>À n’utiliser que si la connexion pose problème, dans cet ordre. Redémarre ensuite le PC.</value></data>
+  <data name="RecoveryTab" xml:space="preserve"><value>Récupération</value></data>
+  <data name="RecoveryTitle" xml:space="preserve"><value>Pouvoir revenir en arrière</value></data>
+  <data name="RecoveryIntro" xml:space="preserve"><value>Crée une sauvegarde avant un changement, ou retrouve l’état d’avant.</value></data>
+  <data name="RecoveryBack" xml:space="preserve"><value>Revenir en arrière</value></data>
+  <data name="RecoveryJournal" xml:space="preserve"><value>Annuler une action d’AxoLot</value></data>
+  <data name="RecoveryJournalText" xml:space="preserve"><value>L’historique garde chaque changement et remet en place ce qui peut l’être.</value></data>
+  <data name="RecoveryWindows" xml:space="preserve"><value>Options de récupération de Windows</value></data>
+  <data name="RecoveryWindowsText" xml:space="preserve"><value>Ouvre les Paramètres de Windows : retour à la version précédente, démarrage avancé ou réinitialisation.</value></data>
+  <data name="RecoveryOpen" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="ScheduleIntro" xml:space="preserve"><value>Une analyse planifiée ne modifie jamais ton PC : elle prévient seulement.</value></data>
+  <data name="SettingsTab" xml:space="preserve"><value>Préférences</value></data>
 </root>

@@ -615,6 +615,7 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 
 ## Menus déroulants, version 1.7 (demandé le 19 décembre 2026)
 - [x] Barre latérale rangée comme KUDU : Accueil, Nettoyer, Protection, Monitoring, puis « Gérer » avec Logiciels, Stockage, Activité et pannes
+- [x] Logiciels et pilotes séparés, et nouveaux écrans : Pilotes, Gros fichiers, Entretien du disque, Réseau, Services, Tâches planifiées, Récupération, Analyse planifiée, À propos. Menu « Système » propre à AxoLot : KUDU met les services dans Performance et le réseau dans Nettoyage
 - [x] Un seul menu ouvert à la fois ; celui de l'écran affiché s'ouvre seul. Fenêtre étroite : menu volant à côté de l'icône
 - [x] Un menu qui n'aurait qu'un écran laisse place à cet écran (Historique dans AxoCare)
 

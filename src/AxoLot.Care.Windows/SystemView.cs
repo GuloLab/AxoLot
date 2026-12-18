@@ -6,33 +6,30 @@ using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
-/// <summary>Vue expert : services, tâches planifiées et pilotes.</summary>
+/// <summary>Services, ou tâches planifiées.</summary>
 public sealed class SystemView : ActionView
 {
     private const int MaxRows = 100; // au-delà, la recherche est plus utile qu'une longue liste
-    private const int Services = 0, Tasks = 1;
 
     private static readonly ServiceStart[] Starts = [ServiceStart.Automatic, ServiceStart.AutomaticDelayed, ServiceStart.Manual, ServiceStart.Disabled];
 
-    private readonly ComboBox _kind = new() { ItemsSource = new[] { Strings.SystemServices, Strings.SystemTasks, Strings.SystemDrivers }, SelectedIndex = Services, MinWidth = 190 };
+    private readonly bool _showTasks;
     private readonly TextBox _search = new() { PlaceholderText = Strings.SystemSearch, Width = 240 };
     private readonly CheckBox _windows = new() { Content = Strings.SystemShowWindows };
     private List<ServiceInfo> _services = [];
     private List<ScheduledTask> _tasks = [];
-    private List<DriverInfo> _drivers = [];
-    private List<DeviceProblem> _problems = [];
 
-    public SystemView() : this(AxoTheme.Button(Strings.Refresh, Icons.Refresh)) { }
+    public SystemView(bool tasks) : this(tasks, AxoTheme.Button(Strings.Refresh, Icons.Refresh)) { }
 
-    private SystemView(Button refresh) : base(Strings.SystemTitle, Strings.SystemIntro, refresh)
+    private SystemView(bool tasks, Button refresh) : base(tasks ? Strings.SystemTasks : Strings.SystemServices, tasks ? Strings.TasksIntro : Strings.ServicesIntro, refresh)
     {
+        _showTasks = tasks;
+        _windows.IsVisible = !tasks; // les tâches de Windows ne sont jamais proposées
         refresh.Click += (_, _) => Run();
-        AutomationProperties.SetName(_kind, Strings.SystemTitle);
-        _kind.SelectionChanged += (_, _) => Run();
         AutomationProperties.SetName(_search, Strings.SystemSearch);
         _search.TextChanged += (_, _) => Show();
         _windows.IsCheckedChanged += (_, _) => Show();
-        var filters = new WrapPanel { ItemSpacing = 12, LineSpacing = 8, Margin = new(0, 0, 0, 12), Children = { _kind, _search, _windows } };
+        var filters = new WrapPanel { ItemSpacing = 12, LineSpacing = 8, Margin = new(0, 0, 0, 12), Children = { _search, _windows } };
         SetDock(filters, Dock.Top);
         Children.Add(filters);
         Children.Add(AxoTheme.Scroll(List));
@@ -40,21 +37,15 @@ public sealed class SystemView : ActionView
 
     protected override async Task LoadAsync()
     {
-        switch (_kind.SelectedIndex)
-        {
-            case Services: _services = await Task.Run(Inventory.Services); break;
-            case Tasks: _tasks = await Task.Run(ScheduledTasks.Read); break;
-            default: (_drivers, _problems) = await Task.Run(() => (Inventory.Drivers(), Inventory.Problems())); break;
-        }
+        if (_showTasks) _tasks = await Task.Run(ScheduledTasks.Read);
+        else _services = await Task.Run(Inventory.Services);
         Show();
     }
 
     private void Show()
     {
         List.Children.Clear();
-        _windows.IsVisible = _kind.SelectedIndex != Tasks; // les tâches de Windows ne sont jamais proposées
-        var rows = _kind.SelectedIndex switch { Services => ServiceRows(), Tasks => TaskRows(), _ => DriverRows() };
-        if (_kind.SelectedIndex > Tasks) AddDeviceHelp();
+        var rows = _showTasks ? TaskRows() : ServiceRows();
         List.Children.Add(AxoTheme.Text(CareText.Format(rows.Count > MaxRows ? Strings.SystemLimit : Strings.SystemCount, rows.Count, MaxRows), 13, secondary: true));
         foreach (var row in rows.Take(MaxRows)) List.Children.Add(row());
     }
@@ -97,26 +88,5 @@ public sealed class SystemView : ActionView
         string?[] facts = [task.Author, task.NextRun is { } next ? CareText.Format(Strings.SystemNextRun, next) : null];
         return Row(Icons.Clock, task.Enabled ? "AxoAccent" : "AxoTextSecondary", task.Path,
             (string.Join(" · ", facts.Where(f => !string.IsNullOrEmpty(f))) + "\n" + task.Command).Trim(), toggle);
-    }
-
-    private List<Func<Control>> DriverRows() => [.. _drivers
-        .Where(d => (_windows.IsChecked == true || d.Provider?.StartsWith("Microsoft", StringComparison.OrdinalIgnoreCase) != true) && Contains(_search.Text, d.Device, d.Provider, d.Class))
-        .Select(d => (Func<Control>)(() =>
-        {
-            string?[] facts = [d.Provider, d.Version, d.Date is { } date ? CareText.Format("{0:d}", date) : null, d.Class];
-            return Row(Icons.Cpu, "AxoTextSecondary", d.Device, string.Join(" · ", facts.Where(f => !string.IsNullOrEmpty(f))),
-                AxoTheme.Badge(d.Signed ? Strings.StartupSigned : Strings.StartupUnsigned, d.Signed ? "AxoStatusReversible" : "AxoStatusPartial"));
-        }))];
-
-    /// <summary>Périphériques en erreur d'abord, puis les seules sources de pilotes conseillées.</summary>
-    private void AddDeviceHelp()
-    {
-        foreach (var problem in _problems)
-            List.Children.Add(Row(Icons.Warning, "AxoStatusPartial", problem.Name, CareText.Format(Strings.SystemProblem, problem.Code),
-                Action(Strings.SystemExplain, problem.Name, () => Open(Inventory.DeviceCodes))));
-        if (_problems.Count == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", Strings.SystemNoProblem, Strings.SystemNoProblemText));
-        var update = Action(Strings.UpdatesSearch, "Windows Update", () => AxoApp.Open(Strings.UpdatesTab));
-        Control[] links = Inventory.Maker() is { } maker ? [Action(Strings.SystemMakerSite, maker.Maker, () => Open(maker.Url)), update] : [update];
-        List.Children.Add(Row(Icons.Update, "AxoAccent", Strings.SystemDriverHelp, Strings.SystemDriverHelpText, links));
     }
 }

@@ -160,4 +160,22 @@ public abstract class ActionView : DockPanel
 
     protected static bool Contains(string? search, params string?[] texts) =>
         string.IsNullOrWhiteSpace(search) || texts.Any(t => t?.Contains(search.Trim(), StringComparison.CurrentCultureIgnoreCase) == true);
+
+    protected void Header(string title, Control? action)
+    {
+        var header = new DockPanel();
+        if (action is not null)
+        {
+            DockPanel.SetDock(action, Dock.Right);
+            header.Children.Add(action);
+        }
+        header.Children.Add(Section(title));
+        List.Children.Add(header);
+    }
+
+    protected static Border Nothing(string? error, string title, string text) =>
+        error is null ? Row(Icons.Ok, "AxoStatusReversible", title, text) : Row(Icons.Warning, "AxoStatusPartial", Strings.UpdatesFailed, error);
+
+    protected static HashSet<string> Done(IReadOnlyList<JournalEntry>? results, params ActionState[] states) =>
+        results?.Where(r => states.Contains(r.State)).Select(r => r.Request.Target).ToHashSet() ?? [];
 }
