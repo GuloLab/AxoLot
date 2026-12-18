@@ -20,8 +20,8 @@ public static class PulseModule
 
     public static Page[] Pages =>
     [
-        new(Strings.PerformanceTab, Icons.Pulse, Strings.Pulse, () => new PerformanceView(Host)),
-        new(Strings.SensorsTab, Icons.Temperature, Strings.Pulse, () => new SensorsView(Host)),
+        new(Strings.PerformanceTab, Icons.Pulse, Menus.Pulse, () => new PerformanceView(Host)),
+        new(Strings.SensorsTab, Icons.Temperature, Menus.Pulse, () => new SensorsView(Host)),
     ];
 
     /// <param name="extra">Réglages des autres modules, dans la même fenêtre.</param>

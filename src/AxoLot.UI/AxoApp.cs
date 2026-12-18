@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
@@ -15,9 +16,9 @@ using AxoLot.Core;
 namespace AxoLot.UI;
 
 /// <summary>Un écran de la barre latérale, créé à sa première visite.</summary>
-/// <param name="Group">Titre de la section, ou null en tête de barre.</param>
+/// <param name="Menu">Menu déroulant qui contient l'écran, ou null en tête de barre.</param>
 /// <param name="AtBottom">Rangé en bas de la barre, comme les réglages.</param>
-public sealed record Page(string Name, string Icon, string? Group, Func<Control> CreateView, bool AtBottom = false);
+public sealed record Page(string Name, string Icon, PageMenu? Menu, Func<Control> CreateView, bool AtBottom = false);
 
 public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>? notice = null) : Application
 {
@@ -110,6 +111,9 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
         private readonly Dictionary<Page, Control> _views = [];
         private readonly ContentControl _content = new() { MaxWidth = 1440, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
         private readonly List<Control> _labels = [];
+        private readonly List<(PageMenu Menu, ToggleButton Button, Control Entries, ContentControl Arrow)> _menus = [];
+        private PageMenu? _open, _current;
+        private bool _wide = true;
         private readonly TextBlock _noticeText = AxoTheme.Text("", 13, weight: FontWeight.SemiBold);
         private readonly Border _noticeBar;
 
@@ -128,16 +132,21 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
 
             var top = new StackPanel { Spacing = 2 };
             var bottom = new StackPanel { Spacing = 2 };
-            foreach (var group in pages.Where(p => !p.AtBottom).GroupBy(p => p.Group))
+            foreach (var page in pages.Where(p => !p.AtBottom && p.Menu is null)) top.Children.Add(Entry(page));
+            string? above = null;
+            foreach (var menu in Menus.All)
             {
-                if (group.Key is { } key)
+                var inside = pages.Where(p => p.Menu == menu).ToList();
+                if (inside.Count == 0) continue;
+                if (menu.Heading is { } text && text != above)
                 {
-                    var heading = AxoTheme.Heading(key);
+                    var heading = AxoTheme.Heading(above = text);
                     heading.Margin = new Thickness(14, 16, 0, 6);
                     _labels.Add(heading);
                     top.Children.Add(heading);
                 }
-                foreach (var page in group) top.Children.Add(Entry(page));
+                if (inside.Count == 1) top.Children.Add(Entry(inside[0]));
+                else top.Children.Add(Dropdown(menu, inside));
             }
             foreach (var page in pages.Where(p => p.AtBottom)) bottom.Children.Add(Entry(page));
             DockPanel.SetDock(brand, Dock.Top);
@@ -155,9 +164,10 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             ShowNotice();
             SizeChanged += (_, e) =>
             {
-                var wide = e.NewSize.Width >= 960;
-                ColumnDefinitions[0].Width = new(wide ? Wide : Narrow);
-                foreach (var label in _labels) label.IsVisible = wide;
+                _wide = e.NewSize.Width >= 960;
+                ColumnDefinitions[0].Width = new(_wide ? Wide : Narrow);
+                foreach (var label in _labels) label.IsVisible = _wide;
+                Arrange();
             };
             Open(pages[0].Name);
         }
@@ -172,7 +182,64 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
         {
             if (!_entries.TryGetValue(page, out var entry)) return;
             entry.IsChecked = true;
-            entry.Focus(); // le clavier suit l'écran affiché
+            _open = _current ?? _open;
+            Arrange();
+            // Le clavier suit l'écran affiché, ou le menu qui le contient quand la barre est réduite à ses icônes.
+            Control target = _wide || _current is null ? entry : _menus.Find(m => m.Menu == _current).Button ?? (Control)entry;
+            target.Focus();
+        }
+
+        /// <summary>Un seul menu ouvert à la fois. Barre étroite : tous fermés, leurs écrans s'ouvrent dans un menu volant.</summary>
+        private void Arrange()
+        {
+            foreach (var (menu, button, entries, arrow) in _menus)
+            {
+                var open = _wide && menu == _open;
+                (button.IsChecked, entries.IsVisible) = (open, open);
+                arrow.Content = AxoTheme.Icon(open ? Icons.Down : Icons.Right, 14);
+                button.Classes.Set("current", menu == _current);
+            }
+        }
+
+        private StackPanel Dropdown(PageMenu menu, List<Page> pages)
+        {
+            var label = new TextBlock { Text = menu.Name, FontSize = 14, VerticalAlignment = VerticalAlignment.Center };
+            var arrow = new ContentControl { VerticalAlignment = VerticalAlignment.Center };
+            _labels.AddRange([label, arrow]);
+            DockPanel.SetDock(arrow, Dock.Right);
+            var button = new ToggleButton
+            {
+                Classes = { "nav" },
+                Content = new DockPanel { Children = { arrow, new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { AxoTheme.Icon(menu.Icon), label } } } },
+            };
+            AutomationProperties.SetName(button, menu.Name);
+            ToolTip.SetTip(button, menu.Name);
+            button.Click += (_, _) =>
+            {
+                if (_wide) _open = _open == menu ? null : menu;
+                else
+                {
+                    var flyout = new MenuFlyout { Placement = PlacementMode.RightEdgeAlignedTop };
+                    foreach (var page in pages)
+                    {
+                        var item = new MenuItem { Header = page.Name, Icon = AxoTheme.Icon(page.Icon, 16) };
+                        item.Click += (_, _) => Open(page.Name);
+                        flyout.Items.Add(item);
+                    }
+                    flyout.ShowAt(button);
+                }
+                Arrange();
+            };
+            var list = new StackPanel { Spacing = 2 };
+            foreach (var page in pages)
+            {
+                var entry = Entry(page);
+                entry.Classes.Add("sub");
+                list.Children.Add(entry);
+            }
+            var entries = new Border { Margin = new Thickness(22, 2, 0, 6), Padding = new Thickness(6, 0, 0, 0), BorderBrush = AxoTheme.Brush("AxoBorderSubtle"), BorderThickness = new Thickness(1, 0, 0, 0), Child = list };
+            _menus.Add((menu, button, entries, arrow));
+            return new() { Children = { button, entries } };
         }
 
         private RadioButton Entry(Page page)
@@ -196,6 +263,8 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                     view.Margin = new Thickness(28, 24, 28, 20);
                 }
                 _content.Content = view;
+                _current = _menus.Exists(m => m.Menu == page.Menu) ? page.Menu : null;
+                Arrange();
             };
             return _entries[page.Name] = entry;
         }

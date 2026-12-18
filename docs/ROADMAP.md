@@ -20,6 +20,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.4** | Sas | Lanceur natif qui vide l'environnement avant l'autorisation administrateur | 11 |
 | **1.5** | Clé | Autorisation administrateur obligatoire, demandée une fois au lancement | 12 |
 | **1.6** | Pilote | Pilotes depuis Windows Update, barre d'avancement | 13 bis |
+| **1.7** | Menus | Barre latérale en menus déroulants, nouveaux logos | Demande |
 | **2.0 alpha 1** | Pulse Linux | Monitoring sous Linux, sans droits root | 13 |
 | **2.0 alpha 2** | Care Linux | Nettoyage, démarrage, paquets et journaux sous Linux | 14 |
 | **2.0 bêta 1** | Linux | AxoLot complet, chronologie et pannes, paquets deb et rpm, guide | 15 |

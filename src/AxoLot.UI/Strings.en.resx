@@ -5,7 +5,6 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Home" xml:space="preserve"><value>Home</value></data>
-  <data name="Care" xml:space="preserve"><value>Maintenance</value></data>
   <data name="Pulse" xml:space="preserve"><value>Monitoring</value></data>
   <data name="History" xml:space="preserve"><value>History</value></data>
   <data name="HistoryTitle" xml:space="preserve"><value>Turn back the clock</value></data>
@@ -362,7 +361,7 @@ Write {1}</value></data>
   <data name="AgoHours" xml:space="preserve"><value>{0} h ago</value></data>
   <data name="AgoDays" xml:space="preserve"><value>{0} d ago</value></data>
   <data name="AgoNow" xml:space="preserve"><value>just now</value></data>
-  <data name="Protection" xml:space="preserve"><value>Protection and system</value></data>
+  <data name="Protection" xml:space="preserve"><value>Protection</value></data>
   <data name="WaitingConsent" xml:space="preserve"><value>Waiting for your answer. Nothing is running.</value></data>
   <data name="Working" xml:space="preserve"><value>Working… {0}</value></data>
   <data name="AlreadyDone" xml:space="preserve"><value>Already in the requested state.</value></data>
@@ -560,7 +559,6 @@ Reversible: yes, from the history</value></data>
   <data name="ScanFound" xml:space="preserve"><value>{0} point(s) to look at:</value></data>
   <data name="ScanOpen" xml:space="preserve"><value>Open AxoLot</value></data>
   <data name="HomeGoSecurity" xml:space="preserve"><value>See security</value></data>
-  <data name="Understand" xml:space="preserve"><value>Understand</value></data>
   <data name="TimelineTab" xml:space="preserve"><value>Timeline</value></data>
   <data name="CrashTab" xml:space="preserve"><value>Crashes</value></data>
   <data name="CompareTab" xml:space="preserve"><value>Before/after</value></data>
@@ -989,4 +987,9 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="Exception_SIGTRAP" xml:space="preserve"><value>Program protection stop</value></data>
   <data name="Exception_OOM" xml:space="preserve"><value>Stopped by the system, out of memory</value></data>
   <data name="PulseKernelMac" xml:space="preserve"><value>Readings provided by macOS, read-only and without a password. Processor temperatures and fans are not available: Apple does not document how to read them.</value></data>
+  <data name="MenuClean" xml:space="preserve"><value>Clean up</value></data>
+  <data name="MenuSoftware" xml:space="preserve"><value>Software</value></data>
+  <data name="MenuStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="MenuActivity" xml:space="preserve"><value>Activity and crashes</value></data>
+  <data name="MenuManage" xml:space="preserve"><value>Manage</value></data>
 </root>

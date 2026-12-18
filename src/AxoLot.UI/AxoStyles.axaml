@@ -62,7 +62,7 @@
   </Style>
 
   <!-- Entrée de la barre latérale et des catégories -->
-  <Style Selector="RadioButton.nav">
+  <Style Selector=":is(ToggleButton).nav">
     <Setter Property="Foreground" Value="{DynamicResource AxoTextSecondary}" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="Cursor" Value="Hand" />
@@ -77,7 +77,7 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="RadioButton.nav:pointerover /template/ Border#Root">
+  <Style Selector=":is(ToggleButton).nav:pointerover /template/ Border#Root">
     <Setter Property="Background" Value="{DynamicResource AxoHover}" />
   </Style>
   <Style Selector="RadioButton.nav:checked">
@@ -88,6 +88,16 @@
   </Style>
   <Style Selector="RadioButton.nav:checked /template/ Border#Bar">
     <Setter Property="Background" Value="{DynamicResource AxoAccent}" />
+  </Style>
+  <!-- Écran rangé dans un menu déroulant, et menu de l'écran affiché -->
+  <Style Selector="RadioButton.nav.sub /template/ Border#Root">
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
+  <Style Selector="ToggleButton.nav.current">
+    <Setter Property="Foreground" Value="{DynamicResource AxoTextPrimary}" />
+  </Style>
+  <Style Selector=":is(ToggleButton).nav:focus-visible /template/ Border#Root">
+    <Setter Property="Background" Value="{DynamicResource AxoHover}" />
   </Style>
 
   <Style Selector="CheckBox">
