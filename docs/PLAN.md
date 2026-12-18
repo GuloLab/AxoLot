@@ -459,7 +459,14 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [ ] Une vraie demande UAC sur ton PC
 - [ ] Les relevés complets automatiques avec PawnIO : il n'est pas installé dans la VM
 - [ ] Un compte standard qui saisit le mot de passe d'un autre compte administrateur
-- [ ] L'installateur 1.5
+- [x] L'installateur 1.5 : essayé en 1.5.1, voir ci-dessous
+
+**Installateur, version 1.5.1 (158 tests automatisés), en VM Windows 11 :**
+- Défaut trouvé en 1.5.0 : mise à jour impossible (code 5) avec AxoLot ouvert, car Windows ne pouvait pas fermer le processus admin, sans fenêtre. Corrigé par une fenêtre invisible qui accepte la fermeture, sauf pendant une action
+- Mise à jour de la 1.3 ouverte vers la 1.5.0 : code 0, données inchangées. Réinstallation de la 1.5.1 ouverte : code 0, application fermée
+- Installation lancée pendant CHKDSK : refusée (code 5), CHKDSK terminé et noté « Effectuée ». L'interface, elle, a été fermée
+- Désinstallation : code 0, dossier et raccourcis retirés, données gardées
+- Essais en mode silencieux seulement : les écrans de l'assistant n'ont pas été rejoués
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
