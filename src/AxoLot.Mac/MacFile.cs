@@ -9,13 +9,14 @@ namespace AxoLot.Mac;
 
 /// <summary>
 /// Fichiers ouverts sans jamais traverser de lien, puis déplacés par leur dossier ouvert : le fichier contrôlé est le fichier déplacé.
-/// Sources : pages de manuel open(2), rename(2) et stat(2), et les baux de fichiers du noyau, https://github.com/apple-oss-distributions/xnu
+/// Sources : pages de manuel open(2), rename(2) et stat(2), et libproc, la bibliothèque de lsof : https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/proc_info.h
 /// </summary>
 internal sealed class MacFile : IUnixFile
 {
     private const string Library = "/usr/lib/libSystem.dylib";
     private const int NonBlocking = 0x4, OnlyFolder = 0x100000, CloseOnExec = 0x1000000, NoLinkAtAll = 0x20000000;
-    private const int SetLease = 106, WriteLease = 3, NoLease = 2, NeverReplace = 4;
+    private const int NeverReplace = 4;
+    private const int AllProcesses = 1, ListFiles = 1, FileOnDisk = 1, FileDetails = 1, DetailsSize = 176;
 
     private static readonly bool Arm = RuntimeInformation.ProcessArchitecture == Architecture.Arm64;
 
@@ -32,24 +33,64 @@ internal sealed class MacFile : IUnixFile
 
     public static UnixFileInfo Read(SafeFileHandle handle)
     {
-        Status s;
-        if ((Arm ? fstat(handle, out s) : fstat64(handle, out s)) != 0) throw Failure(Marshal.GetLastPInvokeError(), "");
+        var s = Stat(handle);
         return new(string.Create(CultureInfo.InvariantCulture, $"{s.Inode}:{s.Birth.Seconds}.{s.Birth.Nanoseconds}"), s.Device.ToString(CultureInfo.InvariantCulture), s.Size,
             DateTime.UnixEpoch.AddSeconds(s.Modified.Seconds).AddTicks(s.Modified.Nanoseconds / 100), s.Owner, (s.Mode & 0xF000) == 0x8000);
     }
 
-    /// <summary>Comme sous Linux : le noyau n'accorde un « bail » en écriture que si aucun autre programme ne tient le fichier.</summary>
+    private static Status Stat(SafeFileHandle handle) =>
+        (Arm ? fstat(handle, out var s) : fstat64(handle, out s)) == 0 ? s : throw Failure(Marshal.GetLastPInvokeError(), "");
+
+    /// <summary>
+    /// Refuse un fichier ouvert par un autre programme. Les baux du noyau, utilisés sous Linux, demandent ici une autorisation réservée à Apple.
+    /// Un fichier ouvert juste après ce contrôle est quand même déplacé : son programme garde son accès, et l'annulation le remet.
+    /// </summary>
     public static void Claim(SafeFileHandle file, string path)
     {
-        if (Lease(file, WriteLease) == 0) return;
-        var error = Marshal.GetLastPInvokeError();
-        throw error is 35 or 16 ? new SafetyException(string.Format(Messages.PathInUse, path)) : Failure(error, path); // EAGAIN, EBUSY
+        var status = Stat(file);
+        if (OpenFiles().Contains((status.Device, status.Inode))) throw new SafetyException(string.Format(Messages.PathInUse, path));
+    }
+
+    private static readonly Lock Gate = new();
+    private static HashSet<(int, ulong)> _open = [];
+    private static long _openAt = long.MinValue;
+
+    /// <summary>
+    /// Fichiers ouverts par les autres programmes que ce compte a le droit de lire. Le relevé sert un quart de seconde : le refaire pour chaque fichier serait trop lent.
+    /// ponytail: un fichier seulement projeté en mémoire n'y est pas ; ajouter PROC_PIDREGIONPATHINFO si un programme en souffre.
+    /// </summary>
+    private static HashSet<(int Device, ulong Inode)> OpenFiles()
+    {
+        lock (Gate)
+        {
+            if (_openAt != long.MinValue && Environment.TickCount64 - _openAt < 250) return _open;
+            var processes = new int[16384];
+            var count = proc_listpids(AllProcesses, 0, processes, processes.Length * sizeof(int)) / sizeof(int);
+            if (count <= 0) throw new Win32Exception(Marshal.GetLastPInvokeError()); // sans relevé, rien n'est déplacé
+            var found = new HashSet<(int, ulong)>();
+            var files = new byte[8 * 1024];
+            var details = new byte[DetailsSize];
+            foreach (var process in processes.Take(count))
+            {
+                if (process <= 0 || process == Environment.ProcessId) continue;
+                int size;
+                while ((size = proc_pidinfo(process, ListFiles, 0, files, files.Length)) == files.Length) files = new byte[files.Length * 2];
+                for (var at = 0; at + 8 <= size; at += 8)
+                {
+                    if (BitConverter.ToUInt32(files, at + 4) != FileOnDisk) continue;
+                    // Volume et numéro de fichier, après les 24 octets de proc_fileinfo.
+                    if (proc_pidfdinfo(process, BitConverter.ToInt32(files, at), FileDetails, details, DetailsSize) == DetailsSize)
+                        found.Add((BitConverter.ToInt32(details, 24), BitConverter.ToUInt64(details, 32)));
+                }
+            }
+            (_open, _openAt) = (found, Environment.TickCount64);
+            return found;
+        }
     }
 
     public static void Move(SafeFileHandle file, SafeFileHandle from, string name, SafeFileHandle to, string newName)
     {
         if (renameatx_np(from, name, to, newName, NeverReplace) != 0) throw Failure(Marshal.GetLastPInvokeError(), newName);
-        _ = Lease(file, NoLease); // à rendre avant de rouvrir le fichier pour le contrôler
         using var moved = OpenFile(to, newName);
         if (Read(moved).Id == Read(file).Id) return;
         _ = renameatx_np(to, newName, from, name, NeverReplace); // remplacé juste avant le déplacement : l'intrus retourne à sa place
@@ -68,10 +109,6 @@ internal sealed class MacFile : IUnixFile
     }
 
     public static uint User() => geteuid();
-
-    /// <summary>fcntl a un nombre variable d'arguments : sur puce Apple, ils passent par la pile, donc après les huit registres.</summary>
-    private static int Lease(SafeFileHandle file, int lease) =>
-        Arm ? fcntl(file, SetLease, 0, 0, 0, 0, 0, 0, lease) : fcntl(file, SetLease, lease);
 
     private static Exception Failure(int code, string path) => code switch
     {
@@ -102,8 +139,9 @@ internal sealed class MacFile : IUnixFile
     [DllImport(Library, SetLastError = true)] private static extern int openat(SafeFileHandle folder, [MarshalAs(UnmanagedType.LPUTF8Str)] string path, int flags);
     [DllImport(Library, SetLastError = true)] private static extern int fstat(SafeFileHandle file, out Status status);
     [DllImport(Library, SetLastError = true, EntryPoint = "fstat$INODE64")] private static extern int fstat64(SafeFileHandle file, out Status status);
-    [DllImport(Library, SetLastError = true)] private static extern int fcntl(SafeFileHandle file, int command, nint argument);
-    [DllImport(Library, SetLastError = true)] private static extern int fcntl(SafeFileHandle file, int command, nint x2, nint x3, nint x4, nint x5, nint x6, nint x7, nint argument);
+    [DllImport(Library, SetLastError = true)] private static extern int proc_listpids(uint type, uint detail, int[] buffer, int size);
+    [DllImport(Library)] private static extern int proc_pidinfo(int process, int flavor, ulong argument, byte[] buffer, int size);
+    [DllImport(Library)] private static extern int proc_pidfdinfo(int process, int file, int flavor, byte[] buffer, int size);
     [DllImport(Library, SetLastError = true)] private static extern int renameatx_np(SafeFileHandle from, [MarshalAs(UnmanagedType.LPUTF8Str)] string name, SafeFileHandle to, [MarshalAs(UnmanagedType.LPUTF8Str)] string newName, uint flags);
     [DllImport(Library, SetLastError = true)] private static extern int unlinkat(SafeFileHandle folder, [MarshalAs(UnmanagedType.LPUTF8Str)] string name, int flags);
     [DllImport(Library)] private static extern nint realpath([MarshalAs(UnmanagedType.LPUTF8Str)] string path, byte[] buffer);
