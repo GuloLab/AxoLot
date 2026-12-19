@@ -20,6 +20,6 @@ internal static class Program
         if (ScheduledScan.TryRun(args, out exitCode)) return exitCode;
         CareSettings.ShowNotice();
         return AxoApp.Run(args, "AxoLot", () => ElevatedClient.Authorize(actions: true),
-            [HomeModule.Page, .. CareWindows.Pages, .. PulseModule.Pages, .. HomeModule.Understand, PulseModule.Settings(CareSettings.Simulation, ScheduleSettings.Schedule, AboutView.Language)]);
+            [HomeModule.Page, .. CareWindows.Pages, ScheduleSettings.Page, .. PulseModule.Pages, .. HomeModule.Understand, .. PulseModule.Settings(CareSettings.Simulation, AboutView.Language)]);
     }
 }

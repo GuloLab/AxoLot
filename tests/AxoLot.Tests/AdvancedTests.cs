@@ -102,7 +102,7 @@ public sealed class AdvancedTests : IDisposable
         var plan = WindowsSafety.PreviewAdmin([Request(ActionKind.SetRegistryValue, system + "EnableSmartScreen"), Request(ActionKind.SetRegistryValue, system + @"x|EnableActivityFeed"),
             Request(ActionKind.SetRegistryValue, @"HKLM\Software\Policies\Microsoft\Windows Defender|DisableAntiSpyware")]);
         Assert.All(plan.Items, i => Assert.Contains("non autorisée", i.Refusal));
-        Assert.All(PrivacySetting.All, s =>
+        Assert.All(PrivacySetting.All.Concat(PrivacySetting.Hardening), s =>
         {
             Assert.StartsWith("https://learn.microsoft.com/", s.Source, StringComparison.Ordinal);
             Assert.Single(s.Values.Select(v => v.Target[..4]).Distinct()); // jamais admin et utilisateur mélangés
@@ -180,7 +180,7 @@ public sealed class AdvancedTests : IDisposable
     [Fact]
     public void Chaque_element_a_ses_textes()
     {
-        var keys = PrivacySetting.All.SelectMany(s => new[] { $"Privacy{s.Id}", $"Privacy{s.Id}Text" })
+        var keys = PrivacySetting.All.Concat(PrivacySetting.Hardening).SelectMany(s => new[] { $"Privacy{s.Id}", $"Privacy{s.Id}Text" })
             .Concat(Enum.GetNames<RepairTool>().SelectMany(t => new[] { $"Tool{t}", $"Tool{t}Text" }))
             .Concat(SecurityStatus.Read().SelectMany(s => new[] { $"Security{s.Id}", $"Security{s.Id}Good", $"Security{s.Id}Bad" }))
             .Concat(Enum.GetNames<ServiceStart>().Select(s => "Start" + s));

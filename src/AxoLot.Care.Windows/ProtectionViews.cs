@@ -56,11 +56,18 @@ public sealed class SecurityView : ActionView
 /// <summary>Réglages de confidentialité documentés par Microsoft, chacun réversible.</summary>
 public sealed class PrivacyView : ActionView
 {
-    public PrivacyView() : base(Strings.PrivacyTitle, Strings.PrivacyIntro) => Children.Add(AxoTheme.Scroll(List));
+    private readonly IReadOnlyList<PrivacySetting> _settings;
+
+    /// <param name="settings">Confidentialité ou durcissement.</param>
+    public PrivacyView(string title, string intro, IReadOnlyList<PrivacySetting> settings) : base(title, intro)
+    {
+        _settings = settings;
+        Children.Add(AxoTheme.Scroll(List));
+    }
 
     protected override async Task LoadAsync()
     {
-        var states = await Task.Run(() => PrivacySetting.All.Select(s => (Setting: s, Private: s.IsPrivate())).OrderBy(s => s.Setting.Admin).ToList());
+        var states = await Task.Run(() => _settings.Select(s => (Setting: s, Private: s.IsPrivate())).OrderBy(s => s.Setting.Admin).ToList());
         List.Children.Clear();
         foreach (var group in states.GroupBy(s => s.Setting.Admin))
         {

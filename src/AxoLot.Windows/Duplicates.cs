@@ -1,4 +1,5 @@
 using System.IO.Enumeration;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using AxoLot.Core;
 
@@ -23,9 +24,17 @@ public static class Duplicates
     private static readonly HashSet<string> Tools = new(["node_modules", "venv", "__pycache__", "site-packages"], StringComparer.OrdinalIgnoreCase);
     private const int Start = 64 * 1024;
 
+    internal static bool IsTool(string folder) => Tools.Contains(folder);
+
     /// <summary>Fichiers cachés ou système, liens et fichiers restés dans le cloud : jamais lus, donc jamais téléchargés.</summary>
-    private const FileAttributes Skipped = FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReparsePoint
+    internal const FileAttributes Skipped = FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReparsePoint
         | FileAttributes.Offline | (FileAttributes)0x440000;
+
+    /// <summary>Téléchargements, où que l'utilisateur l'ait placé. Null s'il est introuvable.</summary>
+    public static string? Downloads { get; } = SHGetKnownFolderPath(new("374DE290-123F-4565-9164-39C4925E467B"), 0, 0, out var path) == 0 && Directory.Exists(path) ? Resolve(path) : null;
+
+    [DllImport("shell32", CharSet = CharSet.Unicode), DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int SHGetKnownFolderPath(in Guid id, uint flags, nint token, out string path);
 
     /// <summary>Dossiers personnels, sous leur chemin réel. Les seuls où un doublon peut être pris.</summary>
     public static string[] Zones { get; } = [.. Personal().Where(Directory.Exists).Select(Resolve).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
@@ -107,7 +116,7 @@ public static class Duplicates
             Environment.SpecialFolder.MyPictures, Environment.SpecialFolder.MyMusic, Environment.SpecialFolder.MyVideos,
         })
             if (Environment.GetFolderPath(folder) is { Length: > 0 } path) yield return path;
-        yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+        if (Downloads is { } downloads) yield return downloads;
         foreach (var name in new[] { "OneDrive", "OneDriveCommercial", "OneDriveConsumer" })
             if (Environment.GetEnvironmentVariable(name) is { Length: > 0 } path) yield return path;
     }

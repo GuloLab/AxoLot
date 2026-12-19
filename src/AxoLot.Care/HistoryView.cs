@@ -153,7 +153,7 @@ public sealed class HistoryView : DockPanel
             SetDock(undo, Dock.Right);
             panel.Children.Add(undo);
         }
-        if (entry.Request.Kind is ActionKind.RunTool or ActionKind.UpdateDriver or ActionKind.UpgradePackage && File.Exists(entry.Backup))
+        if (entry.Request.Kind is ActionKind.RunTool or ActionKind.UpdateDriver or ActionKind.UpgradeWindows or ActionKind.UpgradePackage && File.Exists(entry.Backup))
         {
             var report = AxoTheme.OpenButton(Strings.OpenReport, entry.Backup!);
             report.Classes.Add("link");

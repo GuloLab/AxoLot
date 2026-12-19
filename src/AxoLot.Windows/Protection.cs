@@ -59,6 +59,14 @@ public static class SecurityStatus
         return Dated(ManagementDateTimeConverter.ToDateTime(text), 7);
     }
 
+    /// <summary>Faux si un autre antivirus protège le PC.</summary>
+    internal static bool IsDefenderActive() => ToolHandler.Manage(() =>
+    {
+        using var search = new ManagementObjectSearcher(@"root\Microsoft\Windows\Defender", "SELECT AMRunningMode FROM MSFT_MpComputerStatus");
+        using var status = search.Get().Cast<ManagementObject>().FirstOrDefault();
+        return status?["AMRunningMode"] as string == "Normal";
+    });
+
     internal static (SecurityState, string?) Support(WindowsSupport windows, DateOnly today) => windows.End is not { } end
         ? (SecurityState.Unknown, null)
         : (today <= end ? SecurityState.Good : SecurityState.Bad, string.Format(Messages.WindowsUntil, windows.Name, Long(end.ToDateTime(default))));
@@ -123,11 +131,24 @@ public sealed record PrivacySetting(string Id, string Source, params PrivacyValu
             new PrivacyValue(@"HKCU\Software\Microsoft\Siuf\Rules|PeriodInNanoSeconds", 0, null)),
     ];
 
+    /// <summary>Portes rarement utiles, à fermer. Même mécanisme que la confidentialité.</summary>
+    public static IReadOnlyList<PrivacySetting> Hardening { get; } =
+    [
+        new("AutoRun", "https://learn.microsoft.com/windows/win32/shell/autoplay-reg",
+            new PrivacyValue(@"HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer|NoDriveTypeAutoRun", 0xFF, null)),
+        new("Llmnr", "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-dnsclient",
+            new PrivacyValue(@"HKLM\Software\Policies\Microsoft\Windows NT\DNSClient|EnableMulticast", 0, null)),
+        new("RemoteHelp", "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-remoteassistance",
+            new PrivacyValue(@"HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services|fAllowToGetHelp", 0, null)),
+        new("FileExtensions", "https://learn.microsoft.com/openspecs/windows_protocols/ms-gppref/3c837e92-016e-4148-86e5-b4f0381a757f",
+            new PrivacyValue(@"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced|HideFileExt", 0, 1)),
+    ];
+
     /// <summary>Concerne tous les comptes du PC.</summary>
     public bool Admin => Values[0].Target.StartsWith("HKLM", StringComparison.Ordinal);
 
     internal static IEnumerable<string> Targets(string hive) =>
-        All.SelectMany(s => s.Values).Select(v => v.Target).Where(t => t.StartsWith(hive, StringComparison.Ordinal));
+        All.Concat(Hardening).SelectMany(s => s.Values).Select(v => v.Target).Where(t => t.StartsWith(hive, StringComparison.Ordinal));
 
     /// <summary>Vrai seulement si toutes ses valeurs sont en place.</summary>
     public bool IsPrivate() => Values.All(v => v.IsPrivate(Read(v.Target)));

@@ -117,6 +117,12 @@ Vérifiée > Annulée
 - Liens symboliques et jonctions jamais suivis. Le chemin final est résolu à partir du fichier ouvert, pour limiter les substitutions entre contrôle et action.
 - Fichier verrouillé : ignoré et signalé, jamais forcé.
 
+### Registre et broyeur
+- **Orpheline** veut dire : Windows répond « introuvable » pour un fichier sur un disque interne présent. Disque absent, lien sur le chemin, accès refusé, dossier de Windows, commande ambiguë ou programme géré par Windows Installer : l'entrée n'est pas proposée.
+- Cinq emplacements seulement : App Paths, Applications (« Ouvrir avec »), Run, Uninstall et SharedDLLs. L'orphelinat est vérifié à nouveau juste avant le retrait.
+- Le broyeur écrit une seule passe de données aléatoires, jusqu'au bout du dernier bloc, puis renomme et supprime. Il refuse les fichiers compressés, chiffrés, en ligne ou à plusieurs noms, que cette méthode n'effacerait pas bien.
+- Il n'atteint ni les copies faites ailleurs par un SSD, ni les points de restauration, ni les petites informations jointes au fichier (comme l'adresse de téléchargement).
+
 ### Méthodes de retour arrière
 
 | Action | Sauvegarde | Annulation |
@@ -124,6 +130,13 @@ Vérifiée > Annulée
 | Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
 | Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
+| Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |
+| Dossier vide | Chemins des sous-dossiers vides dans le journal. Vérifié vide juste avant le retrait | Dossiers recréés |
+| Ancien téléchargement, dossier ajouté | Quarantaine, comme un fichier | Comme un fichier |
+| Entrée du clic droit, durcissement | Valeurs exactes avant modification | Réécriture des valeurs |
+| Application livrée avec Windows | Aucune | Irréversible depuis AxoLot, annoncée. Le Store permet souvent de la réinstaller |
+| Version de Windows | Point de restauration de moins de 24 heures. Sans lui, rien n'est installé | Irréversible depuis AxoLot, annoncée. Windows permet le retour pendant 10 jours |
+| Fichier broyé | Aucune, par nature | Irréversible, annoncée avant confirmation |
 | Démarrage, service, tâche | État précédent | Restauration de l'état |
 | Analyse planifiée | Définition précédente de la tâche | Remise en place ou suppression |
 | Cache de Windows Update | Dossier renommé à côté de l'original | Remis en place, impossible dès qu'une purge a commencé |
@@ -132,6 +145,11 @@ Vérifiée > Annulée
 | DISM, SFC, CHKDSK, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
+
+### Version de Windows
+- Le processus admin ne reçoit qu'un identifiant Windows Update et la version acceptée, comme « 26H2 ». Il retrouve lui-même la mise à jour et refuse si elle annonce une autre version. Un correctif mensuel, qui cite aussi une version, n'est jamais pris pour un passage de version.
+- Refus si la version n'est pas plus récente, s'il reste moins de 20 Go, si un redémarrage est en attente, sur batterie, ou sans point de restauration.
+- « Réussi » veut dire que Windows est prêt : le changement se termine au redémarrage, que l'utilisateur lance lui-même.
 
 ### Pilotes et avancement (version 1.6)
 - Le processus admin ne reçoit qu'un identifiant Windows Update et un nom de matériel. Il retrouve lui-même la mise à jour, de type « pilote », et refuse si le matériel ne correspond pas. Les microprogrammes (BIOS…) sont toujours refusés.

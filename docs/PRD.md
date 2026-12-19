@@ -78,6 +78,15 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-10 | Réglages de confidentialité documentés et réversibles | P1 |
 | CARE-11 | Planification des analyses, avec notification | P1 |
 | CARE-12 | Recherche de doublons par contenu, aucune sélection automatique | P2 |
+| CARE-13 | Registre : seulement les entrées dont le fichier a disparu, dans cinq emplacements documentés, chacune annulable. Aucun gain de vitesse annoncé | P2 |
+| CARE-14 | Broyeur de fichiers choisis un par un, qui dit quand l'effacement n'est pas garanti | P2 |
+| CARE-15 | Dossiers vides, anciens téléchargements (30 jours) et dossiers ajoutés par l'utilisateur. Rien de coché d'avance | P2 |
+| CARE-16 | Menu du clic droit : masquer une entrée, jamais la supprimer | P2 |
+| CARE-17 | Durcissement : réglages documentés et réversibles. Analyse rapide lancée avec Microsoft Defender | P2 |
+| CARE-18 | Pare-feu en lecture seule : programmes autorisés à recevoir des connexions, sans signature ou disparus | P2 |
+| CARE-19 | Applications livrées avec Windows : retrait depuis une liste fermée, pour le compte de l'utilisateur | P2 |
+| CARE-20 | Place prise par chaque programme, et évolution de la place libre | P2 |
+| CARE-21 | Passage à une version plus récente de Windows (24H2 vers 26H2), seulement si Windows Update la propose | P1 |
 
 ### AxoPulse (PULSE)
 | ID | Exigence | Priorité |
@@ -129,6 +138,11 @@ Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
 | Réparation, réglages, codes d'erreur | Microsoft Learn et support Microsoft |
 | Mises à jour système et pilotes | Windows Update, site du fabricant |
 | Applications | Source officielle `winget` |
+| Version de Windows | Windows Update. Sinon, lien vers la [page de Microsoft](https://www.microsoft.com/software-download/windows11), sans téléchargement par AxoLot |
+| Applications de Windows | [Remove-AppxPackage](https://learn.microsoft.com/powershell/module/appx/remove-appxpackage) |
+| Clic droit | [Valeur `ProgrammaticAccessOnly`](https://learn.microsoft.com/windows/win32/shell/context-menu-handlers). Pour les extensions, clé `Shell Extensions\Blocked` : **aucune page de Microsoft trouvée**, comportement et retour vérifiés en VM |
+| Pare-feu | [Interface du pare-feu de Windows](https://learn.microsoft.com/windows/win32/api/netfw/nn-netfw-inetfwpolicy2), en lecture |
+| Effacement de fichiers | [NIST SP 800-88r2](https://csrc.nist.gov/pubs/sp/800/88/r2/final) |
 | Capteurs | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [PawnIO](https://pawnio.eu). Usure des SSD : norme NVM Express (journal de santé, page 02h). Batterie : rapport `powercfg /batteryreport` de Windows |
 | Usure des SSD Linux | Norme NVM Express (page 02h), par [l'interface NVMe du noyau](https://github.com/torvalds/linux/blob/master/include/uapi/linux/nvme_ioctl.h) |
 | Capteurs Linux | [Documentation du noyau](https://docs.kernel.org/hwmon/sysfs-interface.html) et [NVML](https://docs.nvidia.com/deploy/nvml-api/) de NVIDIA |

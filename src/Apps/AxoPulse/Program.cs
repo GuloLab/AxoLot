@@ -13,6 +13,6 @@ internal static class Program
         if (ElevatedServer.TryRun(args, actions: false, sensors: true, out var exitCode)) return exitCode;
         Language.Use();
         PulseModule.Platform = WindowsPulse.Platform(Strings.PulseInstallDescription, Strings.PulseInstallSource);
-        return AxoApp.Run(args, "AxoPulse", () => ElevatedClient.Authorize(actions: false), [.. PulseModule.Pages, PulseModule.Settings(AboutView.Language)]);
+        return AxoApp.Run(args, "AxoPulse", () => ElevatedClient.Authorize(actions: false), [.. PulseModule.Pages, .. PulseModule.Settings(AboutView.Language)]);
     }
 }

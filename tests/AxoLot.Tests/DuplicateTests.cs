@@ -42,7 +42,7 @@ public sealed class DuplicateTests : IDisposable
     private SafetyEngine Engine()
     {
         WindowsSafety.UseWindowsSqlite();
-        return new(Path.Combine(_root, "data"), [new QuarantineHandler([_zone], Path.Combine(_root, "data", "quarantine"), duplicates: true)]);
+        return new(Path.Combine(_root, "data"), [new QuarantineHandler([_zone], Path.Combine(_root, "data", "quarantine"), kind: ActionKind.QuarantineDuplicate)]);
     }
 
     private static ActionRequest Remove(string path, string? kept) =>

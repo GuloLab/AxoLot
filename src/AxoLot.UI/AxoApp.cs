@@ -17,8 +17,7 @@ namespace AxoLot.UI;
 
 /// <summary>Un écran de la barre latérale, créé à sa première visite.</summary>
 /// <param name="Menu">Menu déroulant qui contient l'écran, ou null en tête de barre.</param>
-/// <param name="AtBottom">Rangé en bas de la barre, comme les réglages.</param>
-public sealed record Page(string Name, string Icon, PageMenu? Menu, Func<Control> CreateView, bool AtBottom = false);
+public sealed record Page(string Name, string Icon, PageMenu? Menu, Func<Control> CreateView);
 
 public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>? notice = null) : Application
 {
@@ -99,6 +98,29 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
 
     public static WindowIcon LoadIcon(string app) => new(AssetLoader.Open(new($"avares://AxoLot.UI/Icons/{app}.ico")));
 
+    /// <summary>Logo net : la taille de l'icône dessinée pour cet écran. Réduire la grande image hacherait les bords.</summary>
+    private static Image Logo(string app, int size)
+    {
+        var image = new Image { Width = size, Height = size };
+        RenderOptions.SetBitmapInterpolationMode(image, BitmapInterpolationMode.MediumQuality);
+        image.AttachedToVisualTree += (_, _) => image.Source = LoadFrame(app, size * (TopLevel.GetTopLevel(image)?.RenderScaling ?? 1));
+        return image;
+    }
+
+    /// <summary>Plus petite image du fichier .ico au moins aussi grande que « pixels », sinon la plus grande. Toutes sont des PNG.</summary>
+    internal static Bitmap LoadFrame(string app, double pixels)
+    {
+        using var stream = AssetLoader.Open(new($"avares://AxoLot.UI/Icons/{app}.ico"));
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+        var file = memory.ToArray();
+        // En-tête de 6 octets, puis 16 octets par image : largeur (0 pour 256), taille à +8, position à +12.
+        var frames = Enumerable.Range(0, BitConverter.ToUInt16(file, 4)).Select(i => 6 + (16 * i))
+            .Select(at => (Width: file[at] == 0 ? 256 : file[at], Length: BitConverter.ToInt32(file, at + 8), Start: BitConverter.ToInt32(file, at + 12))).OrderBy(f => f.Width).ToList();
+        var frame = frames.Find(f => f.Width >= pixels) is { Width: > 0 } fit ? fit : frames[^1];
+        return new(new MemoryStream(file, frame.Start, frame.Length));
+    }
+
     /// <summary>Affiche un autre écran de la même fenêtre. Sans effet si cet exe ne le contient pas.</summary>
     public static void Open(string page) => _shell?.Open(page);
 
@@ -126,13 +148,13 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             _labels.Add(names);
             var brand = new StackPanel
             {
-                Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Thickness(6, 4, 0, 18),
-                Children = { new Image { Source = new Bitmap(AssetLoader.Open(new($"avares://AxoLot.UI/Icons/{title}.ico"))), Width = 36, Height = 36 }, names },
+                Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Thickness(2, 4, 0, 18),
+                Children = { Logo(title, 40), names },
             };
 
             var top = new StackPanel { Spacing = 2 };
             var bottom = new StackPanel { Spacing = 2 };
-            foreach (var page in pages.Where(p => !p.AtBottom && p.Menu is null)) top.Children.Add(Entry(page));
+            foreach (var page in pages.Where(p => p.Menu is null)) top.Children.Add(Entry(page));
             string? above = null;
             foreach (var menu in Menus.All)
             {
@@ -145,10 +167,8 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                     _labels.Add(heading);
                     top.Children.Add(heading);
                 }
-                if (inside.Count == 1) top.Children.Add(Entry(inside[0]));
-                else top.Children.Add(Dropdown(menu, inside));
+                (menu == Menus.Settings ? bottom : top).Children.Add(inside.Count == 1 ? Entry(inside[0]) : Dropdown(menu, inside));
             }
-            foreach (var page in pages.Where(p => p.AtBottom)) bottom.Children.Add(Entry(page));
             DockPanel.SetDock(brand, Dock.Top);
             DockPanel.SetDock(bottom, Dock.Bottom);
             Children.Add(new Border

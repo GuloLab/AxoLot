@@ -33,12 +33,17 @@ public static class WindowsSafety
         return new(UserData,
         [
             new QuarantineHandler([.. CleaningRules.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
-            new QuarantineHandler(Duplicates.Zones, Path.Combine(UserData, "quarantine"), duplicates: true),
-            new RegistryHandler([.. RegistryHandler.StartupKeys("HKCU"), .. PrivacySetting.Targets("HKCU")]),
+            new QuarantineHandler(Duplicates.Zones, Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineDuplicate),
+            new QuarantineHandler([.. CustomFolders.Read().Select(f => f.Path), .. Duplicates.Downloads is { } downloads ? new[] { downloads } : []], Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineChosen),
+            new EmptyFolderHandler(Duplicates.Zones),
+            new StoreAppHandler(),
+            new RegistryHandler([.. RegistryHandler.StartupKeys("HKCU"), .. PrivacySetting.Targets("HKCU")]) { Also = t => ContextMenus.IsTarget(t, "HKCU") },
             new PackageHandler(),
             new UpgradeHandler(),
             new UninstallHandler(),
             new ScanScheduleHandler(),
+            new RegistryEntryHandler(admin: false),
+            new ShredHandler(),
         ]) { Simulated = () => Simulation };
     }
 
@@ -48,12 +53,14 @@ public static class WindowsSafety
 
     private static IActionHandler[] AdminHandlers() =>
     [
-        new RegistryHandler([.. RegistryHandler.StartupKeys("HKLM"), .. PrivacySetting.Targets("HKLM")]),
+        new RegistryHandler([.. RegistryHandler.StartupKeys("HKLM"), .. PrivacySetting.Targets("HKLM")]) { Also = t => ContextMenus.IsTarget(t, "HKLM") },
         new ServiceHandler(),
         new ToolHandler(AdminData),
         new UpdateCacheHandler(),
         new TaskHandler(),
         new DriverHandler(AdminData),
+        new WindowsUpgradeHandler(AdminData),
+        new RegistryEntryHandler(admin: true),
     ];
 
     /// <summary>Actions admin. Liste fermée, à n'utiliser que dans le processus élevé.</summary>

@@ -12,6 +12,6 @@ internal static class Program
         Language.Use();
         PulseModule.Platform = LinuxPulse.Platform;
         // Aucune autorisation : ces relevés n'utilisent pas les droits root.
-        return AxoApp.Run(args, "AxoPulse", () => { }, [.. PulseModule.Pages, PulseModule.Settings(AboutView.Language)]);
+        return AxoApp.Run(args, "AxoPulse", () => { }, [.. PulseModule.Pages, .. PulseModule.Settings(AboutView.Language)]);
     }
 }

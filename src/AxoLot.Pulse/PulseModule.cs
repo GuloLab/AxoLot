@@ -25,6 +25,6 @@ public static class PulseModule
     ];
 
     /// <param name="extra">Réglages des autres modules, dans la même fenêtre.</param>
-    public static Page Settings(params Func<Control>[] extra) =>
-        new(Strings.Settings, Icons.Settings, null, () => new SettingsView(Host.Monitor, [.. extra.Select(e => e())]), AtBottom: true);
+    public static Page[] Settings(params Func<Control>[] extra) =>
+        [new(Strings.SettingsTab, Icons.Settings, Menus.Settings, () => new SettingsView(Host.Monitor, [.. extra.Select(e => e())])), AboutView.Page()];
 }

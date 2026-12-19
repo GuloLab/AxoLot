@@ -107,13 +107,13 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="WindowsUntil" xml:space="preserve"><value>{0} : {1}</value></data>
   <data name="DuplicateNoCopy" xml:space="preserve"><value>La copie gardée n’est plus identique, ou n’est plus là : rien n’a été déplacé.</value></data>
   <data name="AdminLauncherMissing" xml:space="preserve"><value>Rien n’a été lancé : le lanceur administrateur AxoLotAdmin.exe manque à côté d’AxoLot. Réinstalle AxoLot.</value></data>
-  <data name="DriverGone" xml:space="preserve"><value>Windows Update ne propose plus ce pilote. Refais une recherche.</value></data>
-  <data name="DriverLicence" xml:space="preserve"><value>Ce pilote demande d’accepter une licence : installe-le depuis Windows Update.</value></data>
+  <data name="DriverGone" xml:space="preserve"><value>Windows Update ne propose plus cette mise à jour. Refais une recherche.</value></data>
+  <data name="DriverLicence" xml:space="preserve"><value>Cette mise à jour demande d’accepter une licence : installe-la depuis Windows Update.</value></data>
   <data name="DriverBusy" xml:space="preserve"><value>Windows installe déjà une mise à jour. Réessaie plus tard.</value></data>
   <data name="DriverSearchFailed" xml:space="preserve"><value>La recherche de Windows Update n’a pas abouti. Vérifie la connexion, puis réessaie.</value></data>
-  <data name="DriverNotDownloaded" xml:space="preserve"><value>Le téléchargement du pilote a échoué (code {0}). Rien n’a été installé.</value></data>
-  <data name="DriverNotInstalled" xml:space="preserve"><value>Windows n’a pas installé ce pilote (code {0}).</value></data>
-  <data name="DriverRestartFirst" xml:space="preserve"><value>Windows attend déjà un redémarrage. Redémarre le PC avant d’installer un pilote.</value></data>
+  <data name="DriverNotDownloaded" xml:space="preserve"><value>Le téléchargement a échoué (code {0}). Rien n’a été installé.</value></data>
+  <data name="DriverNotInstalled" xml:space="preserve"><value>Windows n’a pas installé cette mise à jour (code {0}).</value></data>
+  <data name="DriverRestartFirst" xml:space="preserve"><value>Windows attend déjà un redémarrage. Redémarre le PC d’abord.</value></data>
   <data name="DriverNoDevice" xml:space="preserve"><value>Le matériel visé n’est plus branché.</value></data>
   <data name="DriversOff" xml:space="preserve"><value>Les pilotes sont exclus de Windows Update sur ce PC, par un réglage de Windows. AxoLot respecte ce choix.</value></data>
   <data name="DriverNoUndo" xml:space="preserve"><value>Pour revenir en arrière : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente. Sinon, utilise le point de restauration.</value></data>
@@ -127,4 +127,23 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="PkexecMissing" xml:space="preserve"><value>pkexec est introuvable. Installe le paquet « pkexec » (Debian, Ubuntu) ou « polkit » (Fedora).</value></data>
   <data name="PkexecFailed" xml:space="preserve"><value>L’autorisation n’a pas été obtenue (code {0}) : mot de passe refusé, compte non administrateur, ou aucune fenêtre de mot de passe dans cette session. Rien n’a été modifié.</value></data>
   <data name="AdminGone" xml:space="preserve"><value>Le processus administrateur s’est arrêté. Ferme AxoCare puis rouvre-le.</value></data>
+  <data name="OrphanUsed" xml:space="preserve"><value>Cette entrée sert encore, ou son fichier est revenu. Rien n’a été retiré.</value></data>
+  <data name="OrphanComplex" xml:space="preserve"><value>Cette entrée a des droits ou un contenu particuliers qu’AxoLot ne saurait pas remettre à l’identique. Elle est laissée en place.</value></data>
+  <data name="ShredNoUndo" xml:space="preserve"><value>Un fichier broyé ne peut pas revenir.</value></data>
+  <data name="ShredReadOnly" xml:space="preserve"><value>Ce fichier est en lecture seule ou appartient au système : le broyeur n’y touche pas.</value></data>
+  <data name="ShredElsewhere" xml:space="preserve"><value>Ce fichier est compressé, chiffré ou gardé en ligne : l’écraser n’effacerait pas son ancien contenu. Supprime-le normalement.</value></data>
+  <data name="ShredLinked" xml:space="preserve"><value>Ce fichier a plusieurs noms sur le disque : le broyer détruirait aussi les autres.</value></data>
+  <data name="FolderNotEmpty" xml:space="preserve"><value>Ce dossier n’est plus vide. Il est laissé en place.</value></data>
+  <data name="FolderSpecial" xml:space="preserve"><value>Ce dossier a des droits particuliers ou trop de sous-dossiers : AxoLot ne saurait pas le remettre à l’identique.</value></data>
+  <data name="CustomLink" xml:space="preserve"><value>Ce dossier est un lien vers un autre. Choisis le vrai dossier.</value></data>
+  <data name="CustomRefused" xml:space="preserve"><value>Ce dossier est trop important ou trop large : Windows, programmes, ou un de tes grands dossiers personnels. Choisis un sous-dossier précis.</value></data>
+  <data name="AppNotRemoved" xml:space="preserve"><value>Windows n’a pas retiré cette application (code {0}).</value></data>
+  <data name="AppNoUndo" xml:space="preserve"><value>Pour la remettre, cherche son nom dans le Microsoft Store.</value></data>
+  <data name="DefenderOff" xml:space="preserve"><value>Microsoft Defender n’est pas l’antivirus actif de ce PC. Lance l’analyse depuis ton antivirus.</value></data>
+  <data name="DefenderClean" xml:space="preserve"><value>Analyse terminée : aucune menace, ou menaces neutralisées. Le détail est dans Sécurité Windows.</value></data>
+  <data name="DefenderFound" xml:space="preserve"><value>Defender attend une décision de ta part, ou n’a pas pu terminer. Ouvre Sécurité Windows.</value></data>
+  <data name="DefenderFailed" xml:space="preserve"><value>L’analyse de Defender s’est arrêtée (code {0}).</value></data>
+  <data name="UpgradeSpace" xml:space="preserve"><value>Il faut au moins 20 Go libres sur le disque de Windows.</value></data>
+  <data name="UpgradePower" xml:space="preserve"><value>Branche le PC sur le secteur avant de commencer.</value></data>
+  <data name="UpgradeNoUndo" xml:space="preserve"><value>Pour revenir en arrière, pendant 10 jours : Paramètres, Système, Récupération.</value></data>
 </root>

@@ -18,6 +18,6 @@ internal static class Program
         HomeModule.Platform = LinuxHome.Platform;
         CareSettings.ShowNotice();
         return AxoApp.Run(args, "AxoLot", LinuxElevatedClient.Authorize,
-            [HomeModule.Page, .. CareLinux.Pages, .. PulseModule.Pages, .. HomeModule.Understand, PulseModule.Settings(CareSettings.Simulation, AboutView.Language)]);
+            [HomeModule.Page, .. CareLinux.Pages, .. PulseModule.Pages, .. HomeModule.Understand, .. PulseModule.Settings(CareSettings.Simulation, AboutView.Language)]);
     }
 }

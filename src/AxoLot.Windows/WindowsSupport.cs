@@ -7,6 +7,9 @@ public sealed record WindowsSupport(string Name, int Build, DateOnly? End)
 {
     public const string Source = "https://learn.microsoft.com/windows/release-health/";
 
+    /// <summary>Dernière version ouverte à tous les PC. 26H1, réservée à certains PC neufs, n'est pas une mise à niveau.</summary>
+    public const string Newest = "26H2";
+
     /// <summary>Windows 10 22H2 : fin des mises à jour étendues pour les particuliers inscrits.</summary>
     public static readonly DateOnly ExtendedEnd = new(2027, 10, 12);
 
@@ -22,6 +25,19 @@ public sealed record WindowsSupport(string Name, int Build, DateOnly? End)
         [28000] = ("26H1", new(2028, 3, 14), new(2029, 3, 13)),
         [26300] = ("26H2", new(2028, 10, 10), new(2029, 10, 9)),
     };
+
+    /// <summary>Page « Récupération » masquée par une stratégie : Windows ne l'ouvrira pas. https://learn.microsoft.com/windows/configuration/settings/page-visibility</summary>
+    public static bool IsRecoveryHidden
+    {
+        get
+        {
+            using var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer");
+            return IsHidden(key?.GetValue("SettingsPageVisibility") as string, "recovery");
+        }
+    }
+
+    internal static bool IsHidden(string? policy, string page) => policy?.Split(':', 2) is [var mode, var pages]
+        && pages.Split(';', StringSplitOptions.TrimEntries).Contains(page, StringComparer.OrdinalIgnoreCase) == mode.Trim().Equals("hide", StringComparison.OrdinalIgnoreCase);
 
     public bool IsWindows10 => Build < 22000;
 

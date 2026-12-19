@@ -10,7 +10,7 @@ using Microsoft.Win32.SafeHandles;
 
 namespace AxoLot.Windows;
 
-public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, DiskFix, Winsock, TcpIp, ExportDrivers }
+public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, DiskFix, Winsock, TcpIp, ExportDrivers, VirusScan }
 
 /// <summary>
 /// Lance un outil de Microsoft d'une liste fermée. Cible : nom de l'outil, suivi du lecteur pour un disque.
@@ -34,6 +34,8 @@ internal sealed class ToolHandler(string data) : IActionHandler
                 throw new SafetyException(string.Format(Messages.FixedAddress, string.Join(", ", names)));
             case RepairTool.ExportDrivers when new DriveInfo(data[..1]).AvailableFreeSpace < DriverSpace:
                 throw new SafetyException(Messages.DriverSpace);
+            case RepairTool.VirusScan when !SecurityStatus.IsDefenderActive():
+                throw new SafetyException(Messages.DefenderOff);
         }
         return new("", 0);
     }
@@ -135,6 +137,13 @@ internal sealed class ToolHandler(string data) : IActionHandler
                 if (Launch(report, "pnputil.exe", "/export-driver", "*", folder) is var export and not 0) return string.Format(Messages.DriversFailed, export);
                 return Say(report, string.Format(Messages.DriversCopied, folder, folder));
             case RepairTool.RestorePoint: return RestorePoint(report, SettingsChange);
+            case RepairTool.VirusScan:
+                return Launch(report, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Windows Defender", "MpCmdRun.exe"), "-Scan", "-ScanType", "1") switch
+                {
+                    0 => Say(report, Messages.DefenderClean),
+                    2 => Messages.DefenderFound,
+                    var code => string.Format(Messages.DefenderFailed, code),
+                };
             default: throw new SafetyException(Messages.ToolForbidden);
         }
     }

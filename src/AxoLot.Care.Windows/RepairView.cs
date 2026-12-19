@@ -26,14 +26,18 @@ public sealed class RepairView : ActionView
         new(RepairTool.DiskFix, Icons.Disk, Strings.RepairDisk, Risk.Medium, Disk),
         new(RepairTool.Winsock, Icons.Network, Strings.RepairNetwork, Risk.Medium, Network),
         new(RepairTool.TcpIp, Icons.Network, Strings.RepairNetwork, Risk.High, Network),
+        new(RepairTool.VirusScan, Icons.Shield, Strings.VirusGroup, Risk.Low, Antivirus),
     ];
+
+    private const string Antivirus = "https://learn.microsoft.com/defender-endpoint/command-line-arguments-microsoft-defender-antivirus";
 
     private readonly StackPanel _report = new() { Spacing = 10, IsVisible = false };
 
-    public RepairView() : base(Strings.RepairTitle, Strings.RepairIntro)
+    /// <param name="shown">Outils de cet écran : réparation, disque, réseau ou récupération.</param>
+    public RepairView(string title, string intro, params RepairTool[] shown) : base(title, intro)
     {
         Children.Add(AxoTheme.Scroll(new StackPanel { Spacing = 16, Children = { _report, List } }));
-        foreach (var group in Tools.GroupBy(t => t.Group))
+        foreach (var group in Tools.Where(t => shown.Contains(t.Id)).GroupBy(t => t.Group))
         {
             List.Children.Add(Section(group.Key));
             foreach (var tool in group)
@@ -47,6 +51,12 @@ public sealed class RepairView : ActionView
                         [new(ActionKind.ResetUpdateCache, "Windows Update", null, Strings.ToolUpdateCache, Risk.Medium, Updates)],
                         admin: true, Strings.ToolUpdateCache + "\n" + Strings.ToolUpdateCacheText)))));
         }
+        if (shown.Contains(RepairTool.VirusScan))
+            List.Children.Add(Row(Icons.Windows, "AxoAccent", Strings.VirusWindows, Strings.VirusWindowsText, Action(Strings.RecoveryOpen, Strings.VirusWindows, () => Open("windowsdefender://threat"))));
+        if (!shown.Contains(RepairTool.ExportDrivers)) return;
+        List.Children.Add(Section(Strings.RecoveryBack));
+        List.Children.Add(Row(Icons.History, "AxoAccent", Strings.RecoveryJournal, Strings.RecoveryJournalText, Action(Strings.RecoveryOpen, Strings.RecoveryJournal, () => AxoApp.Open(Strings.History))));
+        List.Children.Add(Row(Icons.Windows, "AxoAccent", Strings.RecoveryWindows, Strings.RecoveryWindowsText, Action(Strings.RecoveryOpen, Strings.RecoveryWindows, () => Open("ms-settings:recovery"))));
     }
 
     protected override Task LoadAsync() => Task.CompletedTask;
