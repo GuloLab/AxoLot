@@ -17,9 +17,9 @@ Entretien et surveillance du PC, sans compte ni télémétrie. Interface en fran
 | Système | Fichier | État |
 |---|---|---|
 | Windows 10 et 11 | [Installateur 1.11.0](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.0/AxoLot-1.11.0-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.0/AxoLot-1.11.0-portable.zip) | Version stable, essayée sous Windows 11 |
-| Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.4/axolot_2.0.0-beta.4_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
-| Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.4/axolot-2.0.0-beta.4-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
-| Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.4/AxoLot-2.0.0-beta.4-linux-x64.tar.gz) | Bêta, sans installation |
+| Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.5/axolot_2.0.0-beta.5_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
+| Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.5/axolot-2.0.0-beta.5-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
+| Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.5/AxoLot-2.0.0-beta.5-linux-x64.tar.gz) | Bêta, sans installation |
 | Mac à puce Apple | [AxoLot](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoLot-3.0.0-alpha.5-macos-arm64.dmg) · [AxoCare](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoCare-3.0.0-alpha.5-macos-arm64.dmg) · [AxoPulse](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoPulse-3.0.0-alpha.5-macos-arm64.dmg) | Alpha, essayée seulement sur un Mac virtuel |
 | Mac Intel | [AxoLot](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoLot-3.0.0-alpha.5-macos-x64.dmg) · [AxoCare](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoCare-3.0.0-alpha.5-macos-x64.dmg) · [AxoPulse](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoPulse-3.0.0-alpha.5-macos-x64.dmg) | Alpha, essayée seulement sur un Mac virtuel |
 
