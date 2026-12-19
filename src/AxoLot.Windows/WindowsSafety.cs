@@ -100,7 +100,8 @@ public static class WindowsSafety
         security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
         foreach (var sid in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
             security.AddAccessRule(new(new SecurityIdentifier(sid, null), FileSystemRights.FullControl, AccessControlType.Allow));
-        using (File.Open(path, FileMode.OpenOrCreate, FileAccess.Read, FileShare.ReadWrite)) { }
+        try { using (File.Open(path, FileMode.OpenOrCreate, FileAccess.Read, FileShare.ReadWrite)) { } }
+        catch (IOException) { throw new SafetyException(Messages.Busy); } // une action lancée avant la fermeture de la fenêtre tourne encore
         new FileInfo(path).SetAccessControl(security);
     }
 

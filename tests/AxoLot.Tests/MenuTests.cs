@@ -69,4 +69,31 @@ public sealed class MenuTests
         }
         finally { Directory.Delete(root, true); }
     }
+
+    /// <summary>Retour à une version antérieure : la 1.8.2 plantait à l'ouverture sur une action ajoutée après elle.</summary>
+    [Fact]
+    public void An_action_from_a_newer_version_is_shown_but_never_undone()
+    {
+        var root = Directory.CreateTempSubdirectory("axolot").FullName;
+        try
+        {
+            var engine = new SafetyEngine(root, []);
+            var entry = new JournalEntry("1", "s", DateTimeOffset.Now, new(ActionKind.QuarantineFile, "cible", null, "Action future", Risk.Low, "Test"), Reversibility.Full, "", null, 0, ActionState.Verified, null);
+            engine.Journal.Add([entry, entry with { Id = "2", State = ActionState.Prepared }]);
+            using (var db = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={Path.Combine(root, "journal.db")};Pooling=False"))
+            {
+                db.Open();
+                using var cmd = db.CreateCommand();
+                cmd.CommandText = "UPDATE actions SET kind='ActionDeDemain'";
+                cmd.ExecuteNonQuery();
+            }
+            Assert.Empty(engine.Recover());
+            var read = engine.Journal.Find("1")!;
+            Assert.Equal("Action future", read.Request.Description);
+            Assert.False(read.CanUndo || read.CanPurge);
+            Assert.Equal(0, Assert.Single(engine.Journal.Sessions(5)).Undoable);
+            Assert.Empty(engine.Undo(["1"]));
+        }
+        finally { Directory.Delete(root, true); }
+    }
 }

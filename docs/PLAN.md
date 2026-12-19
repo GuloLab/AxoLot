@@ -786,6 +786,19 @@ Constats dans [l'audit](AUDIT.md). Les lots 20 et 21 y sont décrits aussi.
 
 **Non testé :** le lot sur un vrai Mac, le Narrateur, une session pendant un vrai jeu ou avec les relevés complets, l'analyse antivirus et les réparations rejouées depuis leur nouvel emplacement (leur code d'action n'a pas changé).
 
+## Version Windows 1.9.0
+Réunit les lots 19 à 21.
+
+**Corrigé pendant l'essai en VM :**
+- La 1.8.2 ne s'ouvre plus si l'historique contient une action ajoutée par une version plus récente. La 1.9.0 montrera une telle action sans permettre de l'annuler, au lieu de planter.
+- Fermer la fenêtre pendant une réparation, puis en lancer une autre, affichait un refus technique en anglais. Le message dit maintenant qu'une autre fenêtre travaille.
+
+**Limite :** revenir de la 1.9.0 à la 1.8.2 reste risqué. Si la corbeille a été vidée avec la 1.9.0, la 1.8.2 ne s'ouvre plus. Il faut alors réinstaller la 1.9.0.
+
+**Résultats en VM Windows 11 :** installation neuve, puis mise à jour depuis la 1.8.2, d'abord fermée puis ouverte. Les 34 écrans s'ouvrent dans la version installée, AxoCare et AxoPulse aussi. Analyse rapide de Microsoft Defender et vérification des disques réussies depuis leur nouvel emplacement. Désinstallation propre, l'historique reste sur le PC. 221 tests sous Windows.
+
+**Non testé :** l'assistant d'installation à la main (les essais étaient silencieux), la 1.9.0 sous Windows 10, un autre PC.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

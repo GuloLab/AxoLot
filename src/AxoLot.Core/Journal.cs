@@ -104,7 +104,7 @@ public sealed class Journal
         using var db = Open();
         using var cmd = db.CreateCommand();
         cmd.CommandText = $"""
-            SELECT session, MIN(created), COUNT(*), SUM(state='{ActionState.Verified}' AND reversibility<>'{Reversibility.None}'), SUM(size)
+            SELECT session, MIN(created), COUNT(*), SUM(state='{ActionState.Verified}' AND reversibility<>'{Reversibility.None}' AND kind IN ('{string.Join("','", Enum.GetNames<ActionKind>())}')), SUM(size)
             FROM actions GROUP BY session ORDER BY MAX(seq) DESC LIMIT $0
             """;
         cmd.Parameters.AddWithValue("$0", limit);
@@ -125,13 +125,17 @@ public sealed class Journal
         using var r = cmd.ExecuteReader();
         var list = new List<JournalEntry>();
         while (r.Read())
+        {
+            // Action d'une version plus récente : montrée sans pouvoir être annulée ici, au lieu d'empêcher AxoLot de s'ouvrir.
+            var known = Enum.TryParse<ActionKind>(r.GetString(3), out var kind) && Enum.IsDefined(kind);
             list.Add(new(
                 r.GetString(0), r.GetString(1),
                 DateTimeOffset.Parse(r.GetString(2), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
-                new(Enum.Parse<ActionKind>(r.GetString(3)), r.GetString(4), Text(r, 5), r.GetString(6),
+                new(known ? kind : (ActionKind)(-1), r.GetString(4), Text(r, 5), r.GetString(6),
                     Enum.Parse<Risk>(r.GetString(7)), r.GetString(8)),
-                Enum.Parse<Reversibility>(r.GetString(9)), r.GetString(10), Text(r, 11), r.GetInt64(12),
+                known ? Enum.Parse<Reversibility>(r.GetString(9)) : Reversibility.None, r.GetString(10), Text(r, 11), r.GetInt64(12),
                 Enum.Parse<ActionState>(r.GetString(13)), Text(r, 14)));
+        }
         return list;
     }
 
