@@ -866,6 +866,15 @@ Demandé par l'utilisateur après la publication de la 1.10.0.
 
 **Non testé :** le refus de l'autorisation de Windows (la VM accepte seule), la coupure de la connexion pendant un vrai téléchargement, la mise à jour depuis AxoCare, un compte sans droits d'administrateur, Windows 10. La 1.10.0 n'a pas cette fonction : le passage à la 1.11.0 se fait encore à la main.
 
+## Version Windows 1.11.0
+Apporte le lot 23. Le projet passe au compte GitHub GuloLab : AxoLot cherche ses versions à la nouvelle adresse.
+
+**Corrigé :** après une mise à jour réussie, l'historique ne parle plus d'un arrêt inattendu.
+
+**Résultats en VM Windows 11 :** mise à jour depuis la 1.10.0 avec AxoLot ouvert, réouverture sans droits élevés, 31 écrans ouverts l'un après l'autre, AxoCare et AxoPulse ouverts, désinstallation. 246 tests sous Windows.
+
+**Non testé :** la recherche de version à la nouvelle adresse depuis la version installée, car l'essai a eu lieu avant le transfert. S'y ajoutent les limites du lot 23.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.
