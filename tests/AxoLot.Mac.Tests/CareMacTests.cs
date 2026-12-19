@@ -38,23 +38,25 @@ public sealed class CareMacTests : IDisposable
                 $$"""[{"id":"a","category":"Mac","paths":["{{path}}"],"exclude":[],"minAgeDays":0,"processes":[],"risk":"Low","selected":true,"source":"https://x","license":"y"}]"""))));
     }
 
-    /// <summary>Le nom d'un programme ouvert doit être celui des règles, espaces compris.</summary>
+    /// <summary>
+    /// Le nom d'un programme ouvert doit être celui des règles, espaces compris. Le nom du vrai Chrome a été vérifié ainsi le 19 décembre 2026 ;
+    /// un faux le remplace depuis, car le Mac virtuel de GitHub se figeait parfois quand Chrome y était ouvert puis arrêté.
+    /// </summary>
     [Fact]
     public void Navigateur_ouvert_reconnu()
     {
-        const string chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-        Assert.SkipUnless(File.Exists(chrome), "Chrome absent");
-        using var process = Process.Start(new ProcessStartInfo(chrome, ["--headless=new", "--remote-debugging-port=0", $"--user-data-dir={_root}/chrome", "about:blank"]) { RedirectStandardError = true })!;
+        var copy = Path.Combine(_root, "Google Chrome");
+        File.Copy("/bin/sleep", copy);
+        using var process = Process.Start(copy, "30");
         try
         {
-            Thread.Sleep(3000);
+            Thread.Sleep(500);
             Assert.Equal(["Google Chrome"], MacRules.All.Single(r => r.Id == "chrome").RunningProcesses());
         }
         finally
         {
-            process.Kill(entireProcessTree: true);
+            process.Kill();
             process.WaitForExit();
-            Thread.Sleep(1000);
         }
     }
 
