@@ -22,6 +22,8 @@ public enum ActionKind
     RemoveStoreApp,
     /// <summary>Version de Windows proposée par Windows Update. Argument : la version, comme « 26H2 ».</summary>
     UpgradeWindows,
+    /// <summary>Corbeille de l'utilisateur, tous disques réunis. Sans retour possible.</summary>
+    EmptyRecycleBin,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }

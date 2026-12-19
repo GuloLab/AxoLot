@@ -162,6 +162,17 @@ Libérer l’espace maintenant ? C’est définitif : ces fichiers ne pourront p
   <data name="FreeRunning" xml:space="preserve"><value>Libération de l’espace…</value></data>
   <data name="FreeDone" xml:space="preserve"><value>{0} libérés, {1:N0} fichiers supprimés définitivement.</value></data>
   <data name="FreeLeft" xml:space="preserve"><value>{0:N0} n’ont pas pu l’être : le détail est dans Historique.</value></data>
+  <data name="BinTitle" xml:space="preserve"><value>Corbeille : {0}</value></data>
+  <data name="BinNote" xml:space="preserve"><value>{0:N0} élément(s), tous disques réunis. Vider est définitif : rien ne passe par la quarantaine.</value></data>
+  <data name="BinRun" xml:space="preserve"><value>Vider la corbeille</value></data>
+  <data name="BinAction" xml:space="preserve"><value>Corbeille vidée</value></data>
+  <data name="BinConfirm" xml:space="preserve"><value>Vider la corbeille, soit {0} ?
+
+C’est définitif : AxoLot ne garde aucune copie, et l’historique ne pourra pas la remettre.
+Regarde d’abord son contenu si tu as un doute.</value></data>
+  <data name="BinYes" xml:space="preserve"><value>Vider définitivement</value></data>
+  <data name="BinRunning" xml:space="preserve"><value>Windows vide la corbeille…</value></data>
+  <data name="BinDone" xml:space="preserve"><value>Corbeille vidée, {0} libérés.</value></data>
   <data name="RuleCategoryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="RuleCategoryBrowsers" xml:space="preserve"><value>Navigateurs</value></data>
   <data name="RuleCategoryApps" xml:space="preserve"><value>Applications</value></data>
@@ -297,6 +308,72 @@ Source : {2}</value></data>
   <data name="AboutTab" xml:space="preserve"><value>À propos</value></data>
   <data name="AboutLicences" xml:space="preserve"><value>Textes des licences</value></data>
   <data name="PerformanceParts" xml:space="preserve"><value>Composants</value></data>
+  <data name="SlowTitle" xml:space="preserve"><value>Ce qui occupe ton PC en ce moment</value></data>
+  <data name="SlowMeasuring" xml:space="preserve"><value>Mesure en cours…</value></data>
+  <data name="SlowSort" xml:space="preserve"><value>Trier par</value></data>
+  <data name="SlowTransfer" xml:space="preserve"><value>Lu et écrit</value></data>
+  <data name="SlowProgram" xml:space="preserve"><value>Programme</value></data>
+  <data name="SlowManager" xml:space="preserve"><value>Gestionnaire des tâches</value></data>
+  <data name="SlowCount" xml:space="preserve"><value>{0} · {1} processus</value></data>
+  <data name="SlowProcessor" xml:space="preserve"><value>Le processeur est occupé à {0:0} %, surtout par {1} ({2:0} %).</value></data>
+  <data name="SlowMemory" xml:space="preserve"><value>La mémoire est occupée à {0:0} %. {1} en prend le plus ({2}).</value></data>
+  <data name="SlowDisk" xml:space="preserve"><value>Un disque est occupé à {0:0} %. {1} lit et écrit le plus ({2}, disque et réseau confondus).</value></data>
+  <data name="SlowNothing" xml:space="preserve"><value>Rien ne sature en ce moment. Reviens ici quand ton PC ralentit.</value></data>
+  <data name="SlowBasis" xml:space="preserve"><value>Mesuré sur les dernières secondes. AxoLot signale un processeur à partir de {0} %, une mémoire ou un disque à partir de {1} %. « Lu et écrit » compte le disque et le réseau. Lecture seule : pour fermer un programme, passe par lui ou par le Gestionnaire des tâches.</value></data>
+  <data name="Proc_System" xml:space="preserve"><value>noyau de Windows</value></data>
+  <data name="Proc_svchost" xml:space="preserve"><value>services de Windows</value></data>
+  <data name="Proc_MsMpEng" xml:space="preserve"><value>antivirus Microsoft Defender</value></data>
+  <data name="Proc_TiWorker" xml:space="preserve"><value>installation de mises à jour Windows</value></data>
+  <data name="Proc_SearchIndexer" xml:space="preserve"><value>recherche de Windows</value></data>
+  <data name="Proc_vmmemWSL" xml:space="preserve"><value>Linux sous Windows</value></data>
+  <data name="Proc_Memory_Compression" xml:space="preserve"><value>mémoire compressée par Windows</value></data>
+  <data name="Proc_WmiPrvSE" xml:space="preserve"><value>informations système de Windows</value></data>
+  <data name="Proc_dwm" xml:space="preserve"><value>affichage des fenêtres</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Rechercher un écran ou une fonction</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>Aucun écran ne correspond. Essaie un autre mot, comme « lent », « place » ou « batterie ».</value></data>
+  <data name="SearchResults" xml:space="preserve"><value>Écrans trouvés</value></data>
+  <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporaire place espace libérer corbeille vider navigateur nettoyer poubelle
+StartupTab|lent allumage lancement automatique programmes session boot
+RegTab|regedit clés orphelines
+EmptyTab|répertoires
+CustomTab|cache personnel
+ContextTab|menu souris explorateur
+ScheduleTitle|automatique rappel calendrier
+SecurityTab|defender pare-feu bitlocker protection
+VirusTab|defender analyse malware menace virus
+PrivacyTab|vie privée données télémétrie publicité microsoft
+HardenTab|sécurité usb extensions llmnr
+FirewallTab|connexions réseau ports firewall
+PerformanceTab|lent ralentit rame processus programmes gourmands processeur mémoire ram cpu gpu occupe gestionnaire tâches
+SensorsTab|température ventilateur tension fréquence watt chaleur surchauffe
+UpdatesTab|winget actualiser logiciels programmes
+VersionTab|25h2 26h2 mise à niveau mise à jour
+SystemDrivers|drivers carte graphique mise à jour matériel
+ProgramsTab|supprimer logiciel programme enlever
+AppsTab|store bloatware préinstallé supprimer
+DiskTab|place taille dossiers plein
+BigTab|place volumineux lourd taille
+DupTab|copies identiques double
+DownTab|anciens téléchargés
+AppSpaceTab|place taille logiciel
+ShredTab|effacer définitivement supprimer fichier
+DiskCareTab|chkdsk erreurs vérifier ssd
+WearTab|batterie ssd santé vieillissement durée de vie
+StorageTab|place espace libre évolution disque plein
+RepairTab|sfc dism windows abîmé point de restauration
+RepairNetwork|internet wifi connexion winsock dns
+SystemServices|arrière-plan services démarrage
+SystemTasks|planificateur automatique
+History|annuler quarantaine purger journal machine à remonter
+RecoveryTab|restauration point sauvegarde pilotes
+TimelineTab|changements événements quand
+CrashTab|plantage écran bleu redémarrage crash erreurs matérielles surchauffe
+CompareTab|différence comparer
+ReportTab|rapport html exporter état
+SettingsTab|alertes langue seuils options simulation
+AboutTab|version licences guide aide mode d’emploi
+Home|état résumé tableau de bord
+SpaceTab|place espace journaux paquets orphelins</value></data>
   <data name="SensorsTitle" xml:space="preserve"><value>Tous les capteurs</value></data>
   <data name="SensorsSearch" xml:space="preserve"><value>Chercher un capteur</value></data>
   <data name="SensorsOpenAll" xml:space="preserve"><value>Tout déplier</value></data>

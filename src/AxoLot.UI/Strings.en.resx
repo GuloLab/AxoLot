@@ -162,6 +162,17 @@ Free the space now? This is permanent: these files can no longer be put back.</v
   <data name="FreeRunning" xml:space="preserve"><value>Freeing the space…</value></data>
   <data name="FreeDone" xml:space="preserve"><value>{0} freed, {1:N0} files permanently deleted.</value></data>
   <data name="FreeLeft" xml:space="preserve"><value>{0:N0} could not be deleted: see History for details.</value></data>
+  <data name="BinTitle" xml:space="preserve"><value>Recycle bin: {0}</value></data>
+  <data name="BinNote" xml:space="preserve"><value>{0:N0} item(s) across all drives. Emptying is permanent: nothing goes through quarantine.</value></data>
+  <data name="BinRun" xml:space="preserve"><value>Empty the recycle bin</value></data>
+  <data name="BinAction" xml:space="preserve"><value>Recycle bin emptied</value></data>
+  <data name="BinConfirm" xml:space="preserve"><value>Empty the recycle bin, {0} in total?
+
+This is permanent: AxoLot keeps no copy, and History cannot bring it back.
+Check its content first if in doubt.</value></data>
+  <data name="BinYes" xml:space="preserve"><value>Empty permanently</value></data>
+  <data name="BinRunning" xml:space="preserve"><value>Windows is emptying the recycle bin…</value></data>
+  <data name="BinDone" xml:space="preserve"><value>Recycle bin emptied, {0} freed.</value></data>
   <data name="RuleCategoryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="RuleCategoryBrowsers" xml:space="preserve"><value>Browsers</value></data>
   <data name="RuleCategoryApps" xml:space="preserve"><value>Apps</value></data>
@@ -297,6 +308,72 @@ Source: {2}</value></data>
   <data name="AboutTab" xml:space="preserve"><value>About</value></data>
   <data name="AboutLicences" xml:space="preserve"><value>Licence texts</value></data>
   <data name="PerformanceParts" xml:space="preserve"><value>Components</value></data>
+  <data name="SlowTitle" xml:space="preserve"><value>What keeps your PC busy right now</value></data>
+  <data name="SlowMeasuring" xml:space="preserve"><value>Measuring…</value></data>
+  <data name="SlowSort" xml:space="preserve"><value>Sort by</value></data>
+  <data name="SlowTransfer" xml:space="preserve"><value>Read and written</value></data>
+  <data name="SlowProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="SlowManager" xml:space="preserve"><value>Task Manager</value></data>
+  <data name="SlowCount" xml:space="preserve"><value>{0} · {1} processes</value></data>
+  <data name="SlowProcessor" xml:space="preserve"><value>The processor is {0:0}% busy, mostly because of {1} ({2:0}%).</value></data>
+  <data name="SlowMemory" xml:space="preserve"><value>Memory is {0:0}% full. {1} uses the most ({2}).</value></data>
+  <data name="SlowDisk" xml:space="preserve"><value>A drive is {0:0}% busy. {1} reads and writes the most ({2}, drive and network together).</value></data>
+  <data name="SlowNothing" xml:space="preserve"><value>Nothing is saturated right now. Come back here when your PC slows down.</value></data>
+  <data name="SlowBasis" xml:space="preserve"><value>Measured over the last few seconds. AxoLot reports a processor from {0}%, and memory or a drive from {1}%. “Read and written” counts drive and network. Read only: to close a program, use the program itself or Task Manager.</value></data>
+  <data name="Proc_System" xml:space="preserve"><value>Windows kernel</value></data>
+  <data name="Proc_svchost" xml:space="preserve"><value>Windows services</value></data>
+  <data name="Proc_MsMpEng" xml:space="preserve"><value>Microsoft Defender antivirus</value></data>
+  <data name="Proc_TiWorker" xml:space="preserve"><value>Windows update installation</value></data>
+  <data name="Proc_SearchIndexer" xml:space="preserve"><value>Windows search</value></data>
+  <data name="Proc_vmmemWSL" xml:space="preserve"><value>Linux on Windows</value></data>
+  <data name="Proc_Memory_Compression" xml:space="preserve"><value>memory compressed by Windows</value></data>
+  <data name="Proc_WmiPrvSE" xml:space="preserve"><value>Windows system information</value></data>
+  <data name="Proc_dwm" xml:space="preserve"><value>window display</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Search for a screen or a feature</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>No screen matches. Try another word, such as “slow”, “space” or “battery”.</value></data>
+  <data name="SearchResults" xml:space="preserve"><value>Screens found</value></data>
+  <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporary space free recycle bin empty trash browser clean
+StartupTab|slow boot launch automatic programs session
+RegTab|regedit keys orphan
+EmptyTab|directories
+CustomTab|personal cache
+ContextTab|mouse explorer menu
+ScheduleTitle|automatic reminder calendar
+SecurityTab|defender firewall bitlocker protection
+VirusTab|defender scan malware threat virus
+PrivacyTab|data telemetry advertising microsoft
+HardenTab|security usb extensions llmnr
+FirewallTab|connections network ports
+PerformanceTab|slow lag process programs busy processor memory ram cpu gpu task manager
+SensorsTab|temperature fan voltage clock watt heat overheating
+UpdatesTab|winget upgrade software programs
+VersionTab|25h2 26h2 upgrade
+SystemDrivers|graphics card update hardware
+ProgramsTab|remove software program delete
+AppsTab|store bloatware preinstalled remove
+DiskTab|space size folders full
+BigTab|space large heavy size
+DupTab|identical copies double
+DownTab|old downloaded
+AppSpaceTab|space size software
+ShredTab|erase permanently delete file
+DiskCareTab|chkdsk errors check ssd
+WearTab|battery ssd health ageing lifetime
+StorageTab|free space trend full drive
+RepairTab|sfc dism windows damaged restore point
+RepairNetwork|internet wifi connection winsock dns
+SystemServices|background startup
+SystemTasks|scheduler automatic
+History|undo quarantine purge journal
+RecoveryTab|restore point backup drivers
+TimelineTab|changes events when
+CrashTab|crash blue screen restart hardware errors overheating
+CompareTab|difference compare
+ReportTab|html export condition
+SettingsTab|alerts language thresholds options simulation
+AboutTab|version licences guide help manual
+Home|state summary dashboard
+SpaceTab|space logs packages orphans</value></data>
   <data name="SensorsTitle" xml:space="preserve"><value>All sensors</value></data>
   <data name="SensorsSearch" xml:space="preserve"><value>Search for a sensor</value></data>
   <data name="SensorsOpenAll" xml:space="preserve"><value>Expand all</value></data>

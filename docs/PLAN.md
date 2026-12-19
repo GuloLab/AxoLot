@@ -738,6 +738,23 @@ Constats dans [l'audit](AUDIT.md). Les lots 20 et 21 y sont décrits aussi.
 
 **Non testé :** les nouveaux textes avec le Narrateur, les nouveautés communes sur Mac, une vraie erreur matérielle non corrigée.
 
+## Lot 20 : « Pourquoi mon PC est lent ? »
+- [x] Performance : ce qui sature, et les cinq programmes qui occupent le plus, triés par processeur, mémoire ou lectures et écritures. Programmes du système compris, sans droits admin
+- [x] Recherche d'un écran avec Ctrl+K (⌘K sur Mac), par nom ou par mot courant, sur les trois systèmes
+- [x] Nettoyage : corbeille avec sa taille, vidage annoncé comme définitif, vérifié et inscrit au journal
+
+**Seuils choisis par AxoLot, faute de source :** processeur à 80 %, mémoire ou disque à 90 %. Ils sont écrits sous la liste.
+
+**Choix :**
+- AxoLot ne ferme aucun programme : il ouvre le Gestionnaire des tâches.
+- « Lu et écrit » additionne disque et réseau, car Windows ne les sépare pas dans ce compteur.
+- Un processus du système dont le fichier reste illisible garde son nom, avec une explication tirée de ce nom.
+- Programmes gourmands et corbeille n'existent que sous Windows.
+
+**Résultats :** 209 tests sous Windows, 28 sur 28 sous Ubuntu, Fedora et Debian. Un programme d'essai chargeant la moitié du processeur sort premier à 49,7 %, contre 50,0 % dans le Gestionnaire des tâches (VM). Mémoire identique au dixième de Mo pour les cinq programmes comparés. 41 écrans sur 41 ouverts au clavier, en français et en anglais. Corbeille vidée deux fois en VM, 30 puis 12 fichiers factices, et annulation sans effet. Charge d'AxoLot : 0,11 % fenêtre réduite, 0,30 % visible, sans les relevés complets.
+
+**Non testé :** la recherche sur un vrai Mac et sous Linux à l'écran, le Narrateur, la charge avec les relevés complets, une corbeille que Windows refuse de lire, un PC vraiment saturé en mémoire ou en disque.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

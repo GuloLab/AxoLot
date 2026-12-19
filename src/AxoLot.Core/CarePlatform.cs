@@ -35,4 +35,10 @@ public sealed record CarePlatform(SimulationSwitch Simulation, Func<SafetyEngine
     Func<IReadOnlyCollection<string>, Task<IReadOnlyList<JournalEntry>>> UndoAdmin,
     Func<IReadOnlyCollection<string>, Task<IReadOnlyList<JournalEntry>>> PurgeAdmin,
     IReadOnlyList<CleaningRule> Rules, Func<CleaningRule, List<FoundFile>> Scan,
-    Func<List<StartupProgram>> Startup, Func<StartupProgram, string, string, ActionRequest> ToggleStartup);
+    Func<List<StartupProgram>> Startup, Func<StartupProgram, string, string, ActionRequest> ToggleStartup,
+    RecycleBinAccess? Bin = null);
+
+public readonly record struct BinContent(long Size, long Items);
+
+/// <param name="Target">Cible attendue par le moteur de sécurité.</param>
+public sealed record RecycleBinAccess(Func<BinContent> Read, string Target, string Source);

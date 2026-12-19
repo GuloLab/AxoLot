@@ -17,6 +17,7 @@ public sealed class PerformanceView : DockPanel
     private readonly AutoGrid _gauges = new(200), _curves = new(330), _cards = new(300);
     private readonly StackPanel _alerts = new() { Spacing = 6 };
     private readonly Border _alertCard;
+    private readonly ProgramsCard? _programs;
     private readonly List<Action> _refresh = [];
     private string _layout = "";
     private PulseAlert? _lastAlert;
@@ -32,7 +33,10 @@ public sealed class PerformanceView : DockPanel
         _alertCard.BorderBrush = AxoTheme.Brush("AxoStatusPartial");
         _alertCard.IsVisible = false;
         Children.Add(header);
-        Children.Add(AxoTheme.Scroll(new StackPanel { Spacing = 14, Children = { _alertCard, BuildStrip(), _gauges, _curves, AxoTheme.Heading(Strings.PerformanceParts), _cards } }));
+        var parts = new StackPanel { Spacing = 14, Children = { _alertCard, BuildStrip() } };
+        if (_monitor.Platform.Programs is { } watch) parts.Children.Add(_programs = new(_monitor, watch));
+        parts.Children.AddRange([_gauges, _curves, AxoTheme.Heading(Strings.PerformanceParts), _cards]);
+        Children.Add(AxoTheme.Scroll(parts));
         _monitor.Updated += () => { if (IsEffectivelyVisible) Refresh(); };
     }
 
@@ -83,6 +87,7 @@ public sealed class PerformanceView : DockPanel
             Build();
         }
         foreach (var refresh in _refresh) refresh();
+        _programs?.Refresh();
     }
 
     private void Build()

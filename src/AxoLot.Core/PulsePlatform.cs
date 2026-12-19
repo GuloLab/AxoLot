@@ -8,7 +8,7 @@ public sealed record SystemFacts(string? Model, string? Processor, int Threads, 
 /// <param name="Read">Relevés sans droits particuliers.</param>
 /// <param name="Full">Relevés demandant un pilote, ou null si le système donne déjà tout ce qu'il peut.</param>
 public sealed record PulsePlatform(string UserData, Action UseSqlite, Func<SystemFacts> Facts,
-    Func<CancellationToken, IAsyncEnumerable<SensorFrame>> Read, FullReadings? Full);
+    Func<CancellationToken, IAsyncEnumerable<SensorFrame>> Read, FullReadings? Full, ProgramWatch? Programs = null);
 
 /// <param name="Install">Installe le pilote par le moteur de sécurité.</param>
 public sealed record FullReadings(Func<CancellationToken, IAsyncEnumerable<SensorFrame>> Read, Func<bool> DriverInstalled, Func<JournalEntry> Install);

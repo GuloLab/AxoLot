@@ -26,6 +26,8 @@ public sealed class CleaningView : DockPanel
     private readonly TextBlock _total = AxoTheme.Text("", 24, weight: FontWeight.SemiBold), _totalFiles = AxoTheme.Text("", 12, secondary: true),
         _selected = AxoTheme.Text("", 16, weight: FontWeight.SemiBold);
     private List<Found> _found = [];
+    private BinContent _bin;
+    private string? _binError;
     private bool _narrow;
     private string _category = CareModule.Platform.Rules[0].Category;
 
@@ -61,6 +63,9 @@ public sealed class CleaningView : DockPanel
         _found = await Task.Run(() => CareModule.Platform.Rules
             .Select(r => new Found(r, CareModule.Platform.Scan(r), r.RunningProcesses()))
             .Where(f => f.Files.Count > 0).ToList());
+        (_bin, _binError) = (default, null);
+        try { if (CareModule.Platform.Bin is { } bin) _bin = await Task.Run(bin.Read); }
+        catch (SafetyException e) { _binError = e.Message; } // le reste de l'analyse reste utile
         Show();
         _scan.Classes.Remove("accent");
         AxoTheme.SetContent(_scan, Strings.CleanRescan, Icons.Refresh);
@@ -157,7 +162,9 @@ public sealed class CleaningView : DockPanel
         head.Children.Add(heading);
         _rows.Children.Add(head);
         foreach (var found in shown.OrderByDescending(f => f.Size)) _rows.Children.Add(BuildRule(found));
-        if (shown.Count == 0) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(Strings.CleanEmptyCategory, 13, secondary: true)));
+        if (_category == "Windows" && _binError is not null) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(_binError, 13, secondary: true)));
+        if (_category == "Windows" && _bin.Items > 0) _rows.Children.Add(BuildBin());
+        else if (shown.Count == 0) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(Strings.CleanEmptyCategory, 13, secondary: true)));
         UpdateSelection();
     }
 
@@ -213,6 +220,45 @@ public sealed class CleaningView : DockPanel
         var card = AxoTheme.Card(new DockPanel { Children = { details, box, open } });
         card.Padding = new Thickness(14, 4, 8, 4);
         return card;
+    }
+
+    /// <summary>À part : la corbeille ne passe pas par la quarantaine, et n'entre donc dans aucun total.</summary>
+    private Border BuildBin()
+    {
+        var empty = new Button { Content = Strings.BinRun, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+        empty.Click += (_, _) => Run(EmptyBinAsync);
+        SetDock(empty, Dock.Right);
+        var icon = AxoTheme.Icon(Icons.Trash, 18, AxoTheme.Brush("AxoAccent"));
+        icon.Margin = new Thickness(0, 0, 14, 0);
+        return AxoTheme.Card(new DockPanel
+        {
+            Children =
+            {
+                empty, icon,
+                new StackPanel { Spacing = 2, Children = { AxoTheme.Text(CareText.Format(Strings.BinTitle, CareText.Size(_bin.Size)), 14, weight: FontWeight.SemiBold), AxoTheme.Text(CareText.Format(Strings.BinNote, _bin.Items), 12, secondary: true) } },
+            },
+        });
+    }
+
+    private async Task<string?> EmptyBinAsync()
+    {
+        var bin = CareModule.Platform.Bin!;
+        var (engine, plan) = await Task.Run(() =>
+        {
+            var e = CareModule.Platform.CreateUserEngine();
+            return (e, e.Preview([new(ActionKind.EmptyRecycleBin, bin.Target, null, Strings.BinAction, Risk.High, bin.Source)]));
+        });
+        string message;
+        if (plan.Items[0].Snapshot is not { } before) message = plan.Items[0].Refusal!;
+        else if (!await CareText.AskAsync(this, CareText.Format(Strings.BinConfirm, CareText.Size(before.Size)), Strings.BinYes)) return Strings.CleanCancelled;
+        else
+        {
+            _status.Text = Strings.BinRunning;
+            var result = (await Task.Run(() => engine.Execute(plan.Confirm())))[0];
+            message = result.State == ActionState.Verified ? CareText.Format(Strings.BinDone, CareText.Size(before.Size)) : result.Error!;
+        }
+        await ScanAsync();
+        return message;
     }
 
     private void UpdateSelection()

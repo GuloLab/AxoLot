@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
@@ -73,7 +74,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
         Resources["AxoAccent"] = new SolidColorBrush(accent);
         Resources["AxoAccentSoft"] = new SolidColorBrush(accent, 0.11);
         var fluent = new FluentTheme();
-        fluent.Palettes[ThemeVariant.Dark] = new ColorPaletteResources { Accent = accent, RegionColor = Color.Parse("#090C12") };
+        fluent.Palettes[ThemeVariant.Dark] = new ColorPaletteResources { Accent = accent, RegionColor = Color.Parse("#090C12"), ChromeMediumLow = (Color)this.FindResource("AxoBgElevatedColor")! }; // fond des menus et listes déroulantes
         Styles.Add(fluent);
         Styles.Add(new StyleInclude((Uri?)null) { Source = new("avares://AxoLot.UI/AxoStyles.axaml") });
         RequestedThemeVariant = ThemeVariant.Dark;
@@ -152,6 +153,15 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                 Children = { Logo(title, 40), names },
             };
 
+            var search = SearchButton();
+            search.Click += (_, _) => PageSearch.Show(search, pages, Open);
+            AttachedToVisualTree += (_, _) => TopLevel.GetTopLevel(this)!.AddHandler(KeyDownEvent, (_, e) =>
+            {
+                if (e.Key != Key.K || e.KeyModifiers != (OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control)) return;
+                e.Handled = true;
+                PageSearch.Show(search, pages, Open);
+            });
+
             var top = new StackPanel { Spacing = 2 };
             var bottom = new StackPanel { Spacing = 2 };
             foreach (var page in pages.Where(p => p.Menu is null)) top.Children.Add(Entry(page));
@@ -170,11 +180,12 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                 (menu == Menus.Settings ? bottom : top).Children.Add(inside.Count == 1 ? Entry(inside[0]) : Dropdown(menu, inside));
             }
             DockPanel.SetDock(brand, Dock.Top);
+            DockPanel.SetDock(search, Dock.Top);
             DockPanel.SetDock(bottom, Dock.Bottom);
             Children.Add(new Border
             {
                 Background = AxoTheme.Brush("AxoBgTile"), BorderBrush = AxoTheme.Brush("AxoBorderSubtle"), BorderThickness = new Thickness(0, 0, 1, 0), Padding = new Thickness(10, 12),
-                Child = new DockPanel { Children = { brand, bottom, new ScrollViewer { Content = top } } },
+                Child = new DockPanel { Children = { brand, search, bottom, new ScrollViewer { Content = top } } },
             });
             _noticeBar = new Border { Background = AxoTheme.Brush("AxoBgElevated"), BorderBrush = AxoTheme.Brush("AxoStatusPartial"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(28, 10), Child = _noticeText };
             DockPanel.SetDock(_noticeBar, Dock.Top);
@@ -191,6 +202,22 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                 Arrange();
             };
             Open(pages[0].Name);
+        }
+
+        private Button SearchButton()
+        {
+            var label = AxoTheme.Text(Strings.SystemSearch, 14, secondary: true);
+            var keys = AxoTheme.Badge(OperatingSystem.IsMacOS() ? "⌘K" : "Ctrl+K");
+            _labels.AddRange([label, keys]);
+            DockPanel.SetDock(keys, Dock.Right);
+            var button = new Button
+            {
+                HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(11, 6), Margin = new Thickness(0, 0, 0, 12),
+                Content = new DockPanel { Children = { keys, new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { AxoTheme.Icon(Icons.Search, 18, AxoTheme.Brush("AxoTextSecondary")), label } } } },
+            };
+            AutomationProperties.SetName(button, Strings.SearchHint);
+            Tip(button, Strings.SystemSearch);
+            return button;
         }
 
         public void ShowNotice()

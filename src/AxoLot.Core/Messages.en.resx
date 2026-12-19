@@ -15,6 +15,11 @@
   <data name="InterruptedChanged" xml:space="preserve"><value>Interrupted, then the target changed.</value></data>
   <data name="ResultUnconfirmed" xml:space="preserve"><value>The result could not be confirmed.</value></data>
   <data name="ResultUnchanged" xml:space="preserve"><value>The command finished without error, but nothing changed.</value></data>
+  <data name="CountersUnavailable" xml:space="preserve"><value>Not available: Windows does not provide its performance counters ({0}).</value></data>
+  <data name="BinEmpty" xml:space="preserve"><value>The recycle bin is already empty.</value></data>
+  <data name="BinFailed" xml:space="preserve"><value>Windows could not empty the recycle bin ({0}).</value></data>
+  <data name="BinUnreadable" xml:space="preserve"><value>Windows does not give the content of the recycle bin ({0}).</value></data>
+  <data name="BinNoUndo" xml:space="preserve"><value>An emptied recycle bin cannot be recovered.</value></data>
   <data name="Busy" xml:space="preserve"><value>Another AxoLot window is already working. Try again in a moment.</value></data>
   <data name="TooManyActions" xml:space="preserve"><value>Too many actions at once.</value></data>
   <data name="CommandRefused" xml:space="preserve"><value>Command refused.</value></data>

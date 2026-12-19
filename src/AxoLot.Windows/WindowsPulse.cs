@@ -12,5 +12,5 @@ public static class WindowsPulse
         {
             var engine = WindowsSafety.CreateUserEngine();
             return engine.Execute(engine.Preview([new(ActionKind.InstallPackage, SensorReader.PawnIoPackage, null, description, Risk.Medium, source)]).Confirm())[0];
-        }));
+        }), new(ProgramMeter.Read, Path.Combine(Environment.SystemDirectory, "Taskmgr.exe")));
 }

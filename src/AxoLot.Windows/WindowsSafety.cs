@@ -23,7 +23,8 @@ public static class WindowsSafety
 
     /// <summary>Pour les écrans de maintenance communs à Windows et Linux.</summary>
     public static CarePlatform Platform { get; } = new(Switch, () => CreateUserEngine(), PreviewAdmin, OpenAdminJournal,
-        ElevatedClient.ExecuteAsync, ElevatedClient.UndoAsync, ElevatedClient.PurgeAsync, CleaningRules.All, CleaningRules.Scan, StartupPrograms.Read, StartupPrograms.Toggle);
+        ElevatedClient.ExecuteAsync, ElevatedClient.UndoAsync, ElevatedClient.PurgeAsync, CleaningRules.All, CleaningRules.Scan, StartupPrograms.Read, StartupPrograms.Toggle,
+        new(RecycleBin.Read, RecycleBin.Target, RecycleBin.Source));
 
     /// <summary>Actions sans droits admin, dans le profil de l'utilisateur.</summary>
     /// <param name="leftovers">Dossiers d'un programme désinstallé, choisis un par un par l'utilisateur.</param>
@@ -44,6 +45,7 @@ public static class WindowsSafety
             new ScanScheduleHandler(),
             new RegistryEntryHandler(admin: false),
             new ShredHandler(),
+            new RecycleBinHandler(),
         ]) { Simulated = () => Simulation };
     }
 
