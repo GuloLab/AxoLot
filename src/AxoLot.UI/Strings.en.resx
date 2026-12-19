@@ -239,7 +239,7 @@ Source: {2}</value></data>
   <data name="DiskOpenOf" xml:space="preserve"><value>Open the location of {0}</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Your PC’s condition</value></data>
   <data name="WelcomeTitle" xml:space="preserve"><value>Welcome to AxoLot</value></data>
-  <data name="WelcomeDoes" xml:space="preserve"><value>AxoLot checks your PC, cleans it and monitors its temperatures.</value></data>
+  <data name="WelcomeDoes" xml:space="preserve"><value>AxoLot checks your PC, cleans it and monitors its hardware.</value></data>
   <data name="WelcomeNever" xml:space="preserve"><value>It changes nothing without your agreement, sends no data and promises no speed gain.</value></data>
   <data name="WelcomeStart" xml:space="preserve"><value>Start with the points listed below, or press {0} to find a screen.</value></data>
   <data name="WelcomeDone" xml:space="preserve"><value>Got it</value></data>

@@ -799,6 +799,20 @@ Réunit les lots 19 à 21.
 
 **Non testé :** l'assistant d'installation à la main (les essais étaient silencieux), la 1.9.0 sous Windows 10, un autre PC.
 
+## Linux 2.0.0-beta.4 et macOS 3.0.0-alpha.5
+Apportent la partie commune des lots 19 à 21 : recherche au clavier, sessions enregistrées, nettoyage analysé à l'ouverture, libération directe de l'espace, titres identiques au menu, présentation au premier lancement.
+
+**Corrigé :** la présentation parlait de surveiller les températures. Sur Mac, seule celle de la batterie est lisible : elle parle maintenant du matériel. La 1.9.0 pour Windows garde l'ancienne phrase.
+
+**macOS reste en alpha** tant qu'aucun essai n'a eu lieu sur un vrai Mac.
+
+**Résultats :**
+- Ubuntu, Fedora et Debian (WSL) : 28 tests sur 28, mise à jour depuis la bêta 3, ouverture, recherche au clavier et retrait
+- Ubuntu, au clic : 17 fichiers factices mis en quarantaine puis remis, les 6 comparés sont identiques ; session enregistrée
+- Mac virtuel de GitHub (macOS 15) : 19 tests sur 19 ; nettoyage, annulation et démarrage dans AxoCare ; recherche avec ⌘K dans AxoLot ; session enregistrée dans AxoPulse, versions Apple et Intel
+
+**Non testé :** un vrai PC Linux, un vrai Mac, un vrai bureau GNOME ou KDE, les lecteurs d'écran.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

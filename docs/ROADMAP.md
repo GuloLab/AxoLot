@@ -30,6 +30,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **3.0 alpha 1** | Monitoring Mac | AxoPulse pour macOS 15 et plus, puce Apple et Intel | 16 |
 | **3.0 alpha 2** | Maintenance Mac | AxoCare pour macOS : nettoyage, démarrage, quarantaine et annulation | 17 |
 | **3.0 alpha 3** | Mac complet | AxoLot pour macOS : accueil, chronologie, pannes et guide | 18 |
+| **2.0 bêta 4** et **3.0 alpha 5** | Rattrapage | Recherche au clavier, sessions, libération directe de l'espace et nouveaux titres sous Linux et macOS | 19 à 21 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
