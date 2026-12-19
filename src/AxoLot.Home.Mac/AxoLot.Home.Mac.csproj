@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AxoLot.Home</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AxoLot.Mac.Tests" />
+    <ProjectReference Include="../AxoLot.Home/AxoLot.Home.csproj" />
+    <ProjectReference Include="../AxoLot.Mac/AxoLot.Mac.csproj" />
+  </ItemGroup>
+</Project>

@@ -2,7 +2,7 @@ using AxoLot.Core;
 
 namespace AxoLot.Home;
 
-/// <summary>Ce que l'accueil et les écrans « Comprendre » demandent au système. Windows et Linux ont chacun le leur, choisi par le programme.</summary>
+/// <summary>Ce que l'accueil et les écrans « Comprendre » demandent au système. Chaque système a le sien, choisi par le programme.</summary>
 /// <param name="Events">Faits gardés par le système depuis une date. Le deuxième paramètre reçoit les journaux illisibles.</param>
 /// <param name="Programs">Inventaire à comparer au précédent. Vide si le système date lui-même ses installations.</param>
 /// <param name="AdminReports">Rapports réservés à l'administrateur, lus à la demande. null : tout est déjà dans Events.</param>

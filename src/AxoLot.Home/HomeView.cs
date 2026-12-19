@@ -128,7 +128,7 @@ public sealed class HomeView : DockPanel
                 Spacing = 8,
                 Children =
                 {
-                    new DockPanel { Children = { value, icon, AxoTheme.Text(OperatingSystem.IsWindows() ? $"{drive.Name} {drive.VolumeLabel}" : drive.Name, 13, weight: FontWeight.SemiBold) } },
+                    new DockPanel { Children = { value, icon, AxoTheme.Text(OperatingSystem.IsWindows() ? $"{drive.Name} {drive.VolumeLabel}" : HomeModule.Label(drive), 13, weight: FontWeight.SemiBold) } },
                     // Même seuil que le constat « disque presque plein », qui l'écrit aussi en toutes lettres.
                     AxoTheme.Meter(share, share > 0.9 ? "AxoStatusPartial" : "AxoStatusReversible"),
                 },
@@ -273,7 +273,7 @@ public sealed class HomeView : DockPanel
         {
             Destination.Cleaning => Strings.CleanTab,
             Destination.Startup => Strings.StartupTab,
-            Destination.Disk => OperatingSystem.IsWindows() ? Strings.DiskTab : Strings.SpaceTab,
+            Destination.Disk => OperatingSystem.IsWindows() ? Strings.DiskTab : OperatingSystem.IsMacOS() ? Strings.CleanTab : Strings.SpaceTab,
             Destination.History => Strings.History,
             Destination.Security => Strings.SecurityTab,
             Destination.Crashes => Strings.CrashTab,

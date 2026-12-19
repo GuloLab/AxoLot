@@ -37,8 +37,8 @@ public static class Facts
             // Deux jours de recouvrement : un événement écrit en retard n'est pas perdu, et la clé évite les doublons.
             var since = store.LastCollect?.AddDays(-2) ?? now - First;
             store.Collect([.. HomeModule.Platform.Events(since, unread).Select(Date), .. Heat(since, now), .. Space(now)], HomeModule.Platform.Programs(), now,
-                // Sous Linux, le journal peut être illisible un moment, quand le processus admin travaille. Sous Windows, un journal illisible le reste.
-                complete: unread.Count == 0 || OperatingSystem.IsWindows());
+                // Sous Linux, le journal peut être illisible un moment, quand le processus admin travaille. Ailleurs, un journal illisible le reste.
+                complete: unread.Count == 0 || !OperatingSystem.IsLinux());
             var all = store.Read(DateTimeOffset.UnixEpoch);
             var sheet = new FactSheet(CrashStory.Tidy([.. all.Where(e => e.Kind is not (EventKind.Boot or EventKind.Space)), .. Actions()]),
                 [.. all.Where(e => e.Kind is EventKind.Boot or EventKind.Space)], unread);
@@ -69,7 +69,7 @@ public static class Facts
     }
 
     private static IEnumerable<PcEvent> Space(DateTimeOffset now) => HomeModule.Platform.Drives()
-        .Select(d => new PcEvent(now, EventKind.Space, $"{d.Name}|{now:yyyyMMddHH}", d.Name, "", "", Value: d.AvailableFreeSpace));
+        .Select(d => new PcEvent(now, EventKind.Space, $"{d.Name}|{now:yyyyMMddHH}", HomeModule.Label(d), "", "", Value: d.AvailableFreeSpace));
 
     /// <summary>Actions validées dans AxoLot : elles comptent parmi les changements.</summary>
     private static IEnumerable<PcEvent> Actions() => Checks.Journals().SelectMany(j => j.Recent(2000))
@@ -106,7 +106,7 @@ public static class FactText
 {
     public static string Title(PcEvent e) => e.Kind switch
     {
-        EventKind.Crash => e.Crash is { Code: not 0 } crash ? CareText.Format(Strings.CrashBlue, Meaning(crash.Code)) : e.Crash!.PowerButton ? Strings.CrashButton : Strings.CrashPower,
+        EventKind.Crash => e.Crash is { Code: not 0 } crash ? CareText.Format(Strings.CrashBlue, Meaning(crash.Code)) : e.Crash!.PowerButton ? Strings.CrashButton : e.Crash.Dump is not null ? Strings.CrashPanic : Strings.CrashPower,
         EventKind.Heat => string.Join(" · ", e.Title.Split('|').Select(SensorText.Name)),
         EventKind.Action => e.Value > 1 ? $"{e.Title} ({e.Value:0})" : e.Title,
         _ => e.Title.Length > 0 ? e.Title : Strings.FactNoName,
@@ -117,15 +117,15 @@ public static class FactText
 
     private static bool FromRegistry(PcEvent e) => e.Proof.StartsWith("Reg", StringComparison.Ordinal);
 
-    public static string Kind(EventKind kind) => CareText.Get("Fact" + kind);
+    public static string Kind(EventKind kind) => CareText.Os("Fact" + kind);
 
     public static string Detail(PcEvent e) => e.Kind switch
     {
-        EventKind.Crash => e.Crash!.Asleep ? Strings.CrashAsleep : e.Crash.Code != 0 ? CareText.Format(Strings.CrashCode, $"0x{e.Crash.Code:X8}", Name(e.Crash.Code)) : "",
+        EventKind.Crash => e.Crash!.Asleep ? Strings.CrashAsleep : e.Crash.Code != 0 ? CareText.Format(Strings.CrashCode, $"0x{e.Crash.Code:X8}", Name(e.Crash.Code)) : e.Detail,
         EventKind.Heat => CareText.Format(Strings.FactHeatDetail, e.Value!, e.Detail),
         EventKind.AppCrash => Exception(e.Subject) + (e.Detail.Length > 0 ? " · " + e.Detail : ""),
         EventKind.Hardware or EventKind.Disk => CareText.Format(Strings.FactHardwareDetail, CareText.Os("Fact_" + e.Detail), e.Value ?? 1) + (e.Subject.Length > 0 && e.Subject != e.Title ? " · " + e.Subject : ""),
-        EventKind.ProgramRemoved when FromRegistry(e) => CareText.Format(Strings.FactRemovedDetail, e.Detail),
+        EventKind.ProgramRemoved when e.DayOnly => CareText.Format(Strings.FactRemovedDetail, e.Detail),
         _ => e.Detail,
     };
 
@@ -150,10 +150,10 @@ public static class FactText
     private static string Shown(string code) => code.Length == 8 && code.All(char.IsAsciiHexDigit) ? "0x" + code : code;
 
     public static string Cause(CrashStory story) => story.Driver is { } driver
-        ? CareText.Format(Strings.CauseNamed, Describe(driver))
+        ? CareText.Format(CareText.Os("CauseNamed"), Describe(driver))
         : CareText.Os("Cause" + story.Family) + (story.Family == CrashFamily.Power && story.Confidence == Confidence.Medium ? " " + Strings.CauseWithTrace : "");
 
-    public static string Advice(CrashStory story) => CareText.Get("Advice" + (story.Driver is null ? story.Family : CrashFamily.Driver));
+    public static string Advice(CrashStory story) => CareText.Os("Advice" + (story.Driver is null ? story.Family : CrashFamily.Driver));
 
     public static string Trust(Confidence confidence) => CareText.Get("Trust" + confidence);
 
@@ -166,12 +166,13 @@ public static class FactText
     {
         var crash = story.Crash.Crash!;
         var lines = new List<string>();
-        if (crash.Driver is { } driver) lines.Add(CareText.Format(story.Driver is null ? Strings.ProofWindowsDriver : Strings.ProofDriver, Describe(driver), crash.Dump ?? ""));
+        if (crash.Driver is { } driver) lines.Add(CareText.Format(story.Driver is null ? Strings.ProofWindowsDriver : CareText.Os("ProofDriver"), Describe(driver), crash.Dump ?? ""));
         else if (crash.Exact) lines.Add(Strings.ProofNoDriver);
         else if (StopCode.AddressParameter(crash.Code) is not null) lines.Add(Strings.ProofNeedsAdmin);
         if (Change(story) is { } change) lines.Add(CareText.Format(Strings.ProofDriverChanged, When(change), Title(change)));
         if (crash.Code != 0)
             lines.Add(CareText.Format(Strings.ProofCode, $"0x{crash.Code:X8}", Name(crash.Code), string.Join(", ", crash.Parameters.Select(p => $"0x{p:X}"))));
+        else if (story.Family == CrashFamily.Panic) lines.Add(CareText.Format(Strings.ProofPanic, crash.Dump!, story.Crash.Detail));
         else lines.Add(crash.PowerButton ? Strings.ProofButton : CareText.Os("ProofNoCode"));
         if (crash.Asleep) lines.Add(Strings.CrashAsleep);
         lines.AddRange(story.Evidence.Select(e => $"{When(e)} · {Kind(e.Kind)} · {Title(e)} · {Detail(e)}"));

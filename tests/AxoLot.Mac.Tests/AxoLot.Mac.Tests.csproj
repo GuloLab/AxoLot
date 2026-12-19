@@ -12,6 +12,7 @@
     <Using Include="AxoLot.Mac.MacFile" Alias="NativeFile" />
     <Using Include="AxoLot.Mac.MacPulse" Alias="NativePulse" />
     <ProjectReference Include="../../src/AxoLot.Mac/AxoLot.Mac.csproj" />
+    <ProjectReference Include="../../src/AxoLot.Home.Mac/AxoLot.Home.Mac.csproj" />
     <ProjectReference Include="../../src/AxoLot.Pulse/AxoLot.Pulse.csproj" />
   </ItemGroup>
 </Project>

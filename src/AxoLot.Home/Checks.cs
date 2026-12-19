@@ -25,7 +25,7 @@ public static class Checks
         {
             var drives = HomeModule.Platform.Drives().ToList();
             StorageLog.Record(drives, DateTimeOffset.Now);
-            return drives.Select(d => Disk(d.Name, d.TotalFreeSpace, d.TotalSize));
+            return drives.Select(d => Disk(HomeModule.Label(d), d.TotalFreeSpace, d.TotalSize));
         }),
         .. HomeModule.Platform.Checks,
         (Strings.CheckStartup, () => Startup(CareModule.Platform.Startup())),
@@ -137,6 +137,6 @@ public static class Checks
         }
         foreach (var kind in new[] { HardwareKind.Cpu, HardwareKind.Gpu, HardwareKind.Storage }.Where(k => !temperatures.Contains(k)))
             yield return new(CheckState.Unavailable, SensorText.Format(Strings.CheckNoTemperature, SensorText.Kind(kind)),
-                kind == HardwareKind.Gpu && gpuPaused ? Strings.PulseGpuPaused : full ? Strings.CheckNoSensor : Strings.CheckNeedsFull, Destination.Pulse);
+                kind == HardwareKind.Gpu && gpuPaused ? Strings.PulseGpuPaused : full ? CareText.Os("CheckNoSensor") : Strings.CheckNeedsFull, Destination.Pulse);
     }
 }
