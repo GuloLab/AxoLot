@@ -1,6 +1,8 @@
 %global __os_install_post %{nil}
 %global debug_package %{nil}
 %global _build_id_links none
+# Sans cela, rpmbuild inscrit le nom du PC dans le paquet public.
+%global _buildhost axolot
 %global _binary_payload w19.zstdio
 
 Name:           axolot

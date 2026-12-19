@@ -12,16 +12,22 @@ Entretien et surveillance du PC, sans compte ni télémétrie. Interface en fran
 - Aucune automatisation ne modifie le PC. Aucun gain de vitesse n'est promis.
 - Chaque règle de nettoyage et chaque réglage cite sa source.
 
-## Systèmes
+## Télécharger
 
-| Système | État |
-|---|---|
-| Windows 10 et 11 | Version stable |
-| Linux (Ubuntu, Debian, Fedora) | Bêta, jamais essayée sur un vrai PC |
-| macOS | Alpha, essayée seulement sur un Mac virtuel |
+| Système | Fichier | État |
+|---|---|---|
+| Windows 10 et 11 | [Installateur 1.11.0](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.0/AxoLot-1.11.0-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.0/AxoLot-1.11.0-portable.zip) | Version stable, essayée sous Windows 11 |
+| Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.4/axolot_2.0.0-beta.4_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
+| Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.4/axolot-2.0.0-beta.4-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
+| Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.4/AxoLot-2.0.0-beta.4-linux-x64.tar.gz) | Bêta, sans installation |
+| Mac à puce Apple | [AxoLot](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoLot-3.0.0-alpha.5-macos-arm64.dmg) · [AxoCare](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoCare-3.0.0-alpha.5-macos-arm64.dmg) · [AxoPulse](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoPulse-3.0.0-alpha.5-macos-arm64.dmg) | Alpha, essayée seulement sur un Mac virtuel |
+| Mac Intel | [AxoLot](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoLot-3.0.0-alpha.5-macos-x64.dmg) · [AxoCare](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoCare-3.0.0-alpha.5-macos-x64.dmg) · [AxoPulse](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.5/AxoPulse-3.0.0-alpha.5-macos-x64.dmg) | Alpha, essayée seulement sur un Mac virtuel |
 
-## Installer
-Les fichiers sont dans les [versions publiées](https://github.com/GuloLab/AxoLot/releases). Les programmes ne sont pas signés : Windows peut afficher un avertissement. Compare d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, comme l'explique le [guide](docs/guide.html).
+Sur Mac, il faut macOS 15 ou plus récent. AxoLot seul suffit : il contient les deux autres. Sous Windows et Linux, les trois programmes sont installés ensemble.
+
+[Toutes les versions et leurs nouveautés](https://github.com/GuloLab/AxoLot/releases)
+
+Les programmes ne sont pas signés : Windows et macOS affichent un avertissement. Compare d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, présent dans chaque version. Les guides expliquent comment faire : [Windows](docs/guide.html), [Linux](docs/guide-linux.html), [macOS](docs/guide-mac.html).
 
 ## Construire
 Il faut le SDK .NET 10 et les Build Tools C++ de Microsoft, puis `installer/build.ps1`. L'installateur demande aussi Inno Setup 7.

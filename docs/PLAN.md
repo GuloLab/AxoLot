@@ -813,6 +813,8 @@ Apportent la partie commune des lots 19 à 21 : recherche au clavier, sessions e
 
 **Non testé :** un vrai PC Linux, un vrai Mac, un vrai bureau GNOME ou KDE, les lecteurs d'écran.
 
+**Publiées** le 2026-12-20 comme versions d'essai. Le paquet rpm a été refait à partir des mêmes fichiers : le premier contenait le nom du PC qui l'avait construit.
+
 ## Lot 22 : derniers points de l'audit
 Reprend D4, F6, F7 et F8 de l'[audit](AUDIT.md).
 
