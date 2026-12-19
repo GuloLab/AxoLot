@@ -635,8 +635,38 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - Un fichier ouvert est repéré comme le fait `lsof`, parmi les programmes du compte. Un fichier ouvert juste après ce contrôle, ou seulement projeté en mémoire, peut être déplacé : son programme garde son accès et l'annulation le remet
 - Pas de mises à jour, de désinstallation ni de réparation : elles restent à Apple
 
-## Lots suivants pour macOS (proposés, non commencés)
-- Lot 18 : AxoLot pour macOS (accueil, chronologie, pannes, guide)
+## Lot 18 : AxoLot pour macOS, version 3.0.0-alpha.3
+- [x] Accueil : constats propres au Mac (mises à jour Apple en attente, état du disque, Time Machine, intégrité du système, Gatekeeper, FileVault), lus sans mot de passe ni Internet
+- [x] Chronologie : installations et mises à jour, applications ajoutées, mises à jour ou retirées, plantages, relances de la carte graphique
+- [x] Pannes : un démarrage sans arrêt noté avant lui est une coupure. Le rapport d'arrêt du noyau lui est rattaché, avec l'extension citée et les conseils d'Apple
+- [x] Avant/après, usure de la batterie, place libre et carnet de santé, avec les dossiers `/Users` masqués
+- [x] Guide pour Mac, livré dans les trois applications
+- [x] Tous systèmes : l'infobulle d'un menu ne couvre plus l'entrée suivante, et « Historique de l'espace » devient « Place libre », car le nom était coupé
+
+**Validé quand :** AxoLot s'ouvre sur un Mac, montre son état et explique une coupure simulée.
+
+**Résultats, sur une machine virtuelle macOS 15 (puce M2 Pro virtuelle) :**
+- 19 tests sur 19
+- Application livrée, au clic : écrans ouverts un par un, plantage provoqué daté, coupure et rapport d'arrêt du noyau simulés, réunis en une seule panne
+- AxoLot Intel ouvert par la traduction Rosetta
+- 194 tests sous Windows, 28 sur Ubuntu et 28 sur Fedora
+
+**Non testé :**
+- Un vrai Mac, un vrai Mac Intel, macOS 26 et 27
+- Un vrai arrêt du noyau : le rapport était écrit à la main, au format d'Apple
+- Une vraie batterie, un disque qui annonce son état, un disque Time Machine réglé, un programme figé
+- Un compte sans droits d'administrateur, l'enregistrement du carnet de santé depuis l'application
+- Le clavier, VoiceOver et l'avertissement de macOS au premier lancement
+
+**Limites :**
+- Ni durée de démarrage, ni usure du disque, ni date de la dernière sauvegarde : macOS ne les donne pas sans outil non documenté ou accès complet au disque
+- Une application copiée à la main n'a pas de date : AxoLot ne la suit qu'à partir de sa première ouverture
+- Les erreurs de disque et de matériel ne sont pas relevées : elles sont dans le journal unifié, long à parcourir. Il a fallu 19 s pour une seule recherche
+- Seul le disque de démarrage est suivi
+- Quelques textes communs parlent encore de « PC » ou de l'horloge de la barre des tâches
+
+## Lots suivants pour macOS
+Aucun n'est prévu. Pour sortir de l'alpha, il faut un essai sur un vrai Mac et, pour éviter l'avertissement de macOS, un compte développeur Apple payant.
 
 ## Menus déroulants, version 1.7 (demandé le 19 décembre 2026)
 - [x] Barre latérale rangée comme KUDU : Accueil, Nettoyer, Protection, Monitoring, puis « Gérer » avec Logiciels, Stockage, Activité et pannes
