@@ -2,7 +2,7 @@
 ObjC.import('CoreGraphics');
 function run([app, text]) {
   const process = Application('System Events').processes.byName(app);
-  const seen = [];
+  const seen = [], leaves = new Set(['AXStaticText', 'AXImage', 'AXButton', 'AXCheckBox', 'AXRadioButton', 'AXScrollBar', 'AXMenuBar']);
   const bulk = (elements, property) => { try { return elements[property](); } catch { return []; } };
   function find(parent) {
     const kids = parent.uiElements;
@@ -12,11 +12,12 @@ function run([app, text]) {
       if (label) seen.push(roles[i] + ' ' + label);
       // Un texte simple n'est pas un bouton : titres et explications répètent les mêmes mots.
       if (label && label.startsWith(text) && roles[i] !== 'AXStaticText') return kids[i];
+      if (leaves.has(roles[i])) continue;
       const found = find(kids[i]);
       if (found) return found;
     }
   }
-  for (let wait = 0; wait < 10; wait++, delay(1)) {
+  for (const end = Date.now() + 15000; Date.now() < end; delay(1)) {
     for (const w of process.windows()) {
       const target = find(w);
       if (!target) continue;

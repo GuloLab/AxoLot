@@ -4,8 +4,15 @@ set -uo pipefail
 [ "${GITHUB_ACTIONS:-}" = true ] || { echo "Mac jetable seulement"; exit 1; }
 shots=$2; mkdir -p "$shots"; failed=0
 here=$(cd "$(dirname "$0")" && pwd)
-click() { osascript -l JavaScript "$here/clic.js" AxoCare "$1" | tee /tmp/clic.txt; grep -q INTROUVABLE /tmp/clic.txt && failed=1; }
-shot() { screencapture -x "$shots/$1.png"; }
+limit() { perl -e 'alarm shift; exec @ARGV' "$@"; } # macOS n'a pas « timeout »
+shot() { limit 20 screencapture -x "$shots/$1.png"; }
+# Un clic perdu fausse toute la suite : on garde l'écran, la pile de l'application, et on s'arrête là.
+click() {
+    SECONDS=0; limit 60 osascript -l JavaScript "$here/clic.js" AxoCare "$1" > /tmp/clic.txt 2>&1; cat /tmp/clic.txt; echo "  ($SECONDS s)"
+    grep -q '^clic' /tmp/clic.txt && return
+    shot "echec-$(echo "$1" | tr -dc 'A-Za-z')"; limit 30 sample AxoCare 2 -file "$shots/pile.txt" > /dev/null 2>&1
+    echo "ARRET : clic « $1 » impossible"; pkill -9 -x AxoCare; exit 1
+}
 check() { if [ "$2" = "$3" ]; then echo "OK $1"; else echo "ECHEC $1 : « $2 » au lieu de « $3 »"; failed=1; fi; }
 caches="$HOME/Library/Caches" support="$HOME/Library/Application Support"
 prints() { find "$caches/Google/Chrome/Essai" "$support/discord" -type f -exec md5 -q {} \; -exec stat -f '%N %m %Lp' {} \; | md5; }
@@ -26,6 +33,7 @@ rm -rf /Applications/AxoCare.app
 hdiutil attach -quiet "$1"; cp -R /Volumes/AxoCare/AxoCare.app /Applications/; hdiutil detach -quiet /Volumes/AxoCare
 env -u LANG -u LC_ALL open /Applications/AxoCare.app; sleep 5
 shot 1-ouverture
+limit 20 osascript -e 'tell application "System Events" to tell process "AxoCare" to get {position, size} of window 1'
 click Analyser; sleep 3; shot 2-analyse
 click "Mettre en quarantaine"; sleep 2; shot 3-question
 check "rien avant l'accord" "$(prints)" "$before"
@@ -40,5 +48,5 @@ check "programme désactivé" "$(disabled)" disabled
 click Historique; click "Annuler l’action"; click Confirmer; sleep 1
 check "programme réactivé" "$(disabled)" enabled
 ps -axo pid,rss,%cpu,comm | grep "[A]xoCare"
-osascript -e 'quit app "AxoCare"' 2> /dev/null; sleep 3; pgrep -x AxoCare && { echo "ENCORE OUVERT"; failed=1; }
+limit 20 osascript -e 'quit app "AxoCare"' 2> /dev/null; sleep 3; pgrep -x AxoCare && { echo "ENCORE OUVERT"; failed=1; }
 exit $failed

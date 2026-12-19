@@ -11,7 +11,7 @@ concurrency:
 jobs:
   essai:
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 12
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
       DOTNET_NOLOGO: 1
@@ -20,15 +20,23 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-      - run: dotnet run --project tests/AxoLot.Mac.Tests -c Release
+      - run: mkdir -p artifacts/mac/captures; dotnet run --project tests/AxoLot.Mac.Tests -c Release 2>&1 | tee artifacts/mac/captures/tests.txt
+        shell: bash # avec pipefail
+        timeout-minutes: 4
       - if: always()
+        timeout-minutes: 4
         run: for app in AxoPulse AxoCare; do for arch in arm64 x64; do bash installer/mac/bundle.sh $app $arch; done; done
       - if: always()
-        run: bash tests/AxoLot.Mac.Tests/essai-care.sh artifacts/mac/AxoCare-*-arm64.dmg artifacts/mac/captures/care
+        timeout-minutes: 4
+        shell: bash
+        run: bash tests/AxoLot.Mac.Tests/essai-care.sh artifacts/mac/AxoCare-*-arm64.dmg artifacts/mac/captures/care 2>&1 | tee artifacts/mac/captures/care.txt
+      # « [care] » dans le message du commit : AxoCare seul, pour économiser le crédit.
       # Version Intel, par la traduction Rosetta
-      - if: always()
+      - if: always() && !contains(github.event.head_commit.message, '[care]')
+        timeout-minutes: 3
         run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-x64.dmg artifacts/mac/captures/intel
-      - if: always()
+      - if: always() && !contains(github.event.head_commit.message, '[care]')
+        timeout-minutes: 3
         run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-arm64.dmg artifacts/mac/captures
       - if: always()
         run: cp ~/Library/Logs/DiagnosticReports/Axo* artifacts/mac/captures/ 2>/dev/null || true
