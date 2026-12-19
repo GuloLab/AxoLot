@@ -40,7 +40,7 @@ Lancée le 17 décembre 2026, en lots 8 à 12 (voir le tableau et le PLAN).
 
 ### 2.0 : Linux
 Lancée le 18 décembre 2026, en trois lots : AxoPulse (13), AxoCare (14), AxoLot et paquets (15).
-- Distributions essayées : Ubuntu 24.04 et Fedora 44. Debian et Linux Mint visées, pas encore essayées
+- Distributions essayées : Ubuntu 24.04, Fedora 44 et Debian 13, sans bureau complet. Linux Mint visée, pas encore essayée
 - 2.0 finale : après des essais sur de vrais PC.
 - Capteurs par les interfaces du noyau (`hwmon`)
 - Paquets, journaux et services adaptés au système

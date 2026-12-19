@@ -664,7 +664,20 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - Une application copiée à la main n'a pas de date : AxoLot ne la suit qu'à partir de sa première ouverture
 - Les erreurs de disque et de matériel ne sont pas relevées : elles sont dans le journal unifié, long à parcourir. Il a fallu 19 s pour une seule recherche
 - Seul le disque de démarrage est suivi
-- Quelques textes communs parlent encore de « PC » ou de l'horloge de la barre des tâches
+
+## Finitions : Linux 2.0.0-beta.3 et macOS 3.0.0-alpha.4 (demandé le 19 décembre 2026)
+- [x] Barre latérale élargie dans les paquets Linux et macOS
+- [x] macOS : les textes disent « Mac » et non « PC ». Le remplacement se fait à la lecture des textes, un test contrôle les deux langues
+- [x] Linux : le paquet deb recommande `distro-info-data`. Sans lui, un Debian minimal ne donne pas sa date de fin de support
+
+**Résultats :**
+- Windows 10 22H2 avec la 1.8.2, en anglais : installation, mise à jour depuis la 1.8.1 et désinstallation ; les 40 écrans des menus s'ouvrent
+- Debian 13 dans WSL : 28 tests sur 28, paquet installé et retiré, fichiers factices mis en quarantaine puis remis, 47 mises à jour installées depuis AxoLot
+- Ubuntu et Fedora : 28 tests sur 28, mise à jour depuis la bêta 2, ouverture
+- Mac virtuel de GitHub : 19 tests sur 19, AxoLot et AxoCare au clic, versions Intel ouvertes
+- 196 tests sous Windows
+
+**Non testé :** Debian avec un vrai bureau GNOME ou KDE, sa vraie fenêtre de mot de passe et de vrais capteurs.
 
 ## Lots suivants pour macOS
 Aucun n'est prévu. Pour sortir de l'alpha, il faut un essai sur un vrai Mac et, pour éviter l'avertissement de macOS, un compte développeur Apple payant.
