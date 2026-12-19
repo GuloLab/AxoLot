@@ -1181,7 +1181,7 @@ La place est rendue quand tu purges la quarantaine, dans l’historique.</value>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Programme : {0}</value></data>
   <data name="AppSpaceAnnounced" xml:space="preserve"><value>Programme : {0}, annoncé par l’éditeur</value></data>
   <data name="AppSpaceData" xml:space="preserve"><value>Données : {0}</value></data>
-  <data name="StorageTab" xml:space="preserve"><value>Historique de l’espace</value></data>
+  <data name="StorageTab" xml:space="preserve"><value>Place libre</value></data>
   <data name="StorageTitle" xml:space="preserve"><value>Évolution de la place libre</value></data>
   <data name="StorageIntro" xml:space="preserve"><value>Un relevé par jour, quand AxoLot s’ouvre ou lors d’une analyse planifiée. Rien ne quitte ce PC.</value></data>
   <data name="StorageChange" xml:space="preserve"><value>{0} jours : {1}</value></data>

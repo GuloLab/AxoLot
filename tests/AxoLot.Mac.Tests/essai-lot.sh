@@ -49,7 +49,7 @@ scroll -10; shot 3-pannes-suite
 page "Avant/après"; sleep 2; shot 4-avant-apres
 page "Carnet de santé"; shot 5-carnet
 page Stockage; page Usure; sleep 1; shot 6-usure
-page "Historique de l"; sleep 1; shot 7-espace
+page "Place libre"; sleep 1; shot 7-espace
 check "plantage" "kind='AppCrash' and json like '%\"Essai\"%'"
 check "arrêt du noyau rattaché au démarrage" "kind='Crash' and key='boot|$boot' and json like '%com.exemple.pilote%'"
 check "mise à jour de macOS" "kind='Update' and json like '%macOS%'"

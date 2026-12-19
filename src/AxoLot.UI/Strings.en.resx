@@ -1181,7 +1181,7 @@ Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Program: {0}</value></data>
   <data name="AppSpaceAnnounced" xml:space="preserve"><value>Program: {0}, stated by the publisher</value></data>
   <data name="AppSpaceData" xml:space="preserve"><value>Data: {0}</value></data>
-  <data name="StorageTab" xml:space="preserve"><value>Space history</value></data>
+  <data name="StorageTab" xml:space="preserve"><value>Free space</value></data>
   <data name="StorageTitle" xml:space="preserve"><value>Free space over time</value></data>
   <data name="StorageIntro" xml:space="preserve"><value>One reading a day, when AxoLot opens or during a scheduled scan. Nothing leaves this PC.</value></data>
   <data name="StorageChange" xml:space="preserve"><value>{0} days: {1}</value></data>
