@@ -79,7 +79,7 @@ Le reste de la RAM vient surtout des bibliothèques des pilotes NVIDIA et Intel.
 **Vérifié :** 51 tests automatisés ; dans l'exe publié : relevés complets avec autorisation réelle, alerte, export, réglages relus, verrou entre deux fenêtres, réduction. HWMonitor concorde pour le disque SK Hynix (heures, santé, occupation) et la fréquence de la puce Intel.
 
 **Reste à vérifier :**
-- [ ] Processeur comparé à HWMonitor au même instant : température, puissance, tension
+- [x] Processeur comparé à HWMonitor côte à côte, le 19 décembre 2026. Températures au repos relevées sur capture : minimums à 2 °C près. Le reste jugé bon par l'utilisateur, sans valeurs notées
 - [ ] CPU du processus de lecture sur la durée ; 0,03 % dans un essai isolé
 - [ ] Pause de la carte graphique sur batterie
 - [x] Installation de PawnIO depuis AxoPulse et retrait depuis l'historique, en VM
