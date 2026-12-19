@@ -284,24 +284,44 @@
           "xunit.v3.runner.common": "[4.0.4]"
         }
       },
+      "axolot.care": {
+        "type": "Project",
+        "dependencies": {
+          "AxoLot.UI": "[1.8.1, )"
+        }
+      },
       "axolot.core": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Data.Sqlite.Core": "[10.0.16, )"
         }
       },
+      "axolot.home": {
+        "type": "Project",
+        "dependencies": {
+          "AxoLot.Care": "[1.8.1, )",
+          "AxoLot.Pulse": "[1.8.1, )"
+        }
+      },
+      "axolot.home.mac": {
+        "type": "Project",
+        "dependencies": {
+          "AxoLot.Home": "[1.8.1, )",
+          "AxoLot.Mac": "[1.8.1, )"
+        }
+      },
       "axolot.mac": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.6.0, )",
+          "AxoLot.Core": "[1.8.1, )",
           "SQLitePCLRaw.provider.sqlite3": "[2.1.11, )"
         }
       },
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.6.0, )",
-          "AxoLot.UI": "[1.6.0, )"
+          "AxoLot.Core": "[1.8.1, )",
+          "AxoLot.UI": "[1.8.1, )"
         }
       },
       "axolot.ui": {
@@ -311,7 +331,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.6.0, )"
+          "AxoLot.Core": "[1.8.1, )"
         }
       },
       "Avalonia": {

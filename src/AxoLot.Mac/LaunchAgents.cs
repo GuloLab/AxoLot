@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text.RegularExpressions;
 using AxoLot.Core;
 
@@ -71,11 +70,8 @@ internal sealed partial class LaunchAgents(IReadOnlyList<string> folders, Func<s
 
     private static string Launchctl(string[] arguments)
     {
-        using var process = Process.Start(new ProcessStartInfo("/bin/launchctl", arguments) { RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = "/" })!;
-        var errors = process.StandardError.ReadToEndAsync();
-        var output = process.StandardOutput.ReadToEnd();
-        process.WaitForExit();
-        return process.ExitCode == 0 ? output : throw new SafetyException(string.Format(Messages.ToolFailed, "launchctl", process.ExitCode, errors.Result.Trim()));
+        var (code, output, errors) = MacTool.Run("/bin/launchctl", arguments);
+        return code == 0 ? output : throw MacTool.Failed("launchctl", code, errors);
     }
 
     [GeneratedRegex(@"\A[A-Za-z0-9][A-Za-z0-9._-]{0,199}\z")]

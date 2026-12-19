@@ -57,7 +57,7 @@ src/
   AxoLot.Care.Windows/  AxoLot.Care.Linux/    écrans propres à chaque système
   AxoLot.Pulse/      écrans et logique de monitoring, réglages communs
   AxoLot.Home/       accueil du lanceur, chronologie, pannes, usure et carnet
-  AxoLot.Home.Windows/  AxoLot.Home.Linux/    contrôles et sources propres à chaque système
+  AxoLot.Home.Windows/  AxoLot.Home.Linux/  AxoLot.Home.Mac/    contrôles et sources propres à chaque système
   Apps/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée minimes
   AppsLinux/
@@ -70,13 +70,15 @@ installer/           construction, version portable et Inno Setup ; linux/ : deb
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Pour macOS, seul AxoPulse existe.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
 
 **Capteurs macOS :** compteurs Mach, `sysctl` et registre IOKit, en lecture seule, sans outil lancé. `SensorCollector` (Core) calcule les débits pour Linux et macOS.
 
 **Maintenance macOS :** sans processus admin. `UnixQuarantine` (Core) sert à Linux et macOS ; `MacFile` ouvre sans suivre de lien et déplace sans écraser (`renameatx_np`). Les baux du noyau étant réservés à Apple, les fichiers ouverts sont relevés avec libproc, comme `lsof`. Le démarrage passe par `launchctl enable` et `disable`.
 
-**Essais macOS :** `.github/workflows/macos.yml` teste, construit, ouvre et photographie AxoPulse et AxoCare sur un Mac de GitHub, seulement sur la branche `macos`, car chaque minute compte dans le crédit du compte.
+**Accueil macOS :** lecture seule, sans mot de passe. Coupures : `getutxent_wtmp`, comme `last`. Plantages : rapports JSON de `DiagnosticReports`. Installations : `InstallHistory.plist` et inventaire des applications. Les constats lancent des outils d'Apple par leur chemin complet (`softwareupdate --no-scan`, `diskutil`, `tmutil`, `csrutil`, `spctl`, `fdesetup`), avec une limite de 60 s.
+
+**Essais macOS :** `.github/workflows/macos.yml` teste, construit, ouvre et photographie les trois applications sur un Mac de GitHub, seulement sur la branche `macos`, car chaque minute compte dans le crédit du compte.
 
 **Capteurs Linux :** lecture de `/proc` et `/sys`, et de la bibliothèque NVML du pilote NVIDIA si elle est présente. Aucun outil lancé, aucune écriture. Une sonde en défaut ou débranchée donne « non disponible ».
 

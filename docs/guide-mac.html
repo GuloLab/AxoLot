@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>AxoLot pour Mac : guide d’utilisation</title>
+<style>
+body{margin:0;background:#fff;color:#1b1f24;font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:21px;margin:40px 0 8px;border-bottom:2px solid #c2402f;padding-bottom:4px}
+h3{font-size:17px;margin:24px 0 4px}
+p,ul,ol{margin:8px 0}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #d8dee5}
+code{font-family:Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}
+a{color:#a33023}
+@media print{h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>AxoLot pour Mac : guide d’utilisation</h1>
+<p>Version 3.0 alpha, pour macOS 15 et plus, puce Apple ou Intel</p>
+
+<p>AxoLot nettoie ton Mac, surveille son état et explique ses pannes. Il montre toujours ce qu’il va faire avant de le faire, et garde de quoi revenir en arrière quand c’est possible.</p>
+<p><strong>C’est une première version d’essai.</strong> Elle a été testée sur macOS 15, dans un Mac virtuel, jamais sur un vrai Mac. Garde une sauvegarde de tes documents, et commence par le mode simulation.</p>
+
+<nav aria-label="Sommaire">
+<ul>
+<li><a href="#installer">Installer AxoLot</a></li>
+<li><a href="#ouvrir">Ouvrir AxoLot</a></li>
+<li><a href="#accueil">Lire l’accueil</a></li>
+<li><a href="#place">Libérer de la place</a></li>
+<li><a href="#demarrage">Choisir ce qui se lance au démarrage</a></li>
+<li><a href="#annuler">Annuler une action</a></li>
+<li><a href="#capteurs">Surveiller le Mac</a></li>
+<li><a href="#pannes">Comprendre une panne</a></li>
+<li><a href="#questions">Questions fréquentes</a></li>
+</ul>
+</nav>
+
+<h2 id="installer">Installer AxoLot</h2>
+<ol>
+<li>Choisis le fichier de ton Mac. Le menu Pomme, <strong>À propos de ce Mac</strong>, indique sa puce :
+<table>
+<tr><th scope="row">Puce Apple (M1 et suivantes)</th><td>le fichier qui finit par <code>arm64.dmg</code></td></tr>
+<tr><th scope="row">Processeur Intel</th><td>le fichier qui finit par <code>x64.dmg</code></td></tr>
+</table></li>
+<li>Ouvre ce fichier, puis glisse AxoLot dans le dossier <strong>Applications</strong>.</li>
+<li>Ouvre AxoLot. La première fois, macOS refuse : Apple n’a pas vérifié cette version d’essai.</li>
+<li>Si tu fais confiance au fichier, ouvre <strong>Réglages Système</strong>, <strong>Confidentialité et sécurité</strong>, descends, puis clique sur <strong>Ouvrir quand même</strong>.</li>
+</ol>
+
+<h2 id="ouvrir">Ouvrir AxoLot</h2>
+<p>Trois applications existent, chacune dans son fichier :</p>
+<table>
+<tr><th scope="row">AxoLot</th><td>Tout dans une seule fenêtre. Elle suffit.</td></tr>
+<tr><th scope="row">AxoCare</th><td>L’entretien seul.</td></tr>
+<tr><th scope="row">AxoPulse</th><td>Les mesures seules.</td></tr>
+</table>
+<p>Aucune ne demande ton mot de passe : AxoLot n’agit que dans ton compte. Pour découvrir sans risque, ouvre <strong>Réglages</strong> et active le <strong>mode simulation</strong> : rien n’est modifié.</p>
+
+<h2 id="accueil">Lire l’accueil</h2>
+<p>L’accueil classe ses constats du plus important au plus rassurant, et montre d’où vient chacun. Sur un Mac, il vérifie entre autres :</p>
+<ul>
+<li>les mises à jour d’Apple en attente, d’après la dernière recherche de macOS ;</li>
+<li>le défaut que le disque interne pourrait signaler ;</li>
+<li>la présence d’une sauvegarde Time Machine ;</li>
+<li>les protections de macOS : intégrité du système, Gatekeeper et FileVault.</li>
+</ul>
+<p>AxoLot signale ces réglages, mais ne les change pas. Un constat « non vérifié » n’est pas une panne : macOS n’a pas donné la réponse.</p>
+
+<h2 id="place">Libérer de la place</h2>
+<ol>
+<li>Ferme tes navigateurs et tes applications : leurs fichiers ouverts sont laissés en place.</li>
+<li>Ouvre <strong>Nettoyage</strong>, puis clique sur <strong>Analyser</strong>.</li>
+<li>Choisis ce que tu veux nettoyer. « Fichiers et source » montre chaque fichier concerné.</li>
+<li>Clique sur <strong>Mettre en quarantaine</strong> et confirme.</li>
+<li>Utilise ton Mac quelques jours. Si tout va bien, ouvre <strong>Historique</strong> et clique sur <strong>Purger la quarantaine</strong>.</li>
+</ol>
+<p><strong>La place n’est libérée qu’à la purge.</strong> Avant, tu peux remettre les fichiers. Après, ils sont perdus.</p>
+<p>Safari et certaines applications ne sont pas nettoyés : macOS protège leurs dossiers.</p>
+
+<h2 id="demarrage">Choisir ce qui se lance au démarrage</h2>
+<p>Dans <strong>Démarrage</strong>, l’interrupteur empêche un programme de se lancer tout seul à l’ouverture de ta session. Il reste installé, et tu peux le rallumer. Les autres éléments d’ouverture se règlent dans <strong>Réglages Système</strong>, <strong>Général</strong>.</p>
+
+<h2 id="annuler">Annuler une action</h2>
+<p>Ouvre <strong>Historique</strong>. Chaque action réversible a un bouton <strong>Annuler</strong>, et <strong>Tout annuler</strong> revient sur une opération entière.</p>
+<table>
+<tr><th scope="col">Action</th><th scope="col">Annulable ?</th></tr>
+<tr><td>Nettoyage, avant la purge</td><td>Oui</td></tr>
+<tr><td>Programme désactivé au démarrage</td><td>Oui</td></tr>
+<tr><td>Purge de la quarantaine</td><td>Non</td></tr>
+</table>
+<p>Si un fichier ou un réglage a changé entre-temps, AxoLot le laisse tel quel et indique « À vérifier ».</p>
+
+<h2 id="capteurs">Surveiller le Mac</h2>
+<p><strong>Performance</strong> et <strong>Capteurs</strong> montrent l’activité du processeur, de la mémoire, de la carte graphique, du disque, du réseau et de la batterie. Clique sur une ligne pour voir sa courbe et régler une alerte.</p>
+<p>La température du processeur et les ventilateurs manquent : Apple ne documente pas leur lecture, et AxoLot n’affiche jamais une valeur dont il n’est pas sûr.</p>
+<p><strong>Usure</strong> suit la capacité de ta batterie. Il faut 60 jours de relevés avant d’afficher une tendance. L’usure du disque n’est pas lue.</p>
+
+<h2 id="pannes">Comprendre une panne</h2>
+<p>AxoLot compare les démarrages et les arrêts notés par macOS. S’il manque un arrêt, le Mac s’est coupé, figé ou a été éteint de force. Il lit aussi les rapports que macOS écrit quand son noyau ou une application plante.</p>
+<ol>
+<li>Ouvre <strong>Pannes</strong> et lis les preuves. « Confiance faible » signifie que les traces ne suffisent pas pour désigner une cause.</li>
+<li>Suis les conseils dans l’ordre.</li>
+<li>Ouvre <strong>Chronologie</strong> pour voir ce qui a changé avant : mises à jour, installations, plantages. Deux faits proches ne prouvent pas que l’un a causé l’autre.</li>
+</ol>
+<p>Si le Mac s’éteint souvent sans explication, active la <strong>boîte noire</strong> dans Pannes et laisse AxoLot ouvert. Elle garde les dix dernières minutes de mesures avant l’arrêt.</p>
+<p>Pour demander de l’aide, <strong>Carnet de santé</strong> crée un fichier à transmettre. Laisse « Masquer les données personnelles » coché, puis relis le fichier avant de l’envoyer : les noms des applications installées y restent.</p>
+
+<h2 id="questions">Questions fréquentes</h2>
+<h3>La chronologie annonce une source que macOS a refusé d’ouvrir</h3>
+<p>Les rapports du système sont réservés aux comptes administrateurs. Avec un compte standard, les arrêts du noyau peuvent manquer.</p>
+
+<h3>Une application que j’ai installée n’apparaît pas dans la chronologie</h3>
+<p>macOS ne note pas la date d’une application simplement glissée dans Applications. AxoLot la suit dès sa première ouverture, et notera sa prochaine version ou sa suppression.</p>
+
+<h3>AxoLot envoie-t-il des données ?</h3>
+<p>Non. Il n’a ni compte ni télémétrie, et n’utilise pas Internet. Les liens s’ouvrent dans ton navigateur, seulement quand tu cliques dessus.</p>
+
+<h3>Où sont mes données ?</h3>
+<p>Dans <code>~/Library/Application Support/AxoLot</code>.</p>
+
+<h3>Comment désinstaller AxoLot ?</h3>
+<ol>
+<li>Dans <strong>Historique</strong>, annule les actions que tu veux défaire, puis purge la quarantaine.</li>
+<li>Quitte AxoLot, puis glisse-le dans la corbeille.</li>
+</ol>
+<p>Le dossier de données reste en place. Tu peux ensuite le supprimer : l’historique et les fichiers encore en quarantaine disparaissent avec lui.</p>
+
+<h3>Que manque-t-il par rapport à Windows ?</h3>
+<p>Les mises à jour d’applications, la désinstallation, les doublons, la mesure de l’espace disque, les réparations et l’analyse planifiée.</p>
+
+<h3>Est-ce que rien ne peut casser ?</h3>
+<p>Aucun logiciel ne peut le garantir. Garde une sauvegarde de tes documents sur un autre disque : AxoLot ne la remplace pas.</p>
+</main>
+</body>
+</html>

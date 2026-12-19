@@ -1181,7 +1181,7 @@ La place est rendue quand tu purges la quarantaine, dans l’historique.</value>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Programme : {0}</value></data>
   <data name="AppSpaceAnnounced" xml:space="preserve"><value>Programme : {0}, annoncé par l’éditeur</value></data>
   <data name="AppSpaceData" xml:space="preserve"><value>Données : {0}</value></data>
-  <data name="StorageTab" xml:space="preserve"><value>Historique de l’espace</value></data>
+  <data name="StorageTab" xml:space="preserve"><value>Place libre</value></data>
   <data name="StorageTitle" xml:space="preserve"><value>Évolution de la place libre</value></data>
   <data name="StorageIntro" xml:space="preserve"><value>Un relevé par jour, quand AxoLot s’ouvre ou lors d’une analyse planifiée. Rien ne quitte ce PC.</value></data>
   <data name="StorageChange" xml:space="preserve"><value>{0} jours : {1}</value></data>
@@ -1242,4 +1242,55 @@ La place est rendue quand tu purges la quarantaine, dans l’historique.</value>
 Avant : sauvegarde tes fichiers importants sur un autre disque, et laisse le PC branché. AxoLot crée un point de restauration.
 Après : redémarrage nécessaire. Le retour n’est possible que dans les Paramètres de Windows, pendant 10 jours.</value></data>
   <data name="VersionBackHidden" xml:space="preserve"><value>Windows le permet pendant 10 jours, mais une stratégie de ce PC masque la page Récupération des Paramètres (valeur SettingsPageVisibility). Retire « recovery » de cette valeur avant de changer de version.</value></data>
+  <data name="CrashPanic" xml:space="preserve"><value>Arrêt du noyau de macOS</value></data>
+  <data name="CausePanic" xml:space="preserve"><value>Le cœur de macOS a rencontré une erreur dont il ne pouvait pas se remettre, et le Mac a redémarré. D’après Apple, un logiciel en est le plus souvent la cause, parfois un appareil branché ou un composant.</value></data>
+  <data name="AdvicePanic" xml:space="preserve"><value>1. Installe les mises à jour de macOS et de tes applications.
+2. Débranche tout sauf le clavier et la souris. Si les arrêts cessent, rebranche un appareil à la fois.
+3. Lance Diagnostics Apple pour vérifier le matériel, puis suis la page d’Apple ci-dessous.</value></data>
+  <data name="ProofPanic" xml:space="preserve"><value>Rapport {0} : {1}</value></data>
+  <data name="MacExtension" xml:space="preserve"><value>extension du système</value></data>
+  <data name="CauseNamedMac" xml:space="preserve"><value>Le cœur de macOS s’est arrêté sur une erreur. L’extension {0} était en cours d’utilisation à ce moment : c’est une piste, pas une preuve.</value></data>
+  <data name="ProofDriverMac" xml:space="preserve"><value>Le rapport {1} cite {0} sur le chemin de l’erreur.</value></data>
+  <data name="AdviceDriverMac" xml:space="preserve"><value>1. Mets à jour le programme qui a installé cette extension, et vérifie qu’il accepte ta version de macOS.
+2. Si tu ne t’en sers plus, désinstalle-le avec son propre outil.
+3. Si les arrêts continuent, suis la page d’Apple ci-dessous.</value></data>
+  <data name="CausePowerMac" xml:space="preserve"><value>Le Mac s’est éteint ou a redémarré sans la trace que laisse un arrêt normal : coupure de courant, batterie vide, surchauffe, blocage complet ou bouton maintenu enfoncé.</value></data>
+  <data name="ProofNoCodeMac" xml:space="preserve"><value>macOS n’a noté aucun arrêt avant ce démarrage, et aucun rapport d’arrêt du noyau n’a été trouvé.</value></data>
+  <data name="CrashOfficialMac" xml:space="preserve"><value>Conseils d’Apple</value></data>
+  <data name="CrashNoneTextMac" xml:space="preserve"><value>Ni arrêt du noyau ni coupure dans ce que macOS a gardé.</value></data>
+  <data name="CheckCrashOkProofMac" xml:space="preserve"><value>Démarrages, arrêts et rapports de macOS des 7 derniers jours.</value></data>
+  <data name="CheckStartupProofMac" xml:space="preserve"><value>{0} actif(s), aucun fichier manquant.</value></data>
+  <data name="CheckNoSensorMac" xml:space="preserve"><value>Apple ne documente pas la lecture de cette température.</value></data>
+  <data name="CompareBootBasisMac" xml:space="preserve"><value>macOS ne donne pas cette durée.</value></data>
+  <data name="TimelineIntroMac" xml:space="preserve"><value>Installations, mises à jour, plantages et arrêts brutaux, dans l’ordre. Deux faits proches dans le temps ne prouvent pas que l’un a causé l’autre. Une application copiée à la main n’est datée qu’à partir de sa prochaine version.</value></data>
+  <data name="TimelineUnreadMac" xml:space="preserve"><value>Sources que macOS a refusé d’ouvrir. Les rapports du système sont réservés aux comptes administrateurs</value></data>
+  <data name="TimelineEmptyTextMac" xml:space="preserve"><value>Aucun fait sur cette période avec ces filtres. Avant l’installation d’AxoLot, la chronologie dépend de ce que macOS a gardé.</value></data>
+  <data name="FactUpdateMac" xml:space="preserve"><value>Mise à jour Apple</value></data>
+  <data name="FactDisplayMac" xml:space="preserve"><value>Carte graphique relancée</value></data>
+  <data name="MeaningDisplayMac" xml:space="preserve"><value>La carte graphique ne répondait plus et macOS l’a relancée.</value></data>
+  <data name="HomeGoDiskMac" xml:space="preserve"><value>Voir le nettoyage</value></data>
+  <data name="HomeGoUpdateMac" xml:space="preserve"><value>Ouvrir Mise à jour de logiciels</value></data>
+  <data name="WearSsdNoneTextMac" xml:space="preserve"><value>macOS dit seulement si le disque signale un défaut : c’est affiché sur l’accueil. Apple ne documente pas la lecture de son usure.</value></data>
+  <data name="WearBatteryFactsMac" xml:space="preserve"><value>Pleine charge : {0:N0} mAh, soit {1:0} % de la capacité d’origine ({2:N0} mAh) · cycles : {3}. Ce relevé brut peut différer un peu du pourcentage affiché par macOS.</value></data>
+  <data name="MacUpdates" xml:space="preserve"><value>Mises à jour Apple en attente : {0}</value></data>
+  <data name="MacUpdatesNone" xml:space="preserve"><value>Aucune mise à jour Apple en attente</value></data>
+  <data name="MacUpdatesProof" xml:space="preserve"><value>D’après la dernière recherche faite par macOS. Source : softwareupdate --list --no-scan</value></data>
+  <data name="MacDisk" xml:space="preserve"><value>État du disque interne</value></data>
+  <data name="MacDiskOk" xml:space="preserve"><value>Le disque interne ne signale aucun défaut</value></data>
+  <data name="MacDiskFailing" xml:space="preserve"><value>Le disque interne signale un défaut</value></data>
+  <data name="MacDiskUnknown" xml:space="preserve"><value>Ce disque ne donne pas son état.</value></data>
+  <data name="MacDiskProof" xml:space="preserve"><value>Source : état S.M.A.R.T. donné par diskutil</value></data>
+  <data name="MacBackup" xml:space="preserve"><value>Sauvegarde</value></data>
+  <data name="MacBackupOk" xml:space="preserve"><value>Time Machine est réglé</value></data>
+  <data name="MacBackupOkProof" xml:space="preserve"><value>macOS réserve la date de la dernière sauvegarde : vérifie-la dans Réglages Système, Time Machine. Source : tmutil destinationinfo</value></data>
+  <data name="MacBackupNone" xml:space="preserve"><value>Aucune sauvegarde Time Machine</value></data>
+  <data name="MacBackupNoneProof" xml:space="preserve"><value>Sans sauvegarde, une panne de disque efface tout. Ignore ce conseil si tu utilises un autre outil. Source : tmutil destinationinfo</value></data>
+  <data name="MacIntegrity" xml:space="preserve"><value>Protection de l’intégrité du système</value></data>
+  <data name="MacOn" xml:space="preserve"><value>{0} : en service</value></data>
+  <data name="MacOff" xml:space="preserve"><value>{0} : hors service</value></data>
+  <data name="MacIntegrityOff" xml:space="preserve"><value>Un programme peut modifier des fichiers de macOS. Si ce n’est pas voulu, réactive-la depuis la récupération : csrutil enable.</value></data>
+  <data name="MacGatekeeperOff" xml:space="preserve"><value>macOS ne vérifie plus les applications téléchargées. Réglages Système, Confidentialité et sécurité.</value></data>
+  <data name="MacFileVaultOff" xml:space="preserve"><value>Si ce Mac est volé, ses fichiers peuvent être lus plus facilement. Réglages Système, Confidentialité et sécurité. Garde bien la clé de secours.</value></data>
+  <data name="HomeTitleMac" xml:space="preserve"><value>L’état de ton Mac</value></data>
+  <data name="ReportPcMac" xml:space="preserve"><value>Le Mac</value></data>
 </root>

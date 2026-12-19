@@ -11,7 +11,7 @@ concurrency:
 jobs:
   essai:
     runs-on: macos-15
-    timeout-minutes: 10
+    timeout-minutes: 12
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
       DOTNET_NOLOGO: 1
@@ -25,16 +25,19 @@ jobs:
         timeout-minutes: 4
       - if: always()
         timeout-minutes: 4
-        run: for app in AxoPulse AxoCare; do for arch in arm64 x64; do bash installer/mac/bundle.sh $app $arch; done; done
-      - if: always()
+        run: for app in AxoPulse AxoCare AxoLot; do for arch in arm64 x64; do bash installer/mac/bundle.sh $app $arch; done; done
+      - if: always() && !contains(github.event.head_commit.message, '[lot]')
         timeout-minutes: 4
         run: code=0; perl -e 'alarm shift; exec @ARGV' 220 bash tests/AxoLot.Mac.Tests/essai-care.sh artifacts/mac/AxoCare-*-arm64.dmg artifacts/mac/captures/care > artifacts/mac/captures/care.txt 2>&1 < /dev/null || code=$?; cat artifacts/mac/captures/care.txt; exit $code
-      # « [care] » dans le message du commit : AxoCare seul, pour économiser le crédit.
-      # Version Intel, par la traduction Rosetta
+      # « [care] » ou « [lot] » dans le message du commit : AxoCare ou AxoLot seul, pour économiser le crédit.
       - if: always() && !contains(github.event.head_commit.message, '[care]')
+        timeout-minutes: 4
+        run: code=0; perl -e 'alarm shift; exec @ARGV' 220 bash tests/AxoLot.Mac.Tests/essai-lot.sh artifacts/mac/AxoLot-*-arm64.dmg artifacts/mac/captures/lot > artifacts/mac/captures/lot.txt 2>&1 < /dev/null || code=$?; cat artifacts/mac/captures/lot.txt; exit $code
+      # Version Intel, par la traduction Rosetta
+      - if: always() && !contains(github.event.head_commit.message, '[care]') && !contains(github.event.head_commit.message, '[lot]')
         timeout-minutes: 3
         run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-x64.dmg artifacts/mac/captures/intel
-      - if: always() && !contains(github.event.head_commit.message, '[care]')
+      - if: always() && !contains(github.event.head_commit.message, '[care]') && !contains(github.event.head_commit.message, '[lot]')
         timeout-minutes: 3
         run: bash tests/AxoLot.Mac.Tests/essai.sh artifacts/mac/AxoPulse-*-arm64.dmg artifacts/mac/captures
       - if: always()

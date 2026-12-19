@@ -132,7 +132,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
         private readonly Dictionary<string, RadioButton> _entries = [];
         private readonly Dictionary<Page, Control> _views = [];
         private readonly ContentControl _content = new() { MaxWidth = 1440, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
-        private readonly List<Control> _labels = [];
+        private readonly List<Control> _labels = [], _tipped = [];
         private readonly List<(PageMenu Menu, ToggleButton Button, Control Entries, ContentControl Arrow)> _menus = [];
         private PageMenu? _open, _current;
         private bool _wide = true;
@@ -187,6 +187,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                 _wide = e.NewSize.Width >= 960;
                 ColumnDefinitions[0].Width = new(_wide ? Wide : Narrow);
                 foreach (var label in _labels) label.IsVisible = _wide;
+                foreach (var tipped in _tipped) ToolTip.SetServiceEnabled(tipped, !_wide);
                 Arrange();
             };
             Open(pages[0].Name);
@@ -221,6 +222,14 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             }
         }
 
+        /// <summary>Barre large, le nom est déjà écrit : l'infobulle ne ferait que couvrir l'entrée suivante, et sous macOS elle prend son clic.</summary>
+        private void Tip(Control control, string name)
+        {
+            ToolTip.SetTip(control, name);
+            ToolTip.SetServiceEnabled(control, !_wide);
+            _tipped.Add(control);
+        }
+
         private StackPanel Dropdown(PageMenu menu, List<Page> pages)
         {
             var label = new TextBlock { Text = menu.Name, FontSize = 14, VerticalAlignment = VerticalAlignment.Center };
@@ -233,7 +242,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                 Content = new DockPanel { Children = { arrow, new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { AxoTheme.Icon(menu.Icon), label } } } },
             };
             AutomationProperties.SetName(button, menu.Name);
-            ToolTip.SetTip(button, menu.Name);
+            Tip(button, menu.Name);
             button.Click += (_, _) =>
             {
                 if (_wide) _open = _open == menu ? null : menu;
@@ -273,7 +282,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             };
             entry.Classes.Add("nav");
             AutomationProperties.SetName(entry, page.Name);
-            ToolTip.SetTip(entry, page.Name);
+            Tip(entry, page.Name);
             entry.IsCheckedChanged += (_, _) =>
             {
                 if (entry.IsChecked != true) return;

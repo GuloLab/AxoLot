@@ -31,7 +31,7 @@ public sealed class HomeView : DockPanel
         _pulse = pulse;
         _refresh.Click += (_, _) => RunChecks();
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(Strings.HomeTitle, _status, _refresh);
+        var header = AxoTheme.Header(CareText.Os("HomeTitle"), _status, _refresh);
         SetDock(header, Dock.Top);
         Children.Add(header);
 
@@ -90,7 +90,7 @@ public sealed class HomeView : DockPanel
             Content = new StackPanel { Spacing = 8, Children = { mark, label } },
         };
         AutomationProperties.SetName(button, page);
-        button.Click += (_, _) => AxoApp.Open(page);
+        button.Click += (_, _) => { if (OperatingSystem.IsMacOS() && page == Strings.UpdatesTab) HomeModule.Platform.OpenUpdates(); else AxoApp.Open(page); };
         return button;
     }
 
@@ -128,7 +128,7 @@ public sealed class HomeView : DockPanel
                 Spacing = 8,
                 Children =
                 {
-                    new DockPanel { Children = { value, icon, AxoTheme.Text(OperatingSystem.IsWindows() ? $"{drive.Name} {drive.VolumeLabel}" : drive.Name, 13, weight: FontWeight.SemiBold) } },
+                    new DockPanel { Children = { value, icon, AxoTheme.Text(OperatingSystem.IsWindows() ? $"{drive.Name} {drive.VolumeLabel}" : HomeModule.Label(drive), 13, weight: FontWeight.SemiBold) } },
                     // Même seuil que le constat « disque presque plein », qui l'écrit aussi en toutes lettres.
                     AxoTheme.Meter(share, share > 0.9 ? "AxoStatusPartial" : "AxoStatusReversible"),
                 },
@@ -273,7 +273,7 @@ public sealed class HomeView : DockPanel
         {
             Destination.Cleaning => Strings.CleanTab,
             Destination.Startup => Strings.StartupTab,
-            Destination.Disk => OperatingSystem.IsWindows() ? Strings.DiskTab : Strings.SpaceTab,
+            Destination.Disk => OperatingSystem.IsWindows() ? Strings.DiskTab : OperatingSystem.IsMacOS() ? Strings.CleanTab : Strings.SpaceTab,
             Destination.History => Strings.History,
             Destination.Security => Strings.SecurityTab,
             Destination.Crashes => Strings.CrashTab,

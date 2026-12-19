@@ -1181,7 +1181,7 @@ Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Program: {0}</value></data>
   <data name="AppSpaceAnnounced" xml:space="preserve"><value>Program: {0}, stated by the publisher</value></data>
   <data name="AppSpaceData" xml:space="preserve"><value>Data: {0}</value></data>
-  <data name="StorageTab" xml:space="preserve"><value>Space history</value></data>
+  <data name="StorageTab" xml:space="preserve"><value>Free space</value></data>
   <data name="StorageTitle" xml:space="preserve"><value>Free space over time</value></data>
   <data name="StorageIntro" xml:space="preserve"><value>One reading a day, when AxoLot opens or during a scheduled scan. Nothing leaves this PC.</value></data>
   <data name="StorageChange" xml:space="preserve"><value>{0} days: {1}</value></data>
@@ -1242,4 +1242,55 @@ Space is freed when you purge the quarantine, in the history.</value></data>
 Before: back up your important files to another drive, and keep the PC plugged in. AxoLot creates a restore point.
 After: a restart is needed. Going back is only possible in Windows Settings, for 10 days.</value></data>
   <data name="VersionBackHidden" xml:space="preserve"><value>Windows allows it for 10 days, but a policy on this PC hides the Recovery page in Settings (SettingsPageVisibility value). Remove “recovery” from that value before changing version.</value></data>
+  <data name="CrashPanic" xml:space="preserve"><value>macOS kernel panic</value></data>
+  <data name="CausePanic" xml:space="preserve"><value>The core of macOS hit an error it could not recover from, and the Mac restarted. According to Apple, software is the most likely cause, sometimes a connected device or a component.</value></data>
+  <data name="AdvicePanic" xml:space="preserve"><value>1. Install macOS and app updates.
+2. Unplug everything except the keyboard and mouse. If the restarts stop, reconnect one device at a time.
+3. Run Apple Diagnostics to check the hardware, then follow the Apple page below.</value></data>
+  <data name="ProofPanic" xml:space="preserve"><value>Report {0}: {1}</value></data>
+  <data name="MacExtension" xml:space="preserve"><value>system extension</value></data>
+  <data name="CauseNamedMac" xml:space="preserve"><value>The core of macOS stopped on an error. The extension {0} was in use at that moment: a lead, not proof.</value></data>
+  <data name="ProofDriverMac" xml:space="preserve"><value>The report {1} lists {0} along the path of the error.</value></data>
+  <data name="AdviceDriverMac" xml:space="preserve"><value>1. Update the program that installed this extension, and check that it supports your macOS version.
+2. If you no longer use it, uninstall it with its own tool.
+3. If the restarts continue, follow the Apple page below.</value></data>
+  <data name="CausePowerMac" xml:space="preserve"><value>The Mac turned off or restarted without the trace a normal shutdown leaves: power cut, empty battery, overheating, complete freeze or power button held down.</value></data>
+  <data name="ProofNoCodeMac" xml:space="preserve"><value>macOS recorded no shutdown before this startup, and no kernel panic report was found.</value></data>
+  <data name="CrashOfficialMac" xml:space="preserve"><value>Apple’s advice</value></data>
+  <data name="CrashNoneTextMac" xml:space="preserve"><value>No kernel panic or sudden shutdown in what macOS has kept.</value></data>
+  <data name="CheckCrashOkProofMac" xml:space="preserve"><value>macOS startups, shutdowns and reports from the last 7 days.</value></data>
+  <data name="CheckStartupProofMac" xml:space="preserve"><value>{0} active, no missing file.</value></data>
+  <data name="CheckNoSensorMac" xml:space="preserve"><value>Apple does not document how to read this temperature.</value></data>
+  <data name="CompareBootBasisMac" xml:space="preserve"><value>macOS does not provide this duration.</value></data>
+  <data name="TimelineIntroMac" xml:space="preserve"><value>Installs, updates, crashes and sudden shutdowns, in order. Two facts close in time do not prove that one caused the other. An app copied by hand is only dated from its next version.</value></data>
+  <data name="TimelineUnreadMac" xml:space="preserve"><value>Sources macOS refused to open. System reports are reserved for administrator accounts</value></data>
+  <data name="TimelineEmptyTextMac" xml:space="preserve"><value>No fact for this period with these filters. Before AxoLot was installed, the timeline depends on what macOS has kept.</value></data>
+  <data name="FactUpdateMac" xml:space="preserve"><value>Apple update</value></data>
+  <data name="FactDisplayMac" xml:space="preserve"><value>Graphics restarted</value></data>
+  <data name="MeaningDisplayMac" xml:space="preserve"><value>The graphics processor stopped responding and macOS restarted it.</value></data>
+  <data name="HomeGoDiskMac" xml:space="preserve"><value>See cleaning</value></data>
+  <data name="HomeGoUpdateMac" xml:space="preserve"><value>Open Software Update</value></data>
+  <data name="WearSsdNoneTextMac" xml:space="preserve"><value>macOS only says whether the disk reports a fault: this is shown on the home page. Apple does not document how to read its wear.</value></data>
+  <data name="WearBatteryFactsMac" xml:space="preserve"><value>Full charge: {0:N0} mAh, or {1:0}% of the original capacity ({2:N0} mAh) · cycles: {3}. This raw reading may differ slightly from the percentage shown by macOS.</value></data>
+  <data name="MacUpdates" xml:space="preserve"><value>Apple updates waiting: {0}</value></data>
+  <data name="MacUpdatesNone" xml:space="preserve"><value>No Apple update waiting</value></data>
+  <data name="MacUpdatesProof" xml:space="preserve"><value>From the last check made by macOS. Source: softwareupdate --list --no-scan</value></data>
+  <data name="MacDisk" xml:space="preserve"><value>Internal disk status</value></data>
+  <data name="MacDiskOk" xml:space="preserve"><value>The internal disk reports no fault</value></data>
+  <data name="MacDiskFailing" xml:space="preserve"><value>The internal disk reports a fault</value></data>
+  <data name="MacDiskUnknown" xml:space="preserve"><value>This disk does not report its status.</value></data>
+  <data name="MacDiskProof" xml:space="preserve"><value>Source: S.M.A.R.T. status from diskutil</value></data>
+  <data name="MacBackup" xml:space="preserve"><value>Backup</value></data>
+  <data name="MacBackupOk" xml:space="preserve"><value>Time Machine is set up</value></data>
+  <data name="MacBackupOkProof" xml:space="preserve"><value>macOS keeps the date of the last backup to itself: check it in System Settings, Time Machine. Source: tmutil destinationinfo</value></data>
+  <data name="MacBackupNone" xml:space="preserve"><value>No Time Machine backup</value></data>
+  <data name="MacBackupNoneProof" xml:space="preserve"><value>Without a backup, a disk failure erases everything. Ignore this if you use another tool. Source: tmutil destinationinfo</value></data>
+  <data name="MacIntegrity" xml:space="preserve"><value>System Integrity Protection</value></data>
+  <data name="MacOn" xml:space="preserve"><value>{0}: on</value></data>
+  <data name="MacOff" xml:space="preserve"><value>{0}: off</value></data>
+  <data name="MacIntegrityOff" xml:space="preserve"><value>A program can change macOS files. If this is not intended, turn it back on from Recovery: csrutil enable.</value></data>
+  <data name="MacGatekeeperOff" xml:space="preserve"><value>macOS no longer checks downloaded apps. System Settings, Privacy &amp; Security.</value></data>
+  <data name="MacFileVaultOff" xml:space="preserve"><value>If this Mac is stolen, its files are easier to read. System Settings, Privacy &amp; Security. Keep the recovery key safe.</value></data>
+  <data name="HomeTitleMac" xml:space="preserve"><value>Your Mac’s condition</value></data>
+  <data name="ReportPcMac" xml:space="preserve"><value>The Mac</value></data>
 </root>

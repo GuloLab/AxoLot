@@ -1,7 +1,7 @@
 namespace AxoLot.Core;
 
 /// <summary>Famille de cause annoncée par le code d'arrêt, d'après sa page officielle.</summary>
-public enum CrashFamily { Driver, Graphics, Hardware, Memory, Disk, System, Manual, PowerButton, Power, Unknown }
+public enum CrashFamily { Driver, Graphics, Hardware, Memory, Disk, System, Manual, PowerButton, Power, Unknown, Panic }
 
 public enum Confidence { Low, Medium, High }
 
@@ -81,7 +81,7 @@ public sealed record CrashStory(PcEvent Crash, StopCode? Code, CrashFamily Famil
     {
         var info = crash.Crash!;
         var code = StopCode.All.GetValueOrDefault(info.Code);
-        var family = code?.Family ?? (info.Code != 0 ? CrashFamily.Unknown : info.PowerButton ? CrashFamily.PowerButton : CrashFamily.Power);
+        var family = code?.Family ?? (info.Code != 0 ? CrashFamily.Unknown : info.PowerButton ? CrashFamily.PowerButton : info.Dump is not null ? CrashFamily.Panic : CrashFamily.Power);
         var driver = info.Driver is { } named && !isMicrosoft(named) ? named : null;
         var evidence = events.Where(e => e.Kind is EventKind.Hardware or EventKind.Disk or EventKind.Display or EventKind.Heat
             && e.Time >= crash.Time - Before && e.Time <= info.BootedAt + After).OrderBy(e => e.Time).ToList();
@@ -92,6 +92,8 @@ public sealed record CrashStory(PcEvent Crash, StopCode? Code, CrashFamily Famil
         bool Seen(EventKind kind) => evidence.Any(e => e.Kind == kind);
         var confidence = family switch
         {
+            // Sous macOS, le rapport cite les extensions présentes sur le chemin de l'erreur, pas la coupable.
+            CrashFamily.Panic => Confidence.Medium,
             _ when driver is not null => Confidence.High,
             CrashFamily.Manual or CrashFamily.PowerButton => Confidence.High,
             CrashFamily.Hardware => Seen(EventKind.Hardware) ? Confidence.High : Confidence.Medium,

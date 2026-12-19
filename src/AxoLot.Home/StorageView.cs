@@ -46,7 +46,7 @@ public sealed class StorageView : ActionView
         {
             var found = HomeModule.Platform.Drives().ToList();
             StorageLog.Record(found, DateTimeOffset.Now);
-            return found.Select(d => (d.Name, d.TotalFreeSpace, d.TotalSize, Points: StorageLog.Read(d.Name))).ToList();
+            return found.Select(d => (Name: HomeModule.Label(d), d.TotalFreeSpace, d.TotalSize, Points: StorageLog.Read(d.Name))).ToList();
         });
         List.Children.Clear();
         foreach (var (name, free, total, points) in drives)

@@ -9,7 +9,7 @@ version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/AppsMac/Directory.Bu
 out=artifacts/mac; stage=$out/$name-$arch; app=$stage/$name.app
 rm -rf "$stage"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 dotnet publish src/AppsMac/$name -c Release -r "osx-$arch" -o "$app/Contents/MacOS" -v quiet --nologo
-cp docs/LICENCES.txt "$app/Contents/Resources/"
+cp docs/LICENCES.txt "$app/Contents/Resources/"; cp docs/guide-mac.html "$app/Contents/Resources/guide.html"
 
 icons=$(mktemp -d)/$name.iconset; mkdir "$icons"
 for size in 16 32 128 256 512; do

@@ -40,6 +40,7 @@ public sealed record InstalledItem(string Key, string Name, string ShortName, st
 public sealed class EventStore : IDisposable
 {
     private static readonly TimeSpan Age = TimeSpan.FromDays(730);
+    private static readonly string Inventory = OperatingSystem.IsMacOS() ? "/Applications" : "Registre, Uninstall";
     private readonly SqliteConnection _db;
 
     public EventStore(string path)
@@ -110,12 +111,12 @@ public sealed class EventStore : IDisposable
             var dated = previous is null || p.Time >= previous.Value.AddDays(-1) && p.Time <= now;
             events.Add(new(dated ? p.Time!.Value : now, found ? EventKind.ProgramUpdated : EventKind.Program, $"{p.Key}|{p.Version}", p.Name,
                 found ? $"{old.Version} > {p.Version}" : string.Join(" · ", new[] { p.Version, p.Publisher }.Where(t => t.Length > 0)),
-                "Registre, Uninstall", dated && p.DayOnly, p.ShortName));
+                Inventory, dated && p.DayOnly, p.ShortName));
         }
         // Un inventaire vide est une lecture ratée, pas un PC sans programme.
         if (previous is not null && programs.Count > 0)
             foreach (var (key, (name, shortName, version)) in known)
-                events.Add(new(now, EventKind.ProgramRemoved, $"{key}|{version}|{now:yyyyMMdd}", name, version, "Registre, Uninstall", DayOnly: true, Subject: shortName));
+                events.Add(new(now, EventKind.ProgramRemoved, $"{key}|{version}|{now:yyyyMMdd}", name, version, Inventory, DayOnly: true, Subject: shortName));
         return events;
     }
 

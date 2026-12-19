@@ -77,15 +77,15 @@ internal static partial class HealthReport
         var stories = facts.Crashes.Take(10).Select(facts.Explain).ToList();
         var wear = WearData.Lines(WearData.Read(DateTimeOffset.Now));
         var drives = HomeModule.Platform.Drives()
-            .Select(d => (d.Name, CareText.Format(Strings.HomeUsed, CareText.Size(d.TotalSize - d.TotalFreeSpace), CareText.Size(d.TotalSize))));
+            .Select(d => (HomeModule.Label(d), CareText.Format(Strings.HomeUsed, CareText.Size(d.TotalSize - d.TotalFreeSpace), CareText.Size(d.TotalSize))));
         var boots = facts.Measures.Where(m => m.Kind == EventKind.Boot).Take(5)
             .Select(m => (CareText.Format(Strings.ReportBoot, m.Time.LocalDateTime), CareText.Format(Strings.CompareSeconds, m.Value!.Value / 1000)));
         return
         [
-            new(Strings.ReportPc, "",
+            new(CareText.Os("ReportPc"), "",
             [
                 (Strings.ReportModel, system.Model ?? Strings.Unavailable), (Strings.KindCpu, system.Processor ?? Strings.Unavailable), (Strings.KindMemory, CareText.Size(system.Memory)),
-                (Strings.ReportSystem, system.System), ("BIOS", system.Bios ?? Strings.Unavailable), .. drives, .. boots,
+                (Strings.ReportSystem, system.System), .. OperatingSystem.IsMacOS() ? [] : new[] { ("BIOS", system.Bios ?? Strings.Unavailable) }, .. drives, .. boots,
             ]),
             new(Strings.ReportChecks, Strings.ReportChecksText, [.. checks.OrderBy(c => c.State).Select(c => (c.Title, $"{CareText.Get("Report" + c.State)} · {c.Proof}"))]),
             new(Strings.ReportSensors, access, sensors),
@@ -97,7 +97,7 @@ internal static partial class HealthReport
         ];
     }
 
-    [GeneratedRegex(@"([a-z]:\\users\\|(?<![\w.])/home/)[^\\/<>\n]+", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"([a-z]:\\users\\|(?<![\w.])/(?:home|Users)/)[^\\/<>\n]+", RegexOptions.IgnoreCase)]
     private static partial Regex UserFolder();
 
     /// <summary>Adresses e-mail, identifiants de compte, adresses MAC et adresses du réseau local (192.168, 172.16).
