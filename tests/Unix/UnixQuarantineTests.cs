@@ -84,10 +84,16 @@ public sealed class UnixQuarantineTests : IDisposable
         var engine = Engine();
         using (var reader = Process.Start("/usr/bin/tail", ["-f", path])!)
         {
-            Thread.Sleep(500); // le temps que l'autre programme ouvre le fichier
-            Assert.Equal(ActionState.Failed, Run(engine, Clean(path)).State);
-            reader.Kill();
-            reader.WaitForExit();
+            try
+            {
+                Thread.Sleep(500); // le temps que l'autre programme ouvre le fichier
+                Assert.Equal(ActionState.Failed, Run(engine, Clean(path)).State);
+            }
+            finally
+            {
+                reader.Kill(); // oublié, il garderait la sortie des tests ouverte
+                reader.WaitForExit();
+            }
         }
         var plan = engine.Preview([Clean(path)]);
         File.AppendAllText(path, "suite");
