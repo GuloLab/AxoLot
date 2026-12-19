@@ -9,7 +9,21 @@ concurrency:
   group: macos
   cancel-in-progress: true
 jobs:
+  # « [sonde] » dans le message du commit : relevé seul.
+  sonde:
+    if: contains(github.event.head_commit.message, '[sonde]')
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p artifacts/mac/captures; perl -e 'alarm shift; exec @ARGV' 360 bash tests/AxoLot.Mac.Tests/sonde.sh > artifacts/mac/captures/sonde.txt 2>&1 < /dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: artifacts/mac/captures
+          retention-days: 1
   essai:
+    if: ${{ !contains(github.event.head_commit.message, '[sonde]') }}
     runs-on: macos-15
     timeout-minutes: 10
     env:
