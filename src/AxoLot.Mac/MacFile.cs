@@ -48,7 +48,9 @@ internal sealed class MacFile : IUnixFile
     public static void Claim(SafeFileHandle file, string path)
     {
         var status = Stat(file);
-        if (OpenFiles().Contains((status.Device, status.Inode))) throw new SafetyException(string.Format(Messages.PathInUse, path));
+        var id = (status.Device, status.Inode);
+        // Le programme vient peut-être de refermer le fichier : nouveau relevé avant de refuser.
+        if (OpenFiles(maxAge: 250).Contains(id) && OpenFiles(maxAge: 0).Contains(id)) throw new SafetyException(string.Format(Messages.PathInUse, path));
     }
 
     private static readonly Lock Gate = new();
@@ -59,11 +61,11 @@ internal sealed class MacFile : IUnixFile
     /// Fichiers ouverts par les autres programmes que ce compte a le droit de lire. Le relevé sert un quart de seconde : le refaire pour chaque fichier serait trop lent.
     /// ponytail: un fichier seulement projeté en mémoire n'y est pas ; ajouter PROC_PIDREGIONPATHINFO si un programme en souffre.
     /// </summary>
-    private static HashSet<(int Device, ulong Inode)> OpenFiles()
+    private static HashSet<(int Device, ulong Inode)> OpenFiles(int maxAge)
     {
         lock (Gate)
         {
-            if (_openAt != long.MinValue && Environment.TickCount64 - _openAt < 250) return _open;
+            if (_openAt != long.MinValue && Environment.TickCount64 - _openAt < maxAge) return _open;
             var processes = new int[16384];
             var count = proc_listpids(AllProcesses, 0, processes, processes.Length * sizeof(int)) / sizeof(int);
             if (count <= 0) throw new Win32Exception(Marshal.GetLastPInvokeError()); // sans relevé, rien n'est déplacé

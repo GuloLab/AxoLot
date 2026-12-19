@@ -45,7 +45,7 @@ check "caches remis à l'identique" "$(prints)" "$before"
 click Démarrage; sleep 1; shot 7-demarrage
 click "Lancer axolot.essai.ecran"; shot 8-question; click Confirmer; sleep 1; shot 9-desactive
 check "programme désactivé" "$(disabled)" disabled
-click Historique; click "Annuler l’action"; click Confirmer; sleep 1
+click Historique; click "Annuler : "; click Confirmer; sleep 1
 check "programme réactivé" "$(disabled)" enabled
 ps -axo pid,rss,%cpu,comm | grep "[A]xoCare"
 limit 20 osascript -e 'quit app "AxoCare"' 2> /dev/null; sleep 3; pgrep -x AxoCare && { echo "ENCORE OUVERT"; failed=1; }
