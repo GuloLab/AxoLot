@@ -84,6 +84,14 @@ internal sealed class ShredHandler : IActionHandler
     {
         var length = (size + Cluster - 1) / Cluster * Cluster;
         var buffer = new byte[Block];
+        if (size is > 0 and < Cluster)
+        {
+            // Un petit fichier vit dans la table des fichiers : l'agrandir d'abord le déplacerait en y laissant l'ancien contenu.
+            var small = buffer.AsSpan(0, (int)size);
+            RandomNumberGenerator.Fill(small);
+            RandomAccess.Write(file, small, 0);
+            RandomAccess.FlushToDisk(file);
+        }
         var last = -1;
         for (long at = 0; at < length;)
         {
