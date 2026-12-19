@@ -62,7 +62,7 @@ src/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée minimes
   AppsLinux/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée Linux
-  AxoLot.Mac/  AppsMac/AxoPulse/   capteurs et point d'entrée macOS
+  AxoLot.Mac/  AppsMac/   capteurs, maintenance et points d'entrée macOS
 rules/windows/  rules/linux/        règles de nettoyage en JSON
 tests/AxoLot.Tests/  tests/AxoLot.Linux.Tests/ (à lancer sous Linux)  tests/AxoLot.Mac.Tests/ (à lancer sous macOS)
 installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive ; mac/ : application et image disque
@@ -74,7 +74,9 @@ Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne conti
 
 **Capteurs macOS :** compteurs Mach, `sysctl` et registre IOKit, en lecture seule, sans outil lancé. `SensorCollector` (Core) calcule les débits pour Linux et macOS.
 
-**Essais macOS :** `.github/workflows/macos.yml` teste, construit, ouvre et photographie AxoPulse sur un Mac de GitHub, seulement sur la branche `macos`, car chaque minute compte dans le crédit du compte.
+**Maintenance macOS :** sans processus admin. `UnixQuarantine` (Core) sert à Linux et macOS ; `MacFile` ouvre sans suivre de lien et déplace sans écraser (`renameatx_np`). Les baux du noyau étant réservés à Apple, les fichiers ouverts sont relevés avec libproc, comme `lsof`. Le démarrage passe par `launchctl enable` et `disable`.
+
+**Essais macOS :** `.github/workflows/macos.yml` teste, construit, ouvre et photographie AxoPulse et AxoCare sur un Mac de GitHub, seulement sur la branche `macos`, car chaque minute compte dans le crédit du compte.
 
 **Capteurs Linux :** lecture de `/proc` et `/sys`, et de la bibliothèque NVML du pilote NVIDIA si elle est présente. Aucun outil lancé, aucune écriture. Une sonde en défaut ou débranchée donne « non disponible ».
 

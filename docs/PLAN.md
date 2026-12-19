@@ -609,8 +609,33 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - Pas de réduction dans la barre des menus, ni de guide pour Mac
 - La machine virtuelle a montré une fois une seconde carte graphique « Unknown Unknown », sans valeur
 
+## Lot 17 : AxoCare pour macOS, version 3.0.0-alpha.2
+- [x] Nettoyage : 13 règles sourcées (rapports de plantage, navigateurs, applications, pip, Homebrew, Steam), en quarantaine et annulable
+- [x] Démarrage : programmes lancés par launchd à l'ouverture de session, désactivés puis réactivés sans toucher leur fichier
+- [x] Historique et annulation. Aucune action ne demande de mot de passe
+- [x] Quarantaine commune à Linux et macOS, avec les mêmes tests
+- [x] Essais automatiques bornés dans le temps, avec journal et captures
+
+**Validé quand :** AxoCare nettoie, annule et règle le démarrage sur macOS, sans rien perdre.
+
+**Résultats, sur une machine virtuelle macOS 15 (puce M2 Pro virtuelle) :**
+- 14 tests sur 14
+- Application livrée, au clic : 115 fichiers mis en quarantaine, cookies gardés, puis fichiers remis à l'identique ; programme désactivé puis réactivé
+- 194 tests sous Windows, 28 sur Ubuntu et 28 sur Fedora
+
+**Non testé :**
+- Un vrai Mac, un vrai Mac Intel, macOS 26 et 27
+- Les vrais caches de chaque application : les essais utilisent de faux fichiers
+- AxoCare pour Intel : image disque construite, jamais ouverte
+- Les essais se figeaient parfois sur le Mac de GitHub. Le dernier passe, sans le vrai Chrome ; la cause n'est pas prouvée
+- L'avertissement de macOS au premier lancement, le clavier et VoiceOver
+
+**Limites :**
+- Ni Safari ni les applications isolées : macOS protège leurs dossiers. Les éléments d'ouverture se règlent dans Réglages Système
+- Un fichier ouvert est repéré comme le fait `lsof`, parmi les programmes du compte. Un fichier ouvert juste après ce contrôle, ou seulement projeté en mémoire, peut être déplacé : son programme garde son accès et l'annulation le remet
+- Pas de mises à jour, de désinstallation ni de réparation : elles restent à Apple
+
 ## Lots suivants pour macOS (proposés, non commencés)
-- Lot 17 : AxoCare pour macOS (caches, démarrage, quarantaine et annulation ; les mises à jour restent à Apple)
 - Lot 18 : AxoLot pour macOS (accueil, chronologie, pannes, guide)
 
 ## Menus déroulants, version 1.7 (demandé le 19 décembre 2026)
