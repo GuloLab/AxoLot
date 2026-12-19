@@ -108,6 +108,10 @@
     <Setter Property="OffContent" Value="" />
     <Setter Property="MinWidth" Value="0" />
   </Style>
+  <!-- Le thème l'atténue de moitié : trop sombre pour le contraste AA. Sans « :empty », le réglage du thème l'emporterait. -->
+  <Style Selector="TextBox:empty /template/ TextBlock#PART_Placeholder">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
   <Style Selector="ListBox">
     <Setter Property="Background" Value="Transparent" />
   </Style>

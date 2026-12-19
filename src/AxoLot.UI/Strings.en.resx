@@ -147,13 +147,21 @@ Windows will ask for administrator permission. You can uninstall it from AxoLot�
 
 {2}
 
-Reversible: yes, from the history.
-The space will be freed when you purge the quarantine.</value></data>
+Reversible: yes, from History.
+AxoLot will then offer to free the space.</value></data>
   <data name="CleanRefused" xml:space="preserve"><value>{0:N0} protected or missing file(s) will be left in place.</value></data>
   <data name="CleanCancelled" xml:space="preserve"><value>Nothing was changed.</value></data>
   <data name="CleanProgress" xml:space="preserve"><value>{0:N0} of {1:N0} files processed…</value></data>
-  <data name="CleanDone" xml:space="preserve"><value>{0:N0} files in quarantine, {1} in total. To free the space, purge the quarantine in History.</value></data>
+  <data name="CleanDone" xml:space="preserve"><value>{0:N0} files in quarantine, {1} in total. The space is not free yet: you can purge the quarantine in History.</value></data>
   <data name="CleanSkipped" xml:space="preserve"><value>{0:N0} file(s) left in place because they were in use or changed in the meantime.</value></data>
+  <data name="FreeConfirm" xml:space="preserve"><value>{0} set aside ({1:N0} files). Nothing is deleted yet.
+
+Free the space now? This is permanent: these files can no longer be put back.</value></data>
+  <data name="FreeYes" xml:space="preserve"><value>Free {0}</value></data>
+  <data name="FreeNo" xml:space="preserve"><value>Keep in quarantine</value></data>
+  <data name="FreeRunning" xml:space="preserve"><value>Freeing the space…</value></data>
+  <data name="FreeDone" xml:space="preserve"><value>{0} freed, {1:N0} files permanently deleted.</value></data>
+  <data name="FreeLeft" xml:space="preserve"><value>{0:N0} could not be deleted: see History for details.</value></data>
   <data name="RuleCategoryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="RuleCategoryBrowsers" xml:space="preserve"><value>Browsers</value></data>
   <data name="RuleCategoryApps" xml:space="preserve"><value>Apps</value></data>
@@ -488,6 +496,10 @@ Reversible: yes, from the history</value></data>
   <data name="PrivacyComputer" xml:space="preserve"><value>For the whole PC</value></data>
   <data name="PrivacyOn" xml:space="preserve"><value>Protect: {0}</value></data>
   <data name="PrivacyOff" xml:space="preserve"><value>Restore the Windows setting: {0}</value></data>
+  <data name="PrivacyOnBadge" xml:space="preserve"><value>Protected</value></data>
+  <data name="PrivacyOffBadge" xml:space="preserve"><value>Not protected</value></data>
+  <data name="PrivacyEffect" xml:space="preserve"><value>Not active yet. What the switch changes:</value></data>
+  <data name="PrivacyLost" xml:space="preserve"><value>This will no longer be true:</value></data>
   <data name="PrivacyManaged" xml:space="preserve"><value>Windows will show “managed by your organization” for this setting: that is normal.</value></data>
   <data name="PrivacyAdvertising" xml:space="preserve"><value>Advertising ID</value></data>
   <data name="PrivacyAdvertisingText" xml:space="preserve"><value>Apps no longer get an ID for targeting ads. You will still see just as many.</value></data>
@@ -740,6 +752,14 @@ Reversible: yes, from the history</value></data>
   <data name="ReportMaskId" xml:space="preserve"><value>[hidden]</value></data>
   <data name="CheckCrash" xml:space="preserve"><value>Sudden stops in 7 days: {0}</value></data>
   <data name="CheckCrashOk" xml:space="preserve"><value>No recent sudden stop</value></data>
+  <data name="CheckHardware" xml:space="preserve"><value>Repeated hardware errors: {0}</value></data>
+  <data name="CheckHardwareProof" xml:space="preserve"><value>{0:N0} corrected errors in 7 days, the last one on {1}. Being corrected, they interrupted nothing, but their repetition deserves a check. AxoLot reports it from {2}.</value></data>
+  <data name="CheckHardwareError" xml:space="preserve"><value>Uncorrected hardware error: {0}</value></data>
+  <data name="CheckHardwareErrorProof" xml:space="preserve"><value>{0:N0} in 7 days, the last one on {1}. Check your backup.</value></data>
+  <data name="CheckHeat" xml:space="preserve"><value>Repeated overheating: {0}</value></data>
+  <data name="CheckHeatProof" xml:space="preserve"><value>{0:N0} episodes in 7 days, up to {1:0} °C. AxoLot reports it from {2}.</value></data>
+  <data name="CheckHardwareOk" xml:space="preserve"><value>No repeated hardware alert</value></data>
+  <data name="CheckHardwareOkProof" xml:space="preserve"><value>Fewer than {0} corrected errors per component and fewer than {1} overheating episodes in 7 days.</value></data>
   <data name="CheckCrashOkProof" xml:space="preserve"><value>Windows logs for the last 7 days.</value></data>
   <data name="Stop_A" xml:space="preserve"><value>a driver used an invalid memory address</value></data>
   <data name="Stop_19" xml:space="preserve"><value>a Windows memory pool is corrupted</value></data>
@@ -1175,7 +1195,7 @@ Their settings on this PC are lost. To put them back, search for their name in t
 Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="AppSpaceTab" xml:space="preserve"><value>Space per program</value></data>
   <data name="AppSpaceTitle" xml:space="preserve"><value>Space used by each program</value></data>
-  <data name="AppSpaceIntro" xml:space="preserve"><value>Read only. To uninstall, open Uninstall under Software.</value></data>
+  <data name="AppSpaceIntro" xml:space="preserve"><value>Measuring changes nothing. “Uninstall” opens the Uninstall screen on the chosen program.</value></data>
   <data name="AppSpaceReady" xml:space="preserve"><value>AxoLot measures each program’s folder and its data in your profile. Store apps are not counted.</value></data>
   <data name="AppSpaceFound" xml:space="preserve"><value>{0} program(s), {1}.</value></data>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Program: {0}</value></data>

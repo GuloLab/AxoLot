@@ -11,6 +11,7 @@ namespace AxoLot.Care;
 public sealed class ProgramsView : ActionView
 {
     private readonly TextBox _search = new() { PlaceholderText = Strings.ProgramsSearch, Width = 240, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(0, 0, 0, 12) };
+    private static string? _wanted;
     private readonly StackPanel _leftovers = new() { Spacing = 8 };
     private List<InstalledProgram> _programs = [];
 
@@ -26,8 +27,16 @@ public sealed class ProgramsView : ActionView
         Children.Add(AxoTheme.Scroll(new StackPanel { Spacing = 16, Children = { _leftovers, List } }));
     }
 
+    /// <summary>Ouvre l'écran sur un programme. Rien n'est désinstallé sans la confirmation habituelle.</summary>
+    internal static void Show(string program)
+    {
+        _wanted = program;
+        AxoApp.Open(Strings.ProgramsTab);
+    }
+
     protected override async Task LoadAsync()
     {
+        if (_wanted is not null) (_search.Text, _wanted) = (_wanted, null);
         _programs = await Task.Run(InstalledPrograms.Read);
         Show();
     }

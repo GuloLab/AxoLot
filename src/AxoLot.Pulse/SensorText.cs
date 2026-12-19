@@ -14,7 +14,7 @@ public static partial class SensorText
     /// <summary>« P-Core #3 » est cherché sous « P-Core #{0} ». Un nom inconnu reste tel que fourni par le matériel, en anglais.</summary>
     public static string Name(string name)
     {
-        if (Language.Current != "fr") return name;
+        if (Language.Current != "fr") return name == "Memory" ? "Usage" : name; // « Memory » répéterait le titre de la carte
         var numbers = new List<object>();
         var key = Digits().Replace(name, m =>
         {

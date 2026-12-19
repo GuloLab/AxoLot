@@ -50,7 +50,18 @@ public class UpdateTests
         Assert.Equal(ActualState.After, DriverHandler.Inspect(["AxoLot: installation", "AxoLot: OK"]));
     }
 
-    private sealed class FakeHandler : IActionHandler
+    [Theory]
+    [InlineData(ActualState.Before, ActionState.Failed, nameof(Messages.ResultUnchanged))]
+    [InlineData(ActualState.Unknown, ActionState.Conflict, nameof(Messages.ResultUnconfirmed))]
+    public void Commande_sans_effet_dite_sans_se_contredire(ActualState actual, ActionState state, string message)
+    {
+        WindowsSafety.UseWindowsSqlite();
+        var engine = new SafetyEngine(Directory.CreateTempSubdirectory("axolot").FullName, [new FakeHandler(actual)]);
+        var entry = Assert.Single(engine.Execute(engine.Preview([new(ActionKind.UpdateDriver, "a", null, "a", Risk.High, "")]).Confirm()));
+        Assert.Equal((state, Messages.ResourceManager.GetString(message)), (entry.State, entry.Error));
+    }
+
+    private sealed class FakeHandler(ActualState result = ActualState.After) : IActionHandler
     {
         public ActionKind Kind => ActionKind.UpdateDriver;
         public Reversibility Reversibility => Reversibility.None;
@@ -67,7 +78,7 @@ public class UpdateTests
         }
         public void Undo(JournalEntry entry) { }
         public void Purge(JournalEntry entry) { }
-        public ActualState Inspect(JournalEntry entry) => ActualState.After;
+        public ActualState Inspect(JournalEntry entry) => result;
     }
 
     private sealed class Steps : List<ActionProgress>, IProgress<ActionProgress>

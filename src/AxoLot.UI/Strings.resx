@@ -148,12 +148,20 @@ Windows demandera une autorisation administrateur. Il pourra être désinstallé
 {2}
 
 Réversible : oui, depuis l’historique.
-L’espace sera libéré quand tu purgeras la quarantaine.</value></data>
+AxoLot te proposera ensuite de libérer l’espace.</value></data>
   <data name="CleanRefused" xml:space="preserve"><value>{0:N0} fichier(s) protégé(s) ou disparu(s) seront laissés en place.</value></data>
   <data name="CleanCancelled" xml:space="preserve"><value>Rien n’a été modifié.</value></data>
   <data name="CleanProgress" xml:space="preserve"><value>{0:N0} fichiers traités sur {1:N0}…</value></data>
-  <data name="CleanDone" xml:space="preserve"><value>{0:N0} fichiers en quarantaine, soit {1}. Pour libérer l’espace, purge la quarantaine dans Historique.</value></data>
+  <data name="CleanDone" xml:space="preserve"><value>{0:N0} fichiers en quarantaine, soit {1}. L’espace n’est pas encore libéré : tu pourras purger la quarantaine dans Historique.</value></data>
   <data name="CleanSkipped" xml:space="preserve"><value>{0:N0} fichier(s) laissé(s) en place, utilisés ou modifiés entre-temps.</value></data>
+  <data name="FreeConfirm" xml:space="preserve"><value>{0} mis de côté ({1:N0} fichiers). Rien n’est encore supprimé.
+
+Libérer l’espace maintenant ? C’est définitif : ces fichiers ne pourront plus être remis en place.</value></data>
+  <data name="FreeYes" xml:space="preserve"><value>Libérer {0}</value></data>
+  <data name="FreeNo" xml:space="preserve"><value>Garder en quarantaine</value></data>
+  <data name="FreeRunning" xml:space="preserve"><value>Libération de l’espace…</value></data>
+  <data name="FreeDone" xml:space="preserve"><value>{0} libérés, {1:N0} fichiers supprimés définitivement.</value></data>
+  <data name="FreeLeft" xml:space="preserve"><value>{0:N0} n’ont pas pu l’être : le détail est dans Historique.</value></data>
   <data name="RuleCategoryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="RuleCategoryBrowsers" xml:space="preserve"><value>Navigateurs</value></data>
   <data name="RuleCategoryApps" xml:space="preserve"><value>Applications</value></data>
@@ -488,6 +496,10 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="PrivacyComputer" xml:space="preserve"><value>Pour tout le PC</value></data>
   <data name="PrivacyOn" xml:space="preserve"><value>Protéger : {0}</value></data>
   <data name="PrivacyOff" xml:space="preserve"><value>Rétablir le réglage de Windows : {0}</value></data>
+  <data name="PrivacyOnBadge" xml:space="preserve"><value>Protégé</value></data>
+  <data name="PrivacyOffBadge" xml:space="preserve"><value>Non protégé</value></data>
+  <data name="PrivacyEffect" xml:space="preserve"><value>Pas encore actif. Ce que l’interrupteur change :</value></data>
+  <data name="PrivacyLost" xml:space="preserve"><value>Ceci ne sera plus vrai :</value></data>
   <data name="PrivacyManaged" xml:space="preserve"><value>Windows affichera « géré par votre organisation » pour ce réglage : c’est normal.</value></data>
   <data name="PrivacyAdvertising" xml:space="preserve"><value>Identifiant publicitaire</value></data>
   <data name="PrivacyAdvertisingText" xml:space="preserve"><value>Les applications ne reçoivent plus d’identifiant pour cibler la publicité. Tu en verras toujours autant.</value></data>
@@ -740,6 +752,14 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="ReportMaskId" xml:space="preserve"><value>[masqué]</value></data>
   <data name="CheckCrash" xml:space="preserve"><value>Arrêts brutaux en 7 jours : {0}</value></data>
   <data name="CheckCrashOk" xml:space="preserve"><value>Aucun arrêt brutal récent</value></data>
+  <data name="CheckHardware" xml:space="preserve"><value>Erreurs matérielles répétées : {0}</value></data>
+  <data name="CheckHardwareProof" xml:space="preserve"><value>{0:N0} erreurs corrigées en 7 jours, la dernière le {1}. Corrigées, elles n’ont rien interrompu, mais leur répétition mérite un contrôle. AxoLot le signale à partir de {2}.</value></data>
+  <data name="CheckHardwareError" xml:space="preserve"><value>Erreur matérielle non corrigée : {0}</value></data>
+  <data name="CheckHardwareErrorProof" xml:space="preserve"><value>{0:N0} en 7 jours, la dernière le {1}. Vérifie ta sauvegarde.</value></data>
+  <data name="CheckHeat" xml:space="preserve"><value>Surchauffes répétées : {0}</value></data>
+  <data name="CheckHeatProof" xml:space="preserve"><value>{0:N0} épisodes en 7 jours, jusqu’à {1:0} °C. AxoLot le signale à partir de {2}.</value></data>
+  <data name="CheckHardwareOk" xml:space="preserve"><value>Aucune alerte matérielle répétée</value></data>
+  <data name="CheckHardwareOkProof" xml:space="preserve"><value>Moins de {0} erreurs corrigées par composant et moins de {1} surchauffes en 7 jours.</value></data>
   <data name="CheckCrashOkProof" xml:space="preserve"><value>Journaux de Windows des 7 derniers jours.</value></data>
   <data name="Stop_A" xml:space="preserve"><value>un pilote a utilisé une mauvaise adresse mémoire</value></data>
   <data name="Stop_19" xml:space="preserve"><value>une réserve de mémoire de Windows est abîmée</value></data>
@@ -1175,7 +1195,7 @@ Leurs réglages sur ce PC sont perdus. Pour les remettre, cherche leur nom dans 
 La place est rendue quand tu purges la quarantaine, dans l’historique.</value></data>
   <data name="AppSpaceTab" xml:space="preserve"><value>Espace par programme</value></data>
   <data name="AppSpaceTitle" xml:space="preserve"><value>Place prise par chaque programme</value></data>
-  <data name="AppSpaceIntro" xml:space="preserve"><value>Lecture seule. Pour désinstaller, ouvre Désinstaller dans Logiciels.</value></data>
+  <data name="AppSpaceIntro" xml:space="preserve"><value>La mesure ne modifie rien. « Désinstaller » ouvre l’écran du même nom sur le programme choisi.</value></data>
   <data name="AppSpaceReady" xml:space="preserve"><value>AxoLot mesure le dossier de chaque programme et ses données dans ton profil. Les applications du Store ne sont pas comptées.</value></data>
   <data name="AppSpaceFound" xml:space="preserve"><value>{0} programme(s), {1}.</value></data>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Programme : {0}</value></data>

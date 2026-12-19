@@ -8,10 +8,10 @@ namespace AxoLot.UI;
 /// <summary>Demande un accord explicite. Échap, Entrée par défaut et fermeture valent refus.</summary>
 public static class ConfirmDialog
 {
-    public static Task<bool> AskAsync(Window owner, string message)
+    public static Task<bool> AskAsync(Window owner, string message, string? yes = null, string? no = null)
     {
-        var cancel = new Button { Content = Strings.Cancel, IsCancel = true, IsDefault = true };
-        var confirm = new Button { Content = Strings.Confirm };
+        var cancel = new Button { Content = no ?? Strings.Cancel, IsCancel = true, IsDefault = true };
+        var confirm = new Button { Content = yes ?? Strings.Confirm };
         var dialog = new Window
         {
             Title = Strings.ConfirmTitle,

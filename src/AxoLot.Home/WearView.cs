@@ -118,7 +118,7 @@ internal static class WearData
 
     private static string Capacity(BatteryHealth b) =>
         CareText.Format(CareText.Os("WearBatteryFacts"), b.Full, 100.0 * b.Full / b.Design, b.Design, b.Cycles?.ToString("N0", null) ?? Strings.Unavailable)
-        + (b.Full > b.Design ? " " + Strings.WearBatteryNew : "");
+        + (b.Full > b.Design ? "\n" + Strings.WearBatteryNew : "");
 
     private static string Basis(WearTrend t) => CareText.Format(Strings.WearBasis, t.Count, t.From.LocalDateTime, t.To.LocalDateTime);
 

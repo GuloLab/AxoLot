@@ -720,6 +720,24 @@ Aucun n'est prévu. Pour sortir de l'alpha, il faut un essai sur un vrai Mac et,
 - Antivirus maison et listes de blocage téléchargées : Defender fait ce travail
 - Failles connues des programmes : les mises à jour winget y répondent
 
+## Lot 19 : dire vrai et finir le geste (audit du 19 décembre 2026)
+Constats dans [l'audit](AUDIT.md). Les lots 20 et 21 y sont décrits aussi.
+- [x] Nettoyage : « Libérer » proposé aussitôt, annoncé comme définitif. Le refus est le choix par défaut et garde la quarantaine
+- [x] Confidentialité et Durcissement : état écrit sur chaque ligne. Un réglage éteint n'est plus décrit comme actif, ni dans la liste, ni dans la confirmation
+- [x] Accueil : erreurs matérielles répétées, erreurs non corrigées et surchauffes répétées. Quatre tuiles par rangée dès 800 points
+- [x] Texte d'aide des champs lisible, noms de capteurs entiers à 1000 points
+- [x] Historique : une commande sans effet dit « rien n'a changé », sans se contredire
+- [x] Espace par programme : « Désinstaller » sur chaque ligne
+- [x] Ponctuation de la batterie, « Usage » pour la mémoire en anglais
+
+**Seuils choisis par AxoLot, faute de source :** 10 erreurs corrigées par composant, ou 3 surchauffes, en 7 jours. Ils sont écrits dans la preuve.
+
+**Choix :** les fichiers personnels (Téléchargements, Doublons, Mes dossiers) restent en quarantaine, sans proposition de les supprimer aussitôt.
+
+**Résultats :** 199 tests sous Windows, 28 sur 28 sous Ubuntu, Fedora et Debian. 41 écrans rouverts en français et en anglais, aucun capteur coupé aux quatre largeurs. Contraste du texte d'aide : 8,4, contre 2,8 avant. En VM Windows 11, depuis l'accueil : 5 clics, 9 941 fichiers libérés, quarantaine vide.
+
+**Non testé :** les nouveaux textes avec le Narrateur, les nouveautés communes sur Mac, une vraie erreur matérielle non corrigée.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

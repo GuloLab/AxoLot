@@ -217,6 +217,7 @@ public sealed class AutoGrid(double minWidth, double gap = 14) : Panel
     {
         var width = double.IsInfinity(available.Width) ? minWidth * Math.Max(1, Children.Count) : available.Width;
         _columns = Math.Clamp((int)((width + gap) / (minWidth + gap)), 1, Math.Max(1, Children.Count));
+        if (_columns > 2 && Children.Count == _columns + 1) _columns--; // jamais une tuile seule sous une rangée pleine
         var cell = (width - gap * (_columns - 1)) / _columns;
         foreach (var child in Children) child.Measure(new(cell, double.PositiveInfinity));
         return new(width, Rows().Sum(r => r.Max(c => c.DesiredSize.Height) + gap) - (Children.Count > 0 ? gap : 0));

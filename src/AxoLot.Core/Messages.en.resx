@@ -14,6 +14,7 @@
   <data name="PurgeIncomplete" xml:space="preserve"><value>The purge did not complete.</value></data>
   <data name="InterruptedChanged" xml:space="preserve"><value>Interrupted, then the target changed.</value></data>
   <data name="ResultUnconfirmed" xml:space="preserve"><value>The result could not be confirmed.</value></data>
+  <data name="ResultUnchanged" xml:space="preserve"><value>The command finished without error, but nothing changed.</value></data>
   <data name="Busy" xml:space="preserve"><value>Another AxoLot window is already working. Try again in a moment.</value></data>
   <data name="TooManyActions" xml:space="preserve"><value>Too many actions at once.</value></data>
   <data name="CommandRefused" xml:space="preserve"><value>Command refused.</value></data>

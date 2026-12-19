@@ -1,6 +1,8 @@
+using AxoLot.Care;
 using AxoLot.Core;
 using AxoLot.Home;
 using AxoLot.Pulse;
+using AxoLot.UI;
 using AxoLot.Windows;
 using Xunit;
 
@@ -55,6 +57,27 @@ public class HomeTests
         Assert.Equal(CheckState.Ok, Assert.Single(Checks.History([Entry(ActionState.Verified, 6)], now)).State);
         Assert.Equal([CheckState.Warning, CheckState.Warning, CheckState.Advice],
             Checks.History([Entry(ActionState.Prepared, 0), Entry(ActionState.Conflict, 0), Entry(ActionState.Verified, 8)], now).Select(c => c.State));
+    }
+
+    [Fact]
+    public void Alertes_materielles_signalees_seulement_si_elles_se_repetent()
+    {
+        var now = DateTimeOffset.Now;
+        PcEvent E(EventKind kind, string title, double value, double days, string detail = "corrected") =>
+            new(now.AddDays(-days), kind, Guid.NewGuid().ToString(), title, detail, "", Value: value);
+        CheckState[] States(params PcEvent[] events) => [.. Checks.Hardware(events, now).Select(c => c.State)];
+
+        Assert.Equal([CheckState.Ok], States());
+        Assert.Equal([CheckState.Ok], States(E(EventKind.Hardware, "SSD", 5, 1), E(EventKind.Hardware, "Carte", 5, 1))); // deux composants
+        Assert.Equal([CheckState.Ok], States(E(EventKind.Hardware, "SSD", 5, 1), E(EventKind.Hardware, "SSD", 5, 8))); // trop ancien
+        Assert.Equal([CheckState.Advice], States(E(EventKind.Hardware, "SSD", 5, 1), E(EventKind.Hardware, "SSD", 5, 2)));
+        Assert.Equal([CheckState.Warning], States(E(EventKind.Hardware, "Processeur", 1, 1, "error")));
+        Assert.Equal([CheckState.Ok], States(E(EventKind.Disk, "Clé USB", 1, 1, "error"))); // souvent retirée trop tôt
+        // Dix erreurs de disque non corrigées : jamais annoncées comme corrigées.
+        Assert.Equal(CareText.Format(Strings.CheckHardwareErrorProof, 10, FactText.When(E(EventKind.Disk, "", 1, 1))),
+            Assert.Single(Checks.Hardware([E(EventKind.Disk, "SSD", 10, 1, "error")], now)).Proof);
+        Assert.Equal([CheckState.Ok], States(E(EventKind.Heat, "CPU|Package", 100, 1, "2"), E(EventKind.Heat, "CPU|Package", 100, 2, "2")));
+        Assert.Equal([CheckState.Advice], States([.. Enumerable.Range(1, 3).Select(i => E(EventKind.Heat, "CPU|Package", 100, i, "2"))]));
     }
 
     [Fact]

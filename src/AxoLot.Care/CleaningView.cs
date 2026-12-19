@@ -251,8 +251,9 @@ public sealed class CleaningView : DockPanel
 
         var moved = results.Where(r => r.State == ActionState.Verified).ToList();
         var skipped = results.Count - moved.Count;
+        var freed = await Quarantine.OfferAsync(this, engine, moved, text => _status.Text = text);
         await ScanAsync();
-        return CareText.Format(Strings.CleanDone, moved.Count, CareText.Size(moved.Sum(r => r.Size)))
+        return (freed ?? CareText.Format(Strings.CleanDone, moved.Count, CareText.Size(moved.Sum(r => r.Size))))
             + (skipped > 0 ? " " + CareText.Format(Strings.CleanSkipped, skipped) : "");
     }
 }

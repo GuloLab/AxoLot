@@ -35,6 +35,6 @@ public static class CareText
         return ok == expected ? Format(Strings.ResultOk, ok) : Format(Strings.ResultPartial, ok, expected - ok);
     }
 
-    public static Task<bool> AskAsync(Visual view, string message) =>
-        TopLevel.GetTopLevel(view) is Window owner ? ConfirmDialog.AskAsync(owner, message) : Task.FromResult(false);
+    public static Task<bool> AskAsync(Visual view, string message, string? yes = null, string? no = null) =>
+        TopLevel.GetTopLevel(view) is Window owner ? ConfirmDialog.AskAsync(owner, message, yes, no) : Task.FromResult(false);
 }

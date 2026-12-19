@@ -162,7 +162,7 @@ public sealed class SafetyEngine
         var actual = Inspect(handler, entry);
         if (error is null && actual == ActualState.After) return entry with { State = ActionState.Verified };
 
-        error ??= Messages.ResultUnconfirmed;
+        error ??= actual == ActualState.Before ? Messages.ResultUnchanged : Messages.ResultUnconfirmed;
         if (actual == ActualState.After)
         {
             Try(() => handler.Undo(entry));

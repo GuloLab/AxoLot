@@ -96,7 +96,8 @@ public sealed class AppSpaceView : ActionView
             string?[] facts = [app.Program > 0 ? CareText.Format(app.Announced ? Strings.AppSpaceAnnounced : Strings.AppSpaceProgram, CareText.Size(app.Program)) : null, app.Data > 0 ? CareText.Format(Strings.AppSpaceData, CareText.Size(app.Data)) : null];
             var size = AxoTheme.Text(CareText.Size(app.Total), 14, weight: Avalonia.Media.FontWeight.SemiBold);
             (size.MinWidth, size.TextAlignment) = (76, Avalonia.Media.TextAlignment.Right);
-            Control[] right = app.Folder is { } folder ? [Action(Strings.DiskOpen, app.Name, () => DiskView.Reveal(folder)), size] : [size];
+            var remove = Action(Strings.ProgramsRemove, app.Name, () => ProgramsView.Show(app.Name));
+            Control[] right = app.Folder is { } folder ? [Action(Strings.DiskOpen, app.Name, () => DiskView.Reveal(folder)), remove, size] : [remove, size];
             List.Children.Add(Row(Icons.App, "AxoTextSecondary", app.Name, string.Join(" · ", facts.OfType<string>()), right));
         }
         return Task.CompletedTask;

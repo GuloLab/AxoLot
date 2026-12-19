@@ -80,8 +80,9 @@ public sealed class PrivacyView : ActionView
                 var toggle = new ToggleSwitch { IsChecked = isPrivate };
                 AutomationProperties.SetName(toggle, title);
                 toggle.IsCheckedChanged += (_, _) => Run(() => ApplyAsync([.. setting.Set(!isPrivate, description)], setting.Admin,
-                    description + "\n" + text + (setting.Admin && !isPrivate ? "\n" + Strings.PrivacyManaged : "")));
-                List.Children.Add(Row(Icons.Private, isPrivate ? "AxoAccent" : "AxoTextSecondary", title, text, toggle));
+                    description + "\n" + (isPrivate ? Strings.PrivacyLost + "\n" : "") + text + (setting.Admin && !isPrivate ? "\n" + Strings.PrivacyManaged : "")));
+                List.Children.Add(Row(Icons.Private, isPrivate ? "AxoAccent" : "AxoTextSecondary", title, isPrivate ? text : Strings.PrivacyEffect + "\n" + text,
+                    isPrivate ? AxoTheme.Badge(Strings.PrivacyOnBadge, "AxoStatusReversible") : AxoTheme.Badge(Strings.PrivacyOffBadge), toggle));
             }
         }
     }

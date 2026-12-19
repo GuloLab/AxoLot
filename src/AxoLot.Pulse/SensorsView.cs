@@ -17,7 +17,7 @@ namespace AxoLot.Pulse;
 /// <summary>Toutes les mesures, par composant puis par grandeur : valeur, minimum, moyenne et maximum.</summary>
 public sealed class SensorsView : Grid
 {
-    private const string Columns = "*,130,120,120,120";
+    private const string Columns = "*,106,92,92,92";
 
     private readonly PulseHost _host;
     private readonly PulseMonitor _monitor;

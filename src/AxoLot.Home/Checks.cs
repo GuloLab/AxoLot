@@ -17,6 +17,7 @@ public sealed record Check(CheckState State, string Title, string Proof, Destina
 public static class Checks
 {
     private const long WorthCleaning = 500L * 1024 * 1024;
+    private const int ManyErrors = 10, ManyHeats = 3;
 
     /// <summary>Chaque contrôle est indépendant : un échec s'affiche « non vérifié » sans bloquer les autres.</summary>
     public static IReadOnlyList<(string Name, Func<IEnumerable<Check>> Run)> All =>
@@ -30,7 +31,11 @@ public static class Checks
         .. HomeModule.Platform.Checks,
         (Strings.CheckStartup, () => Startup(CareModule.Platform.Startup())),
         (Strings.History, ReadJournals),
-        (Strings.CrashTab, () => Crashes(Facts.Read().Crashes, DateTimeOffset.Now)),
+        (Strings.CrashTab, () =>
+        {
+            var facts = Facts.Read();
+            return Crashes(facts.Crashes, DateTimeOffset.Now).Concat(Hardware(facts.Events, DateTimeOffset.Now));
+        }),
         (Strings.WearTab, () => WearData.Checks(WearData.Read(DateTimeOffset.Now, cooling: false))),
         (Strings.CleanTab, () =>
         {
@@ -54,6 +59,26 @@ public static class Checks
             ? new(CheckState.Ok, Strings.CheckCrashOk, CareText.Os("CheckCrashOkProof"), Destination.Crashes)
             : new(recent.Count > 1 ? CheckState.Important : CheckState.Warning, CareText.Format(Strings.CheckCrash, recent.Count),
                 $"{FactText.When(recent[0])} · {FactText.Title(recent[0])}", Destination.Crashes);
+    }
+
+    /// <summary>
+    /// Alertes qui n'ont rien interrompu, mais qui se répètent. Aucune source ne fixe ces seuils :
+    /// ce sont des choix d'AxoLot, toujours écrits dans la preuve. Une erreur de disque peut venir d'une clé USB retirée trop tôt.
+    /// </summary>
+    internal static IEnumerable<Check> Hardware(IEnumerable<PcEvent> events, DateTimeOffset now)
+    {
+        var recent = events.Where(e => e.Time > now.AddDays(-7)).ToList();
+        var checks = new List<Check>();
+        foreach (var group in recent.Where(e => e.Kind is EventKind.Hardware or EventKind.Disk).GroupBy(e => (Title: FactText.Title(e), Fatal: e.Kind == EventKind.Hardware && e.Detail == "error")))
+        {
+            var (count, last) = (group.Sum(e => e.Value ?? 1), FactText.When(group.MaxBy(e => e.Time)!));
+            if (group.Key.Fatal) checks.Add(new(CheckState.Warning, CareText.Format(Strings.CheckHardwareError, group.Key.Title), CareText.Format(Strings.CheckHardwareErrorProof, count, last), Destination.Crashes));
+            else if (count >= ManyErrors) checks.Add(new(CheckState.Advice, CareText.Format(Strings.CheckHardware, group.Key.Title), 
+                CareText.Format(group.Any(e => e.Detail == "error") ? Strings.CheckHardwareErrorProof : Strings.CheckHardwareProof, count, last, ManyErrors), Destination.Crashes));
+        }
+        foreach (var group in recent.Where(e => e.Kind == EventKind.Heat).GroupBy(FactText.Title).Where(g => g.Count() >= ManyHeats))
+            checks.Add(new(CheckState.Advice, CareText.Format(Strings.CheckHeat, group.Key), CareText.Format(Strings.CheckHeatProof, group.Count(), group.Max(e => e.Value ?? 0), ManyHeats), Destination.Crashes));
+        return checks.Count > 0 ? checks : [new(CheckState.Ok, Strings.CheckHardwareOk, CareText.Format(Strings.CheckHardwareOkProof, ManyErrors, ManyHeats), Destination.Crashes)];
     }
 
     internal static Check Disk(string name, long free, long total)

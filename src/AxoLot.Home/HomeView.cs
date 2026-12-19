@@ -19,7 +19,7 @@ public sealed class HomeView : DockPanel
     private readonly Ring _ring = new() { HorizontalAlignment = HorizontalAlignment.Center };
     private readonly TextBlock _ringText = AxoTheme.Text("", 12, secondary: true);
     private readonly TextBlock _freed = AxoTheme.Text("—"), _kept = AxoTheme.Text("—"), _last = AxoTheme.Text("—"), _lastText = AxoTheme.Text(Strings.HomeLast, 12, secondary: true);
-    private readonly AutoGrid _live = new(200);
+    private readonly AutoGrid _live = new(150);
     private readonly StackPanel _results = new() { Spacing = 14 }, _activity = new() { Spacing = 10 }, _storage = new() { Spacing = 14 };
     private readonly Check[][] _checks = [.. Checks.All.Select(_ => Array.Empty<Check>())];
     private readonly List<TextBlock> _proofs = [];
@@ -49,7 +49,7 @@ public sealed class HomeView : DockPanel
             Spacing = 14,
             Children =
             {
-                new AutoGrid(170)
+                new AutoGrid(150)
                 {
                     Children =
                     {
