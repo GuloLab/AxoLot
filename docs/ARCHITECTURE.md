@@ -148,6 +148,7 @@ Vérifiée > Annulée
 | Cache de Windows Update | Dossier renommé à côté de l'original | Remis en place, impossible dès qu'une purge a commencé |
 | Désinstallation, mise à jour | Version notée | Irréversible, annoncée avant confirmation |
 | Pilote de Windows Update | Copie du pilote actuel s'il a été ajouté à Windows, et point de restauration de moins de 24 heures. Sans l'un ou l'autre, rien n'est installé | Irréversible depuis AxoLot, annoncée ; le rapport indique comment revenir en arrière |
+| Mise à jour d'AxoLot | Aucune : l'ancienne version se réinstalle à la main | Irréversible, annoncée avant confirmation |
 | DISM, SFC, CHKDSK, TRIM, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.

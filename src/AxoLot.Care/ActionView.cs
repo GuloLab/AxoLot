@@ -93,10 +93,10 @@ public abstract class ActionView : DockPanel
 
         // Les autres actions sont courtes, ou lancent un outil qui ne dit pas où il en est.
         var finished = false;
-        var steps = ready[0].Request.Kind is ActionKind.UpgradePackage or ActionKind.UpdateDriver or ActionKind.UpgradeWindows or ActionKind.ShredFile
+        var steps = ready[0].Request.Kind is ActionKind.UpgradePackage or ActionKind.UpdateDriver or ActionKind.UpgradeWindows or ActionKind.ShredFile or ActionKind.UpdateAxoLot
             ? new Progress<ActionProgress>(step => { if (!finished) Progress.Show(step); }) : null;
         IReadOnlyList<JournalEntry> results;
-        try { results = engine is null ? await CareModule.Platform.ExecuteAdmin(plan, steps) : await ToTheEnd(() => engine.Execute(plan.Confirm(), steps: steps)); }
+        try { results = engine is null ? await CareModule.Platform.ExecuteAdmin(plan, steps) : await ToTheEnd(() => engine.Execute(plan.Confirm(), steps: steps), ready[0].Request.Kind == ActionKind.UpdateAxoLot); }
         finally { finished = true; }
         var failed = results.Where(r => r.State != ActionState.Verified && r.Error is not null).ToList();
         var summary = CareText.Report(results, results.Count, ActionState.Verified);
@@ -106,14 +106,15 @@ public abstract class ActionView : DockPanel
     }
 
     /// <summary>Fermer la fenêtre n'interrompt pas une installation : le processus attend ce fil, puis s'arrête.</summary>
-    private static Task<T> ToTheEnd<T>(Func<T> action)
+    /// <param name="self">Mise à jour d'AxoLot : son installateur attend au contraire la fin de ce processus pour le remplacer. L'historique conclut à la réouverture.</param>
+    private static Task<T> ToTheEnd<T>(Func<T> action, bool self)
     {
         var result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
         new Thread(() =>
         {
             try { result.SetResult(action()); }
             catch (Exception e) { result.SetException(e); }
-        }) { IsBackground = false }.Start();
+        }) { IsBackground = self }.Start();
         return result.Task;
     }
 

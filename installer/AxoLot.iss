@@ -55,7 +55,18 @@ Name: "{autodesktop}\AxoLot"; Filename: "{app}\AxoLot.exe"; Tasks: desktop
 
 [Run]
 Filename: "{app}\AxoLot.exe"; Description: "{cm:LaunchProgram,AxoLot}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+; Mise à jour lancée depuis AxoLot : il se rouvre, sans droits.
+Filename: "{app}\{param:reopen|AxoLot}.exe"; Flags: nowait runasoriginaluser; Check: Reopens
 
 [UninstallRun]
 ; L'analyse planifiée lancerait un exe disparu.
 Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""AxoLot - analyse"" /F"; Flags: runhidden; RunOnceId: "Analyse"
+
+[Code]
+function Reopens: Boolean;
+var
+  App: String;
+begin
+  App := ExpandConstant('{param:reopen|}');
+  Result := WizardSilent and ((App = 'AxoLot') or (App = 'AxoCare'));
+end;

@@ -78,7 +78,8 @@ public sealed class HistoryView : DockPanel
             engine = CareModule.Platform.CreateUserEngine();
             try
             {
-                var recovered = engine.Recover().Count;
+                // Une mise à jour d'AxoLot ferme AxoLot : réussie, elle n'a rien d'un arrêt inattendu.
+                var recovered = engine.Recover().Count(e => e is not { Request.Kind: ActionKind.UpdateAxoLot, State: ActionState.Verified });
                 if (recovered > 0) notice = CareText.Format(Strings.Recovered, recovered);
             }
             catch (SafetyException) { } // une autre fenêtre travaille : ses actions en cours ne sont pas interrompues

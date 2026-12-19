@@ -377,7 +377,7 @@ CrashTab|crash blue screen restart hardware errors overheating
 CompareTab|difference compare
 ReportTab|html export condition
 SettingsTab|alerts language thresholds options simulation automatic reminder calendar scheduled scan
-AboutTab|version licences guide help manual
+AboutTab|version new update axolot github licences guide help manual
 Home|state summary dashboard
 SpaceTab|space logs packages orphans</value></data>
   <data name="SensorsSearch" xml:space="preserve"><value>Search for a sensor</value></data>
@@ -1380,9 +1380,22 @@ After: a restart is needed. Going back is only possible in Windows Settings, for
   <data name="OrphanShortcut" xml:space="preserve"><value>Shortcuts</value></data>
   <data name="OrphanShortcutText" xml:space="preserve"><value>Desktop and Start menu shortcuts to a missing file or program.</value></data>
   <data name="ShortcutAction" xml:space="preserve"><value>Shortcut removed: {0}</value></data>
-  <data name="ReleaseText" xml:space="preserve"><value>AxoLot never looks for a new version by itself. The button asks GitHub, which then sees your Internet address. Nothing is downloaded.</value></data>
+  <data name="ReleaseText" xml:space="preserve"><value>The button asks GitHub, which then sees your Internet address. Nothing is downloaded at this step.</value></data>
   <data name="ReleaseCheck" xml:space="preserve"><value>Check for a new version</value></data>
   <data name="ReleaseNone" xml:space="preserve"><value>No newer version has been published.</value></data>
   <data name="ReleaseFound" xml:space="preserve"><value>Version {0} is available.</value></data>
   <data name="ReleaseOpen" xml:space="preserve"><value>Open its page</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>AxoLot updates</value></data>
+  <data name="UpdateAuto" xml:space="preserve"><value>Check when opening</value></data>
+  <data name="UpdateAutoText" xml:space="preserve"><value>Check when opening, at most once a day. A banner announces the new version. Nothing is installed without your consent.</value></data>
+  <data name="UpdateSee" xml:space="preserve"><value>View</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Later</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>Download and install</value></data>
+  <data name="UpdateInstallText" xml:space="preserve"><value>AxoLot downloads the installer from GitHub and verifies its fingerprint before running it.</value></data>
+  <data name="UpdateAction" xml:space="preserve"><value>Update AxoLot to version {0}</value></data>
+  <data name="UpdateConfirm" xml:space="preserve"><value>Install AxoLot {0}?
+
+Windows will ask for your permission. AxoLot, AxoCare and AxoPulse will close, then this application will reopen.
+
+Your settings, history and quarantine stay in place. To go back to the old version, you will have to reinstall it by hand.</value></data>
 </root>

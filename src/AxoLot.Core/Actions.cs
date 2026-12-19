@@ -26,6 +26,8 @@ public enum ActionKind
     EmptyRecycleBin,
     /// <summary>Raccourci dont la cible a disparu, mis en quarantaine.</summary>
     QuarantineShortcut,
+    /// <summary>AxoLot lui-même, par son installateur publié sur GitHub. Cible : la version. Sans retour depuis AxoLot.</summary>
+    UpdateAxoLot,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }

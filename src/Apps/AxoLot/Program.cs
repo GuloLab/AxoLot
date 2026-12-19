@@ -19,6 +19,8 @@ internal static class Program
         CareModule.Platform = WindowsSafety.Platform;
         if (ScheduledScan.TryRun(args, out exitCode)) return exitCode;
         CareSettings.ShowNotice();
+        SelfUpdate.CleanUp();
+        if (SelfUpdate.IsInstalled) AboutView.InstallUpdate = version => new InstallUpdateView(version);
         return AxoApp.Run(args, "AxoLot", () => ElevatedClient.Authorize(actions: true),
             [HomeModule.Page, .. CareWindows.Pages(() => new StorageView(part: true)), .. PulseModule.Pages, .. HomeModule.Understand, .. PulseModule.Settings(ScheduleSettings.Schedule, CareSettings.Simulation, AboutView.Language)]);
     }

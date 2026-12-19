@@ -377,7 +377,7 @@ CrashTab|plantage écran bleu redémarrage crash erreurs matérielles surchauffe
 CompareTab|différence comparer
 ReportTab|rapport html exporter état
 SettingsTab|alertes langue seuils options simulation automatique rappel calendrier analyse planifiée
-AboutTab|version licences guide aide mode d’emploi
+AboutTab|version nouvelle mise à jour maj axolot github licences guide aide mode d’emploi
 Home|état résumé tableau de bord
 SpaceTab|place espace journaux paquets orphelins</value></data>
   <data name="SensorsSearch" xml:space="preserve"><value>Rechercher un capteur</value></data>
@@ -1380,9 +1380,22 @@ Après : redémarrage nécessaire. Le retour n’est possible que dans les Param
   <data name="OrphanShortcut" xml:space="preserve"><value>Raccourcis</value></data>
   <data name="OrphanShortcutText" xml:space="preserve"><value>Raccourcis du Bureau et du menu Démarrer vers un fichier ou un programme absent.</value></data>
   <data name="ShortcutAction" xml:space="preserve"><value>Raccourci retiré : {0}</value></data>
-  <data name="ReleaseText" xml:space="preserve"><value>AxoLot ne cherche jamais de nouvelle version tout seul. Le bouton interroge GitHub, qui voit alors ton adresse Internet. Rien n’est téléchargé.</value></data>
+  <data name="ReleaseText" xml:space="preserve"><value>Le bouton interroge GitHub, qui voit alors ton adresse Internet. Rien n’est téléchargé à cette étape.</value></data>
   <data name="ReleaseCheck" xml:space="preserve"><value>Chercher une nouvelle version</value></data>
   <data name="ReleaseNone" xml:space="preserve"><value>Aucune version plus récente n’est publiée.</value></data>
   <data name="ReleaseFound" xml:space="preserve"><value>La version {0} est disponible.</value></data>
   <data name="ReleaseOpen" xml:space="preserve"><value>Ouvrir sa page</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Mises à jour d’AxoLot</value></data>
+  <data name="UpdateAuto" xml:space="preserve"><value>Vérifier à l’ouverture</value></data>
+  <data name="UpdateAutoText" xml:space="preserve"><value>Vérifier à l’ouverture, au plus une fois par jour. Un bandeau annonce la nouvelle version. Rien ne s’installe sans ton accord.</value></data>
+  <data name="UpdateSee" xml:space="preserve"><value>Voir</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Plus tard</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>Télécharger et installer</value></data>
+  <data name="UpdateInstallText" xml:space="preserve"><value>AxoLot télécharge l’installateur depuis GitHub et contrôle son empreinte avant de le lancer.</value></data>
+  <data name="UpdateAction" xml:space="preserve"><value>Mise à jour d’AxoLot vers la version {0}</value></data>
+  <data name="UpdateConfirm" xml:space="preserve"><value>Installer AxoLot {0} ?
+
+Windows demandera ton autorisation. AxoLot, AxoCare et AxoPulse se fermeront, puis cette application se rouvrira.
+
+Tes réglages, ton historique et ta quarantaine restent en place. Pour revenir à l’ancienne version, il faudra la réinstaller à la main.</value></data>
 </root>

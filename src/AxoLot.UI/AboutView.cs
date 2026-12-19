@@ -15,7 +15,7 @@ public sealed class AboutView : DockPanel
         SetDock(header, Dock.Top);
         Children.Add(header);
         var sections = new StackPanel { Spacing = 14 };
-        sections.Children.AddRange([.. extra, Card()]);
+        sections.Children.AddRange([.. extra, Card(), Updates()]);
         Children.Add(AxoTheme.Scroll(sections));
     }
 
@@ -23,36 +23,54 @@ public sealed class AboutView : DockPanel
     public static Page Page(params Func<Control>[] extra) =>
         new(Strings.AboutTab, Icons.Info, Menus.Settings, () => new AboutView([.. extra.Select(e => e())]));
 
+    /// <summary>Version de l'application lancée : Linux et Windows n'avancent pas ensemble.</summary>
+    public static string Version { get; } = Assembly.GetEntryAssembly()?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "";
+
+    /// <summary>Installe une version depuis cette fenêtre. Null quand ce programme ne sait pas le faire : il ouvre alors la page de la version.</summary>
+    public static Func<string, Control>? InstallUpdate { get; set; }
+
+    /// <summary>Version trouvée à l'ouverture par la vérification que l'utilisateur a activée.</summary>
+    internal static string? Found { get; set; }
+
     private static Border Card()
     {
         var files = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Document(Strings.AboutGuide, "guide.html"), Document(Strings.AboutLicences, "LICENCES.txt") } };
-        // Version de l'application lancée : Linux et Windows n'avancent pas ensemble.
-        var version = Assembly.GetEntryAssembly()?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0];
-        return Section(string.Format(Strings.SettingsAbout, version),
-            AxoTheme.Text(Strings.SettingsPrivacy, 13), AxoTheme.Text(Strings.SettingsCredits, 13, secondary: true), files, Updates(version ?? ""));
+        return Section(string.Format(Strings.SettingsAbout, Version),
+            AxoTheme.Text(Strings.SettingsPrivacy, 13), AxoTheme.Text(Strings.SettingsCredits, 13, secondary: true), files);
     }
 
-    /// <summary>Seul accès à Internet d'AxoLot lui-même, et seulement sur un clic. La nouvelle version se prend dans le navigateur.</summary>
-    private static StackPanel Updates(string version)
+    /// <summary>Seul accès à Internet d'AxoLot lui-même : sur un clic, ou à l'ouverture si l'utilisateur l'a activé.</summary>
+    private static Border Updates()
     {
         var status = AxoTheme.Text(Strings.ReleaseText, 13, secondary: true);
         AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);
         var check = AxoTheme.Button(Strings.ReleaseCheck, Icons.Update);
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { check } };
+        check.HorizontalAlignment = HorizontalAlignment.Left;
+        var found = new StackPanel { Spacing = 12 };
+        void Show(string? newer)
+        {
+            found.Children.Clear();
+            status.Text = newer is null ? Strings.ReleaseNone : string.Format(Strings.ReleaseFound, newer);
+            if (newer is null) return;
+            if (InstallUpdate is not null) found.Children.Add(InstallUpdate(newer));
+            var page = AxoTheme.OpenButton(Strings.ReleaseOpen, Core.Releases.PageOf(newer));
+            page.HorizontalAlignment = HorizontalAlignment.Left;
+            found.Children.Add(page);
+        }
         check.Click += async (_, _) =>
         {
             check.IsEnabled = false;
-            if (buttons.Children.Count > 1) buttons.Children.RemoveAt(1);
-            try
-            {
-                var newer = await Core.Releases.NewerAsync(version);
-                status.Text = newer is null ? Strings.ReleaseNone : string.Format(Strings.ReleaseFound, newer);
-                if (newer is not null) buttons.Children.Add(AxoTheme.OpenButton(Strings.ReleaseOpen, Core.Releases.PageOf(newer)));
-            }
+            try { Show(await Core.Releases.NewerAsync(Version)); }
             catch (Core.SafetyException e) { status.Text = e.Message; }
             check.IsEnabled = true;
         };
-        return new() { Spacing = 8, Children = { status, buttons } };
+        if (Found is not null) Show(Found);
+
+        var toggle = new ToggleSwitch { IsChecked = Core.UpdateCheck.Shared.On, VerticalAlignment = VerticalAlignment.Center, Margin = new(16, 0, 0, 0) };
+        AutomationProperties.SetName(toggle, Strings.UpdateAuto);
+        toggle.IsCheckedChanged += (_, _) => Core.UpdateCheck.Shared.On = toggle.IsChecked == true;
+        SetDock(toggle, Dock.Right);
+        return Section(Strings.UpdateTitle, status, found, check, new DockPanel { Children = { toggle, AxoTheme.Text(Strings.UpdateAutoText, 13, secondary: true) } });
     }
 
     /// <summary>Français, anglais ou langue de Windows. Les noms de langue ne se traduisent pas.</summary>

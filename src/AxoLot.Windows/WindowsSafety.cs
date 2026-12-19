@@ -47,6 +47,7 @@ public static class WindowsSafety
             new RegistryEntryHandler(admin: false),
             new ShredHandler(),
             new RecycleBinHandler(),
+            new SelfUpdateHandler(UserData, SelfUpdate.Version),
         ]) { Simulated = () => Simulation };
     }
 

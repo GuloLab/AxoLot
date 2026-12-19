@@ -205,7 +205,10 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             });
             _noticeBar = new Border { Background = AxoTheme.Brush("AxoBgElevated"), BorderBrush = AxoTheme.Brush("AxoStatusPartial"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(28, 10), Child = _noticeText };
             DockPanel.SetDock(_noticeBar, Dock.Top);
-            var main = new DockPanel { Children = { _noticeBar, _content } };
+            var updateBar = new Border { IsVisible = false, Background = AxoTheme.Brush("AxoBgElevated"), BorderBrush = AxoTheme.Brush("AxoAccent"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(28, 10) };
+            DockPanel.SetDock(updateBar, Dock.Top);
+            AttachedToVisualTree += (_, _) => LookForUpdate(updateBar);
+            var main = new DockPanel { Children = { _noticeBar, updateBar, _content } };
             SetColumn(main, 1);
             Children.Add(main);
             ShowNotice();
@@ -218,6 +221,24 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                 Arrange();
             };
             Open(pages[0].Name);
+        }
+
+        /// <summary>Sans effet tant que l'utilisateur n'a pas activé la vérification dans « À propos ». Le bandeau ne fait qu'ouvrir cet écran.</summary>
+        private async void LookForUpdate(Border bar)
+        {
+            if (await UpdateCheck.Shared.AtOpeningAsync(AboutView.Version, DateOnly.FromDateTime(DateTime.Today)) is not { } version) return;
+            AboutView.Found = version;
+            var see = new Button { Content = Strings.UpdateSee, Classes = { "accent" } };
+            var later = new Button { Content = Strings.UpdateLater };
+            see.Click += (_, _) => { bar.IsVisible = false; Open(Strings.AboutTab); };
+            later.Click += (_, _) => bar.IsVisible = false;
+            var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(16, 0, 0, 0), Children = { see, later } };
+            DockPanel.SetDock(buttons, Dock.Right);
+            var text = AxoTheme.Text(string.Format(Strings.ReleaseFound, version), 13, weight: FontWeight.SemiBold);
+            text.VerticalAlignment = VerticalAlignment.Center;
+            AutomationProperties.SetLiveSetting(text, AutomationLiveSetting.Polite);
+            bar.Child = new DockPanel { Children = { buttons, text } };
+            bar.IsVisible = true;
         }
 
         private Button SearchButton()

@@ -848,6 +848,24 @@ Apporte le lot 22. Première version construite depuis que le dépôt est public
 
 **Non testé :** l'assistant d'installation à la main (les essais étaient silencieux), la 1.10.0 sous Windows 10, l'annonce d'une vraie version plus récente, le téléchargement depuis GitHub et l'avertissement de Windows qui l'accompagne.
 
+## Lot 23 : AxoLot se met à jour
+Demandé par l'utilisateur après la publication de la 1.10.0.
+
+**Contenu :**
+- **Vérification à l'ouverture**, au plus une fois par jour. Elle est **coupée au départ**, comme l'utilisateur l'a choisi : l'accès au réseau reste à sa demande. Réglage dans « Réglages > À propos », commun aux trois programmes. Un bandeau annonce la nouvelle version. Sans connexion, rien ne s'affiche.
+- **Télécharger et installer**, dans AxoLot et AxoCare : accord, téléchargement, contrôle de l'empreinte, autorisation de Windows, installation, réouverture sans droits élevés.
+- Dans AxoPulse, la version portable, Linux et macOS : le bouton ouvre la page de la version.
+
+**Sécurité :**
+- L'adresse est construite par AxoLot, jamais reprise de la réponse de GitHub. La taille annoncée ne peut pas être dépassée.
+- Le fichier est contrôlé une fois écrit, puis gardé ouvert jusqu'au lancement : il ne peut pas être remplacé entre les deux.
+- L'action passe par le moteur de sécurité, avec aperçu et accord. L'historique conclut à la réouverture, d'après la version en place.
+- **Limite :** l'empreinte vient de GitHub, comme le fichier. Elle détecte un fichier abîmé ou remplacé en route, pas un compte GitHub piraté. Seule une signature des programmes y répondrait.
+
+**Résultats :** 246 tests sous Windows, 28 sous Ubuntu, Fedora et Debian (WSL). En VM Windows 11, une version d'essai 1.9.9 s'est mise à jour vers la 1.10.0 réellement publiée, depuis le bandeau. L'installateur 1.11.0, lancé avec les mêmes options, ferme AxoLot, le remplace et le rouvre sans droits élevés. Le fichier téléchargé est effacé à l'ouverture suivante.
+
+**Non testé :** le refus de l'autorisation de Windows (la VM accepte seule), la coupure de la connexion pendant un vrai téléchargement, la mise à jour depuis AxoCare, un compte sans droits d'administrateur, Windows 10. La 1.10.0 n'a pas cette fonction : le passage à la 1.11.0 se fait encore à la main.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.
