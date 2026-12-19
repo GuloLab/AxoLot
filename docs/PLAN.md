@@ -642,6 +642,7 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 - [x] Avant/après, usure de la batterie, place libre et carnet de santé, avec les dossiers `/Users` masqués
 - [x] Guide pour Mac, livré dans les trois applications
 - [x] Tous systèmes : l'infobulle d'un menu ne couvre plus l'entrée suivante, et « Historique de l'espace » devient « Place libre », car le nom était coupé
+- [x] Windows 1.8.2 : ces deux corrections, et une barre latérale élargie (276 points au lieu de 228), car « Applications préinstallées », « Espace par programme » et « Version de Windows » y étaient coupés
 
 **Validé quand :** AxoLot s'ouvre sur un Mac, montre son état et explique une coupure simulée.
 

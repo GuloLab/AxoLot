@@ -127,7 +127,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
     /// <summary>Barre latérale et écran courant. Réduite à ses icônes quand la fenêtre est étroite.</summary>
     private sealed class Shell : Grid
     {
-        private const double Wide = 228, Narrow = 64;
+        private const double Wide = 276, Narrow = 64;
 
         private readonly Dictionary<string, RadioButton> _entries = [];
         private readonly Dictionary<Page, Control> _views = [];
