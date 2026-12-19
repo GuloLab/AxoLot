@@ -72,15 +72,35 @@ internal static class Native
         {
             var value = IORegistryEntrySearchCFProperty(entry, "IOService", name, 0, 3); // dans l'objet, puis ses parents
             if (value == 0) return null;
-            var data = CFPropertyListCreateData(0, value, 100, 0, 0); // plist en XML : lisible sans rien d'autre
-            CFRelease(value);
-            if (data == 0) return null;
-            var bytes = new byte[CFDataGetLength(data)];
-            Marshal.Copy(CFDataGetBytePtr(data), bytes, 0, bytes.Length);
-            CFRelease(data);
-            return Plist(Encoding.UTF8.GetString(bytes));
+            try { return Xml(value); }
+            finally { CFRelease(value); }
         }
         finally { CFRelease(name); }
+    }
+
+    /// <summary>Plist en XML : lisible sans rien d'autre.</summary>
+    private static XElement? Xml(nint value)
+    {
+        var data = CFPropertyListCreateData(0, value, 100, 0, 0);
+        if (data == 0) return null;
+        var bytes = new byte[CFDataGetLength(data)];
+        Marshal.Copy(CFDataGetBytePtr(data), bytes, 0, bytes.Length);
+        CFRelease(data);
+        return Plist(Encoding.UTF8.GetString(bytes));
+    }
+
+    /// <summary>Contenu d'un fichier plist, en XML ou en binaire. null s'il est illisible.</summary>
+    public static XElement? ReadPlist(byte[] content)
+    {
+        var data = CFDataCreate(0, content, content.Length);
+        try
+        {
+            var value = CFPropertyListCreateWithData(0, data, 0, 0, 0);
+            if (value == 0) return null;
+            try { return Xml(value); }
+            finally { CFRelease(value); }
+        }
+        finally { CFRelease(data); }
     }
 
     internal static XElement? Plist(string xml) => XDocument.Parse(xml).Root?.Elements().FirstOrDefault();
@@ -121,6 +141,8 @@ internal static class Native
 
     [DllImport(CoreFoundation)] private static extern nint CFStringCreateWithCString(nint allocator, [MarshalAs(UnmanagedType.LPUTF8Str)] string text, uint encoding);
     [DllImport(CoreFoundation)] private static extern nint CFPropertyListCreateData(nint allocator, nint value, nint format, nuint options, nint error);
+    [DllImport(CoreFoundation)] private static extern nint CFPropertyListCreateWithData(nint allocator, nint data, nuint options, nint format, nint error);
+    [DllImport(CoreFoundation)] private static extern nint CFDataCreate(nint allocator, byte[] bytes, nint length);
     [DllImport(CoreFoundation)] private static extern nint CFDataGetLength(nint data);
     [DllImport(CoreFoundation)] private static extern nint CFDataGetBytePtr(nint data);
     [DllImport(CoreFoundation)] private static extern void CFRelease(nint value);

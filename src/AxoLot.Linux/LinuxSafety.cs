@@ -17,7 +17,7 @@ public static class LinuxSafety
     private static SafetyEngine CreateUserEngine()
     {
         LinuxPulse.UseSqlite();
-        return new(LinuxPulse.UserData, [new LinuxQuarantine(LinuxRules.Zones, Path.Combine(LinuxPulse.UserData, "quarantine")), new AutostartHandler(Autostart.Current)])
+        return new(LinuxPulse.UserData, [new UnixQuarantine<LinuxFile>(LinuxRules.Zones, Path.Combine(LinuxPulse.UserData, "quarantine")), new AutostartHandler(Autostart.Current)])
         {
             Simulated = () => Simulation,
         };

@@ -15,8 +15,8 @@ public static class CareText
 
     public static string Get(string key) => Strings.ResourceManager.GetString(key) ?? key;
 
-    /// <summary>Texte propre à Linux s'il existe (clé suivie de « Linux »), sinon le texte commun.</summary>
-    public static string Os(string key) => (OperatingSystem.IsWindows() ? null : Strings.ResourceManager.GetString(key + "Linux")) ?? Get(key);
+    /// <summary>Texte propre au système s'il existe (clé suivie de « Linux » ou « Mac »), sinon le texte commun.</summary>
+    public static string Os(string key) => (OperatingSystem.IsWindows() ? null : Strings.ResourceManager.GetString(key + (OperatingSystem.IsMacOS() ? "Mac" : "Linux"))) ?? Get(key);
 
     public static string Size(long bytes) => bytes switch
     {

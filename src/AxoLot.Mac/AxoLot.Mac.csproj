@@ -1,7 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Compilé sous Windows avec le reste, mais lancé seulement sous macOS. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="SQLitePCLRaw.provider.sqlite3" />
     <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />
+    <EmbeddedResource Include="../../rules/mac/cleaning.json" LogicalName="cleaning.json" />
     <InternalsVisibleTo Include="AxoLot.Mac.Tests" />
   </ItemGroup>
 </Project>

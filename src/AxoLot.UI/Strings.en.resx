@@ -984,6 +984,14 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="Exception_SIGTRAP" xml:space="preserve"><value>Program protection stop</value></data>
   <data name="Exception_OOM" xml:space="preserve"><value>Stopped by the system, out of memory</value></data>
   <data name="PulseKernelMac" xml:space="preserve"><value>Readings provided by macOS, read-only and without a password. Processor temperatures and fans are not available: Apple does not document how to read them.</value></data>
+  <data name="StartupIntroMac" xml:space="preserve"><value>Turning a program off does not remove it: it just no longer starts by itself. Apple’s own programs are not shown. Login items are set in System Settings, General.</value></data>
+  <data name="StartupSourceMac" xml:space="preserve"><value>Apple, launchctl(1) and launchd.plist(5) manual pages: “launchctl disable”, for your account only. The program’s file is not touched.</value></data>
+  <data name="RuleCategoryMac" xml:space="preserve"><value>macOS</value></data>
+  <data name="CategoryNoteMac" xml:space="preserve"><value>Crash reports</value></data>
+  <data name="Rule_mac-reports" xml:space="preserve"><value>Crash reports</value></data>
+  <data name="RuleNote_mac-reports" xml:space="preserve"><value>Older than 30 days. Only useful to analyse an application crash.</value></data>
+  <data name="Rule_homebrew" xml:space="preserve"><value>Homebrew cache</value></data>
+  <data name="RuleNote_homebrew" xml:space="preserve"><value>Downloads older than 7 days: installed programs are not touched.</value></data>
   <data name="MenuClean" xml:space="preserve"><value>Clean up</value></data>
   <data name="MenuSoftware" xml:space="preserve"><value>Software</value></data>
   <data name="MenuStorage" xml:space="preserve"><value>Storage</value></data>

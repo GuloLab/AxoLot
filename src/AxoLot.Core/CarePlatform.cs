@@ -5,7 +5,7 @@ public enum SignatureState { Unknown, Valid, Missing, Invalid, NotApplicable }
 
 /// <param name="Admin">Concerne tous les comptes : la changer demande une autorisation.</param>
 /// <param name="File">Programme lancé, ou null s'il n'a pas pu être identifié.</param>
-/// <param name="Publisher">Éditeur certifié si la signature est valide, sinon celui que le fichier déclare. Sous Linux, la description du programme.</param>
+/// <param name="Publisher">Éditeur certifié si la signature est valide, sinon celui que le fichier déclare. Sous Linux, la description du programme ; sous macOS, l'application qui le contient.</param>
 public sealed record StartupProgram(string Name, string Command, string? File, bool FileExists, string? Publisher,
     SignatureState Signature, bool Enabled, bool Admin, string StateTarget);
 
@@ -26,7 +26,7 @@ public sealed class SimulationSwitch(string folder)
     }
 }
 
-/// <summary>Ce que les écrans communs de maintenance demandent au système. Windows et Linux ont chacun le leur, choisi par le programme.</summary>
+/// <summary>Ce que les écrans communs de maintenance demandent au système. Chaque système a le sien, choisi par le programme.</summary>
 /// <param name="PreviewAdmin">Aperçu, sans droits, d'actions que le processus élevé contrôlera à nouveau.</param>
 /// <param name="AdminJournal">Journal admin en lecture seule, ou null s'il n'existe pas encore.</param>
 public sealed record CarePlatform(SimulationSwitch Simulation, Func<SafetyEngine> CreateUserEngine,

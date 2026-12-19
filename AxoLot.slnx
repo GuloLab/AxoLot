@@ -24,6 +24,7 @@
     <Project Path="src/AppsLinux/AxoPulse/AxoPulse.csproj" />
   </Folder>
   <Folder Name="/src/AppsMac/">
+    <Project Path="src/AppsMac/AxoCare/AxoCare.csproj" />
     <Project Path="src/AppsMac/AxoPulse/AxoPulse.csproj" />
   </Folder>
   <Folder Name="/tests/">

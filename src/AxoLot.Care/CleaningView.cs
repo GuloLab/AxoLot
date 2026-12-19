@@ -131,7 +131,7 @@ public sealed class CleaningView : DockPanel
 
     private static string Icon(string category) => category switch
     {
-        "Browsers" => Icons.Globe, "Apps" => Icons.App, "Games" => Icons.Games, "Linux" => Icons.Disk, _ => Icons.Windows,
+        "Browsers" => Icons.Globe, "Apps" => Icons.App, "Games" => Icons.Games, "Linux" or "Mac" => Icons.Disk, _ => Icons.Windows,
     };
 
     private void ShowRows()

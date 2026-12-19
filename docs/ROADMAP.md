@@ -27,6 +27,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **2.0 bêta 1** | Linux | AxoLot complet, chronologie et pannes, paquets deb et rpm, guide | 15 |
 | **2.0 bêta 2** | Usure Linux | Santé et usure des SSD NVMe sous Linux | 15 bis |
 | **3.0 alpha 1** | Monitoring Mac | AxoPulse pour macOS 15 et plus, puce Apple et Intel | 16 |
+| **3.0 alpha 2** | Maintenance Mac | AxoCare pour macOS : nettoyage, démarrage, quarantaine et annulation | 17 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
@@ -44,7 +45,7 @@ Lancée le 18 décembre 2026, en trois lots : AxoPulse (13), AxoCare (14), AxoLo
 - Paquets, journaux et services adaptés au système
 
 ### 3.0 : macOS
-Lancée le 18 décembre 2026, sans Mac disponible : les essais passent par les Mac de GitHub. Lots 17 et 18 proposés dans le PLAN.
+Lancée le 18 décembre 2026, sans Mac disponible : les essais passent par les Mac de GitHub. Lot 18 proposé dans le PLAN.
 - Monitoring d'abord, avec des capteurs dépendant du modèle de Mac
 - Maintenance limitée à ce que macOS autorise
 - Signature et notarisation Apple à prévoir pour une diffusion

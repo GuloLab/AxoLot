@@ -10,15 +10,12 @@ namespace AxoLot.Linux;
 /// Fichiers ouverts sans jamais traverser de lien, puis déplacés par leur dossier ouvert : le fichier contrôlé est le fichier déplacé.
 /// Sources : openat2(2), renameat2(2), statx(2) et fcntl(2), https://man7.org/linux/man-pages/
 /// </summary>
-internal static class LinuxFile
+internal sealed class LinuxFile : IUnixFile
 {
     // ponytail: valeurs de x86-64, seule cible livrée ; O_DIRECTORY et O_NOFOLLOW changent sur ARM64.
     private const int CurrentFolder = -100, NonBlocking = 0x800, OnlyFolder = 0x10000, NoFollow = 0x20000, CloseOnExec = 0x80000, PathOnly = 0x200000;
     private const int NoSuchFile = 2, Again = 11, Denied = 13, Exists = 17, OtherVolume = 18, NotFolder = 20, TooManyLinks = 40;
     private const long OpenAt2 = 437;
-
-    /// <param name="Id">Numéro et date de création du fichier : conservés par un déplacement. Le numéro du volume change parfois au redémarrage, il n'y est pas.</param>
-    public sealed record Info(string Id, string Volume, long Size, DateTime LastWriteUtc, uint Owner, bool IsFile);
 
     public static SafeFileHandle OpenFolder(string path)
     {
@@ -37,7 +34,7 @@ internal static class LinuxFile
         return descriptor >= 0 ? new((nint)descriptor, ownsHandle: true) : throw Failure(error, path);
     }
 
-    public static Info Read(SafeFileHandle handle)
+    public static UnixFileInfo Read(SafeFileHandle handle)
     {
         if (statx(handle, "", 0x1000, 0xFFF, out var s) != 0) throw Failure(Marshal.GetLastPInvokeError(), "");
         return new(string.Create(CultureInfo.InvariantCulture, $"{s.Inode}:{s.Birth.Seconds}.{s.Birth.Nanoseconds}"), $"{s.Major}:{s.Minor}", (long)s.Size,
@@ -81,6 +78,8 @@ internal static class LinuxFile
         try { return Marshal.PtrToStringUTF8(buffer)!; }
         finally { free(buffer); }
     }
+
+    public static uint User() => geteuid();
 
     private static Exception Failure(int code, string path) => code switch
     {
@@ -133,5 +132,5 @@ internal static class LinuxFile
     private static extern void free(nint buffer);
 
     [DllImport("libc")]
-    internal static extern uint geteuid();
+    private static extern uint geteuid();
 }

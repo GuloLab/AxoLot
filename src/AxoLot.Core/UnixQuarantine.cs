@@ -1,11 +1,34 @@
 using System.Globalization;
-using AxoLot.Core;
+using System.Runtime.Versioning;
 using Microsoft.Win32.SafeHandles;
 
-namespace AxoLot.Linux;
+namespace AxoLot.Core;
+
+/// <param name="Id">Numéro et date de création du fichier : conservés par un déplacement. Le numéro du volume change parfois au redémarrage, il n'y est pas.</param>
+internal sealed record UnixFileInfo(string Id, string Volume, long Size, DateTime LastWriteUtc, uint Owner, bool IsFile);
+
+/// <summary>Fichiers ouverts sans jamais traverser de lien, puis déplacés par leur dossier ouvert. Linux et macOS ont chacun leurs appels.</summary>
+internal interface IUnixFile
+{
+    static abstract SafeFileHandle OpenFolder(string path);
+    static abstract SafeFileHandle OpenFile(SafeFileHandle folder, string name);
+    static abstract UnixFileInfo Read(SafeFileHandle handle);
+
+    /// <summary>Refuse un fichier ouvert par un programme.</summary>
+    static abstract void Claim(SafeFileHandle file, string path);
+
+    /// <summary>Déplace sans jamais remplacer, puis contrôle que le fichier arrivé est bien celui qui était ouvert.</summary>
+    static abstract void Move(SafeFileHandle file, SafeFileHandle from, string name, SafeFileHandle to, string newName);
+    static abstract void Delete(SafeFileHandle folder, string name);
+
+    /// <summary>Chemin réel d'un dossier existant. Un dossier absent garde son nom.</summary>
+    static abstract string Resolve(string folder);
+    static abstract uint User();
+}
 
 /// <summary>Met un fichier de l'utilisateur en quarantaine par simple renommage sur le même volume.</summary>
-internal sealed class LinuxQuarantine : IActionHandler
+[UnsupportedOSPlatform("windows")]
+internal sealed class UnixQuarantine<TFile> : IActionHandler where TFile : IUnixFile
 {
     private const UnixFileMode Private = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
 
@@ -13,10 +36,10 @@ internal sealed class LinuxQuarantine : IActionHandler
     private readonly string _quarantine;
 
     /// <param name="zones">Seuls dossiers où un fichier peut être pris, sous leur chemin réel. « * » remplace un nom de dossier.</param>
-    public LinuxQuarantine(IEnumerable<string> zones, string quarantine)
+    public UnixQuarantine(IEnumerable<string> zones, string quarantine)
     {
         Directory.CreateDirectory(quarantine, Private);
-        _quarantine = LinuxFile.Resolve(quarantine);
+        _quarantine = TFile.Resolve(quarantine);
         _zones = [.. zones];
     }
 
@@ -26,19 +49,19 @@ internal sealed class LinuxQuarantine : IActionHandler
     public Snapshot Capture(ActionRequest request)
     {
         CheckZone(request.Target);
-        using var folder = LinuxFile.OpenFolder(Path.GetDirectoryName(request.Target)!);
-        using var file = LinuxFile.OpenFile(folder, Path.GetFileName(request.Target));
-        using var quarantine = LinuxFile.OpenFolder(_quarantine);
-        var info = LinuxFile.Read(file);
+        using var folder = TFile.OpenFolder(Path.GetDirectoryName(request.Target)!);
+        using var file = TFile.OpenFile(folder, Path.GetFileName(request.Target));
+        using var quarantine = TFile.OpenFolder(_quarantine);
+        var info = TFile.Read(file);
         if (!info.IsFile) throw new SafetyException(string.Format(Messages.PathNotFile, request.Target));
-        if (info.Owner != LinuxFile.geteuid()) throw new SafetyException(string.Format(Messages.PathDenied, request.Target));
-        if (info.Volume != LinuxFile.Read(quarantine).Volume) throw new SafetyException(Messages.QuarantineDrive);
+        if (info.Owner != TFile.User()) throw new SafetyException(string.Format(Messages.PathDenied, request.Target));
+        if (info.Volume != TFile.Read(quarantine).Volume) throw new SafetyException(Messages.QuarantineDrive);
         return new(Describe(info), info.Size);
     }
 
     public string Prepare(string id, ActionRequest request)
     {
-        using var folder = LinuxFile.OpenFolder(_quarantine);
+        using var folder = TFile.OpenFolder(_quarantine);
         return Path.Combine(_quarantine, id);
     }
 
@@ -47,29 +70,29 @@ internal sealed class LinuxQuarantine : IActionHandler
         CheckZone(entry.Request.Target);
         CheckBackup(entry);
         var name = Path.GetFileName(entry.Request.Target);
-        using var folder = LinuxFile.OpenFolder(Path.GetDirectoryName(entry.Request.Target)!);
-        using var file = LinuxFile.OpenFile(folder, name);
-        LinuxFile.Claim(file, entry.Request.Target);
-        if (Describe(LinuxFile.Read(file)) != entry.Before) throw new SafetyException(Messages.FileChanged);
-        using var quarantine = LinuxFile.OpenFolder(_quarantine);
-        LinuxFile.Move(file, folder, name, quarantine, entry.Id);
+        using var folder = TFile.OpenFolder(Path.GetDirectoryName(entry.Request.Target)!);
+        using var file = TFile.OpenFile(folder, name);
+        TFile.Claim(file, entry.Request.Target);
+        if (Describe(TFile.Read(file)) != entry.Before) throw new SafetyException(Messages.FileChanged);
+        using var quarantine = TFile.OpenFolder(_quarantine);
+        TFile.Move(file, folder, name, quarantine, entry.Id);
     }
 
     public void Undo(JournalEntry entry)
     {
         CheckBackup(entry);
-        using var quarantine = LinuxFile.OpenFolder(_quarantine);
+        using var quarantine = TFile.OpenFolder(_quarantine);
         using var file = OpenBackup(quarantine, entry);
         using var folder = OpenOrCreate(Path.GetDirectoryName(entry.Request.Target)!);
-        LinuxFile.Move(file, quarantine, entry.Id, folder, Path.GetFileName(entry.Request.Target));
+        TFile.Move(file, quarantine, entry.Id, folder, Path.GetFileName(entry.Request.Target));
     }
 
     public void Purge(JournalEntry entry)
     {
         CheckBackup(entry);
-        using var quarantine = LinuxFile.OpenFolder(_quarantine);
+        using var quarantine = TFile.OpenFolder(_quarantine);
         using var file = OpenBackup(quarantine, entry);
-        LinuxFile.Delete(quarantine, entry.Id);
+        TFile.Delete(quarantine, entry.Id);
     }
 
     public ActualState Inspect(JournalEntry entry)
@@ -86,12 +109,12 @@ internal sealed class LinuxQuarantine : IActionHandler
             using var above = OpenOrCreate(Path.GetDirectoryName(path)!);
             Directory.CreateDirectory(path, Private);
         }
-        return LinuxFile.OpenFolder(path);
+        return TFile.OpenFolder(path);
     }
 
     private static SafeFileHandle OpenBackup(SafeFileHandle quarantine, JournalEntry entry)
     {
-        var file = LinuxFile.OpenFile(quarantine, entry.Id);
+        var file = TFile.OpenFile(quarantine, entry.Id);
         if (SameFile(file, entry)) return file;
         file.Dispose();
         throw new SafetyException(Messages.BackupChanged);
@@ -100,14 +123,14 @@ internal sealed class LinuxQuarantine : IActionHandler
     private static bool Holds(string? path, JournalEntry entry)
     {
         if (path is null || !File.Exists(path)) return false;
-        using var folder = LinuxFile.OpenFolder(Path.GetDirectoryName(path)!);
-        using var file = LinuxFile.OpenFile(folder, Path.GetFileName(path));
+        using var folder = TFile.OpenFolder(Path.GetDirectoryName(path)!);
+        using var file = TFile.OpenFile(folder, Path.GetFileName(path));
         return SameFile(file, entry);
     }
 
-    private static bool SameFile(SafeFileHandle file, JournalEntry entry) => LinuxFile.Read(file).Id == entry.Before.Split('|')[0];
+    private static bool SameFile(SafeFileHandle file, JournalEntry entry) => TFile.Read(file).Id == entry.Before.Split('|')[0];
 
-    private static string Describe(LinuxFile.Info info) => string.Create(CultureInfo.InvariantCulture, $"{info.Id}|{info.Size}|{info.LastWriteUtc:O}");
+    private static string Describe(UnixFileInfo info) => string.Create(CultureInfo.InvariantCulture, $"{info.Id}|{info.Size}|{info.LastWriteUtc:O}");
 
     private void CheckBackup(JournalEntry entry)
     {
