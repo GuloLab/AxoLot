@@ -877,6 +877,16 @@ Apporte le lot 23. Le projet passe au compte GitHub GuloLab : AxoLot cherche ses
 
 **Non testé :** la recherche de version à la nouvelle adresse depuis la version installée, car l'essai a eu lieu avant le transfert. S'y ajoutent les limites du lot 23.
 
+## Linux 2.0.0-beta.5 et macOS 3.0.0-alpha.6
+
+Apportent aux deux systèmes la recherche d'une nouvelle version des lots 22 et 23. AxoLot cherche sur demande, ou à l'ouverture si tu l'actives. Il ne télécharge rien : il ouvre la page de la version. Les guides l'expliquent.
+
+**Résultats sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL) :** 28 tests, mise à jour depuis la bêta 4, trois programmes ouverts. Une version d'essai numérotée bêta 3 trouve la vraie bêta 4 sur GitHub. La vérification à l'ouverture est coupée d'origine, et reste coupée après réouverture.
+
+**macOS :** version prête, pas encore construite ni essayée. Depuis le transfert chez GuloLab, GitHub ne lance plus les essais sur Mac.
+
+**Non testé :** un vrai PC sous Linux, l'ouverture de la page dans le navigateur.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.
