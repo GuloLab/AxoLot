@@ -1291,6 +1291,4 @@ Après : redémarrage nécessaire. Le retour n’est possible que dans les Param
   <data name="MacIntegrityOff" xml:space="preserve"><value>Un programme peut modifier des fichiers de macOS. Si ce n’est pas voulu, réactive-la depuis la récupération : csrutil enable.</value></data>
   <data name="MacGatekeeperOff" xml:space="preserve"><value>macOS ne vérifie plus les applications téléchargées. Réglages Système, Confidentialité et sécurité.</value></data>
   <data name="MacFileVaultOff" xml:space="preserve"><value>Si ce Mac est volé, ses fichiers peuvent être lus plus facilement. Réglages Système, Confidentialité et sécurité. Garde bien la clé de secours.</value></data>
-  <data name="HomeTitleMac" xml:space="preserve"><value>L’état de ton Mac</value></data>
-  <data name="ReportPcMac" xml:space="preserve"><value>Le Mac</value></data>
 </root>

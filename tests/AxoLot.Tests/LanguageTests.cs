@@ -24,6 +24,17 @@ public partial class LanguageTests
         return set.Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
     }
 
+    /// <summary>Aucun texte ne garde « PC » sous macOS, et la classe générée accepte toujours le remplacement.</summary>
+    [Theory, InlineData("fr"), InlineData("en")]
+    public void Every_text_says_Mac_on_macOS(string code)
+    {
+        var mac = new MacWording();
+        Assert.All(Texts("Strings", code), t => Assert.DoesNotMatch(@"\bPCs?\b", mac.GetString(t.Key, CultureInfo.GetCultureInfo(code))));
+        Assert.Equal(code == "fr" ? "L’état de ton Mac" : "Your Mac’s condition", mac.GetString("HomeTitle", CultureInfo.GetCultureInfo(code)));
+        var field = typeof(Strings).GetField("resourceMan", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        Assert.Equal(typeof(ResourceManager), field?.FieldType);
+    }
+
     [Theory, MemberData(nameof(Resources))]
     public void Every_text_exists_in_both_languages_with_the_same_values(string name)
     {

@@ -12,6 +12,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         Language.Use();
+        MacWording.Use();
         PulseModule.Platform = MacPulse.Platform;
         CareModule.Platform = MacSafety.Platform;
         HomeModule.Platform = MacHome.Platform;

@@ -10,6 +10,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         Language.Use();
+        MacWording.Use();
         CareModule.Platform = MacSafety.Platform;
         CareSettings.ShowNotice();
         // Aucune autorisation : tout se passe dans le compte de l'utilisateur.

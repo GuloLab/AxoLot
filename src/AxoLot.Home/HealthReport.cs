@@ -82,7 +82,7 @@ internal static partial class HealthReport
             .Select(m => (CareText.Format(Strings.ReportBoot, m.Time.LocalDateTime), CareText.Format(Strings.CompareSeconds, m.Value!.Value / 1000)));
         return
         [
-            new(CareText.Os("ReportPc"), "",
+            new(Strings.ReportPc, "",
             [
                 (Strings.ReportModel, system.Model ?? Strings.Unavailable), (Strings.KindCpu, system.Processor ?? Strings.Unavailable), (Strings.KindMemory, CareText.Size(system.Memory)),
                 (Strings.ReportSystem, system.System), .. OperatingSystem.IsMacOS() ? [] : new[] { ("BIOS", system.Bios ?? Strings.Unavailable) }, .. drives, .. boots,

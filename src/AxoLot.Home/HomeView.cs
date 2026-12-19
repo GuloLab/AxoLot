@@ -31,7 +31,7 @@ public sealed class HomeView : DockPanel
         _pulse = pulse;
         _refresh.Click += (_, _) => RunChecks();
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(CareText.Os("HomeTitle"), _status, _refresh);
+        var header = AxoTheme.Header(Strings.HomeTitle, _status, _refresh);
         SetDock(header, Dock.Top);
         Children.Add(header);
 
