@@ -10,6 +10,6 @@
     <StartupHookSupport>false</StartupHookSupport>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <TieredPGO>false</TieredPGO>
-    <Version>3.0.0-alpha.4</Version>
+    <Version>3.0.0-alpha.5</Version>
   </PropertyGroup>
 </Project>

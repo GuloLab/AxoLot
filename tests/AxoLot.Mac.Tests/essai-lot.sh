@@ -41,6 +41,12 @@ rm -rf /Applications/AxoLot.app
 hdiutil attach -quiet "$1"; cp -R /Volumes/AxoLot/AxoLot.app /Applications/; hdiutil detach -quiet /Volumes/AxoLot
 env -u LANG -u LC_ALL open /Applications/AxoLot.app; sleep 14
 shot 1-accueil
+page Compris; sleep 1; shot 1-accueil-lu
+grep -q '"welcomed":true' "$HOME/Library/Application Support/AxoLot/pulse.json" && echo "OK présentation lue" || { echo "ECHEC présentation lue"; failed=1; }
+# ⌘K, un mot courant, Entrée : le titre « Pannes » doit suivre.
+limit 30 osascript -e 'tell application "System Events"' -e 'keystroke "k" using command down' -e 'delay 1' -e 'keystroke "plantage"' -e 'delay 1' -e 'end tell'; shot 1-recherche
+limit 20 osascript -e 'tell application "System Events" to key code 36'; sleep 2; shot 1-recherche-ouverte
+page Accueil; sleep 2
 scroll() { limit 20 osascript -l JavaScript -e "ObjC.import('CoreGraphics'); $.CGEventPost($.kCGHIDEventTap, $.CGEventCreateMouseEvent(null, $.kCGEventMouseMoved, {x: 620, y: 560}, 0)); delay(0.3); for (let i = 0; i < 20; i++) { $.CGEventPost($.kCGHIDEventTap, $.CGEventCreateScrollWheelEvent2(null, 1, 1, $1, 0, 0)); delay(0.03) }"; sleep 1; }
 scroll -3; shot 1-accueil-suite; scroll -10; shot 1-accueil-fin
 page "Activité et pannes"; page Chronologie; sleep 3; shot 2-chronologie

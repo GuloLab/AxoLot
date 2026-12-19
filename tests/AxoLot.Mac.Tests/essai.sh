@@ -16,6 +16,8 @@ env -u LANG -u LC_ALL open /Applications/AxoPulse.app; sleep 12
 lipo -archs /Applications/AxoPulse.app/Contents/MacOS/AxoPulse
 osascript -e 'tell application "System Events" to tell process "AxoPulse" to get {position, size} of window 1' -e 'tell application "System Events" to get name of menu bar items of menu bar 1 of process "AxoPulse"'
 shot 1-performance
+page "Enregistrer une session"; sleep 8; page "Arrêter la session"; sleep 1; shot 1-session
+grep -q '"sessions":\[{' ~/Library/Application\ Support/AxoLot/pulse.json && echo "OK session enregistrée" || echo "ECHEC session"
 osascript -e 'tell application "System Events" to get name of first process whose frontmost is true'
 page Capteurs; shot 2-capteurs
 page Réglages; page Préférences; shot 3-reglages

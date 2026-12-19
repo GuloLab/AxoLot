@@ -34,11 +34,13 @@ hdiutil attach -quiet "$1"; cp -R /Volumes/AxoCare/AxoCare.app /Applications/; h
 env -u LANG -u LC_ALL open /Applications/AxoCare.app; sleep 5
 shot 1-ouverture
 limit 20 osascript -e 'tell application "System Events" to tell process "AxoCare" to get {position, size} of window 1'
-click Analyser; sleep 3; shot 2-analyse
+# L'analyse a déjà démarré seule à l'ouverture.
+click "Analyser à nouveau"; sleep 3; shot 2-analyse
 click "Mettre en quarantaine"; sleep 2; shot 3-question
 check "rien avant l'accord" "$(prints)" "$before"
 click Confirmer; sleep 4; shot 4-nettoye
 check "caches partis, cookies gardés" "$(hidden)" 1
+click "Garder en quarantaine"; sleep 1
 click Historique; sleep 1; shot 5-historique
 click "Annuler toutes les actions"; click Confirmer; sleep 4; shot 6-annule
 check "caches remis à l'identique" "$(prints)" "$before"
