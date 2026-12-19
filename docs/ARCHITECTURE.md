@@ -292,7 +292,7 @@ Fichiers JSON embarqués dans l'exe, non modifiables depuis l'interface. Chaque 
 - **LibreHardwareMonitor** (MPL-2.0) : utilisé sans modification, mention requise.
 - **Règles KUDU** (MIT) : attribution obligatoire.
 - **Autres composants** : liste et textes complets dans `docs/LICENCES.txt`, livré à côté des exe et ouvert depuis « À propos ». `MonoPosixHelper`, qui ne sert à LibreHardwareMonitor que sous Linux, n'est plus livré.
-- **Licence d'AxoLot** : à choisir avant toute diffusion.
+- **Licence d'AxoLot** : MIT, dans le fichier `LICENSE`. Les composants ci-dessus gardent la leur.
 
 ## 9 bis. Langues
 Français et anglais. Les textes sont dans `Strings.resx` (interface) et `Messages.resx` (moteur et Windows), avec leur version `.en.resx`. Un test vérifie que les deux langues ont les mêmes clés et les mêmes paramètres.

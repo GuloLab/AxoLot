@@ -58,7 +58,7 @@ Lancée le 18 décembre 2026, sans Mac disponible : les essais passent par les M
 
 | Sujet | Déclencheur |
 |---|---|
-| Diffusion publique, licence, signature, vérification juridique du nom | Après la 1.0 |
+| Signature des programmes, vérification juridique du nom | Avant de faire connaître AxoLot |
 | Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
 | Contrôle des ventilateurs | Seulement sur demande, avec une étude de risque dédiée |
 
