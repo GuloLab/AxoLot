@@ -2,6 +2,8 @@
 =======================================================================
 
 Élément / Component                              Licence       Titulaire / Holder
+AxoLot                                           MIT           GuloLab, 2026
+  https://github.com/GuloLab/AxoLot
 LibreHardwareMonitorLib 0.9.6                    MPL-2.0       LibreHardwareMonitor
   https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
 DiskInfoToolkit 1.1.2                            MPL-2.0       Florian K.

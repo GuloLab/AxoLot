@@ -839,6 +839,15 @@ Reprend D4, F6, F7 et F8 de l'[audit](AUDIT.md).
 - la recherche d'une nouvelle version face au vrai GitHub : sa page n'existe qu'une fois le dépôt public et une version publiée
 - un SSD externe, Windows 10, un Mac
 
+## Version Windows 1.10.0
+Apporte le lot 22. Première version construite depuis que le dépôt est public, sous licence MIT.
+
+**Ajouté :** un README pour la page du projet, et la licence d'AxoLot dans le fichier livré avec les programmes. Le guide ne cite plus la version 1.0.
+
+**Résultats en VM Windows 11 :** mise à jour depuis la 1.9.0 avec AxoLot ouvert, puis désinstallation et installation neuve, sans redémarrage. 31 écrans ouverts l'un après l'autre dans la version installée, en plus de l'accueil et d'« À propos ». AxoCare et AxoPulse s'ouvrent. La recherche d'une nouvelle version interroge le vrai GitHub et répond qu'aucune n'est publiée. 237 tests sous Windows.
+
+**Non testé :** l'assistant d'installation à la main (les essais étaient silencieux), la 1.10.0 sous Windows 10, l'annonce d'une vraie version plus récente, le téléchargement depuis GitHub et l'avertissement de Windows qui l'accompagne.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.
