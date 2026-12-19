@@ -19,7 +19,7 @@ public sealed class TimelineView : ActionView
 
     public TimelineView() : this(AxoTheme.Button(Strings.Refresh, Icons.Refresh)) { }
 
-    private TimelineView(Button refresh) : base(Strings.TimelineTitle, CareText.Os("TimelineIntro"), refresh)
+    private TimelineView(Button refresh) : base(new ScreenTitle(Strings.TimelineTab, Strings.TimelineTitle), CareText.Os("TimelineIntro"), refresh)
     {
         refresh.Click += (_, _) => Run(async () => { await Task.Run(() => Facts.Read(force: true)); return null; });
         AutomationProperties.SetName(_period, Strings.TimelinePeriod);

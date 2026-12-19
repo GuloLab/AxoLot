@@ -12,9 +12,9 @@ public sealed class WindowsVersionView : ActionView
     private string? _error;
     private bool _restart;
 
-    public WindowsVersionView() : this(AxoTheme.Button(Strings.UpdatesWindows, Icons.Windows), AxoTheme.Button(Strings.UpdatesSearch, Icons.Refresh, accent: true)) { }
+    public WindowsVersionView() : this(AxoTheme.Button(Strings.UpdatesWindows, Icons.Windows), AxoTheme.Button(Strings.CleanScan, Icons.Refresh, accent: true)) { }
 
-    private WindowsVersionView(Button windows, Button search) : base(Strings.VersionTitle, Strings.VersionIntro, windows, search)
+    private WindowsVersionView(Button windows, Button search) : base(new ScreenTitle(Strings.VersionTab, Strings.VersionTitle), Strings.VersionIntro, windows, search)
     {
         windows.Click += (_, _) => Open("ms-settings:windowsupdate");
         search.Click += (_, _) => Run(SearchAsync);

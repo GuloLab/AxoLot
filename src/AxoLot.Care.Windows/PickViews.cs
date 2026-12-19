@@ -7,7 +7,7 @@ using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
-/// <summary>Recherche à la demande, choix ligne par ligne, puis une seule action sur ce qui est coché. Rien n'est coché d'office.</summary>
+/// <summary>Analyse courte dès l'ouverture, choix ligne par ligne, puis une seule action sur ce qui est coché. Rien n'est coché d'office.</summary>
 public abstract class PickView : ActionView
 {
     private const int MaxRows = 200, MaxNames = 15;
@@ -15,14 +15,14 @@ public abstract class PickView : ActionView
     protected sealed record Item(string Id, string Title, string Details, string Icon, long Size, string? Badge = null, Action? Show = null, string? ShowText = null);
 
     /// <param name="Run">« Retirer {0} élément(s) » sur le bouton.</param>
-    protected sealed record Texts(string Title, string Intro, string Ready, string Found, string None, string NoneText, string Run, string Confirm);
+    protected sealed record Texts(string Title, string Intro, string Found, string None, string NoneText, string Run, string Confirm);
 
     private readonly Texts _texts;
     private readonly Button _run;
     private readonly HashSet<string> _selected = [];
     private List<Item>? _found;
 
-    protected PickView(Texts texts) : this(texts, AxoTheme.Button(Strings.UpdatesSearch, Icons.Refresh, accent: true), new() { IsVisible = false, Classes = { "accent" } }) { }
+    protected PickView(Texts texts) : this(texts, AxoTheme.Button(Strings.CleanRescan, Icons.Refresh), new() { IsVisible = false, Classes = { "accent" } }) { }
 
     private PickView(Texts texts, Button search, Button run) : base(texts.Title, texts.Intro, search, run)
     {
@@ -44,14 +44,13 @@ public abstract class PickView : ActionView
         return CareText.Format(_texts.Found, _found.Count, CareText.Size(_found.Sum(i => i.Size)));
     }
 
-    protected override Task LoadAsync()
+    protected override async Task LoadAsync()
     {
+        _found ??= await Task.Run(Find);
         List.Children.Clear();
         Update();
-        if (_found is null) List.Children.Add(AxoTheme.Empty(Icons.Info, Strings.UpdatesReady, _texts.Ready));
-        else if (_found.Count == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", _texts.None, _texts.NoneText));
+        if (_found.Count == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", _texts.None, _texts.NoneText));
         else ShowRows(_found);
-        return Task.CompletedTask;
     }
 
     private void ShowRows(List<Item> found)
@@ -100,7 +99,7 @@ public abstract class PickView : ActionView
 }
 
 /// <summary>Dossiers sans aucun fichier, dans les dossiers personnels.</summary>
-public sealed class EmptyFoldersView() : PickView(new(Strings.EmptyTitle, Strings.EmptyIntro, Strings.EmptyReady, Strings.EmptyFound, Strings.EmptyNone, Strings.EmptyNoneText, Strings.EmptyRun, Strings.EmptyConfirm))
+public sealed class EmptyFoldersView() : PickView(new(Strings.EmptyTab, Strings.EmptyIntro + " " + Strings.EmptyReady, Strings.EmptyFound, Strings.EmptyNone, Strings.EmptyNoneText, Strings.EmptyRun, Strings.EmptyConfirm))
 {
     protected override List<Item> Find() => [.. EmptyFolders.Find().Select(f => new Item(f.Path, Path.GetFileName(f.Path), Path.GetDirectoryName(f.Path)!, Icons.Folder, 0,
         f.Inside > 0 ? CareText.Format(Strings.EmptyInside, f.Inside) : null, () => DiskView.Reveal(f.Path)))];
@@ -110,7 +109,7 @@ public sealed class EmptyFoldersView() : PickView(new(Strings.EmptyTitle, String
 }
 
 /// <summary>Téléchargements que rien n'a modifiés depuis un mois.</summary>
-public sealed class DownloadsView() : PickView(new(Strings.DownTitle, CareText.Format(Strings.DownIntro, OldDownloads.Days), Strings.DownReady, Strings.DownFound, Strings.DownNone, CareText.Format(Strings.DownNoneText, OldDownloads.Days), Strings.DownRun, Strings.DownConfirm))
+public sealed class DownloadsView() : PickView(new(Strings.DownTab, CareText.Format(Strings.DownIntro, OldDownloads.Days) + " " + Strings.DownReady, Strings.DownFound, Strings.DownNone, CareText.Format(Strings.DownNoneText, OldDownloads.Days), Strings.DownRun, Strings.DownConfirm))
 {
     private Dictionary<string, OldItem> _items = [];
 
@@ -133,7 +132,7 @@ public sealed class CustomFoldersView : ActionView
 
     public CustomFoldersView() : this(AxoTheme.Button(Strings.CustomAdd, Icons.Folder, accent: true)) { }
 
-    private CustomFoldersView(Button add) : base(Strings.CustomTitle, Strings.CustomIntro, add)
+    private CustomFoldersView(Button add) : base(Strings.CustomTab, Strings.CustomIntro, add)
     {
         add.Click += (_, _) => Run(AddAsync);
         Children.Add(AxoTheme.Scroll(List));
@@ -178,7 +177,7 @@ public sealed class CustomFoldersView : ActionView
 }
 
 /// <summary>Applications livrées avec Windows, retirées pour ce compte. Le Store permet de les remettre.</summary>
-public sealed class StoreAppsView() : PickView(new(Strings.AppsTitle, Strings.AppsIntro, Strings.AppsReady, Strings.AppsFound, Strings.AppsNone, Strings.AppsNoneText, Strings.AppsRun, Strings.AppsConfirm))
+public sealed class StoreAppsView() : PickView(new(Strings.AppsTab, Strings.AppsIntro + " " + Strings.AppsReady, Strings.AppsFound, Strings.AppsNone, Strings.AppsNoneText, Strings.AppsRun, Strings.AppsConfirm))
 {
     protected override List<Item> Find() => [.. StoreApps.Read().Select(a => new Item(a.Family, AppName(a.Id), a.Family[..a.Family.IndexOf('_')], Icons.App, 0, null, () => Open(a.StorePage), Strings.AppsStore))
         .OrderBy(i => i.Title, StringComparer.CurrentCultureIgnoreCase)];

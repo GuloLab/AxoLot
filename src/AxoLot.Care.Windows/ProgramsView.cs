@@ -1,57 +1,71 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Layout;
 using AxoLot.Core;
 using AxoLot.UI;
 using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
-/// <summary>Désinstallation par le programme de l'éditeur, puis recherche de ses dossiers restants dans le profil.</summary>
+/// <summary>Programmes et place qu'ils prennent. Désinstallation par l'éditeur, puis recherche des dossiers restants dans le profil.</summary>
 public sealed class ProgramsView : ActionView
 {
-    private readonly TextBox _search = new() { PlaceholderText = Strings.ProgramsSearch, Width = 240, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(0, 0, 0, 12) };
-    private static string? _wanted;
+    private readonly TextBox _search = new() { PlaceholderText = Strings.ProgramsSearch, Width = 240 };
+    private readonly ComboBox _sort = new() { ItemsSource = new[] { Strings.ProgramsByName, Strings.ProgramsBySize }, SelectedIndex = 0 };
+    private Dictionary<string, AppUsage>? _usage;
     private readonly StackPanel _leftovers = new() { Spacing = 8 };
     private List<InstalledProgram> _programs = [];
 
     public ProgramsView() : this(AxoTheme.Button(Strings.Refresh, Icons.Refresh)) { }
 
-    private ProgramsView(Button refresh) : base(Strings.ProgramsTitle, Strings.ProgramsIntro, refresh)
+    private ProgramsView(Button refresh) : base(Strings.ProgramsTab, Strings.ProgramsIntro, refresh)
     {
-        refresh.Click += (_, _) => Run();
+        refresh.Click += (_, _) => Run(() =>
+        {
+            _usage = null;
+            return Task.FromResult<string?>(null);
+        });
+        AutomationProperties.SetName(_sort, Strings.ProgramsSort);
+        _sort.SelectionChanged += (_, _) => Run();
         AutomationProperties.SetName(_search, Strings.ProgramsSearch);
         _search.TextChanged += (_, _) => Show();
-        SetDock(_search, Dock.Top);
-        Children.Add(_search);
+        var filters = new WrapPanel { ItemSpacing = 12, LineSpacing = 8, Margin = new(0, 0, 0, 12), Children = { _search, _sort } };
+        SetDock(filters, Dock.Top);
+        Children.Add(filters);
         Children.Add(AxoTheme.Scroll(new StackPanel { Spacing = 16, Children = { _leftovers, List } }));
-    }
-
-    /// <summary>Ouvre l'écran sur un programme. Rien n'est désinstallé sans la confirmation habituelle.</summary>
-    internal static void Show(string program)
-    {
-        _wanted = program;
-        AxoApp.Open(Strings.ProgramsTab);
     }
 
     protected override async Task LoadAsync()
     {
-        if (_wanted is not null) (_search.Text, _wanted) = (_wanted, null);
         _programs = await Task.Run(InstalledPrograms.Read);
+        // Mesurée seulement si on la demande : elle lit chaque dossier de programme.
+        if (_sort.SelectedIndex == 1) _usage ??= await Task.Run(() => AppSpace.Measure().ToDictionary(a => a.Key));
         Show();
     }
 
     private void Show()
     {
         List.Children.Clear();
-        var shown = _programs.Where(p => Contains(_search.Text, p.Name, p.Publisher)).ToList();
-        List.Children.Add(AxoTheme.Text(CareText.Format(Strings.ProgramsCount, shown.Count), 13, secondary: true));
+        var usage = _sort.SelectedIndex == 1 ? _usage : null;
+        var shown = _programs.Where(p => Contains(_search.Text, p.Name, p.Publisher)).OrderByDescending(p => usage?.GetValueOrDefault(p.Key)?.Total ?? 0).ToList();
+        List.Children.Add(AxoTheme.Text(CareText.Format(Strings.ProgramsCount, shown.Count)
+            + (usage is null ? "" : " " + CareText.Format(Strings.ProgramsTotal, CareText.Size(usage.Values.Sum(a => a.Total)))), 13, secondary: true));
         foreach (var program in shown)
         {
-            string?[] facts = [program.Publisher, program.Version, program.Size > 0 ? CareText.Size(program.Size) : null,
+            var place = usage?.GetValueOrDefault(program.Key);
+            string?[] facts = [program.Publisher, program.Version, place is null && program.Size > 0 ? CareText.Size(program.Size) : null,
                 program.Date is { } date ? CareText.Format(Strings.ProgramsDate, date.ToDateTime(default)) : null];
-            List.Children.Add(Row(Icons.App, "AxoTextSecondary", program.Name, string.Join(" · ", facts.Where(f => f is not null)),
-                Action(Strings.ProgramsRemove, program.Name, () => Run(() => RemoveAsync(program)))));
+            string?[] parts = [place is { Program: > 0 } ? CareText.Format(place.Announced ? Strings.AppSpaceAnnounced : Strings.AppSpaceProgram, CareText.Size(place.Program)) : null,
+                place is { Data: > 0 } ? CareText.Format(Strings.AppSpaceData, CareText.Size(place.Data)) : null];
+            var right = new List<Control>();
+            if (place?.Folder is { } folder) right.Add(Action(Strings.DiskOpen, program.Name, () => DiskView.Reveal(folder)));
+            right.Add(Action(Strings.ProgramsRemove, program.Name, () => Run(() => RemoveAsync(program))));
+            if (usage is not null)
+            {
+                var size = AxoTheme.Text(place is null ? "—" : CareText.Size(place.Total), 14, weight: Avalonia.Media.FontWeight.SemiBold);
+                (size.MinWidth, size.TextAlignment) = (76, Avalonia.Media.TextAlignment.Right);
+                right.Add(size);
+            }
+            List.Children.Add(Row(Icons.App, "AxoTextSecondary", program.Name, string.Join(" · ", facts.OfType<string>()) + string.Concat(parts.OfType<string>().Select((p, i) => (i == 0 ? "\n" : " · ") + p)), [.. right]));
         }
     }
 

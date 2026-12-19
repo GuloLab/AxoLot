@@ -3,7 +3,7 @@ namespace AxoLot.Windows;
 /// <param name="Program">Dossier du programme, mesuré, ou taille annoncée par son éditeur.</param>
 /// <param name="Announced">Vrai si la taille n'a pas pu être mesurée.</param>
 /// <param name="Data">Dossiers du même nom dans le profil.</param>
-public sealed record AppUsage(string Name, long Program, bool Announced, long Data, string? Folder)
+public sealed record AppUsage(string Key, string Name, long Program, bool Announced, long Data, string? Folder)
 {
     public long Total => Program + Data;
 }
@@ -30,7 +30,7 @@ public static class AppSpace
             var size = folder is null ? 0 : DiskUsage.Measure(folder).Root.Size;
             // Certains programmes s'installent dans leur propre dossier de données : compté une seule fois.
             var data = Leftovers.Find(program, programs).Where(l => folder is null || !Overlaps(l.Path, folder)).Sum(l => l.Files.Sum(x => x.Size));
-            found.Add(new(program.Name, size > 0 ? size : program.Size, size == 0, data, folder));
+            found.Add(new(program.Key, program.Name, size > 0 ? size : program.Size, size == 0, data, folder));
         }
         return [.. found.Where(a => a.Total > 0).OrderByDescending(a => a.Total)];
     }

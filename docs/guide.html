@@ -62,7 +62,7 @@ a{color:#a33023}
 
 <h2 id="place">Libérer de la place</h2>
 <ol>
-<li>Ouvre <strong>Nettoyage</strong>, puis clique sur <strong>Analyser</strong>.</li>
+<li>Ouvre <strong>Nettoyage</strong>. L’analyse démarre seule et ne modifie rien.</li>
 <li>Choisis ce que tu veux nettoyer. « Fichiers et source » montre chaque fichier concerné.</li>
 <li>Si AxoLot te demande de fermer un programme, ferme-le et relance l’analyse.</li>
 <li>Clique sur <strong>Mettre en quarantaine</strong> et confirme.</li>
@@ -71,8 +71,8 @@ a{color:#a33023}
 </ol>
 <p><strong>La place n’est libérée qu’à la purge.</strong> Avant, les fichiers sont seulement mis de côté et tu peux les remettre. Après, ils sont perdus.</p>
 <p>Le même écran montre la <strong>corbeille</strong>, si elle contient quelque chose. La vider est définitif, et l’historique ne peut pas la remettre.</p>
-<p>Pour savoir ce qui remplit le disque, ouvre <strong>Espace disque</strong> ou <strong>Gros fichiers</strong> et clique sur <strong>Mesurer</strong>. Ces écrans ne suppriment rien.</p>
-<p>Pour retrouver les fichiers en plusieurs exemplaires, ouvre <strong>Doublons</strong> et clique sur <strong>Chercher</strong>. AxoLot lit tes Documents, ton Bureau, tes Images, ta Musique, tes Vidéos, tes Téléchargements et OneDrive, et compare le contenu des fichiers d’au moins 1 Mo. Rien n’est coché à ta place : coche les copies dont tu n’as pas besoin. La dernière copie d’un fichier ne peut pas être cochée, et AxoLot compare encore les fichiers juste avant de déplacer une copie. Les copies partent en quarantaine, comme pour le nettoyage.</p>
+<p>Pour savoir ce qui remplit le disque, ouvre <strong>Espace disque</strong> et clique sur <strong>Analyser</strong>. Les onglets <strong>Dossiers</strong> et <strong>Plus gros fichiers</strong> montrent le résultat, et <strong>Place libre</strong> suit l’évolution. Cet écran ne supprime rien.</p>
+<p>Pour retrouver les fichiers en plusieurs exemplaires, ouvre <strong>Doublons</strong> et clique sur <strong>Analyser</strong>. AxoLot lit tes Documents, ton Bureau, tes Images, ta Musique, tes Vidéos, tes Téléchargements et OneDrive, et compare le contenu des fichiers d’au moins 1 Mo. Rien n’est coché à ta place : coche les copies dont tu n’as pas besoin. La dernière copie d’un fichier ne peut pas être cochée, et AxoLot compare encore les fichiers juste avant de déplacer une copie. Les copies partent en quarantaine, comme pour le nettoyage.</p>
 
 <p><strong>Registre</strong> retire les entrées dont le programme a disparu. Cela range le PC sans l’accélérer, et chaque retrait s’annule depuis l’historique.</p>
 <p>D’autres écrans rangent le reste : <strong>Dossiers vides</strong>, <strong>Téléchargements</strong> de plus de 30 jours, <strong>Mes dossiers</strong> pour ceux que tu ajoutes, et <strong>Clic droit</strong> pour masquer les entrées ajoutées par tes programmes. Rien n’est coché à ta place.</p>
@@ -81,7 +81,7 @@ a{color:#a33023}
 <h2 id="version">Passer à une version plus récente de Windows</h2>
 <ol>
 <li>Sauvegarde tes fichiers importants sur un autre disque et branche le PC.</li>
-<li>Ouvre <strong>Logiciels</strong>, puis <strong>Version de Windows</strong>, et clique sur <strong>Rechercher</strong>.</li>
+<li>Ouvre <strong>Logiciels</strong>, puis <strong>Version de Windows</strong>, et clique sur <strong>Analyser</strong>.</li>
 <li>Si une version est proposée, clique sur <strong>Installer</strong> et confirme. AxoLot crée d’abord un point de restauration.</li>
 <li>Redémarre quand AxoLot te le dit. Cela peut durer longtemps : n’éteins pas le PC.</li>
 </ol>
@@ -110,10 +110,10 @@ a{color:#a33023}
 <h2 id="entretien">Démarrage, programmes et mises à jour</h2>
 <ul>
 <li><strong>Démarrage</strong> : l’interrupteur empêche un programme de se lancer tout seul. Il reste installé.</li>
-<li><strong>Programmes</strong> : AxoLot lance le désinstalleur de l’éditeur, puis montre les dossiers restants. Ne les mets en quarantaine que si tu ne comptes pas réinstaller le programme.</li>
+<li><strong>Désinstaller</strong> : AxoLot lance le désinstalleur de l’éditeur, puis montre les dossiers restants. Ne les mets en quarantaine que si tu ne comptes pas réinstaller le programme. Choisis « Par place prise » pour voir les plus lourds en premier.</li>
 <li><strong>Logiciels, Mises à jour</strong> : la recherche passe par winget, la source de Microsoft. Ferme les programmes concernés avant de les mettre à jour.</li>
 <li><strong>Logiciels, Pilotes</strong> : AxoLot montre ceux que Windows Update propose pour ton PC, et aucune autre source. Avant d’en installer un, il copie l’ancien et s’assure qu’un point de restauration récent existe. Si l’un des deux manque, rien n’est installé. Si tout fonctionne bien, tu peux t’en passer.</li>
-<li><strong>Sécurité</strong> : cet écran montre l’état de l’antivirus, du pare-feu et du chiffrement. Il ne modifie rien.</li>
+<li><strong>Sécurité</strong> : cet écran montre l’état de l’antivirus, du pare-feu et du chiffrement. En bas, <strong>Analyse rapide</strong> lance Microsoft Defender, qui neutralise ce qu’il trouve.</li>
 <li><strong>Confidentialité</strong> : chaque interrupteur allumé réduit les données envoyées à Microsoft.</li>
 <li><strong>Système, Services</strong> et <strong>Tâches planifiées</strong> : réservés à ceux qui savent ce qu’ils changent. Les services indispensables sont verrouillés.</li>
 </ul>
@@ -124,7 +124,7 @@ a{color:#a33023}
 <li>Lis la première phrase de <strong>Ce qui occupe ton PC en ce moment</strong> : elle dit si le processeur, la mémoire ou un disque est saturé, et par quel programme.</li>
 <li>Ferme ce programme normalement. S’il ne répond plus, clique sur <strong>Gestionnaire des tâches</strong> : AxoLot ne ferme aucun programme lui-même.</li>
 </ol>
-<p>Si rien ne sature, regarde <strong>Démarrage</strong> pour les programmes lancés avec Windows, et <strong>Place libre</strong> pour le disque.</p>
+<p>Si rien ne sature, regarde <strong>Démarrage</strong> pour les programmes lancés avec Windows, et <strong>Espace disque</strong> pour la place libre.</p>
 
 <h2 id="reparer">Réparer Windows</h2>
 <p>N’utilise la page <strong>Réparation</strong> que si tu as un problème. Procède dans cet ordre :</p>
@@ -132,10 +132,10 @@ a{color:#a33023}
 <li><strong>Créer un point de restauration</strong>.</li>
 <li><strong>Image de Windows</strong>, qui demande une connexion Internet.</li>
 <li><strong>Fichiers système</strong>.</li>
-<li><strong>Stockage, Entretien du disque, Vérifier les disques</strong>, si des fichiers sont abîmés ou si Windows est très lent.</li>
+<li><strong>Vérifier les disques</strong>, si des fichiers sont abîmés ou si Windows est très lent.</li>
 </ol>
 <p>N’éteins pas le PC pendant ces opérations. Le rapport complet reste dans l’historique.</p>
-<p>Les outils de <strong>Système, Réseau</strong> coupent la connexion quelques instants et demandent un redémarrage. <strong>Réinitialiser TCP/IP</strong> est le dernier recours.</p>
+<p>Les outils <strong>Réseau</strong>, en bas de la même page, coupent la connexion quelques instants et demandent un redémarrage. <strong>Réinitialiser TCP/IP</strong> est le dernier recours.</p>
 
 <h2 id="capteurs">Surveiller les températures</h2>
 <p>Sans le pilote PawnIO, AxoLot montre la charge du processeur, la mémoire, les disques et la carte graphique. Les températures du processeur et les tensions demandent les <strong>relevés complets</strong> :</p>
@@ -146,6 +146,7 @@ a{color:#a33023}
 </ol>
 <p>Un capteur que ton PC ne fournit pas s’affiche « Non disponible ». Beaucoup de portables ne communiquent pas la vitesse de leurs ventilateurs.</p>
 <p>Dans <strong>Capteurs</strong>, clique sur une ligne pour voir sa courbe et régler une alerte. AxoLot ne commande pas les ventilateurs.</p>
+<p>Avant un jeu ou un rendu, clique sur <strong>Enregistrer une session</strong> dans <strong>Performance</strong>, puis arrête-la à la fin. AxoLot montre le minimum, la moyenne et le maximum de chaque mesure, et les alertes. Tu peux réduire la fenêtre, mais pas fermer AxoLot : la session s’arrêterait là.</p>
 <p><strong>Usure</strong> montre l’état de tes SSD et de ta batterie, et la température du processeur à charge comparable. AxoLot garde un relevé par jour quand il est ouvert. Il faut 60 jours de relevés avant d’afficher une tendance : avant, il dit seulement à partir de quand ce sera possible. Une usure de 100 % est l’estimation du fabricant, pas une panne.</p>
 
 <h2 id="pannes">Comprendre une panne</h2>
@@ -162,7 +163,7 @@ a{color:#a33023}
 <h2 id="reglages">Réglages utiles</h2>
 <ul>
 <li><strong>Mode simulation</strong> : tout fonctionne, mais rien n’est modifié. Idéal pour découvrir AxoLot.</li>
-<li><strong>Analyse planifiée</strong> : refait les contrôles et te prévient. Elle ne nettoie jamais rien.</li>
+<li><strong>Analyse planifiée</strong>, dans <strong>Préférences</strong> : refait les contrôles et te prévient. Elle ne nettoie jamais rien.</li>
 <li><strong>Langue</strong> : français, anglais ou comme le système. Le changement s’applique à la prochaine ouverture.</li>
 </ul>
 

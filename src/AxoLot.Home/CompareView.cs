@@ -25,7 +25,7 @@ public sealed class CompareView : ActionView
 
     public CompareView() : this(AxoTheme.Button(Strings.CompareReadBoots, Icons.Shield)) { }
 
-    private CompareView(Button admin) : base(Strings.CompareTitle, Strings.CompareIntro, admin)
+    private CompareView(Button admin) : base(Strings.CompareTab, Strings.CompareIntro, admin)
     {
         admin.IsVisible = HomeModule.Platform.AdminReports is not null;
         admin.Click += (_, _) => Run(async () => CareText.Format(Strings.CompareBootsRead, (await Facts.ReadReportsAsync()).Boots));

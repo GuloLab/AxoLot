@@ -66,7 +66,7 @@ public sealed class SensorsView : Grid
         var detail = AxoTheme.Card(_detail);
         detail.Margin = new Thickness(0, 12, 0, 0);
         detail.Bind(IsVisibleProperty, _detail.GetObservable(IsVisibleProperty));
-        Control[] rows = [host.Header(Strings.SensorsTitle, export, reset), tools, card, detail];
+        Control[] rows = [host.Header(Strings.SensorsTab, export, reset), tools, card, detail];
         for (var i = 0; i < rows.Length; i++)
         {
             SetRow(rows[i], i);

@@ -78,7 +78,7 @@ public static partial class SensorText
     public static string Alert(PulseAlert alert) => string.Format(Strings.PulseAlertText,
         Name(alert.Reading.Hardware), Name(alert.Reading.Name), Value(alert.Reading.Unit, alert.Reading.Value), Threshold(alert), alert.Rule.Seconds);
 
-    public static string Format(string format, params object[] values) => string.Format(format, values);
+    public static string Format(string format, params object[] values) => Plural.Format(format, values);
 
     /// <summary>Seuils d'une règle, l'un et l'autre pouvant manquer.</summary>
     public static string Threshold(AlertRule rule, SensorUnit unit) => string.Join(", ", new[]

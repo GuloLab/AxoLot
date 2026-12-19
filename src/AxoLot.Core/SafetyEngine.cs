@@ -27,7 +27,7 @@ public sealed class SafetyEngine
     /// <summary>Mode simulation : aperçu complet, mais aucune modification, annulation ni purge.</summary>
     public Func<bool> Simulated { get; init; } = () => false;
 
-    public static string SimulationNotice(int count) => string.Format(Messages.Simulated, count);
+    public static string SimulationNotice(int count) => Plural.Format(Messages.Simulated, count);
 
     public Plan Preview(IEnumerable<ActionRequest> requests) => Preview(_handlers, requests);
 

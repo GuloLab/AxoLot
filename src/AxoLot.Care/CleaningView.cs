@@ -18,7 +18,7 @@ public sealed class CleaningView : DockPanel
         public bool Selected { get; set; } = Rule.Selected && Running.Length == 0;
     }
 
-    private readonly Button _scan = AxoTheme.Button(Strings.CleanScan, Icons.Refresh, accent: true);
+    private readonly Button _scan = AxoTheme.Button(Strings.CleanRescan, Icons.Refresh);
     private readonly Button _clean = new() { IsVisible = false, Classes = { "accent" } };
     private readonly TextBlock _status = AxoTheme.Text(Strings.CleanIntro, 13, secondary: true);
     private readonly ContentControl _body = new() { VerticalContentAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
@@ -36,7 +36,7 @@ public sealed class CleaningView : DockPanel
         _scan.Click += (_, _) => Run(ScanAsync);
         _clean.Click += (_, _) => Run(CleanAsync);
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(Strings.CleanTitle, _status, _scan, _clean);
+        var header = AxoTheme.Header(new ScreenTitle(Strings.CleanTab, Strings.CleanTitle), _status, _scan, _clean);
         SetDock(header, Dock.Top);
         Children.Add(header);
         Children.Add(_body);
@@ -46,7 +46,13 @@ public sealed class CleaningView : DockPanel
             _narrow = !_narrow;
             if (_total.Parent is not null) Show(); // déjà analysé
         };
-        _body.Content = AxoTheme.Scroll(AxoTheme.Empty(Icons.Clean, Strings.CleanStart, Strings.CleanStartText));
+    }
+
+    /// <summary>Analyse courte, en lecture seule : elle part à la première ouverture.</summary>
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (_body.Content is null) Run(ScanAsync);
     }
 
     private async void Run(Func<Task<string?>> operation)
@@ -67,8 +73,6 @@ public sealed class CleaningView : DockPanel
         try { if (CareModule.Platform.Bin is { } bin) _bin = await Task.Run(bin.Read); }
         catch (SafetyException e) { _binError = e.Message; } // le reste de l'analyse reste utile
         Show();
-        _scan.Classes.Remove("accent");
-        AxoTheme.SetContent(_scan, Strings.CleanRescan, Icons.Refresh);
         return _found.Count == 0 ? Strings.CleanNothing : CareText.Format(Strings.CleanFound, _found.Sum(f => f.Files.Count), CareText.Size(_found.Sum(f => f.Size)));
     }
 
@@ -165,6 +169,7 @@ public sealed class CleaningView : DockPanel
         if (_category == "Windows" && _binError is not null) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(_binError, 13, secondary: true)));
         if (_category == "Windows" && _bin.Items > 0) _rows.Children.Add(BuildBin());
         else if (shown.Count == 0) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(Strings.CleanEmptyCategory, 13, secondary: true)));
+        _rows.Children.Add(AxoTheme.Text(Strings.CleanSafe, 12, secondary: true));
         UpdateSelection();
     }
 

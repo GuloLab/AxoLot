@@ -22,7 +22,8 @@ public static class HomeModule
         new(Strings.CrashTab, Icons.Warning, Menus.Activity, () => new CrashView(PulseModule.Host)),
         new(Strings.CompareTab, Icons.Gauge, Menus.Activity, () => new CompareView()),
         new(Strings.WearTab, Icons.Trend, Menus.Storage, () => new WearView()),
-        new(Strings.StorageTab, Icons.Counter, Menus.Storage, () => new StorageView()),
+        // Sous Windows, elle fait partie d'Espace disque.
+        .. OperatingSystem.IsWindows() ? (Page[])[] : [new(Strings.StorageTab, Icons.Counter, Menus.Storage, () => new StorageView())],
         new(Strings.ReportTab, Icons.File, Menus.Activity, () => new HealthReportView(PulseModule.Host)),
     ];
 

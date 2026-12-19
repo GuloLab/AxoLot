@@ -18,6 +18,12 @@ public sealed class PulseSettings
     /// <summary>Seuls les capteurs personnalisés y figurent, les autres suivent les réglages par défaut.</summary>
     public Dictionary<string, SensorSettings> Sensors { get; set; } = [];
 
+    /// <summary>Présentation d'AxoLot déjà lue.</summary>
+    public bool Welcomed { get; set; }
+
+    /// <summary>Les plus récentes d'abord.</summary>
+    public List<Session> Sessions { get; set; } = [];
+
     public static PulseSettings Load(string path)
     {
         try

@@ -38,7 +38,8 @@ internal static class StorageLog
 /// <summary>Évolution de la place libre de chaque disque. Lecture seule.</summary>
 public sealed class StorageView : ActionView
 {
-    public StorageView() : base(Strings.StorageTitle, Strings.StorageIntro) => Children.Add(AxoTheme.Scroll(List));
+    /// <param name="part">Vrai dans Espace disque, sous Windows.</param>
+    public StorageView(bool part = false) : base(part ? default(ScreenTitle?) : new ScreenTitle(Strings.StorageTab), Strings.StorageIntro) => Children.Add(AxoTheme.Scroll(List));
 
     protected override async Task LoadAsync()
     {

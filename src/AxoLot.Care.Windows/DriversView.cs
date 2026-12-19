@@ -21,7 +21,7 @@ public sealed class DriversView : ActionView
     private int _firmware;
     private bool _restart;
 
-    public DriversView() : this(AxoTheme.Button(Strings.UpdatesSearch, Icons.Refresh, accent: true), AxoTheme.Button(Strings.UpdatesWindows, Icons.Windows)) { }
+    public DriversView() : this(AxoTheme.Button(Strings.CleanScan, Icons.Refresh, accent: true), AxoTheme.Button(Strings.UpdatesWindows, Icons.Windows)) { }
 
     private DriversView(Button search, Button windows) : base(Strings.SystemDrivers, Strings.DriversIntro, windows, search)
     {

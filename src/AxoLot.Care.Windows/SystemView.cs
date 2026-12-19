@@ -76,17 +76,17 @@ public sealed class SystemView : ActionView
     private static string StartName(ServiceStart start) => CareText.Get("Start" + start);
 
     private List<Func<Control>> TaskRows() =>
-        [.. _tasks.Where(t => Contains(_search.Text, t.Path, t.Author, t.Command)).Select(t => (Func<Control>)(() => TaskRow(t)))];
+        [.. _tasks.Where(t => Contains(_search.Text, t.Title, t.Path, t.Author, t.Command)).Select(t => (Func<Control>)(() => TaskRow(t)))];
 
     private Border TaskRow(ScheduledTask task)
     {
         var toggle = new ToggleSwitch { IsChecked = task.Enabled };
-        AutomationProperties.SetName(toggle, task.Path);
-        var description = CareText.Format(task.Enabled ? Strings.SystemTaskOff : Strings.SystemTaskOn, task.Path);
+        AutomationProperties.SetName(toggle, task.Title is null ? task.Path : $"{task.Title} ({task.Path})");
+        var description = CareText.Format(task.Enabled ? Strings.SystemTaskOff : Strings.SystemTaskOn, task.Title is null ? task.Path : $"{task.Title} ({task.Path})");
         toggle.IsCheckedChanged += (_, _) => Run(() => ApplyAsync(
             [new(ActionKind.SetTaskEnabled, task.Path, (!task.Enabled).ToString(), description, Risk.Medium, ScheduledTasks.Source)], admin: true, description + "\n" + task.Command));
-        string?[] facts = [task.Author, task.NextRun is { } next ? CareText.Format(Strings.SystemNextRun, next) : null];
-        return Row(Icons.Clock, task.Enabled ? "AxoAccent" : "AxoTextSecondary", task.Path,
+        string?[] facts = [task.Title is null ? null : task.Path, task.Author, task.NextRun is { } next ? CareText.Format(Strings.SystemNextRun, next) : null];
+        return Row(Icons.Clock, task.Enabled ? "AxoAccent" : "AxoTextSecondary", task.Title ?? task.Path,
             (string.Join(" · ", facts.Where(f => !string.IsNullOrEmpty(f))) + "\n" + task.Command).Trim(), toggle);
     }
 }

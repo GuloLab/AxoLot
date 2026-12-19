@@ -27,7 +27,8 @@ public sealed class PerformanceView : DockPanel
         (_host, _monitor) = (host, host.Monitor);
         var mini = AxoTheme.Button(Strings.PulseMini, Icons.App);
         mini.Click += (_, _) => host.ToggleMini();
-        var header = host.Header(Strings.PulseTitle, mini);
+        var sessions = new SessionsCard(_monitor);
+        var header = host.Header(new ScreenTitle(Strings.PerformanceTab, Strings.PulseTitle), sessions.Record(), mini);
         SetDock(header, Dock.Top);
         _alertCard = AxoTheme.Card(_alerts);
         _alertCard.BorderBrush = AxoTheme.Brush("AxoStatusPartial");
@@ -35,7 +36,7 @@ public sealed class PerformanceView : DockPanel
         Children.Add(header);
         var parts = new StackPanel { Spacing = 14, Children = { _alertCard, BuildStrip() } };
         if (_monitor.Platform.Programs is { } watch) parts.Children.Add(_programs = new(_monitor, watch));
-        parts.Children.AddRange([_gauges, _curves, AxoTheme.Heading(Strings.PerformanceParts), _cards]);
+        parts.Children.AddRange([sessions, _gauges, _curves, AxoTheme.Heading(Strings.PerformanceParts), _cards]);
         Children.Add(AxoTheme.Scroll(parts));
         _monitor.Updated += () => { if (IsEffectivelyVisible) Refresh(); };
     }

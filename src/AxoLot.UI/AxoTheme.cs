@@ -126,11 +126,13 @@ public static class AxoTheme
     }
 
     /// <summary>En-tête commun : titre, phrase d'état, actions à droite.</summary>
-    public static Control Header(string title, Control status, params Control[] actions)
+    public static Control Header(ScreenTitle title, Control status, params Control[] actions)
     {
         var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, VerticalAlignment = VerticalAlignment.Center };
         buttons.Children.AddRange(actions);
-        var left = new StackPanel { Spacing = 6, MinWidth = 260, Children = { Title(title), status } };
+        var left = new StackPanel { Spacing = 6, MinWidth = 260, Children = { Title(title.Name) } };
+        if (title.Motto is { } motto) left.Children.Add(Text(motto, 15, weight: FontWeight.SemiBold));
+        left.Children.Add(status);
         var header = new Grid { ColumnDefinitions = new("*,Auto"), RowDefinitions = new("Auto,Auto"), ColumnSpacing = 24, RowSpacing = 12, Margin = new Thickness(0, 0, 0, 20), Children = { left, buttons } };
         Grid.SetColumn(buttons, 1);
         // Fenêtre étroite ou boutons nombreux : les actions passent sous le titre plutôt que de l'écraser.
@@ -206,6 +208,12 @@ public static class AxoTheme
     }
 
     private static SolidColorBrush Soft(string color) => new(((ISolidColorBrush)Brush(color)).Color, 0.13);
+}
+
+/// <summary>Titre d'un écran : toujours son nom dans la barre latérale, puis une formule si elle aide.</summary>
+public readonly record struct ScreenTitle(string Name, string? Motto = null)
+{
+    public static implicit operator ScreenTitle(string name) => new(name);
 }
 
 /// <summary>Colonnes égales, autant que la largeur en permet.</summary>

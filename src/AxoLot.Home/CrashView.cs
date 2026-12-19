@@ -19,7 +19,7 @@ public sealed class CrashView : ActionView
 
     public CrashView(PulseHost pulse) : this(pulse, AxoTheme.Button(Strings.CrashReadReports, Icons.Shield, accent: true)) { }
 
-    private CrashView(PulseHost pulse, Button admin) : base(Strings.CrashTitle, Strings.CrashIntro, admin)
+    private CrashView(PulseHost pulse, Button admin) : base(new ScreenTitle(Strings.CrashTab, Strings.CrashTitle), Strings.CrashIntro, admin)
     {
         _pulse = pulse;
         admin.IsVisible = HomeModule.Platform.AdminReports is not null;

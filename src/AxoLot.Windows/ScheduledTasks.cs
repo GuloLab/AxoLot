@@ -6,7 +6,8 @@ using AxoLot.Core;
 namespace AxoLot.Windows;
 
 /// <param name="Command">Programme lancé, ou null si la tâche appelle un composant de Windows.</param>
-public sealed record ScheduledTask(string Path, bool Enabled, string? Author, string? Command, DateTime? NextRun);
+/// <param name="Title">Nom lisible lu dans le fichier du programme.</param>
+public sealed record ScheduledTask(string Path, bool Enabled, string? Author, string? Command, DateTime? NextRun, string? Title = null);
 
 /// <summary>Planificateur de tâches de Windows, lu par son interface officielle.</summary>
 public static class ScheduledTasks
@@ -18,17 +19,21 @@ public static class ScheduledTasks
     {
         var list = new List<ScheduledTask>();
         Visit(service.GetFolder(@"\"));
-        return list.OrderBy(t => t.Path, StringComparer.CurrentCultureIgnoreCase).ToList();
+        return list.OrderBy(t => t.Title ?? t.Path.TrimStart('\\'), StringComparer.CurrentCultureIgnoreCase).ToList();
 
         void Visit(dynamic folder)
         {
             foreach (var task in folder.GetTasks(1)) // tâches masquées comprises
             {
-                string? command = null;
+                string? command = null, title = null;
                 foreach (var action in task.Definition.Actions)
-                    if ((int)action.Type == 0) command ??= $"{action.Path} {action.Arguments}".Trim();
+                {
+                    if ((int)action.Type != 0 || command is not null) continue;
+                    command = $"{action.Path} {action.Arguments}".Trim();
+                    title = ProgramTitle.Of(Environment.ExpandEnvironmentVariables((string)action.Path).Trim('"'));
+                }
                 DateTime next = task.NextRunTime;
-                list.Add(new((string)task.Path, (bool)task.Enabled, (string?)task.Definition.RegistrationInfo.Author, command, next.Year > 2000 ? next : null));
+                list.Add(new((string)task.Path, (bool)task.Enabled, (string?)task.Definition.RegistrationInfo.Author, command, next.Year > 2000 ? next : null, title));
             }
             foreach (var child in folder.GetFolders(0))
                 if (!IsWindows((string)child.Path + @"\")) Visit(child);

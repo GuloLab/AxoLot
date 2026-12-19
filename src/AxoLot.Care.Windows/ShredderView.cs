@@ -17,7 +17,7 @@ public sealed class ShredderView : ActionView
 
     public ShredderView() : this(AxoTheme.Button(Strings.ShredChoose, Icons.File)) { }
 
-    private ShredderView(Button choose) : base(Strings.ShredTitle, Strings.ShredIntro, choose)
+    private ShredderView(Button choose) : base(Strings.ShredTab, Strings.ShredIntro, choose)
     {
         choose.Click += (_, _) => Run(ChooseAsync);
         _shred.Click += (_, _) => Run(ShredAsync);

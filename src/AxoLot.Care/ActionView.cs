@@ -23,12 +23,14 @@ public abstract class ActionView : DockPanel
     /// <summary>Sous le titre, visible seulement pendant un travail qui sait dire où il en est.</summary>
     private protected ProgressCard Progress { get; } = new();
 
-    protected ActionView(string title, string intro, params Control[] actions)
+    /// <param name="title">Null quand la vue est une partie d'un autre écran.</param>
+    protected ActionView(ScreenTitle? title, string intro, params Control[] actions)
     {
         _intro = intro;
         _status = AxoTheme.Text(intro, 13, secondary: true);
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(title, _status, actions);
+        var header = title is { } name ? AxoTheme.Header(name, _status, actions) : _status;
+        if (title is null) _status.Margin = new Thickness(0, 10, 0, 8);
         SetDock(header, Dock.Top);
         Children.Add(header);
         SetDock(Progress, Dock.Top);

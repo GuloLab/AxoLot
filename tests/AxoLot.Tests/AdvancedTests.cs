@@ -122,7 +122,7 @@ public sealed class AdvancedTests : IDisposable
         var engine = new SafetyEngine(Path.Combine(_root, "data"), [new QuarantineHandler([zone], Path.Combine(_root, "data", "quarantine"))]) { Simulated = () => simulated };
         var plan = engine.Preview([Request(ActionKind.QuarantineFile, file)]);
         Assert.Null(plan.Items[0].Refusal); // l'aperçu reste complet
-        Assert.Contains("1 action(s)", Assert.Throws<SafetyException>(() => engine.Execute(plan.Confirm())).Message);
+        Assert.Contains("1 action ", Assert.Throws<SafetyException>(() => engine.Execute(plan.Confirm())).Message);
         Assert.True(File.Exists(file));
         Assert.Empty(engine.Journal.Recent(10));
 

@@ -6,8 +6,12 @@ public enum SignatureState { Unknown, Valid, Missing, Invalid, NotApplicable }
 /// <param name="Admin">Concerne tous les comptes : la changer demande une autorisation.</param>
 /// <param name="File">Programme lancé, ou null s'il n'a pas pu être identifié.</param>
 /// <param name="Publisher">Éditeur certifié si la signature est valide, sinon celui que le fichier déclare. Sous Linux, la description du programme ; sous macOS, l'application qui le contient.</param>
+/// <param name="Title">Nom lisible lu dans le fichier, s'il diffère du nom technique.</param>
 public sealed record StartupProgram(string Name, string Command, string? File, bool FileExists, string? Publisher,
-    SignatureState Signature, bool Enabled, bool Admin, string StateTarget);
+    SignatureState Signature, bool Enabled, bool Admin, string StateTarget, string? Title = null)
+{
+    public string Label => Title ?? Name;
+}
 
 /// <summary>Réglage commun à toutes les fenêtres, relu à chaque action : un fichier vide, présent quand la simulation est active.</summary>
 public sealed class SimulationSwitch(string folder)

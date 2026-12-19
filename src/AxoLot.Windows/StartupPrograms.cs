@@ -31,7 +31,7 @@ public static partial class StartupPrograms
         FromKey(list, "HKLM", @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run", "Run32");
         FromFolder(list, "HKCU", Environment.SpecialFolder.Startup);
         FromFolder(list, "HKLM", Environment.SpecialFolder.CommonStartup);
-        return [.. list.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)];
+        return [.. list.OrderBy(p => p.Label, StringComparer.CurrentCultureIgnoreCase)];
     }
 
     /// <summary>Un nombre impair en premier octet veut dire « désactivé ». Aucune valeur : activé.</summary>
@@ -91,7 +91,7 @@ public static partial class StartupPrograms
         var exists = File.Exists(file);
         var signature = exists ? Signature.Check(file!) : SignatureState.Unknown;
         return new(name, command, file, exists, exists ? Publisher(file!, signature) : null, signature,
-            IsEnabled(state?.GetValue(stateName)), hive == "HKLM", $@"{hive}\{approved}|{stateName}");
+            IsEnabled(state?.GetValue(stateName)), hive == "HKLM", $@"{hive}\{approved}|{stateName}", exists ? ProgramTitle.Of(file) : null);
     }
 
     private static string? Publisher(string file, SignatureState signature)

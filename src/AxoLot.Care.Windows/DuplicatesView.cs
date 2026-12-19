@@ -14,7 +14,7 @@ public sealed class DuplicatesView : DockPanel
 {
     private const int MaxGroups = 200;
 
-    private readonly Button _scan = AxoTheme.Button(Strings.DupScan, Icons.Copy, accent: true);
+    private readonly Button _scan = AxoTheme.Button(Strings.CleanScan, Icons.Copy, accent: true);
     private readonly Button _stop = AxoTheme.Button(Strings.DiskStop, Icons.Close);
     private readonly Button _remove = new() { IsVisible = false, Classes = { "accent" } };
     private readonly TextBlock _status = AxoTheme.Text(Strings.DupIntro, 13, secondary: true);
@@ -30,7 +30,7 @@ public sealed class DuplicatesView : DockPanel
         _stop.Click += (_, _) => _cancel?.Cancel();
         _remove.Click += (_, _) => Remove();
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(Strings.DupTitle, _status, _scan, _stop, _remove);
+        var header = AxoTheme.Header(Strings.DupTab, _status, _scan, _stop, _remove);
         SetDock(header, Dock.Top);
         Children.Add(header);
         var folders = string.Join("\n", Duplicates.Zones);
@@ -50,7 +50,7 @@ public sealed class DuplicatesView : DockPanel
         (_scan.IsEnabled, _stop.IsVisible, _remove.IsVisible) = (false, true, false);
         _content.Children.Clear();
         _selected.Clear();
-        _status.Text = Strings.DupScanning;
+        _status.Text = Strings.CleanScanning;
         try
         {
             var progress = new Progress<int>(n => { if (_cancel is not null) _status.Text = CareText.Format(Strings.DupProgress, n); });
@@ -58,7 +58,7 @@ public sealed class DuplicatesView : DockPanel
             _cancel = null;
             Show();
         }
-        catch (OperationCanceledException) { _status.Text = Strings.DupStopped; }
+        catch (OperationCanceledException) { _status.Text = Strings.DiskStopped; }
         catch (Exception e) when (CareText.IsExpected(e)) { _status.Text = e.Message; }
         _cancel = null;
         (_scan.IsEnabled, _stop.IsVisible) = (true, false);

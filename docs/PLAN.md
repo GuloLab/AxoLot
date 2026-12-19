@@ -755,6 +755,37 @@ Constats dans [l'audit](AUDIT.md). Les lots 20 et 21 y sont décrits aussi.
 
 **Non testé :** la recherche sur un vrai Mac et sous Linux à l'écran, le Narrateur, la charge avec les relevés complets, une corbeille que Windows refuse de lire, un PC vraiment saturé en mémoire ou en disque.
 
+## Lot 21 : menus plus courts
+- [x] Windows passe de 41 à 34 écrans, sans perdre une fonction
+- [x] Le titre de chaque écran reprend le nom du menu
+- [x] Nettoyage, Registre, Dossiers vides, Téléchargements et Applications préinstallées s'analysent à l'ouverture. Ces lectures ont pris moins de 0,3 s chacune sur le portable. Les analyses longues ou par Internet restent à la demande
+- [x] Un seul verbe, « Analyser », à la place de Rechercher, Chercher et Mesurer
+- [x] Démarrage et Tâches planifiées : nom lu dans le fichier du programme, nom technique en petit
+- [x] Performance : session enregistrée pendant un jeu ou un rendu
+- [x] Accueil : présentation en trois phrases, masquée une fois lue
+- [x] Accords selon le nombre : « 1 fichier », « 2 fichiers »
+
+**Où sont passés les écrans retirés :**
+
+| Avant | Maintenant |
+|---|---|
+| Gros fichiers, Place libre | Onglets d'Espace disque |
+| Espace par programme | Désinstaller, tri « Par place prise » |
+| Antivirus | Bas de Sécurité |
+| Entretien du disque, Réseau | Réparation |
+| Analyse planifiée | Préférences |
+
+**Choix :**
+- Les anciens noms restent trouvables avec Ctrl+K.
+- Le point de restauration reste dans Récupération. Réparation y mène par un bouton.
+- Un outil fourni par Windows garde son nom technique : « Processus hôte Windows » ne dirait pas ce qui se lance.
+- Une session s'arrête et se garde à la fermeture d'AxoLot. Un plantage la perd.
+- Sous Linux et macOS, Place libre reste un écran : ces versions n'ont pas Espace disque.
+
+**Résultats :** 220 tests sous Windows, 28 sur 28 sous Ubuntu, Fedora et Debian. Les boutons, cases, listes et champs des écrans ont été relevés avant et après : chacun se retrouve, parfois sous son nouveau nom. 34 écrans ouverts en français et en anglais, titres identiques au menu, aucun texte coupé aux quatre largeurs, sauf des noms de composants déjà abrégés avant dans Performance. 34 sur 34 trouvés au clavier. Session de 12 s enregistrée fenêtre réduite, affichée, puis retirée. Sous Ubuntu, cinq recherches au clavier à l'écran : quatre ouvraient l'écran attendu, « session » menait à Démarrage au lieu de Performance, corrigé depuis.
+
+**Non testé :** le lot sur un vrai Mac, le Narrateur, une session pendant un vrai jeu ou avec les relevés complets, l'analyse antivirus et les réparations rejouées depuis leur nouvel emplacement (leur code d'action n'a pas changé).
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

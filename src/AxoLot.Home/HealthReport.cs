@@ -112,7 +112,7 @@ public sealed class HealthReportView : ActionView
     private readonly CheckBox _mask = new() { Content = Strings.ReportMask, IsChecked = true };
     private readonly Button _save = AxoTheme.Button(Strings.ReportSave, Icons.File, accent: true);
 
-    public HealthReportView(PulseHost pulse) : base(Strings.ReportTitle, Strings.ReportIntro)
+    public HealthReportView(PulseHost pulse) : base(Strings.ReportTab, Strings.ReportIntro)
     {
         _pulse = pulse;
         _save.HorizontalAlignment = HorizontalAlignment.Left;

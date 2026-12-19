@@ -102,6 +102,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | PULSE-8 | Zone de notification et mini-fenêtre toujours visible | P1 |
 | PULSE-9 | Correction manuelle (décalage) par capteur, car un capteur réel peut dériver | P1 |
 | PULSE-10 | Programmes les plus gourmands : processeur, mémoire, lectures et écritures. Lecture seule, AxoLot n'en ferme aucun. Windows seulement | P1 |
+| PULSE-11 | Session enregistrée pendant un jeu ou un rendu : minimum, moyenne, maximum et alertes. Les 20 dernières restent sur le PC | P2 |
 
 ### Fonctions signature (SIG)
 | ID | Fonction | Résultat attendu | Priorité |
@@ -121,6 +122,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | APP-2 | Accès aux deux modules sans ouvrir une autre fenêtre | P0 |
 | APP-3 | Pas de score de santé opaque : chaque constat affiche sa preuve | P0 |
 | APP-4 | Recherche d'un écran au clavier (Ctrl+K), par son nom ou un mot courant | P2 |
+| APP-5 | Présentation en trois phrases au premier lancement, masquée une fois lue | P2 |
 
 ## 6. Exigences non fonctionnelles
 Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.

@@ -7,7 +7,7 @@ namespace AxoLot.Care;
 /// <summary>Cache des paquets et anciens journaux, retirés par les outils de la distribution.</summary>
 public sealed class LinuxSpaceView : ActionView
 {
-    public LinuxSpaceView() : base(Strings.SpaceTitle, Strings.SpaceIntro) => Children.Add(AxoTheme.Scroll(List));
+    public LinuxSpaceView() : base(Strings.SpaceTab, Strings.SpaceIntro) => Children.Add(AxoTheme.Scroll(List));
 
     protected override async Task LoadAsync()
     {

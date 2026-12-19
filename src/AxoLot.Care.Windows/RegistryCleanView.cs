@@ -15,9 +15,9 @@ public sealed class RegistryCleanView : ActionView
     private readonly HashSet<string> _selected = [];
     private List<RegistryOrphan>? _found;
 
-    public RegistryCleanView() : this(AxoTheme.Button(Strings.UpdatesSearch, Icons.Refresh, accent: true), new() { IsVisible = false, Classes = { "accent" } }) { }
+    public RegistryCleanView() : this(AxoTheme.Button(Strings.CleanRescan, Icons.Refresh), new() { IsVisible = false, Classes = { "accent" } }) { }
 
-    private RegistryCleanView(Button search, Button remove) : base(Strings.RegTitle, Strings.RegIntro, search, remove)
+    private RegistryCleanView(Button search, Button remove) : base(Strings.RegTab, Strings.RegIntro + " " + Strings.RegReadyText, search, remove)
     {
         _remove = remove;
         search.Click += (_, _) => Run(SearchAsync);
@@ -32,14 +32,13 @@ public sealed class RegistryCleanView : ActionView
         return CareText.Format(Strings.RegFound, _found.Count);
     }
 
-    protected override Task LoadAsync()
+    protected override async Task LoadAsync()
     {
+        _found ??= await Task.Run(RegistryOrphans.Find);
         List.Children.Clear();
         Update();
-        if (_found is null) List.Children.Add(AxoTheme.Empty(Icons.Archive, Strings.UpdatesReady, Strings.RegReadyText));
-        else if (_found.Count == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", Strings.RegNone, Strings.RegNoneText));
-        foreach (var group in (_found ?? []).GroupBy(o => o.Kind)) Show(CareText.Get("Orphan" + group.Key), CareText.Get($"Orphan{group.Key}Text"), group);
-        return Task.CompletedTask;
+        if (_found.Count == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", Strings.RegNone, Strings.RegNoneText));
+        foreach (var group in _found.GroupBy(o => o.Kind)) Show(CareText.Get("Orphan" + group.Key), CareText.Get($"Orphan{group.Key}Text"), group);
     }
 
     private void Show(string title, string text, IEnumerable<RegistryOrphan> orphans)

@@ -11,7 +11,7 @@ namespace AxoLot.Care;
 /// <summary>Textes et petits gestes communs aux écrans de maintenance.</summary>
 public static class CareText
 {
-    public static string Format(string format, params object[] values) => string.Format(format, values);
+    public static string Format(string format, params object[] values) => Plural.Format(format, values);
 
     public static string Get(string key) => Strings.ResourceManager.GetString(key) ?? key;
 

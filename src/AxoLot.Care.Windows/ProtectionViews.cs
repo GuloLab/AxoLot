@@ -10,10 +10,10 @@ public sealed class SecurityView : ActionView
 {
     public SecurityView() : this(AxoTheme.Button(Strings.Refresh, Icons.Refresh)) { }
 
-    private SecurityView(Button refresh) : base(Strings.SecurityTitle, Strings.SecurityIntro, refresh)
+    private SecurityView(Button refresh) : base(new ScreenTitle(Strings.SecurityTab, Strings.SecurityTitle), Strings.SecurityIntro, refresh)
     {
         refresh.Click += (_, _) => Run();
-        Children.Add(AxoTheme.Scroll(List));
+        Children.Add(AxoTheme.Scroll(new StackPanel { Spacing = 8, Children = { List, new RepairView(null, Strings.VirusIntro, RepairTool.VirusScan) } }));
     }
 
     protected override async Task LoadAsync()
@@ -59,7 +59,7 @@ public sealed class PrivacyView : ActionView
     private readonly IReadOnlyList<PrivacySetting> _settings;
 
     /// <param name="settings">Confidentialité ou durcissement.</param>
-    public PrivacyView(string title, string intro, IReadOnlyList<PrivacySetting> settings) : base(title, intro)
+    public PrivacyView(ScreenTitle title, string intro, IReadOnlyList<PrivacySetting> settings) : base(title, intro)
     {
         _settings = settings;
         Children.Add(AxoTheme.Scroll(List));

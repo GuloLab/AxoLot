@@ -18,7 +18,7 @@ public sealed class SettingsView : DockPanel
         tray.IsVisible = PulseHost.HasTray;
         var path = AxoTheme.Text(data, 13);
         path.FontFamily = AxoTheme.CodeFont;
-        var header = AxoTheme.Header(Strings.Settings, AxoTheme.Text(Strings.SettingsIntro, 13, secondary: true));
+        var header = AxoTheme.Header(Strings.SettingsTab, AxoTheme.Text(Strings.SettingsIntro, 13, secondary: true));
         SetDock(header, Dock.Top);
         Children.Add(header);
         var sections = new StackPanel

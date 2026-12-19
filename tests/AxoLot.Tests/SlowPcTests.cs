@@ -81,7 +81,7 @@ public sealed class SlowPcTests : IDisposable
         Assert.Empty(PageSearch.Find(pages, "zzz"));
     }
 
-    private static List<Page> Pages() => [HomeModule.Page, .. CareWindows.Pages, .. HomeModule.Understand, ScheduleSettings.Page, .. PulseModule.Pages, .. PulseModule.Settings()];
+    private static List<Page> Pages() => [HomeModule.Page, .. CareWindows.Pages(), .. HomeModule.Understand, .. PulseModule.Pages, .. PulseModule.Settings()];
 
     [Fact]
     public void Emptying_the_bin_is_announced_as_final_then_verified()

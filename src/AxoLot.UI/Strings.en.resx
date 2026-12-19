@@ -18,7 +18,7 @@
   <data name="PurgeButton" xml:space="preserve"><value>Purge quarantine ({0})</value></data>
   <data name="QuarantineEmpty" xml:space="preserve"><value>Quarantine is empty.</value></data>
   <data name="QuarantineSize" xml:space="preserve"><value>{0} item(s) in quarantine. Space recoverable after purging: {1}.</value></data>
-  <data name="QuarantineOld" xml:space="preserve"><value>{0} item(s) have been there for more than 7 days.</value></data>
+  <data name="QuarantineOld" xml:space="preserve"><value>More than 7 days old: {0} item(s).</value></data>
   <data name="ConfirmTitle" xml:space="preserve"><value>Confirmation</value></data>
   <data name="Confirm" xml:space="preserve"><value>Confirm</value></data>
   <data name="Cancel" xml:space="preserve"><value>Do nothing</value></data>
@@ -35,7 +35,7 @@ This action uses the administrator rights granted at launch.</value></data>
   <data name="AdminTag" xml:space="preserve"><value>administrator</value></data>
   <data name="ResultOk" xml:space="preserve"><value>{0} action(s) succeeded.</value></data>
   <data name="ResultPartial" xml:space="preserve"><value>{0} action(s) succeeded, {1} not done. Details are in the list.</value></data>
-  <data name="Recovered" xml:space="preserve"><value>{0} interrupted action(s) were checked after an unexpected stop.</value></data>
+  <data name="Recovered" xml:space="preserve"><value>After an unexpected stop, AxoLot checked {0} interrupted action(s).</value></data>
   <data name="AdminUnreadable" xml:space="preserve"><value>The administrator journal could not be read: {0}</value></data>
   <data name="SessionHeader" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy, HH:mm} · {1} action(s){2}</value></data>
   <data name="RiskLow" xml:space="preserve"><value>low</value></data>
@@ -149,11 +149,11 @@ Windows will ask for administrator permission. You can uninstall it from AxoLot�
 
 Reversible: yes, from History.
 AxoLot will then offer to free the space.</value></data>
-  <data name="CleanRefused" xml:space="preserve"><value>{0:N0} protected or missing file(s) will be left in place.</value></data>
+  <data name="CleanRefused" xml:space="preserve"><value>Left in place: {0:N0} protected or missing file(s).</value></data>
   <data name="CleanCancelled" xml:space="preserve"><value>Nothing was changed.</value></data>
   <data name="CleanProgress" xml:space="preserve"><value>{0:N0} of {1:N0} files processed…</value></data>
   <data name="CleanDone" xml:space="preserve"><value>{0:N0} files in quarantine, {1} in total. The space is not free yet: you can purge the quarantine in History.</value></data>
-  <data name="CleanSkipped" xml:space="preserve"><value>{0:N0} file(s) left in place because they were in use or changed in the meantime.</value></data>
+  <data name="CleanSkipped" xml:space="preserve"><value>Left in place, in use or changed in the meantime: {0:N0} file(s).</value></data>
   <data name="FreeConfirm" xml:space="preserve"><value>{0} set aside ({1:N0} files). Nothing is deleted yet.
 
 Free the space now? This is permanent: these files can no longer be put back.</value></data>
@@ -203,7 +203,6 @@ Check its content first if in doubt.</value></data>
   <data name="RuleNote_epic" xml:space="preserve"><value>The launcher’s web cache. Games and saves are not touched.</value></data>
   <data name="Rule_shaders" xml:space="preserve"><value>Graphics card cache</value></data>
   <data name="RuleNote_shaders" xml:space="preserve"><value>Not selected: it will be rebuilt, and games will be slower the first time they start.</value></data>
-  <data name="StartupTitle" xml:space="preserve"><value>Startup programs</value></data>
   <data name="StartupIntro" xml:space="preserve"><value>Disabling a program does not remove it: it just no longer starts by itself. Microsoft Store apps are managed in Windows Settings.</value></data>
   <data name="StartupEmpty" xml:space="preserve"><value>No startup programs.</value></data>
   <data name="StartupUnknownFile" xml:space="preserve"><value>unidentified program</value></data>
@@ -225,21 +224,25 @@ Source: {2}</value></data>
   <data name="StartupSource" xml:space="preserve"><value>Task Manager switch (StartupApproved), a format observed but not documented by Microsoft. Run keys: https://learn.microsoft.com/windows/win32/setupapi/run-and-runonce-registry-keys</value></data>
   <data name="DiskTitle" xml:space="preserve"><value>Where did the space go?</value></data>
   <data name="DiskIntro" xml:space="preserve"><value>Read-only: nothing can be deleted from this screen.</value></data>
-  <data name="DiskScan" xml:space="preserve"><value>Measure</value></data>
   <data name="DiskStop" xml:space="preserve"><value>Stop</value></data>
   <data name="DiskChoose" xml:space="preserve"><value>Drive to measure</value></data>
   <data name="DiskDrive" xml:space="preserve"><value>{0}  {1} free of {2}</value></data>
-  <data name="DiskScanning" xml:space="preserve"><value>Measuring…</value></data>
-  <data name="DiskProgress" xml:space="preserve"><value>{0:N0} files measured…</value></data>
+  <data name="DiskProgress" xml:space="preserve"><value>{0:N0} files scanned…</value></data>
   <data name="DiskResult" xml:space="preserve"><value>{0:N0} files, {1} in total. Windows counts some system files several times, so the real space may be lower.</value></data>
-  <data name="DiskUnreadable" xml:space="preserve"><value>{0:N0} folder(s) cannot be read with your account.</value></data>
-  <data name="DiskStopped" xml:space="preserve"><value>Measurement stopped.</value></data>
+  <data name="DiskUnreadable" xml:space="preserve"><value>Not readable with your account: {0:N0} folder(s).</value></data>
+  <data name="DiskStopped" xml:space="preserve"><value>Scan stopped.</value></data>
   <data name="DiskUp" xml:space="preserve"><value>Parent folder</value></data>
   <data name="DiskOwnFiles" xml:space="preserve"><value>Files in this folder</value></data>
   <data name="DiskLargest" xml:space="preserve"><value>Largest files</value></data>
+  <data name="DiskFolders" xml:space="preserve"><value>Folders</value></data>
   <data name="DiskOpen" xml:space="preserve"><value>Open location</value></data>
   <data name="DiskOpenOf" xml:space="preserve"><value>Open the location of {0}</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Your PC’s condition</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Welcome to AxoLot</value></data>
+  <data name="WelcomeDoes" xml:space="preserve"><value>AxoLot checks your PC, cleans it and monitors its temperatures.</value></data>
+  <data name="WelcomeNever" xml:space="preserve"><value>It changes nothing without your agreement, sends no data and promises no speed gain.</value></data>
+  <data name="WelcomeStart" xml:space="preserve"><value>Start with the points listed below, or press {0} to find a screen.</value></data>
+  <data name="WelcomeDone" xml:space="preserve"><value>Got it</value></data>
   <data name="HomeRefresh" xml:space="preserve"><value>Check again</value></data>
   <data name="HomeChecking" xml:space="preserve"><value>Checking… Nothing is changed.</value></data>
   <data name="HomeNothing" xml:space="preserve"><value>Nothing to report in what could be checked.</value></data>
@@ -278,11 +281,11 @@ Source: {2}</value></data>
   <data name="CheckCleanOk" xml:space="preserve"><value>Few unneeded files</value></data>
   <data name="CheckCleanProof" xml:space="preserve"><value>{0:N0} temporary and cache files, {1} in total. AxoLot reports it from {2}.</value></data>
   <data name="CheckConflict" xml:space="preserve"><value>Some actions need checking</value></data>
-  <data name="CheckConflictProof" xml:space="preserve"><value>{0} action(s) in the journal no longer match the PC’s actual state.</value></data>
+  <data name="CheckConflictProof" xml:space="preserve"><value>The PC’s actual state no longer matches the journal for {0} action(s).</value></data>
   <data name="CheckPending" xml:space="preserve"><value>An operation did not finish</value></data>
   <data name="CheckPendingProof" xml:space="preserve"><value>{0} action(s) with no known result. If another AxoLot window is working, let it finish. Otherwise, open the history to resume.</value></data>
   <data name="CheckQuarantine" xml:space="preserve"><value>{0} to free by emptying the quarantine</value></data>
-  <data name="CheckQuarantineProof" xml:space="preserve"><value>{0} item(s) have been there for more than 7 days. Purging is irreversible: you will be asked to confirm.</value></data>
+  <data name="CheckQuarantineProof" xml:space="preserve"><value>More than 7 days old: {0} item(s). Purging is irreversible: you will be asked to confirm.</value></data>
   <data name="CheckHistoryOk" xml:space="preserve"><value>Action journal: nothing pending</value></data>
   <data name="CheckSensorProof" xml:space="preserve"><value>{0}. Alert: {1} for {2} s.</value></data>
   <data name="CheckNoTemperature" xml:space="preserve"><value>{0}: temperature</value></data>
@@ -320,6 +323,15 @@ Source: {2}</value></data>
   <data name="SlowDisk" xml:space="preserve"><value>A drive is {0:0}% busy. {1} reads and writes the most ({2}, drive and network together).</value></data>
   <data name="SlowNothing" xml:space="preserve"><value>Nothing is saturated right now. Come back here when your PC slows down.</value></data>
   <data name="SlowBasis" xml:space="preserve"><value>Measured over the last few seconds. AxoLot reports a processor from {0}%, and memory or a drive from {1}%. “Read and written” counts drive and network. Read only: to close a program, use the program itself or Task Manager.</value></data>
+  <data name="SessionTitle" xml:space="preserve"><value>Recorded sessions</value></data>
+  <data name="SessionStart" xml:space="preserve"><value>Record a session</value></data>
+  <data name="SessionStop" xml:space="preserve"><value>Stop the session ({0})</value></data>
+  <data name="SessionNote" xml:space="preserve"><value>Minimum, average and maximum during a game or a render, even with the window minimised. AxoLot keeps the last {0} sessions on this PC.</value></data>
+  <data name="SessionHot" xml:space="preserve"><value>{0}: {1} at most</value></data>
+  <data name="SessionAlerts" xml:space="preserve"><value>{0} alert(s)</value></data>
+  <data name="SessionDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="SessionHide" xml:space="preserve"><value>Hide</value></data>
+  <data name="SessionForget" xml:space="preserve"><value>Remove</value></data>
   <data name="Proc_System" xml:space="preserve"><value>Windows kernel</value></data>
   <data name="Proc_svchost" xml:space="preserve"><value>Windows services</value></data>
   <data name="Proc_MsMpEng" xml:space="preserve"><value>Microsoft Defender antivirus</value></data>
@@ -333,35 +345,29 @@ Source: {2}</value></data>
   <data name="SearchNone" xml:space="preserve"><value>No screen matches. Try another word, such as “slow”, “space” or “battery”.</value></data>
   <data name="SearchResults" xml:space="preserve"><value>Screens found</value></data>
   <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporary space free recycle bin empty trash browser clean
-StartupTab|slow boot launch automatic programs session
+StartupTab|slow boot launch automatic programs
 RegTab|regedit keys orphan
 EmptyTab|directories
 CustomTab|personal cache
 ContextTab|mouse explorer menu
-ScheduleTitle|automatic reminder calendar
-SecurityTab|defender firewall bitlocker protection
-VirusTab|defender scan malware threat virus
+SecurityTab|defender firewall bitlocker protection scan malware threat virus antivirus
 PrivacyTab|data telemetry advertising microsoft
 HardenTab|security usb extensions llmnr
 FirewallTab|connections network ports
-PerformanceTab|slow lag process programs busy processor memory ram cpu gpu task manager
+PerformanceTab|slow lag process programs busy processor memory ram cpu gpu task manager session game record render
 SensorsTab|temperature fan voltage clock watt heat overheating
 UpdatesTab|winget upgrade software programs
 VersionTab|25h2 26h2 upgrade
 SystemDrivers|graphics card update hardware
-ProgramsTab|remove software program delete
+ProgramsTab|remove software program delete space size per
 AppsTab|store bloatware preinstalled remove
-DiskTab|space size folders full
-BigTab|space large heavy size
+DiskTab|space size folders full large heavy big files free trend drive
 DupTab|identical copies double
 DownTab|old downloaded
-AppSpaceTab|space size software
 ShredTab|erase permanently delete file
-DiskCareTab|chkdsk errors check ssd
 WearTab|battery ssd health ageing lifetime
 StorageTab|free space trend full drive
-RepairTab|sfc dism windows damaged restore point
-RepairNetwork|internet wifi connection winsock dns
+RepairTab|sfc dism windows damaged restore point chkdsk errors check ssd internet wifi connection winsock dns network disk care
 SystemServices|background startup
 SystemTasks|scheduler automatic
 History|undo quarantine purge journal
@@ -370,11 +376,10 @@ TimelineTab|changes events when
 CrashTab|crash blue screen restart hardware errors overheating
 CompareTab|difference compare
 ReportTab|html export condition
-SettingsTab|alerts language thresholds options simulation
+SettingsTab|alerts language thresholds options simulation automatic reminder calendar scheduled scan
 AboutTab|version licences guide help manual
 Home|state summary dashboard
 SpaceTab|space logs packages orphans</value></data>
-  <data name="SensorsTitle" xml:space="preserve"><value>All sensors</value></data>
   <data name="SensorsSearch" xml:space="preserve"><value>Search for a sensor</value></data>
   <data name="SensorsOpenAll" xml:space="preserve"><value>Expand all</value></data>
   <data name="SensorsCloseAll" xml:space="preserve"><value>Collapse all</value></data>
@@ -417,9 +422,8 @@ Write {1}</value></data>
   <data name="CleanAll" xml:space="preserve"><value>Select all</value></data>
   <data name="CleanNone" xml:space="preserve"><value>Clear all</value></data>
   <data name="CleanFiles" xml:space="preserve"><value>{0:N0} file(s)</value></data>
-  <data name="CleanStart" xml:space="preserve"><value>Ready to scan</value></data>
-  <data name="CleanStartText" xml:space="preserve"><value>AxoLot looks for temporary files and known caches, shows each one with its source, then lets you choose. Passwords, cookies and documents are never involved.</value></data>
   <data name="CleanEmptyCategory" xml:space="preserve"><value>Nothing to clean up here.</value></data>
+  <data name="CleanSafe" xml:space="preserve"><value>Passwords, cookies and documents are never involved.</value></data>
   <data name="CategoryNoteWindows" xml:space="preserve"><value>Temporary files and reports</value></data>
   <data name="CategoryNoteBrowsers" xml:space="preserve"><value>Cache only</value></data>
   <data name="CategoryNoteApps" xml:space="preserve"><value>App caches</value></data>
@@ -456,27 +460,28 @@ Source: {2}</value></data>
   <data name="ActionRefused" xml:space="preserve"><value>Not included:</value></data>
   <data name="OpenReport" xml:space="preserve"><value>Report</value></data>
   <data name="UpdatesTab" xml:space="preserve"><value>Updates</value></data>
-  <data name="UpdatesTitle" xml:space="preserve"><value>Keep your PC up to date</value></data>
   <data name="UpdatesIntro" xml:space="preserve"><value>Programs updated through winget, Microsoft’s source, queried only when you ask.</value></data>
-  <data name="UpdatesSearch" xml:space="preserve"><value>Search</value></data>
   <data name="UpdatesWindows" xml:space="preserve"><value>Windows Update</value></data>
   <data name="UpdatesAll" xml:space="preserve"><value>Update all</value></data>
   <data name="UpdatesOne" xml:space="preserve"><value>Update</value></data>
-  <data name="UpdatesReady" xml:space="preserve"><value>Ready to search</value></data>
+  <data name="UpdatesReady" xml:space="preserve"><value>Ready to scan</value></data>
   <data name="UpdatesNone" xml:space="preserve"><value>Programs up to date</value></data>
   <data name="UpdatesReadyText" xml:space="preserve"><value>winget checks each program’s hash. The search can take a minute.</value></data>
   <data name="UpdatesCount" xml:space="preserve"><value>{0} update(s) available.</value></data>
-  <data name="UpdatesUnreadable" xml:space="preserve"><value>{0} program(s) have a name too long to be read with certainty. Update them from their own menu.</value></data>
+  <data name="UpdatesUnreadable" xml:space="preserve"><value>Name too long to be read with certainty: {0} program(s). Update from the program itself instead.</value></data>
   <data name="UpdatesAction" xml:space="preserve"><value>Update {0}: {1} → {2}</value></data>
   <data name="UpdatesConfirm" xml:space="preserve"><value>Update:
 {0}
 
 Close these programs before you start. Some will ask for administrator permission themselves. The old version is noted in the history but not kept.</value></data>
   <data name="ProgramsTab" xml:space="preserve"><value>Uninstall</value></data>
-  <data name="ProgramsTitle" xml:space="preserve"><value>Uninstall cleanly</value></data>
-  <data name="ProgramsIntro" xml:space="preserve"><value>AxoLot runs the publisher’s uninstaller, checks the result, then looks for folders left behind in your profile.</value></data>
+  <data name="ProgramsIntro" xml:space="preserve"><value>AxoLot runs the publisher’s uninstaller, checks the result, then looks for folders left behind in your profile. Sorting by space measures each program without changing anything.</value></data>
   <data name="ProgramsSearch" xml:space="preserve"><value>Search for a program</value></data>
   <data name="ProgramsCount" xml:space="preserve"><value>{0} program(s). Store apps are managed in Windows Settings.</value></data>
+  <data name="ProgramsSort" xml:space="preserve"><value>Sort programs</value></data>
+  <data name="ProgramsByName" xml:space="preserve"><value>By name</value></data>
+  <data name="ProgramsBySize" xml:space="preserve"><value>By space used</value></data>
+  <data name="ProgramsTotal" xml:space="preserve"><value>Space measured: {0}.</value></data>
   <data name="ProgramsDate" xml:space="preserve"><value>installed on {0:d}</value></data>
   <data name="ProgramsRemove" xml:space="preserve"><value>Uninstall</value></data>
   <data name="ProgramsAction" xml:space="preserve"><value>Uninstall {0}</value></data>
@@ -503,12 +508,12 @@ It may contain settings or personal data.
 Risk: medium
 Reversible: yes, from the history</value></data>
   <data name="RepairTab" xml:space="preserve"><value>Repair</value></data>
-  <data name="RepairTitle" xml:space="preserve"><value>Repair Windows</value></data>
   <data name="RepairIntro" xml:space="preserve"><value>Microsoft tools only, from the gentlest to the most drastic. Run one only if you have a problem to fix.</value></data>
   <data name="RepairRun" xml:space="preserve"><value>Run</value></data>
   <data name="RepairBefore" xml:space="preserve"><value>Make a backup</value></data>
   <data name="RepairWindows" xml:space="preserve"><value>Windows and its updates</value></data>
   <data name="RepairDisk" xml:space="preserve"><value>Disk</value></data>
+  <data name="RepairFirst" xml:space="preserve"><value>Do this before a repair. The button opens the Recovery screen.</value></data>
   <data name="RepairNetwork" xml:space="preserve"><value>Network</value></data>
   <data name="RepairReport" xml:space="preserve"><value>Report: {0}</value></data>
   <data name="RepairWarning" xml:space="preserve"><value>Do not turn off the PC before it finishes. The full report will stay in the history.</value></data>
@@ -779,7 +784,6 @@ Reversible: yes, from the history</value></data>
   <data name="BlackBoxLast" xml:space="preserve"><value>Last value: {0}</value></data>
   <data name="SettingsBlackBox" xml:space="preserve"><value>Black box</value></data>
   <data name="SettingsBlackBoxText" xml:space="preserve"><value>Keeps the last ten minutes of readings before a sudden stop. Writes to the disk every 5 seconds, only while AxoLot or AxoPulse is running.</value></data>
-  <data name="CompareTitle" xml:space="preserve"><value>Before/after</value></data>
   <data name="CompareIntro" xml:space="preserve"><value>Readings taken before and after a change. Without readings on both sides, nothing is estimated.</value></data>
   <data name="CompareReadBoots" xml:space="preserve"><value>Read startup times</value></data>
   <data name="CompareBootsRead" xml:space="preserve"><value>Startups measured by Windows: {0}.</value></data>
@@ -911,15 +915,11 @@ Reversible: yes, from the history</value></data>
   <data name="DayLong" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy}</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>User guide (in French)</value></data>
   <data name="DupTab" xml:space="preserve"><value>Duplicates</value></data>
-  <data name="DupTitle" xml:space="preserve"><value>Duplicate files</value></data>
   <data name="DupIntro" xml:space="preserve"><value>Compares the content of your personal files. Nothing is ticked for you.</value></data>
-  <data name="DupScan" xml:space="preserve"><value>Search</value></data>
   <data name="DupStart" xml:space="preserve"><value>Find useless copies</value></data>
   <data name="DupStartText" xml:space="preserve"><value>AxoLot compares the content of files of at least {0}, without changing anything. Files kept in the cloud are not downloaded, and one copy of each file always stays. Folders read:
 {1}</value></data>
-  <data name="DupScanning" xml:space="preserve"><value>Searching…</value></data>
   <data name="DupProgress" xml:space="preserve"><value>{0:N0} files compared…</value></data>
-  <data name="DupStopped" xml:space="preserve"><value>Search stopped.</value></data>
   <data name="DupNothing" xml:space="preserve"><value>No duplicate files.</value></data>
   <data name="DupFound" xml:space="preserve"><value>{0:N0} file(s) with several copies: {1} can be recovered by keeping one copy of each.</value></data>
   <data name="DupFirst" xml:space="preserve"><value>The {0} heaviest groups are shown.</value></data>
@@ -934,7 +934,6 @@ Just before each move, AxoLot compares the copy byte by byte with the one you ke
   <data name="DupDone" xml:space="preserve"><value>{0:N0} copy(ies) quarantined, {1} in total. Can be undone from History; the space comes back after the purge.</value></data>
   <data name="WearTab" xml:space="preserve"><value>Wear</value></data>
   <data name="HomeGoWear" xml:space="preserve"><value>See wear</value></data>
-  <data name="WearTitle" xml:space="preserve"><value>Wear trends</value></data>
   <data name="WearIntro" xml:space="preserve"><value>SSD, battery and cooling. AxoLot keeps one reading per day while it is open, and only gives a trend after 60 days.</value></data>
   <data name="WearSsdNone" xml:space="preserve"><value>Drive wear not available</value></data>
   <data name="WearSsdNoneText" xml:space="preserve"><value>Only NVMe SSDs give their health log without administrator rights. SATA drives stay visible in Sensors, with full readings.</value></data>
@@ -985,7 +984,7 @@ Just before each move, AxoLot compares the copy byte by byte with the one you ke
   <data name="DriversInstall" xml:space="preserve"><value>Install</value></data>
   <data name="DriversNone" xml:space="preserve"><value>No driver offered</value></data>
   <data name="DriversNoneText" xml:space="preserve"><value>Windows Update has nothing newer for this PC. The manufacturer may offer a newer version, especially for the graphics card.</value></data>
-  <data name="DriversFirmware" xml:space="preserve"><value>{0} firmware update(s) (BIOS…) left to Windows Update or the manufacturer: a failure there could not be undone.</value></data>
+  <data name="DriversFirmware" xml:space="preserve"><value>Left to Windows Update or the manufacturer: {0} firmware update(s) (BIOS…). A failure there could not be undone.</value></data>
   <data name="DriversOlder" xml:space="preserve"><value>Older than the current one</value></data>
   <data name="DriversMissing" xml:space="preserve"><value>No driver</value></data>
   <data name="DriversSize" xml:space="preserve"><value>{0} at most</value></data>
@@ -1013,7 +1012,7 @@ To go back: Device Manager, Properties, Driver, Roll Back Driver.</value></data>
   <data name="StartupSourceLinux" xml:space="preserve"><value>https://specifications.freedesktop.org/autostart-spec/latest/: “Hidden=true” in your personal folder, the system file is not touched.</value></data>
   <data name="StartupNoDescription" xml:space="preserve"><value>No description</value></data>
   <data name="LinuxUpdatesIntro" xml:space="preserve"><value>Packages from your distribution, from the repositories it has set up, drivers included. The search uses the network, only when you ask.</value></data>
-  <data name="LinuxUpdatesReady" xml:space="preserve"><value>Search for updates to your system: programs, kernel and drivers. Nothing is installed without your agreement.</value></data>
+  <data name="LinuxUpdatesReady" xml:space="preserve"><value>AxoLot looks for updates to your system: programs, kernel and drivers. Nothing is installed without your agreement.</value></data>
   <data name="LinuxUpdatesNone" xml:space="preserve"><value>Everything is up to date</value></data>
   <data name="LinuxUpdatesNoneText" xml:space="preserve"><value>Your distribution’s repositories offer nothing newer.</value></data>
   <data name="LinuxUpdatesWarning" xml:space="preserve"><value>A repository did not respond: the list may be incomplete.</value></data>
@@ -1034,7 +1033,6 @@ Do not turn the PC off before the end. Closing the window does not interrupt the
   <data name="LinuxRestart" xml:space="preserve"><value>Restart the PC</value></data>
   <data name="LinuxRestartText" xml:space="preserve"><value>The kernel, a driver or a system component was updated: it will be used after a restart.</value></data>
   <data name="SpaceTab" xml:space="preserve"><value>Packages and logs</value></data>
-  <data name="SpaceTitle" xml:space="preserve"><value>Slim down the system</value></data>
   <data name="SpaceIntro" xml:space="preserve"><value>Two clean-ups done by your distribution’s own tools. They are permanent: nothing goes through quarantine.</value></data>
   <data name="SpaceNone" xml:space="preserve"><value>Nothing to slim down on this system</value></data>
   <data name="SpaceFacts" xml:space="preserve"><value>{0:N0} file(s), {1}</value></data>
@@ -1097,15 +1095,11 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="DriversIntro" xml:space="preserve"><value>Drivers offered by Windows Update, the only source used, and drivers already installed.</value></data>
   <data name="DriversOffered" xml:space="preserve"><value>Offered by Windows Update</value></data>
   <data name="DriversInstalled" xml:space="preserve"><value>Installed drivers</value></data>
-  <data name="DriversReadyText" xml:space="preserve"><value>Click “Search”. Windows checks each driver’s signature before installing it.</value></data>
+  <data name="DriversReadyText" xml:space="preserve"><value>Click “Scan”. Windows checks each driver’s signature before installing it.</value></data>
   <data name="ServicesIntro" xml:space="preserve"><value>Only change what you know. Every change can be undone from the history.</value></data>
   <data name="TasksIntro" xml:space="preserve"><value>Tasks added by programs. Every change can be undone from the history.</value></data>
-  <data name="BigTab" xml:space="preserve"><value>Large files</value></data>
-  <data name="BigTitle" xml:space="preserve"><value>The largest files</value></data>
   <data name="BigStartText" xml:space="preserve"><value>AxoLot shows the drive’s 100 largest files and opens their location. On a well-filled disk, this takes a few minutes.</value></data>
-  <data name="DiskCareTab" xml:space="preserve"><value>Disk care</value></data>
   <data name="DiskCareIntro" xml:space="preserve"><value>File system check and repair with CHKDSK, Microsoft’s tool.</value></data>
-  <data name="NetworkTitle" xml:space="preserve"><value>Repair the network</value></data>
   <data name="NetworkIntro" xml:space="preserve"><value>Use only if the connection has problems, in this order. Then restart the PC.</value></data>
   <data name="RecoveryTab" xml:space="preserve"><value>Recovery</value></data>
   <data name="RecoveryTitle" xml:space="preserve"><value>Being able to go back</value></data>
@@ -1116,10 +1110,8 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="RecoveryWindows" xml:space="preserve"><value>Windows recovery options</value></data>
   <data name="RecoveryWindowsText" xml:space="preserve"><value>Opens Windows Settings: go back to the previous version, advanced startup or reset.</value></data>
   <data name="RecoveryOpen" xml:space="preserve"><value>Open</value></data>
-  <data name="ScheduleIntro" xml:space="preserve"><value>A scheduled scan never changes your PC: it only notifies you.</value></data>
   <data name="SettingsTab" xml:space="preserve"><value>Preferences</value></data>
   <data name="RegTab" xml:space="preserve"><value>Registry</value></data>
-  <data name="RegTitle" xml:space="preserve"><value>Clean the registry</value></data>
   <data name="RegIntro" xml:space="preserve"><value>Only entries whose file is gone. This tidies the registry; it does not speed up the PC.</value></data>
   <data name="RegReadyText" xml:space="preserve"><value>AxoLot reads five locations documented by Microsoft, and nothing else. If there is any doubt, the entry is not offered. Every removal can be undone from the history.</value></data>
   <data name="RegFound" xml:space="preserve"><value>{0} entry(ies) without a file.</value></data>
@@ -1133,7 +1125,7 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="RegConfirm" xml:space="preserve"><value>Remove {0} registry entry(ies):
 {1}
 
-Their full content is kept in the history, where you can restore them.</value></data>
+The full content is kept in the history, where you can restore everything.</value></data>
   <data name="OrphanAppPath" xml:space="preserve"><value>Application paths</value></data>
   <data name="OrphanAppPathText" xml:space="preserve"><value>Run command shortcuts to a missing program.</value></data>
   <data name="OrphanOpenWith" xml:space="preserve"><value>“Open with” menu</value></data>
@@ -1145,7 +1137,6 @@ Their full content is kept in the history, where you can restore them.</value></
   <data name="OrphanSharedDll" xml:space="preserve"><value>Shared libraries</value></data>
   <data name="OrphanSharedDllText" xml:space="preserve"><value>Usage counts of missing files.</value></data>
   <data name="ShredTab" xml:space="preserve"><value>Shredder</value></data>
-  <data name="ShredTitle" xml:space="preserve"><value>Shred files</value></data>
   <data name="ShredIntro" xml:space="preserve"><value>Overwrites the content, then deletes the file. There is no way back.</value></data>
   <data name="ShredChoose" xml:space="preserve"><value>Choose files</value></data>
   <data name="ShredRun" xml:space="preserve"><value>Shred permanently</value></data>
@@ -1167,7 +1158,6 @@ Everywhere: copies, backups and restore points are not touched.</value></data>
 No backup is made and it cannot be undone.</value></data>
   <data name="ShredConfirmFlash" xml:space="preserve"><value>At least one of these files is not on a hard disk: it will be deleted, but its old content may remain inside the drive.</value></data>
   <data name="EmptyTab" xml:space="preserve"><value>Empty folders</value></data>
-  <data name="EmptyTitle" xml:space="preserve"><value>Empty folders</value></data>
   <data name="EmptyIntro" xml:space="preserve"><value>Folders without any file in your personal folders. Every removal can be undone from the history.</value></data>
   <data name="EmptyReady" xml:space="preserve"><value>AxoLot looks at your Documents, Desktop, Pictures, Music, Videos, Downloads and OneDrive. Program folders are left alone: some programs expect theirs, even empty.</value></data>
   <data name="EmptyFound" xml:space="preserve"><value>{0} empty folder(s).</value></data>
@@ -1181,7 +1171,6 @@ No backup is made and it cannot be undone.</value></data>
 
 No file is touched.</value></data>
   <data name="CustomTab" xml:space="preserve"><value>My folders</value></data>
-  <data name="CustomTitle" xml:space="preserve"><value>Clean my folders</value></data>
   <data name="CustomIntro" xml:space="preserve"><value>For the cache of a program AxoLot does not know. Files go to quarantine.</value></data>
   <data name="CustomAdd" xml:space="preserve"><value>Add a folder</value></data>
   <data name="CustomNone" xml:space="preserve"><value>No folder added</value></data>
@@ -1198,7 +1187,6 @@ No file is touched.</value></data>
 Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="ChosenSource" xml:space="preserve"><value>Files you chose</value></data>
   <data name="ContextTab" xml:space="preserve"><value>Right-click menu</value></data>
-  <data name="ContextTitle" xml:space="preserve"><value>Right-click menu</value></data>
   <data name="ContextIntro" xml:space="preserve"><value>Entries added by your programs. Switch off: the entry is hidden, never deleted.</value></data>
   <data name="ContextNone" xml:space="preserve"><value>No added entry</value></data>
   <data name="ContextNoneText" xml:space="preserve"><value>Only Windows entries are present.</value></data>
@@ -1209,7 +1197,6 @@ Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="ContextFolders" xml:space="preserve"><value>Folders</value></data>
   <data name="ContextBackground" xml:space="preserve"><value>Folder background</value></data>
   <data name="ContextDrives" xml:space="preserve"><value>Drives</value></data>
-  <data name="VirusTab" xml:space="preserve"><value>Antivirus</value></data>
   <data name="VirusGroup" xml:space="preserve"><value>Microsoft Defender</value></data>
   <data name="VirusIntro" xml:space="preserve"><value>Runs Microsoft Defender, the Windows antivirus. AxoLot has no antivirus of its own.</value></data>
   <data name="ToolVirusScan" xml:space="preserve"><value>Quick scan</value></data>
@@ -1244,7 +1231,6 @@ Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="FirewallEmpty" xml:space="preserve"><value>No added rule</value></data>
   <data name="FirewallEmptyText" xml:space="preserve"><value>Only rules shipped with Windows allow connections.</value></data>
   <data name="AppsTab" xml:space="preserve"><value>Preinstalled apps</value></data>
-  <data name="AppsTitle" xml:space="preserve"><value>Apps shipped with Windows</value></data>
   <data name="AppsIntro" xml:space="preserve"><value>Those you can do without, for your account only. The Microsoft Store lets you put them back.</value></data>
   <data name="AppsReady" xml:space="preserve"><value>The list comes from AxoLot and contains no Windows component. Apps that keep data only on this PC, such as Sticky Notes, are not in it.</value></data>
   <data name="AppsFound" xml:space="preserve"><value>{0} app(s) present.</value></data>
@@ -1256,9 +1242,8 @@ Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="AppsConfirm" xml:space="preserve"><value>Remove {0} app(s) from your account:
 {1}
 
-Their settings on this PC are lost. To put them back, search for their name in the Microsoft Store.</value></data>
+The related settings on this PC are lost. To go back, search for the name in the Microsoft Store.</value></data>
   <data name="DownTab" xml:space="preserve"><value>Downloads</value></data>
-  <data name="DownTitle" xml:space="preserve"><value>Old downloads</value></data>
   <data name="DownIntro" xml:space="preserve"><value>What you downloaded and nothing has changed for {0} days.</value></data>
   <data name="DownReady" xml:space="preserve"><value>The largest come first. What you choose goes to quarantine, where you can restore it.</value></data>
   <data name="DownFound" xml:space="preserve"><value>{0} item(s), {1}.</value></data>
@@ -1270,16 +1255,10 @@ Their settings on this PC are lost. To put them back, search for their name in t
 {1}
 
 Space is freed when you purge the quarantine, in the history.</value></data>
-  <data name="AppSpaceTab" xml:space="preserve"><value>Space per program</value></data>
-  <data name="AppSpaceTitle" xml:space="preserve"><value>Space used by each program</value></data>
-  <data name="AppSpaceIntro" xml:space="preserve"><value>Measuring changes nothing. “Uninstall” opens the Uninstall screen on the chosen program.</value></data>
-  <data name="AppSpaceReady" xml:space="preserve"><value>AxoLot measures each program’s folder and its data in your profile. Store apps are not counted.</value></data>
-  <data name="AppSpaceFound" xml:space="preserve"><value>{0} program(s), {1}.</value></data>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Program: {0}</value></data>
   <data name="AppSpaceAnnounced" xml:space="preserve"><value>Program: {0}, stated by the publisher</value></data>
   <data name="AppSpaceData" xml:space="preserve"><value>Data: {0}</value></data>
   <data name="StorageTab" xml:space="preserve"><value>Free space</value></data>
-  <data name="StorageTitle" xml:space="preserve"><value>Free space over time</value></data>
   <data name="StorageIntro" xml:space="preserve"><value>One reading a day, when AxoLot opens or during a scheduled scan. Nothing leaves this PC.</value></data>
   <data name="StorageChange" xml:space="preserve"><value>{0} days: {1}</value></data>
   <data name="StorageWait" xml:space="preserve"><value>Tracked since {0:d}, {1} reading(s). The change will show after a week.</value></data>
@@ -1322,7 +1301,7 @@ Space is freed when you purge the quarantine, in the history.</value></data>
   <data name="VersionOffered" xml:space="preserve"><value>Offered by Windows Update</value></data>
   <data name="VersionPinned" xml:space="preserve"><value>Version held by a policy</value></data>
   <data name="VersionBlocked" xml:space="preserve"><value>To sort out before starting</value></data>
-  <data name="VersionReady" xml:space="preserve"><value>Click “Search”. Install pending fixes first: Windows Update only offers a new version to an up-to-date PC.</value></data>
+  <data name="VersionReady" xml:space="preserve"><value>Click “Scan”. Install pending fixes first: Windows Update only offers a new version to an up-to-date PC.</value></data>
   <data name="VersionNone" xml:space="preserve"><value>No newer version offered</value></data>
   <data name="VersionNoneText" xml:space="preserve"><value>Your PC already has the latest version, is missing fixes, or Microsoft is waiting for a known issue on this hardware to be solved.</value></data>
   <data name="VersionFrom" xml:space="preserve"><value>From {0} to {1}. Your files and programs stay in place.</value></data>

@@ -129,7 +129,7 @@ internal static class WearData
 /// <summary>Tendances d'usure : SSD, batterie, refroidissement. Aucun pronostic sans 60 jours de relevés.</summary>
 public sealed class WearView : ActionView
 {
-    public WearView() : base(Strings.WearTitle, Strings.WearIntro) => Children.Add(AxoTheme.Scroll(List));
+    public WearView() : base(Strings.WearTab, Strings.WearIntro) => Children.Add(AxoTheme.Scroll(List));
 
     protected override async Task LoadAsync()
     {

@@ -33,13 +33,17 @@ public sealed class RepairView : ActionView
 
     private readonly StackPanel _report = new() { Spacing = 10, IsVisible = false };
 
-    /// <param name="shown">Outils de cet écran : réparation, disque, réseau ou récupération.</param>
-    public RepairView(string title, string intro, params RepairTool[] shown) : base(title, intro)
+    /// <param name="shown">Outils de cet écran : réparation, récupération, ou antivirus dans l'écran Sécurité.</param>
+    public RepairView(ScreenTitle? title, string intro, params RepairTool[] shown) : base(title, intro)
     {
         Children.Add(AxoTheme.Scroll(new StackPanel { Spacing = 16, Children = { _report, List } }));
+        if (shown.Contains(RepairTool.SystemFiles)) // un seul bouton pour créer un point : il est dans Récupération
+            List.Children.Add(Row(Icons.Undo, "AxoAccent", Strings.ToolRestorePoint, Strings.RepairFirst, Action(Strings.RecoveryOpen, Strings.RecoveryTab, () => AxoApp.Open(Strings.RecoveryTab))));
         foreach (var group in Tools.Where(t => shown.Contains(t.Id)).GroupBy(t => t.Group))
         {
             List.Children.Add(Section(group.Key));
+            if (group.Key == Strings.RepairDisk) List.Children.Add(AxoTheme.Text(Strings.DiskCareIntro, 13, secondary: true));
+            if (group.Key == Strings.RepairNetwork) List.Children.Add(AxoTheme.Text(Strings.NetworkIntro, 13, secondary: true));
             foreach (var tool in group)
             {
                 var name = CareText.Get($"Tool{tool.Id}");

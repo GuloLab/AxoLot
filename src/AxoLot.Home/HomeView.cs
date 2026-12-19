@@ -31,7 +31,7 @@ public sealed class HomeView : DockPanel
         _pulse = pulse;
         _refresh.Click += (_, _) => RunChecks();
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(Strings.HomeTitle, _status, _refresh);
+        var header = AxoTheme.Header(new ScreenTitle(Strings.Home, Strings.HomeTitle), _status, _refresh);
         SetDock(header, Dock.Top);
         Children.Add(header);
 
@@ -49,6 +49,7 @@ public sealed class HomeView : DockPanel
             Spacing = 14,
             Children =
             {
+                Welcome(),
                 new AutoGrid(150)
                 {
                     Children =
@@ -73,6 +74,26 @@ public sealed class HomeView : DockPanel
         base.OnAttachedToVisualTree(e);
         _pulse.Start(this);
         RunChecks();
+    }
+
+    /// <summary>À la première ouverture seulement : ce que fait AxoLot, ce qu'il ne fait pas, par où commencer.</summary>
+    private Border Welcome()
+    {
+        var done = AxoTheme.Button(Strings.WelcomeDone, accent: true);
+        done.HorizontalAlignment = HorizontalAlignment.Left;
+        var card = AxoTheme.Card(new StackPanel
+        {
+            Spacing = 10,
+            Children =
+            {
+                AxoTheme.Text(Strings.WelcomeTitle, 18, weight: FontWeight.SemiBold), AxoTheme.Text(Strings.WelcomeDoes), AxoTheme.Text(Strings.WelcomeNever),
+                AxoTheme.Text(CareText.Format(Strings.WelcomeStart, OperatingSystem.IsMacOS() ? "⌘K" : "Ctrl+K")), done,
+            },
+        });
+        card.IsVisible = !_pulse.Monitor.Settings.Welcomed;
+        done.Click += (_, _) => _pulse.Monitor.Change(s => s.Welcomed = true);
+        _pulse.Monitor.SettingsChanged += () => card.IsVisible = !_pulse.Monitor.Settings.Welcomed;
+        return card;
     }
 
     private static Border Titled(string title, Control content) =>

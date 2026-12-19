@@ -60,7 +60,7 @@ public sealed class PulseHost
     }
 
     /// <summary>En-tête des écrans de monitoring : état des relevés et bouton d'accès complet.</summary>
-    internal Control Header(string title, params Control[] actions)
+    internal Control Header(ScreenTitle title, params Control[] actions)
     {
         var status = AxoTheme.Text(Strings.PulseStarting, 13, secondary: true);
         AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);

@@ -48,6 +48,8 @@ public partial class LanguageTests
             Assert.True(Places(text).SequenceEqual(Places(english[key])), key);
             Assert.Equal(text.Length == 0, english[key].Length == 0);
             if (Places(text).Length > 0) _ = string.Format(text, values) + string.Format(english[key], values);
+            // « 1 élément(s) y sont » deviendrait « 1 élément y sont » : le verbe doit rester hors de la phrase.
+            Assert.DoesNotMatch(@"\(s\)( [^ .,:;]+)? (sont|ont|seront|have|were|are)\b", text + english[key]);
             Assert.False(FrenchLeft().IsMatch(english[key]), $"{key} : {english[key]}");
             Assert.False(StraightQuote().IsMatch(text), $"{key} : {text}");
         }

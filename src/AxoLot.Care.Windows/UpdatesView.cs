@@ -12,9 +12,9 @@ public sealed class UpdatesView : ActionView
     private string? _error;
     private int _unreadable;
 
-    public UpdatesView() : this(AxoTheme.Button(Strings.UpdatesSearch, Icons.Refresh, accent: true)) { }
+    public UpdatesView() : this(AxoTheme.Button(Strings.CleanScan, Icons.Refresh, accent: true)) { }
 
-    private UpdatesView(Button search) : base(Strings.UpdatesTitle, Strings.UpdatesIntro, search)
+    private UpdatesView(Button search) : base(Strings.UpdatesTab, Strings.UpdatesIntro, search)
     {
         search.Click += (_, _) => Run(SearchAsync);
         Children.Add(AxoTheme.Scroll(List));

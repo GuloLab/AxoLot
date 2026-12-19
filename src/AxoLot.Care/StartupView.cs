@@ -23,7 +23,7 @@ public sealed class StartupView : DockPanel
         var refresh = AxoTheme.Button(Strings.Refresh, Icons.Refresh);
         refresh.Click += (_, _) => Run(() => Task.FromResult<string?>(Intro));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(Strings.StartupTitle, _status, refresh);
+        var header = AxoTheme.Header(Strings.StartupTab, _status, refresh);
         _count.Margin = new Thickness(0, 0, 0, 12);
         SetDock(header, Dock.Top);
         SetDock(_count, Dock.Top);
@@ -58,7 +58,7 @@ public sealed class StartupView : DockPanel
     private Border Build(StartupProgram program)
     {
         var toggle = new ToggleSwitch { IsChecked = program.Enabled, VerticalAlignment = VerticalAlignment.Center };
-        AutomationProperties.SetName(toggle, CareText.Format(Strings.StartupToggle, program.Name));
+        AutomationProperties.SetName(toggle, CareText.Format(Strings.StartupToggle, program.Label));
         toggle.IsCheckedChanged += (_, _) => Run(() => ToggleAsync(program));
 
         var (signature, color) = program switch
@@ -75,7 +75,7 @@ public sealed class StartupView : DockPanel
             Width = 40, Height = 40, CornerRadius = new CornerRadius(10), Background = AxoTheme.Brush("AxoBgElevated"), VerticalAlignment = VerticalAlignment.Center,
             Child = new TextBlock
             {
-                Text = program.Name[..1].ToUpperInvariant(), FontSize = 16, FontWeight = FontWeight.SemiBold, Foreground = AxoTheme.Brush("AxoTextSecondary"),
+                Text = program.Label[..1].ToUpperInvariant(), FontSize = 16, FontWeight = FontWeight.SemiBold, Foreground = AxoTheme.Brush("AxoTextSecondary"),
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             },
         };
@@ -87,8 +87,9 @@ public sealed class StartupView : DockPanel
             Spacing = 2, VerticalAlignment = VerticalAlignment.Center,
             Children =
             {
-                AxoTheme.Text(program.Name, 14, weight: FontWeight.SemiBold),
-                AxoTheme.Text((program.Publisher ?? (OperatingSystem.IsWindows() ? Strings.StartupNoPublisher : Strings.StartupNoDescription)) + (program.Admin ? " · " + Strings.StartupAllUsers : ""), 12, secondary: true),
+                AxoTheme.Text(program.Label, 14, weight: FontWeight.SemiBold),
+                AxoTheme.Text((program.Publisher ?? (OperatingSystem.IsWindows() ? Strings.StartupNoPublisher : Strings.StartupNoDescription)) + (program.Admin ? " · " + Strings.StartupAllUsers : "")
+                    + (program.Label == program.Name ? "" : " · " + program.Name), 12, secondary: true),
                 command,
             },
         };
@@ -106,7 +107,7 @@ public sealed class StartupView : DockPanel
 
     private async Task<string?> ToggleAsync(StartupProgram program)
     {
-        var description = CareText.Format(program.Enabled ? Strings.StartupDisableAction : Strings.StartupEnableAction, program.Name);
+        var description = CareText.Format(program.Enabled ? Strings.StartupDisableAction : Strings.StartupEnableAction, program.Label);
         var request = CareModule.Platform.ToggleStartup(program, description, Source);
         var engine = program.Admin ? null : await Task.Run(() => CareModule.Platform.CreateUserEngine());
         var plan = await Task.Run(() => engine?.Preview([request]) ?? CareModule.Platform.PreviewAdmin([request]));

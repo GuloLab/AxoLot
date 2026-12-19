@@ -55,6 +55,7 @@ public sealed class PulseMonitor : IDisposable
     public bool GpuPaused { get; private set; }
     public bool HasHistory => _history is not null;
     public string? Message { get; private set; }
+    internal SessionRecorder? Recording { get; private set; }
 
     public event Action? Updated;
     public event Action<PulseAlert>? AlertRaised;
@@ -143,6 +144,27 @@ public sealed class PulseMonitor : IDisposable
         select (card.Kind == HardwareKind.Gpu ? card.Hardware.Split(' ', '(')[0] : SensorText.Kind(card.Kind),
             SensorText.Short(metric.Reading), SensorText.Value(metric.Reading.Unit, metric.Reading.Value));
 
+    public void StartSession()
+    {
+        Recording = new(DateTimeOffset.Now);
+        Updated?.Invoke();
+    }
+
+    /// <returns>null si rien n'a été mesuré.</returns>
+    public Session? StopSession()
+    {
+        if (Recording is not { } recording) return null;
+        Recording = null;
+        var session = recording.Stop(DateTimeOffset.Now);
+        if (session.Values.Length == 0) return null;
+        Change(s =>
+        {
+            s.Sessions.Insert(0, session);
+            if (s.Sessions.Count > Session.Kept) s.Sessions.RemoveRange(Session.Kept, s.Sessions.Count - Session.Kept);
+        });
+        return session;
+    }
+
     public void ResetStats()
     {
         foreach (var s in Sensors) s.Stats.Reset();
@@ -173,6 +195,7 @@ public sealed class PulseMonitor : IDisposable
     public void Dispose()
     {
         _disposed = true;
+        StopSession(); // fenêtre fermée pendant une session : elle est gardée
         _limited?.Cancel();
         _full?.Cancel();
         _writing.Wait(TimeSpan.FromSeconds(2));
@@ -261,6 +284,7 @@ public sealed class PulseMonitor : IDisposable
         foreach (var state in Sensors)
             if (!present.Contains(state.Reading.Id)) state.Add(frame.Time, state.Reading with { Value = null });
 
+        Recording?.Add(Sensors);
         var blackBox = Settings.BlackBox;
         if (_history is { } history)
             _writing = _writing.ContinueWith(_ => { history.BlackBox = blackBox; history.Add(frame.Time, corrected); }, TaskScheduler.Default)
@@ -271,6 +295,7 @@ public sealed class PulseMonitor : IDisposable
     private void Raise(PulseAlert alert)
     {
         Alerts.Insert(0, alert);
+        Recording?.Add(alert);
         if (Alerts.Count > 50) Alerts.RemoveAt(50);
         AlertRaised?.Invoke(alert);
     }

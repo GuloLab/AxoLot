@@ -14,9 +14,9 @@ public sealed class LinuxUpdatesView : ActionView
     private string? _warning;
     private bool _restart;
 
-    public LinuxUpdatesView() : this(AxoTheme.Button(Strings.UpdatesSearch, Icons.Refresh, accent: true)) { }
+    public LinuxUpdatesView() : this(AxoTheme.Button(Strings.CleanScan, Icons.Refresh, accent: true)) { }
 
-    private LinuxUpdatesView(Button search) : base(Strings.UpdatesTitle, Strings.LinuxUpdatesIntro, search)
+    private LinuxUpdatesView(Button search) : base(Strings.UpdatesTab, Strings.LinuxUpdatesIntro, search)
     {
         search.Click += (_, _) => Run(SearchAsync);
         Children.Add(AxoTheme.Scroll(List));

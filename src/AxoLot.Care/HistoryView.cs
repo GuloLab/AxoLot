@@ -34,7 +34,7 @@ public sealed class HistoryView : DockPanel
         refresh.Click += (_, _) => Run(() => Task.FromResult<string?>(null));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
 
-        var header = AxoTheme.Header(Strings.HistoryTitle,
+        var header = AxoTheme.Header(new ScreenTitle(Strings.History, Strings.HistoryTitle),
             new StackPanel { Spacing = 6, Children = { AxoTheme.Text(Strings.HistoryIntro, 13, secondary: true), _quarantineText, _status } }, refresh, _purge);
         SetDock(header, Dock.Top);
         Children.Add(header);
