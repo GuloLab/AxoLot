@@ -346,7 +346,7 @@ Source : {2}</value></data>
   <data name="SearchResults" xml:space="preserve"><value>Écrans trouvés</value></data>
   <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporaire place espace libérer corbeille vider navigateur nettoyer poubelle
 StartupTab|lent allumage lancement automatique programmes boot
-RegTab|regedit clés orphelines
+RegTab|regedit clés orphelines raccourcis cassés lnk bureau
 EmptyTab|répertoires
 CustomTab|cache personnel
 ContextTab|menu souris explorateur
@@ -367,7 +367,7 @@ DownTab|anciens téléchargés
 ShredTab|effacer définitivement supprimer fichier
 WearTab|batterie ssd santé vieillissement durée de vie
 StorageTab|place espace libre évolution disque plein
-RepairTab|sfc dism windows abîmé point de restauration chkdsk erreurs vérifier ssd internet wifi connexion winsock dns réseau entretien du disque
+RepairTab|trim ssd sfc dism windows abîmé point de restauration chkdsk erreurs vérifier ssd internet wifi connexion winsock dns réseau entretien du disque
 SystemServices|arrière-plan services démarrage
 SystemTasks|planificateur automatique
 History|annuler quarantaine purger journal machine à remonter
@@ -1099,7 +1099,7 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="ServicesIntro" xml:space="preserve"><value>Ne change que ce que tu connais. Chaque changement s’annule depuis l’historique.</value></data>
   <data name="TasksIntro" xml:space="preserve"><value>Tâches ajoutées par les programmes. Chaque changement s’annule depuis l’historique.</value></data>
   <data name="BigStartText" xml:space="preserve"><value>AxoLot montre les 100 plus gros fichiers du lecteur et ouvre leur emplacement. Sur un disque bien rempli, cela prend quelques minutes.</value></data>
-  <data name="DiskCareIntro" xml:space="preserve"><value>Contrôle et réparation du système de fichiers par CHKDSK, l’outil de Microsoft.</value></data>
+  <data name="DiskCareIntro" xml:space="preserve"><value>Contrôle, réparation et entretien avec les outils de Microsoft.</value></data>
   <data name="NetworkIntro" xml:space="preserve"><value>À n’utiliser que si la connexion pose problème, dans cet ordre. Redémarre ensuite le PC.</value></data>
   <data name="RecoveryTab" xml:space="preserve"><value>Récupération</value></data>
   <data name="RecoveryTitle" xml:space="preserve"><value>Pouvoir revenir en arrière</value></data>
@@ -1111,21 +1111,21 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="RecoveryWindowsText" xml:space="preserve"><value>Ouvre les Paramètres de Windows : retour à la version précédente, démarrage avancé ou réinitialisation.</value></data>
   <data name="RecoveryOpen" xml:space="preserve"><value>Ouvrir</value></data>
   <data name="SettingsTab" xml:space="preserve"><value>Préférences</value></data>
-  <data name="RegTab" xml:space="preserve"><value>Registre</value></data>
-  <data name="RegIntro" xml:space="preserve"><value>Seulement les entrées dont le fichier a disparu. Cela range le registre, sans accélérer le PC.</value></data>
-  <data name="RegReadyText" xml:space="preserve"><value>AxoLot lit cinq emplacements documentés par Microsoft, et rien d’autre. Au moindre doute, l’entrée n’est pas proposée. Chaque retrait s’annule depuis l’historique.</value></data>
-  <data name="RegFound" xml:space="preserve"><value>{0} entrée(s) sans fichier.</value></data>
-  <data name="RegNone" xml:space="preserve"><value>Aucune entrée à retirer</value></data>
-  <data name="RegNoneText" xml:space="preserve"><value>AxoLot n’a trouvé aucune entrée dont le fichier a disparu avec certitude.</value></data>
+  <data name="RegTab" xml:space="preserve"><value>Registre et raccourcis</value></data>
+  <data name="RegIntro" xml:space="preserve"><value>Seulement ce qui mène à un fichier disparu. Cela range le PC, sans l’accélérer.</value></data>
+  <data name="RegReadyText" xml:space="preserve"><value>AxoLot lit cinq emplacements du registre, le Bureau et le menu Démarrer, et rien d’autre. Au moindre doute, l’élément n’est pas proposé. Chaque retrait s’annule depuis l’historique.</value></data>
+  <data name="RegFound" xml:space="preserve"><value>{0} élément(s) sans fichier.</value></data>
+  <data name="RegNone" xml:space="preserve"><value>Rien à retirer</value></data>
+  <data name="RegNoneText" xml:space="preserve"><value>AxoLot n’a trouvé aucune entrée ni aucun raccourci dont le fichier a disparu avec certitude.</value></data>
   <data name="RegAll" xml:space="preserve"><value>Tout cocher ou décocher</value></data>
   <data name="RegMissing" xml:space="preserve"><value>Fichier disparu : {0}</value></data>
   <data name="RegEveryone" xml:space="preserve"><value>Tous les comptes</value></data>
-  <data name="RegRemove" xml:space="preserve"><value>Retirer {0} entrée(s)</value></data>
+  <data name="RegRemove" xml:space="preserve"><value>Retirer {0} élément(s)</value></data>
   <data name="RegAction" xml:space="preserve"><value>Entrée du registre retirée : {0}</value></data>
-  <data name="RegConfirm" xml:space="preserve"><value>Retirer {0} entrée(s) du registre :
+  <data name="RegConfirm" xml:space="preserve"><value>Retirer {0} élément(s) :
 {1}
 
-Le contenu complet est gardé dans l’historique, d’où tu peux tout remettre.</value></data>
+Tout est gardé dans l’historique, d’où tu peux tout remettre.</value></data>
   <data name="OrphanAppPath" xml:space="preserve"><value>Chemins d’applications</value></data>
   <data name="OrphanAppPathText" xml:space="preserve"><value>Raccourcis de la commande Exécuter vers un programme absent.</value></data>
   <data name="OrphanOpenWith" xml:space="preserve"><value>Menu « Ouvrir avec »</value></data>
@@ -1367,4 +1367,22 @@ Après : redémarrage nécessaire. Le retour n’est possible que dans les Param
   <data name="MacIntegrityOff" xml:space="preserve"><value>Un programme peut modifier des fichiers de macOS. Si ce n’est pas voulu, réactive-la depuis la récupération : csrutil enable.</value></data>
   <data name="MacGatekeeperOff" xml:space="preserve"><value>macOS ne vérifie plus les applications téléchargées. Réglages Système, Confidentialité et sécurité.</value></data>
   <data name="MacFileVaultOff" xml:space="preserve"><value>Si ce Mac est volé, ses fichiers peuvent être lus plus facilement. Réglages Système, Confidentialité et sécurité. Garde bien la clé de secours.</value></data>
+  <data name="ToolTrim" xml:space="preserve"><value>Entretenir le SSD (TRIM)</value></data>
+  <data name="ToolTrimText" xml:space="preserve"><value>Windows redit au SSD quels blocs sont libres. Un fichier déjà supprimé ne pourra sans doute plus être récupéré. Quelques secondes à quelques minutes.</value></data>
+  <data name="ToolTrimOf" xml:space="preserve"><value>Entretien du SSD {0}</value></data>
+  <data name="TrimOn" xml:space="preserve"><value>TRIM actif.</value></data>
+  <data name="TrimOff" xml:space="preserve"><value>TRIM coupé par un réglage de Windows : le SSD ne sait plus quels blocs sont libres.</value></data>
+  <data name="TrimMissing" xml:space="preserve"><value>Ce SSD n’annonce pas le TRIM à Windows. C’est courant avec un boîtier USB.</value></data>
+  <data name="TrimUnknown" xml:space="preserve"><value>Non disponible : ce disque ne répond pas à la question.</value></data>
+  <data name="TrimLast" xml:space="preserve"><value>Dernier entretien par Windows : {0:g}.</value></data>
+  <data name="TrimNever" xml:space="preserve"><value>Le journal de Windows ne garde aucun entretien.</value></data>
+  <data name="TrimText" xml:space="preserve"><value>Windows s’en charge seul, à intervalles réguliers. Le lancer ici n’accélère pas le PC.</value></data>
+  <data name="OrphanShortcut" xml:space="preserve"><value>Raccourcis</value></data>
+  <data name="OrphanShortcutText" xml:space="preserve"><value>Raccourcis du Bureau et du menu Démarrer vers un fichier ou un programme absent.</value></data>
+  <data name="ShortcutAction" xml:space="preserve"><value>Raccourci retiré : {0}</value></data>
+  <data name="ReleaseText" xml:space="preserve"><value>AxoLot ne cherche jamais de nouvelle version tout seul. Le bouton interroge GitHub, qui voit alors ton adresse Internet. Rien n’est téléchargé.</value></data>
+  <data name="ReleaseCheck" xml:space="preserve"><value>Chercher une nouvelle version</value></data>
+  <data name="ReleaseNone" xml:space="preserve"><value>Aucune version plus récente n’est publiée.</value></data>
+  <data name="ReleaseFound" xml:space="preserve"><value>La version {0} est disponible.</value></data>
+  <data name="ReleaseOpen" xml:space="preserve"><value>Ouvrir sa page</value></data>
 </root>

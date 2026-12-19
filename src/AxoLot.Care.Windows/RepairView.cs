@@ -24,6 +24,7 @@ public sealed class RepairView : ActionView
         new(RepairTool.SystemFiles, Icons.Wrench, Strings.RepairWindows, Risk.Medium, SystemFiles),
         new(RepairTool.DiskScan, Icons.Disk, Strings.RepairDisk, Risk.Low, Disk),
         new(RepairTool.DiskFix, Icons.Disk, Strings.RepairDisk, Risk.Medium, Disk),
+        new(RepairTool.Trim, Icons.Disk, Strings.RepairDisk, Risk.Low, Trim.Source),
         new(RepairTool.Winsock, Icons.Network, Strings.RepairNetwork, Risk.Medium, Network),
         new(RepairTool.TcpIp, Icons.Network, Strings.RepairNetwork, Risk.High, Network),
         new(RepairTool.VirusScan, Icons.Shield, Strings.VirusGroup, Risk.Low, Antivirus),
@@ -31,7 +32,8 @@ public sealed class RepairView : ActionView
 
     private const string Antivirus = "https://learn.microsoft.com/defender-endpoint/command-line-arguments-microsoft-defender-antivirus";
 
-    private readonly StackPanel _report = new() { Spacing = 10, IsVisible = false };
+    private readonly StackPanel _report = new() { Spacing = 10, IsVisible = false }, _trim = new() { Spacing = 8 };
+    private readonly bool _showTrim;
 
     /// <param name="shown">Outils de cet écran : réparation, récupération, ou antivirus dans l'écran Sécurité.</param>
     public RepairView(ScreenTitle? title, string intro, params RepairTool[] shown) : base(title, intro)
@@ -46,8 +48,14 @@ public sealed class RepairView : ActionView
             if (group.Key == Strings.RepairNetwork) List.Children.Add(AxoTheme.Text(Strings.NetworkIntro, 13, secondary: true));
             foreach (var tool in group)
             {
+                if (tool.Id == RepairTool.Trim) // une ligne par SSD, avec son état
+                {
+                    _showTrim = true;
+                    List.Children.Add(_trim);
+                    continue;
+                }
                 var name = CareText.Get($"Tool{tool.Id}");
-                List.Children.Add(Row(tool.Icon, "AxoAccent", name, CareText.Get($"Tool{tool.Id}Text"), Action(Strings.RepairRun, name, () => Run(() => LaunchAsync(tool, name)))));
+                List.Children.Add(Row(tool.Icon, "AxoAccent", name, CareText.Get($"Tool{tool.Id}Text"), Action(Strings.RepairRun, name, () => Run(() => LaunchAsync(tool, name, Targets(tool.Id))))));
             }
             if (group.Key == Strings.RepairWindows) // seul élément réversible de cet écran : l'ancien cache est gardé
                 List.Children.Add(Row(Icons.Update, "AxoAccent", Strings.ToolUpdateCache, Strings.ToolUpdateCacheText,
@@ -63,16 +71,33 @@ public sealed class RepairView : ActionView
         List.Children.Add(Row(Icons.Windows, "AxoAccent", Strings.RecoveryWindows, Strings.RecoveryWindowsText, Action(Strings.RecoveryOpen, Strings.RecoveryWindows, () => Open("ms-settings:recovery"))));
     }
 
-    protected override Task LoadAsync() => Task.CompletedTask;
-
-    private async Task<string?> LaunchAsync(Tool tool, string name)
+    protected override async Task LoadAsync()
     {
-        string[] targets = tool.Id switch
+        if (!_showTrim) return;
+        var drives = await Task.Run(Trim.Read);
+        _trim.Children.Clear();
+        var tool = Tools.Single(t => t.Id == RepairTool.Trim);
+        foreach (var d in drives)
         {
-            RepairTool.DiskScan => [.. DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady && d.DriveFormat == "NTFS").Select(d => $"{tool.Id} {d.Name[..2]}")],
-            RepairTool.DiskFix => [$"{tool.Id} {Environment.SystemDirectory[..2].ToUpperInvariant()}"],
-            _ => [tool.Id.ToString()],
-        };
+            var name = CareText.Format(Strings.ToolTrimOf, d.Drive);
+            var on = d is { Supported: true, Enabled: true };
+            var state = d.Supported switch { null => Strings.TrimUnknown, false => Strings.TrimMissing, true => d.Enabled ? Strings.TrimOn : Strings.TrimOff };
+            var last = d.Last is { } time ? CareText.Format(Strings.TrimLast, time.LocalDateTime) : Strings.TrimNever;
+            var run = Action(Strings.RepairRun, name, () => Run(() => LaunchAsync(tool, Strings.ToolTrim, [$"{tool.Id} {d.Drive}"])));
+            run.IsVisible = d.Supported == true;
+            _trim.Children.Add(Row(on ? Icons.Ok : Icons.Info, on ? "AxoStatusReversible" : "AxoStatusPartial", name, d.Supported == true ? state + " " + last + "\n" + Strings.TrimText : state, run));
+        }
+    }
+
+    private static string[] Targets(RepairTool tool) => tool switch
+    {
+        RepairTool.DiskScan => [.. DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady && d.DriveFormat == "NTFS").Select(d => $"{tool} {d.Name[..2]}")],
+        RepairTool.DiskFix => [$"{tool} {Environment.SystemDirectory[..2].ToUpperInvariant()}"],
+        _ => [tool.ToString()],
+    };
+
+    private async Task<string?> LaunchAsync(Tool tool, string name, string[] targets)
+    {
         string? message = null;
         var results = await ApplyAsync([.. targets.Select(t => new ActionRequest(ActionKind.RunTool, t, null, t.Contains(' ') ? $"{name} ({t[^2..]})" : name, tool.Risk, tool.Source))],
             admin: true, name + "\n" + CareText.Get($"Tool{tool.Id}Text") + "\n\n" + Strings.RepairWarning, text => message = text);

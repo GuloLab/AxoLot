@@ -17,6 +17,9 @@ internal sealed class QuarantineHandler : IActionHandler
 
     public ActionKind Kind { get; }
 
+    /// <summary>Condition en plus des zones, vérifiée à l'aperçu puis juste avant l'action. Renvoie la raison d'un refus.</summary>
+    public Func<string, string?>? Refuse { get; init; }
+
     /// <param name="zones">Seuls dossiers où un fichier peut être pris, sous leur chemin réel. « * » remplace un nom de dossier.</param>
     /// <param name="kind">Copies en trop et fichiers choisis : les dossiers personnels deviennent permis. Pour une copie, une autre identique doit rester.</param>
     public QuarantineHandler(IEnumerable<string> zones, string quarantine, IEnumerable<string>? extraProtected = null, ActionKind kind = ActionKind.QuarantineFile)
@@ -155,6 +158,7 @@ internal sealed class QuarantineHandler : IActionHandler
         if (!_zones.Any(z => InZone(path, z)))
             throw new SafetyException(string.Format(Messages.OutsideZones, path));
         CheckProtected(path);
+        if (Refuse?.Invoke(path) is { } reason) throw new SafetyException(reason);
     }
 
     private void CheckProtected(string path)

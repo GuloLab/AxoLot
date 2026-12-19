@@ -10,7 +10,7 @@ using Microsoft.Win32.SafeHandles;
 
 namespace AxoLot.Windows;
 
-public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, DiskFix, Winsock, TcpIp, ExportDrivers, VirusScan }
+public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, DiskFix, Winsock, TcpIp, ExportDrivers, VirusScan, Trim }
 
 /// <summary>
 /// Lance un outil de Microsoft d'une liste fermée. Cible : nom de l'outil, suivi du lecteur pour un disque.
@@ -84,12 +84,13 @@ internal sealed class ToolHandler(string data) : IActionHandler
     {
         var parts = target.Split(' ');
         if (!Enum.TryParse<RepairTool>(parts[0], out var tool) || tool.ToString() != parts[0]) throw new SafetyException(Messages.ToolForbidden);
-        var needsDrive = tool is RepairTool.DiskScan or RepairTool.DiskFix;
+        var needsDrive = tool is RepairTool.DiskScan or RepairTool.DiskFix or RepairTool.Trim;
         if (parts.Length != (needsDrive ? 2 : 1)) throw new SafetyException(Messages.ToolForbidden);
         if (!needsDrive) return (tool, "");
         if (parts[1] is not [>= 'A' and <= 'Z', ':']) throw new SafetyException(Messages.DriveInvalid);
         var drive = new DriveInfo(parts[1]);
         if (drive.DriveType != DriveType.Fixed || !drive.IsReady || drive.DriveFormat != "NTFS") throw new SafetyException(Messages.DriveUnsupported);
+        if (tool == RepairTool.Trim && !(Trim.IsSsd(drive) && Trim.Supports(parts[1]) == true)) throw new SafetyException(Messages.TrimUnsupported);
         return (tool, parts[1]);
     }
 
@@ -123,6 +124,9 @@ internal sealed class ToolHandler(string data) : IActionHandler
                     1 => Say(report, string.Format(Messages.DiskPlanned, drive, drive)),
                     var code => string.Format(Messages.DiskNotPlanned, code),
                 };
+            case RepairTool.Trim:
+                // Les codes de sortie de Defrag ne sont pas documentés : son message, dans le rapport, fait foi.
+                return Launch(report, "defrag.exe", drive, "/L") is var trim and not 0 ? string.Format(Messages.TrimFailed, drive, trim) : null;
             case RepairTool.Winsock:
                 var winsock = Launch(report, "netsh.exe", "winsock", "reset");
                 var dns = Launch(report, "ipconfig.exe", "/flushdns");

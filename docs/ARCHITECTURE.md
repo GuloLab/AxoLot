@@ -124,6 +124,7 @@ Vérifiée > Annulée
 ### Registre et broyeur
 - **Orpheline** veut dire : Windows répond « introuvable » pour un fichier sur un disque interne présent. Disque absent, lien sur le chemin, accès refusé, dossier de Windows, commande ambiguë ou programme géré par Windows Installer : l'entrée n'est pas proposée.
 - Cinq emplacements seulement : App Paths, Applications (« Ouvrir avec »), Run, Uninstall et SharedDLLs. L'orphelinat est vérifié à nouveau juste avant le retrait.
+- Raccourcis : Bureau et menu Démarrer, du compte ou communs à tous. Le fichier .lnk est lu directement, sans l'Explorateur, donc sans rien ouvrir dans le processus admin. Tous les chemins qu'il contient doivent avoir disparu, et Windows ne doit plus connaître la cible sous un autre nom. Un raccourci sans chemin écrit (Store, Windows Installer, outils de Windows) n'est jamais proposé.
 - Le broyeur écrit une seule passe de données aléatoires, jusqu'au bout du dernier bloc, puis renomme et supprime. Il refuse les fichiers compressés, chiffrés, en ligne ou à plusieurs noms, que cette méthode n'effacerait pas bien.
 - Il n'atteint ni les copies faites ailleurs par un SSD, ni les points de restauration, ni les petites informations jointes au fichier (comme l'adresse de téléchargement).
 
@@ -135,6 +136,7 @@ Vérifiée > Annulée
 | Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
 | Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |
+| Raccourci cassé | Quarantaine, comme un fichier. Vérifié cassé juste avant le retrait | Comme un fichier |
 | Dossier vide | Chemins des sous-dossiers vides dans le journal. Vérifié vide juste avant le retrait | Dossiers recréés |
 | Ancien téléchargement, dossier ajouté | Quarantaine, comme un fichier | Comme un fichier |
 | Entrée du clic droit, durcissement | Valeurs exactes avant modification | Réécriture des valeurs |
@@ -146,7 +148,7 @@ Vérifiée > Annulée
 | Cache de Windows Update | Dossier renommé à côté de l'original | Remis en place, impossible dès qu'une purge a commencé |
 | Désinstallation, mise à jour | Version notée | Irréversible, annoncée avant confirmation |
 | Pilote de Windows Update | Copie du pilote actuel s'il a été ajouté à Windows, et point de restauration de moins de 24 heures. Sans l'un ou l'autre, rien n'est installé | Irréversible depuis AxoLot, annoncée ; le rapport indique comment revenir en arrière |
-| DISM, SFC, CHKDSK, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
+| DISM, SFC, CHKDSK, TRIM, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
 

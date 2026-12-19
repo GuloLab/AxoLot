@@ -813,6 +813,32 @@ Apportent la partie commune des lots 19 à 21 : recherche au clavier, sessions e
 
 **Non testé :** un vrai PC Linux, un vrai Mac, un vrai bureau GNOME ou KDE, les lecteurs d'écran.
 
+## Lot 22 : derniers points de l'audit
+Reprend D4, F6, F7 et F8 de l'[audit](AUDIT.md).
+
+**Contenu :**
+- **Raccourcis cassés** (F8), dans « Nettoyer > Registre et raccourcis » : Bureau et menu Démarrer, du compte et de tous les comptes. Rien n'est coché d'office. Le raccourci part en quarantaine et se remet depuis l'historique.
+- **TRIM des SSD** (F7), dans « Système > Réparation » : une ligne par SSD, avec son état et le dernier entretien fait par Windows. Le lancement passe par `defrag.exe /L`, après accord. Il est annoncé comme irréversible.
+- **Nouvelle version** (F6), dans « À propos » : AxoLot interroge la page des versions sur GitHub, seulement quand on clique. Il ne télécharge et n'installe rien.
+- **Mémoire d'AxoPulse** (D4) : la fenêtre rend sa mémoire 10 s après l'ouverture et à chaque réduction.
+
+**Règles des raccourcis :** un raccourci n'est proposé que si son fichier a disparu avec certitude. Sont laissés de côté : disque absent ou réseau, fichier déplacé, programme du Microsoft Store ou géré par Windows Installer, raccourci illisible. La cible est vérifiée une seconde fois juste avant l'action.
+
+**Mémoire mesurée sur ce PC :** la fenêtre passe de 60 à 47 Mo de mémoire privée. Le lecteur de capteurs garde environ 70 Mo, dont 48 pour les pilotes graphiques Intel et NVIDIA : AxoLot ne peut pas les réduire. Total privé : environ 117 Mo. En comptant la mémoire partagée avec Windows, le total reste au-dessus de l'objectif de 150 Mo.
+
+**Corrigé pendant l'essai en VM :** les raccourcis de « Tous les comptes » étaient proposés, puis refusés. L'aperçu sans droits ne connaissait pas cette action. Un test le vérifie maintenant.
+
+**Résultats :**
+- 237 tests sous Windows, 28 sous Ubuntu, Fedora et Debian (WSL)
+- Sur ce PC, en lecture seule : 130 raccourcis lus comme le fait Windows, 61 laissés de côté, aucun écart, aucun cassé
+- VM Windows 11 : un raccourci du compte et un de tous les comptes retirés puis remis, identiques à l'octet près ; celui qui fonctionne n'est pas proposé
+- TRIM : état lu sur les deux SSD de ce PC. Dans la VM, la commande seule réussit et écrit l'événement lu par AxoLot
+
+**Non testé :**
+- le lancement du TRIM depuis AxoLot : le disque de la VM ne se déclare pas comme SSD, la ligne n'y apparaît donc pas
+- la recherche d'une nouvelle version face au vrai GitHub : sa page n'existe qu'une fois le dépôt public et une version publiée
+- un SSD externe, Windows 10, un Mac
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

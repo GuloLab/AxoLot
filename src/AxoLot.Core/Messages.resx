@@ -152,4 +152,8 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="UpgradeSpace" xml:space="preserve"><value>Il faut au moins 20 Go libres sur le disque de Windows.</value></data>
   <data name="UpgradePower" xml:space="preserve"><value>Branche le PC sur le secteur avant de commencer.</value></data>
   <data name="UpgradeNoUndo" xml:space="preserve"><value>Pour revenir en arrière, pendant 10 jours : Paramètres, Système, Récupération.</value></data>
+  <data name="ShortcutUsed" xml:space="preserve"><value>Ce raccourci mène encore quelque part, ou AxoLot n’en est pas certain. Rien n’a été retiré.</value></data>
+  <data name="TrimUnsupported" xml:space="preserve"><value>Ce lecteur n’est pas un SSD qui accepte le TRIM.</value></data>
+  <data name="TrimFailed" xml:space="preserve"><value>L’entretien de {0} s’est arrêté (code {1}). Le rapport donne le message de Windows.</value></data>
+  <data name="ReleasesUnread" xml:space="preserve"><value>Impossible de lire les versions publiées ({0}). Vérifie ta connexion, puis réessaie.</value></data>
 </root>

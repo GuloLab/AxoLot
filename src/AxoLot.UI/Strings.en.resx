@@ -346,7 +346,7 @@ Source: {2}</value></data>
   <data name="SearchResults" xml:space="preserve"><value>Screens found</value></data>
   <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporary space free recycle bin empty trash browser clean
 StartupTab|slow boot launch automatic programs
-RegTab|regedit keys orphan
+RegTab|regedit keys orphan broken shortcuts lnk desktop
 EmptyTab|directories
 CustomTab|personal cache
 ContextTab|mouse explorer menu
@@ -367,7 +367,7 @@ DownTab|old downloaded
 ShredTab|erase permanently delete file
 WearTab|battery ssd health ageing lifetime
 StorageTab|free space trend full drive
-RepairTab|sfc dism windows damaged restore point chkdsk errors check ssd internet wifi connection winsock dns network disk care
+RepairTab|trim ssd sfc dism windows damaged restore point chkdsk errors check ssd internet wifi connection winsock dns network disk care
 SystemServices|background startup
 SystemTasks|scheduler automatic
 History|undo quarantine purge journal
@@ -1099,7 +1099,7 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="ServicesIntro" xml:space="preserve"><value>Only change what you know. Every change can be undone from the history.</value></data>
   <data name="TasksIntro" xml:space="preserve"><value>Tasks added by programs. Every change can be undone from the history.</value></data>
   <data name="BigStartText" xml:space="preserve"><value>AxoLot shows the drive’s 100 largest files and opens their location. On a well-filled disk, this takes a few minutes.</value></data>
-  <data name="DiskCareIntro" xml:space="preserve"><value>File system check and repair with CHKDSK, Microsoft’s tool.</value></data>
+  <data name="DiskCareIntro" xml:space="preserve"><value>Check, repair and maintenance with Microsoft’s tools.</value></data>
   <data name="NetworkIntro" xml:space="preserve"><value>Use only if the connection has problems, in this order. Then restart the PC.</value></data>
   <data name="RecoveryTab" xml:space="preserve"><value>Recovery</value></data>
   <data name="RecoveryTitle" xml:space="preserve"><value>Being able to go back</value></data>
@@ -1111,21 +1111,21 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="RecoveryWindowsText" xml:space="preserve"><value>Opens Windows Settings: go back to the previous version, advanced startup or reset.</value></data>
   <data name="RecoveryOpen" xml:space="preserve"><value>Open</value></data>
   <data name="SettingsTab" xml:space="preserve"><value>Preferences</value></data>
-  <data name="RegTab" xml:space="preserve"><value>Registry</value></data>
-  <data name="RegIntro" xml:space="preserve"><value>Only entries whose file is gone. This tidies the registry; it does not speed up the PC.</value></data>
-  <data name="RegReadyText" xml:space="preserve"><value>AxoLot reads five locations documented by Microsoft, and nothing else. If there is any doubt, the entry is not offered. Every removal can be undone from the history.</value></data>
-  <data name="RegFound" xml:space="preserve"><value>{0} entry(ies) without a file.</value></data>
-  <data name="RegNone" xml:space="preserve"><value>No entry to remove</value></data>
-  <data name="RegNoneText" xml:space="preserve"><value>AxoLot found no entry whose file is certainly gone.</value></data>
+  <data name="RegTab" xml:space="preserve"><value>Registry and shortcuts</value></data>
+  <data name="RegIntro" xml:space="preserve"><value>Only what points to a missing file. This tidies the PC; it does not speed it up.</value></data>
+  <data name="RegReadyText" xml:space="preserve"><value>AxoLot reads five registry locations, the desktop and the Start menu, and nothing else. If there is any doubt, the item is not offered. Every removal can be undone from the history.</value></data>
+  <data name="RegFound" xml:space="preserve"><value>{0} item(s) without a file.</value></data>
+  <data name="RegNone" xml:space="preserve"><value>Nothing to remove</value></data>
+  <data name="RegNoneText" xml:space="preserve"><value>AxoLot found no entry or shortcut whose file is certainly gone.</value></data>
   <data name="RegAll" xml:space="preserve"><value>Check or uncheck all</value></data>
   <data name="RegMissing" xml:space="preserve"><value>Missing file: {0}</value></data>
   <data name="RegEveryone" xml:space="preserve"><value>All accounts</value></data>
-  <data name="RegRemove" xml:space="preserve"><value>Remove {0} entry(ies)</value></data>
+  <data name="RegRemove" xml:space="preserve"><value>Remove {0} item(s)</value></data>
   <data name="RegAction" xml:space="preserve"><value>Registry entry removed: {0}</value></data>
-  <data name="RegConfirm" xml:space="preserve"><value>Remove {0} registry entry(ies):
+  <data name="RegConfirm" xml:space="preserve"><value>Remove {0} item(s):
 {1}
 
-The full content is kept in the history, where you can restore everything.</value></data>
+Everything is kept in the history, where you can restore it.</value></data>
   <data name="OrphanAppPath" xml:space="preserve"><value>Application paths</value></data>
   <data name="OrphanAppPathText" xml:space="preserve"><value>Run command shortcuts to a missing program.</value></data>
   <data name="OrphanOpenWith" xml:space="preserve"><value>“Open with” menu</value></data>
@@ -1367,4 +1367,22 @@ After: a restart is needed. Going back is only possible in Windows Settings, for
   <data name="MacIntegrityOff" xml:space="preserve"><value>A program can change macOS files. If this is not intended, turn it back on from Recovery: csrutil enable.</value></data>
   <data name="MacGatekeeperOff" xml:space="preserve"><value>macOS no longer checks downloaded apps. System Settings, Privacy &amp; Security.</value></data>
   <data name="MacFileVaultOff" xml:space="preserve"><value>If this Mac is stolen, its files are easier to read. System Settings, Privacy &amp; Security. Keep the recovery key safe.</value></data>
+  <data name="ToolTrim" xml:space="preserve"><value>Maintain the SSD (TRIM)</value></data>
+  <data name="ToolTrimText" xml:space="preserve"><value>Windows tells the SSD again which blocks are free. A file already deleted can probably no longer be recovered. A few seconds to a few minutes.</value></data>
+  <data name="ToolTrimOf" xml:space="preserve"><value>SSD {0} maintenance</value></data>
+  <data name="TrimOn" xml:space="preserve"><value>TRIM is on.</value></data>
+  <data name="TrimOff" xml:space="preserve"><value>TRIM is turned off by a Windows setting: the SSD no longer knows which blocks are free.</value></data>
+  <data name="TrimMissing" xml:space="preserve"><value>This SSD does not report TRIM to Windows. This is common with a USB enclosure.</value></data>
+  <data name="TrimUnknown" xml:space="preserve"><value>Not available: this drive does not answer the question.</value></data>
+  <data name="TrimLast" xml:space="preserve"><value>Last maintenance by Windows: {0:g}.</value></data>
+  <data name="TrimNever" xml:space="preserve"><value>The Windows log keeps no record of maintenance.</value></data>
+  <data name="TrimText" xml:space="preserve"><value>Windows does this by itself, at regular intervals. Running it here does not speed up the PC.</value></data>
+  <data name="OrphanShortcut" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="OrphanShortcutText" xml:space="preserve"><value>Desktop and Start menu shortcuts to a missing file or program.</value></data>
+  <data name="ShortcutAction" xml:space="preserve"><value>Shortcut removed: {0}</value></data>
+  <data name="ReleaseText" xml:space="preserve"><value>AxoLot never looks for a new version by itself. The button asks GitHub, which then sees your Internet address. Nothing is downloaded.</value></data>
+  <data name="ReleaseCheck" xml:space="preserve"><value>Check for a new version</value></data>
+  <data name="ReleaseNone" xml:space="preserve"><value>No newer version has been published.</value></data>
+  <data name="ReleaseFound" xml:space="preserve"><value>Version {0} is available.</value></data>
+  <data name="ReleaseOpen" xml:space="preserve"><value>Open its page</value></data>
 </root>

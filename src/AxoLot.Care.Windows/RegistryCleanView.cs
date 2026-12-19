@@ -6,14 +6,16 @@ using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
-/// <summary>Entrées du registre dont le fichier a disparu. Rien n'est coché d'office, et tout s'annule depuis l'historique.</summary>
+/// <summary>Entrées du registre et raccourcis dont le fichier a disparu. Rien n'est coché d'office, et tout s'annule depuis l'historique.</summary>
 public sealed class RegistryCleanView : ActionView
 {
+    private sealed record Entry(string Group, string Icon, string Target, string Name, string File, bool Admin, ActionRequest Request);
+
     private const int MaxNames = 15; // dans la demande d'accord
 
     private readonly Button _remove;
     private readonly HashSet<string> _selected = [];
-    private List<RegistryOrphan>? _found;
+    private List<Entry>? _found;
 
     public RegistryCleanView() : this(AxoTheme.Button(Strings.CleanRescan, Icons.Refresh), new() { IsVisible = false, Classes = { "accent" } }) { }
 
@@ -25,23 +27,31 @@ public sealed class RegistryCleanView : ActionView
         Children.Add(AxoTheme.Scroll(List));
     }
 
+    private static List<Entry> Find() =>
+    [
+        .. Shortcuts.Find().Select(s => new Entry("OrphanShortcut", Icons.Copy, s.Path, Path.GetFileNameWithoutExtension(s.Path), s.File, s.Admin,
+            new(ActionKind.QuarantineShortcut, s.Path, null, CareText.Format(Strings.ShortcutAction, Path.GetFileNameWithoutExtension(s.Path)), Risk.Low, Shortcuts.Source))),
+        .. RegistryOrphans.Find().Select(o => new Entry("Orphan" + o.Kind, Icons.File, o.Target, o.Name, o.File, o.Admin,
+            new(ActionKind.RemoveRegistryEntry, o.Target, null, CareText.Format(Strings.RegAction, o.Name), Risk.Medium, o.Source))),
+    ];
+
     private async Task<string?> SearchAsync()
     {
         _selected.Clear();
-        _found = await Task.Run(RegistryOrphans.Find);
+        _found = await Task.Run(Find);
         return CareText.Format(Strings.RegFound, _found.Count);
     }
 
     protected override async Task LoadAsync()
     {
-        _found ??= await Task.Run(RegistryOrphans.Find);
+        _found ??= await Task.Run(Find);
         List.Children.Clear();
         Update();
         if (_found.Count == 0) List.Children.Add(Row(Icons.Ok, "AxoStatusReversible", Strings.RegNone, Strings.RegNoneText));
-        foreach (var group in _found.GroupBy(o => o.Kind)) Show(CareText.Get("Orphan" + group.Key), CareText.Get($"Orphan{group.Key}Text"), group);
+        foreach (var group in _found.GroupBy(o => o.Group)) Show(CareText.Get(group.Key), CareText.Get(group.Key + "Text"), group);
     }
 
-    private void Show(string title, string text, IEnumerable<RegistryOrphan> orphans)
+    private void Show(string title, string text, IEnumerable<Entry> orphans)
     {
         var boxes = new List<CheckBox>();
         Header(title, Action(Strings.RegAll, title, () =>
@@ -62,7 +72,7 @@ public sealed class RegistryCleanView : ActionView
             };
             boxes.Add(box);
             Control[] right = orphan.Admin ? [AxoTheme.Badge(Strings.RegEveryone), box] : [box];
-            List.Children.Add(Row(Icons.File, "AxoTextSecondary", orphan.Name, CareText.Format(Strings.RegMissing, orphan.File), right));
+            List.Children.Add(Row(orphan.Icon, "AxoTextSecondary", orphan.Name, CareText.Format(Strings.RegMissing, orphan.File), right));
         }
     }
 
@@ -79,7 +89,7 @@ public sealed class RegistryCleanView : ActionView
         foreach (var group in _found!.Where(o => _selected.Contains(o.Target)).GroupBy(o => o.Admin).OrderBy(g => g.Key).Select(g => g.ToList()).ToList())
         {
             var names = string.Join("\n", group.Take(MaxNames).Select(o => $"• {o.Name}{Strings.Colon}{o.File}")) + (group.Count > MaxNames ? "\n…" : "");
-            var results = await ApplyAsync([.. group.Select(o => new ActionRequest(ActionKind.RemoveRegistryEntry, o.Target, null, CareText.Format(Strings.RegAction, o.Name), Risk.Medium, o.Source))],
+            var results = await ApplyAsync([.. group.Select(o => o.Request)],
                 admin: group[0].Admin, CareText.Format(Strings.RegConfirm, group.Count, names), messages.Add);
             var done = Done(results, ActionState.Verified);
             _found!.RemoveAll(o => done.Contains(o.Target));

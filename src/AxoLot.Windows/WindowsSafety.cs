@@ -36,6 +36,7 @@ public static class WindowsSafety
             new QuarantineHandler([.. CleaningRules.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
             new QuarantineHandler(Duplicates.Zones, Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineDuplicate),
             new QuarantineHandler([.. CustomFolders.Read().Select(f => f.Path), .. Duplicates.Downloads is { } downloads ? new[] { downloads } : []], Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineChosen),
+            ShortcutHandler(Shortcuts.UserZones, UserData),
             new EmptyFolderHandler(Duplicates.Zones),
             new StoreAppHandler(),
             new RegistryHandler([.. RegistryHandler.StartupKeys("HKCU"), .. PrivacySetting.Targets("HKCU")]) { Also = t => ContextMenus.IsTarget(t, "HKCU") },
@@ -50,8 +51,9 @@ public static class WindowsSafety
     }
 
     /// <summary>Aperçu, sans droits, d'actions qui seront contrôlées à nouveau puis exécutées par le processus élevé.</summary>
+    /// <remarks>Les raccourcis sont contrôlés avec la quarantaine du compte : sans droits, celle des administrateurs ne peut pas être ouverte, et ne doit surtout pas être créée.</remarks>
     public static Plan PreviewAdmin(IEnumerable<ActionRequest> requests) =>
-        SafetyEngine.Preview(AdminHandlers().ToDictionary(h => h.Kind), requests);
+        SafetyEngine.Preview(AdminHandlers().Append(ShortcutHandler(Shortcuts.AdminZones, UserData)).ToDictionary(h => h.Kind), requests);
 
     private static IActionHandler[] AdminHandlers() =>
     [
@@ -81,9 +83,15 @@ public static class WindowsSafety
             new QuarantineHandler(
                 [Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp")],
                 Path.Combine(AdminData, "quarantine")),
+            ShortcutHandler(Shortcuts.AdminZones, AdminData),
             .. AdminHandlers(),
         ]);
     }
+
+    internal static QuarantineHandler ShortcutHandler(string[] zones, string data) => new(zones, Path.Combine(data, "quarantine"), kind: ActionKind.QuarantineShortcut)
+    {
+        Refuse = path => Shortcuts.Missing(path) is null ? Messages.ShortcutUsed : null,
+    };
 
     /// <summary>Journal admin en lecture seule, ou null s'il n'existe pas encore.</summary>
     public static Journal? OpenAdminJournal()

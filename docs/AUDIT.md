@@ -165,7 +165,7 @@ Contenu : partie 5, D8, D9, D11, D13, F4, F5. D14 si le temps le permet.
 
 **Validé quand :** aucune fonction n'a disparu, liste comparée avant et après ; chaque titre reprend le nom du menu ; les écrans s'ouvrent sans erreur en français et en anglais.
 
-**Plus tard :** D4, F6, F7 et F8.
+**Plus tard :** D4, F6, F7 et F8. Faits au lot 22, voir le [plan](PLAN.md).
 
 ## 8. Ce que je n'ai pas pu vérifier
 

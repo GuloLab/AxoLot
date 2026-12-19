@@ -152,4 +152,8 @@ To reinstall them, as administrator: pnputil /add-driver "{1}\*.inf" /subdirs /i
   <data name="UpgradeSpace" xml:space="preserve"><value>At least 20 GB must be free on the Windows drive.</value></data>
   <data name="UpgradePower" xml:space="preserve"><value>Plug the PC into mains power before starting.</value></data>
   <data name="UpgradeNoUndo" xml:space="preserve"><value>To go back, within 10 days: Settings, System, Recovery.</value></data>
+  <data name="ShortcutUsed" xml:space="preserve"><value>This shortcut still leads somewhere, or AxoLot is not certain. Nothing was removed.</value></data>
+  <data name="TrimUnsupported" xml:space="preserve"><value>This drive is not an SSD that accepts TRIM.</value></data>
+  <data name="TrimFailed" xml:space="preserve"><value>Maintenance of {0} stopped (code {1}). The report gives the Windows message.</value></data>
+  <data name="ReleasesUnread" xml:space="preserve"><value>Could not read the published versions ({0}). Check your connection, then try again.</value></data>
 </root>

@@ -51,6 +51,18 @@ public static partial class EventCollector
         catch (EventLogException) { return []; } // journal désactivé : pas de mesure plutôt qu'une erreur
     }
 
+    /// <summary>Dernier entretien réussi de chaque lecteur, « C: », noté par l'optimiseur de Windows.</summary>
+    internal static Dictionary<string, DateTimeOffset> Optimizations()
+    {
+        try { return Optimizations([.. Query("Application", [("Microsoft-Windows-Defrag", [258])], DateTimeOffset.Now.AddDays(-365))]); }
+        catch (Exception e) when (e is EventLogException or UnauthorizedAccessException) { return []; }
+    }
+
+    /// <summary>Le nom de l'opération est traduit par Windows, mais le lecteur finit toujours le nom du volume : « DATA (D:) ».</summary>
+    internal static Dictionary<string, DateTimeOffset> Optimizations(IEnumerable<LogEntry> entries) => entries
+        .Select(e => (e.Time, Drive: DriveAtEnd().Match(e.At(1)).Groups[1].Value)).Where(e => e.Drive.Length > 0)
+        .GroupBy(e => e.Drive).ToDictionary(g => g.Key, g => g.Max(e => e.Time));
+
     private static IEnumerable<LogEntry> Query(string log, (string Provider, int[] Ids)[] wanted, DateTimeOffset since)
     {
         var filter = string.Join(" or ", wanted.Select(w => $"(Provider[@Name='{w.Provider}'] and ({string.Join(" or ", w.Ids.Select(i => "EventID=" + i.ToString(CultureInfo.InvariantCulture)))}))"));
@@ -199,6 +211,9 @@ public static partial class EventCollector
 
     [GeneratedRegex(@"^9[0-9A-Z]{11}-")]
     private static partial Regex StoreApp();
+
+    [GeneratedRegex(@"\(([A-Z]:)\)$")]
+    private static partial Regex DriveAtEnd();
 
     [GeneratedRegex(@"KB\d{6,}")]
     private static partial Regex Kb();

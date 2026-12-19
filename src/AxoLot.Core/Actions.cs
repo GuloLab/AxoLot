@@ -24,6 +24,8 @@ public enum ActionKind
     UpgradeWindows,
     /// <summary>Corbeille de l'utilisateur, tous disques réunis. Sans retour possible.</summary>
     EmptyRecycleBin,
+    /// <summary>Raccourci dont la cible a disparu, mis en quarantaine.</summary>
+    QuarantineShortcut,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }
@@ -72,7 +74,7 @@ public sealed record JournalEntry(
     string Before, string? Backup, long Size, ActionState State, string? Error)
 {
     public bool CanUndo => State == ActionState.Verified && Reversibility != Reversibility.None;
-    public bool CanPurge => State == ActionState.Verified && Request.Kind is (ActionKind.QuarantineFile or ActionKind.QuarantineDuplicate or ActionKind.QuarantineChosen or ActionKind.ResetUpdateCache);
+    public bool CanPurge => State == ActionState.Verified && Request.Kind is (ActionKind.QuarantineFile or ActionKind.QuarantineDuplicate or ActionKind.QuarantineChosen or ActionKind.QuarantineShortcut or ActionKind.ResetUpdateCache);
 }
 
 public interface IActionHandler

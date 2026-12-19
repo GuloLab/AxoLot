@@ -29,7 +29,7 @@ public static class CareWindows
         new(Strings.DownTab, Icons.Archive, Menus.Storage, () => new DownloadsView()),
         new(Strings.ShredTab, Icons.Trash, Menus.Storage, () => new ShredderView()),
         new(Strings.RepairTab, Icons.Wrench, Menus.System, () => new RepairView(new ScreenTitle(Strings.RepairTab), Strings.RepairIntro,
-            RepairTool.WindowsImage, RepairTool.SystemFiles, RepairTool.DiskScan, RepairTool.DiskFix, RepairTool.Winsock, RepairTool.TcpIp)),
+            RepairTool.WindowsImage, RepairTool.SystemFiles, RepairTool.DiskScan, RepairTool.DiskFix, RepairTool.Trim, RepairTool.Winsock, RepairTool.TcpIp)),
         new(Strings.SystemServices, Icons.Expert, Menus.System, () => new SystemView(tasks: false)),
         new(Strings.SystemTasks, Icons.Clock, Menus.System, () => new SystemView(tasks: true)),
         new(Strings.History, Icons.History, Menus.Activity, () => new HistoryView()),
