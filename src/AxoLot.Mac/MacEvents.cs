@@ -126,21 +126,22 @@ public static partial class MacEvents
     /// <summary>Texte simple : « Date/Time: … », puis « Command: … » pour un programme.</summary>
     private static PcEvent Plain(string file, TextReader text)
     {
-        string? time = null, command = null;
+        string? time = null, command = null, path = null;
         for (var i = 0; i < 60 && text.ReadLine() is { } line; i++)
         {
             if (line.StartsWith("Date/Time:", StringComparison.Ordinal)) time ??= line["Date/Time:".Length..].Trim();
             else if (line.StartsWith("Command:", StringComparison.Ordinal)) command ??= line["Command:".Length..].Trim();
+            else if (line.StartsWith("Path:", StringComparison.Ordinal)) path ??= line["Path:".Length..].Trim();
         }
         var gpu = file.EndsWith(".gpuRestart", StringComparison.Ordinal);
-        return new(Time(time ?? throw new FormatException(file)), gpu ? EventKind.Display : EventKind.AppHang, file, gpu ? "" : command ?? file.Split('_')[0], "", file);
+        return new(Time(time ?? throw new FormatException(file)), gpu ? EventKind.Display : EventKind.AppHang, file, gpu ? "GPU" : command ?? file.Split('_')[0], gpu ? Path.GetFileName(path) ?? "" : "", file);
     }
 
     private static string? Value(JsonElement element, string name) =>
         element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && value.GetString() is { Length: > 0 } text ? text : null;
 
-    /// <summary>« 2026-12-19 10:51:27.3738 +0000 », avec ou sans fraction.</summary>
-    private static DateTimeOffset Time(string text) => DateTimeOffset.ParseExact(text, "yyyy-MM-dd HH:mm:ss.FFFFFFF zzz", CultureInfo.InvariantCulture);
+    /// <summary>« 2026-12-19 10:51:27.3738 +0000 », avec ou sans fraction, ou « Mon Dec 14 19:49:49 2026 » en heure locale.</summary>
+    private static DateTimeOffset Time(string text) => DateTimeOffset.ParseExact(text, ["yyyy-MM-dd HH:mm:ss.FFFFFFF zzz", "ddd MMM d HH:mm:ss yyyy"], CultureInfo.InvariantCulture, DateTimeStyles.AllowInnerWhite | DateTimeStyles.AssumeLocal);
 
     // --- Démarrages et arrêts
 

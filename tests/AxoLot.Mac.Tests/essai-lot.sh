@@ -41,8 +41,11 @@ rm -rf /Applications/AxoLot.app
 hdiutil attach -quiet "$1"; cp -R /Volumes/AxoLot/AxoLot.app /Applications/; hdiutil detach -quiet /Volumes/AxoLot
 env -u LANG -u LC_ALL open /Applications/AxoLot.app; sleep 14
 shot 1-accueil
-page Chronologie; sleep 3; shot 2-chronologie
+scroll() { limit 20 osascript -l JavaScript -e "ObjC.import('CoreGraphics'); $.CGEventPost($.kCGHIDEventTap, $.CGEventCreateMouseEvent(null, $.kCGEventMouseMoved, {x: 620, y: 560}, 0)); delay(0.3); for (let i = 0; i < 20; i++) { $.CGEventPost($.kCGHIDEventTap, $.CGEventCreateScrollWheelEvent2(null, 1, 1, $1, 0, 0)); delay(0.03) }"; sleep 1; }
+scroll -3; shot 1-accueil-suite; scroll -10; shot 1-accueil-fin
+page "Activité et pannes"; page Chronologie; sleep 3; shot 2-chronologie
 page Pannes; sleep 2; shot 3-pannes
+scroll -10; shot 3-pannes-suite
 page "Avant/après"; sleep 2; shot 4-avant-apres
 page "Carnet de santé"; shot 5-carnet
 page Stockage; page Usure; sleep 1; shot 6-usure
@@ -54,4 +57,12 @@ check "carte graphique relancée" "kind='Display'"
 sqlite3 "$base" "select name, version from programs" | head -8
 ps -axo pid,rss,%cpu,comm | grep "[A]xoLot.app"
 limit 20 osascript -e 'quit app "AxoLot"' 2> /dev/null; sleep 3; pgrep -x AxoLot && { echo "ENCORE OUVERT"; failed=1; }
+# Version Intel, par la traduction Rosetta.
+intel=$(ls "$(dirname "$1")"/AxoLot-*-x64.dmg)
+rm -rf /Applications/AxoLot.app
+hdiutil attach -quiet "$intel"; cp -R /Volumes/AxoLot/AxoLot.app /Applications/; hdiutil detach -quiet /Volumes/AxoLot
+lipo -archs /Applications/AxoLot.app/Contents/MacOS/AxoLot
+env -u LANG -u LC_ALL open /Applications/AxoLot.app; sleep 20; shot 8-intel
+pgrep -x AxoLot > /dev/null && echo "OK version Intel ouverte" || { echo "ECHEC version Intel"; failed=1; }
+pkill -x AxoLot
 exit $failed

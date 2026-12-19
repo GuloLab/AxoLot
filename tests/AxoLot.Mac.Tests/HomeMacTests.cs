@@ -7,7 +7,7 @@ using Xunit;
 namespace AxoLot.Mac.Tests;
 
 /// <summary>Accueil et chronologie macOS, sur des extraits relevés sur un Mac, puis sur le système lui-même.</summary>
-public sealed class HomeMacTests(ITestOutputHelper output)
+public sealed class HomeMacTests
 {
     private static XElement Plist(string xml) => Native.Plist($"<plist version=\"1.0\">{xml}</plist>")!;
     private static DateTimeOffset At(string text) => DateTimeOffset.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
@@ -61,6 +61,8 @@ public sealed class HomeMacTests(ITestOutputHelper output)
 
         var hang = Report("Essai_2026.hang", "Date/Time:        2026-12-15 05:02:16.657 +0000\nEnd time:         x\nCommand:          Essai\n")!;
         Assert.Equal((EventKind.AppHang, "Essai", At("2026-12-15T05:02:16.657Z")), (hang.Kind, hang.Title, hang.Time));
+        var gpu = Report("Kernel_2026.gpuRestart", "Mon Dec  7 19:49:49 2026\n\nEvent:               GPU Reset\nDate/Time:           Mon Dec  7 19:49:49 2026\nApplication:         \nPath:                /System/com.apple.WebKit.GPU\n")!;
+        Assert.Equal((EventKind.Display, "com.apple.WebKit.GPU", new DateTime(2026, 12, 7, 19, 49, 49)), (gpu.Kind, gpu.Detail, gpu.Time.LocalDateTime));
     }
 
     [Fact]
@@ -99,18 +101,18 @@ public sealed class HomeMacTests(ITestOutputHelper output)
     {
         var unread = new List<string>();
         var events = MacEvents.Read(DateTimeOffset.Now.AddYears(-1), unread);
-        foreach (var e in events.OrderBy(e => e.Time)) output.WriteLine($"{e.Time:u} {e.Kind} « {e.Title} » {e.Detail} [{e.Subject}] {e.Proof}");
+        foreach (var e in events.OrderBy(e => e.Time)) Console.WriteLine($"{e.Time:u} {e.Kind} « {e.Title} » {e.Detail} [{e.Subject}] {e.Proof}");
         Assert.Empty(unread);
         Assert.Contains(events, e => e.Kind == EventKind.Update && e.Title.StartsWith("macOS", StringComparison.Ordinal));
         var programs = MacEvents.Programs();
-        output.WriteLine(string.Join(", ", programs.Select(p => $"{p.Name} {p.Version} {p.Time:d}")));
+        Console.WriteLine(string.Join(", ", programs.Select(p => $"{p.Name} {p.Version} {p.Time:d}")));
         Assert.NotEmpty(programs);
-        foreach (var d in MacSystem.Drives()) output.WriteLine($"{d.Name} {d.TotalFreeSpace} / {d.TotalSize}");
+        foreach (var d in MacSystem.Drives()) Console.WriteLine($"{d.Name} {d.TotalFreeSpace} / {d.TotalSize}");
         Assert.Single(MacSystem.Drives());
         foreach (var (name, run) in MacHome.Platform.Checks)
         {
             var watch = System.Diagnostics.Stopwatch.StartNew();
-            foreach (var c in run()) output.WriteLine($"{name} ({watch.ElapsedMilliseconds} ms) : {c.State} {c.Title} | {c.Proof}");
+            foreach (var c in run()) Console.WriteLine($"{name} ({watch.ElapsedMilliseconds} ms) : {c.State} {c.Title} | {c.Proof}");
         }
     }
 }

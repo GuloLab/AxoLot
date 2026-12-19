@@ -1291,4 +1291,6 @@ After: a restart is needed. Going back is only possible in Windows Settings, for
   <data name="MacIntegrityOff" xml:space="preserve"><value>A program can change macOS files. If this is not intended, turn it back on from Recovery: csrutil enable.</value></data>
   <data name="MacGatekeeperOff" xml:space="preserve"><value>macOS no longer checks downloaded apps. System Settings, Privacy &amp; Security.</value></data>
   <data name="MacFileVaultOff" xml:space="preserve"><value>If this Mac is stolen, its files are easier to read. System Settings, Privacy &amp; Security. Keep the recovery key safe.</value></data>
+  <data name="HomeTitleMac" xml:space="preserve"><value>Your Mac’s condition</value></data>
+  <data name="ReportPcMac" xml:space="preserve"><value>The Mac</value></data>
 </root>
