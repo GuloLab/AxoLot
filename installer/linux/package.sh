@@ -34,7 +34,7 @@ tar -C "$work" --owner=0 --group=0 --sort=name -czf "$out/AxoLot-$version-linux-
 mkdir -p "$work/rpm"
 sed "s/@VERSION@/$package_version/; s#@TREE@#$tree#" "$here/axolot.spec" > "$work/axolot.spec"
 rpmbuild -bb --quiet --target x86_64 --define "_topdir $work/rpm" --define "_rpmdir $work/rpm" "$work/axolot.spec"
-cp "$work"/rpm/x86_64/*.rpm "$out/"
+cp "$work"/rpm/x86_64/*.rpm "$out/axolot-$version-1.x86_64.rpm" # GitHub remplacerait « ~ » dans le nom du fichier
 
 # --- deb
 mkdir "$tree/DEBIAN"
@@ -44,4 +44,4 @@ sed "s/@VERSION@/$package_version/; s/@SIZE@/$(du -sk --exclude=DEBIAN "$tree" |
 install -m 755 "$here/prerm" "$tree/DEBIAN/prerm"
 (cd "$tree" && find usr -type f -print0 | sort -z | xargs -0 md5sum > DEBIAN/md5sums)
 chmod 644 "$tree/DEBIAN/control" "$tree/DEBIAN/md5sums"
-dpkg-deb --root-owner-group -Zxz --build "$tree" "$out/axolot_${package_version}_amd64.deb" > /dev/null
+dpkg-deb --root-owner-group -Zxz --build "$tree" "$out/axolot_${version}_amd64.deb" > /dev/null

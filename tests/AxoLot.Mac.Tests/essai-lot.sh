@@ -39,8 +39,14 @@ head -15 $(ls /Library/Logs/DiagnosticReports/*.gpuRestart | head -1)
 defaults write -g AppleLanguages -array fr-FR en-US; defaults write -g AppleLocale fr_FR
 rm -rf /Applications/AxoLot.app
 hdiutil attach -quiet "$1"; cp -R /Volumes/AxoLot/AxoLot.app /Applications/; hdiutil detach -quiet /Volumes/AxoLot
+# Vérification activée, réponse du jour déjà connue : le bandeau doit s'afficher sans réseau.
+mkdir -p "$(dirname "$base")"; printf '%s 99.0.0' "$(date +%Y-%m-%d)" > "$(dirname "$base")/update-check"
 env -u LANG -u LC_ALL open /Applications/AxoLot.app; sleep 14
 shot 1-accueil
+page Voir; sleep 1; shot 0-nouvelle-version
+page "Chercher une nouvelle version"; sleep 6; shot 0-recherche-github
+page "Vérifier à l’ouverture"; sleep 1; [ -e "$(dirname "$base")/update-check" ] && { echo "ECHEC vérification coupée"; failed=1; } || echo "OK vérification coupée"
+page Accueil; sleep 1
 page Compris; sleep 1; shot 1-accueil-lu
 grep -q '"welcomed":true' "$HOME/Library/Application Support/AxoLot/pulse.json" && echo "OK présentation lue" || { echo "ECHEC présentation lue"; failed=1; }
 # ⌘K, un mot courant, Entrée : le titre « Pannes » doit suivre.
