@@ -15,18 +15,19 @@ internal sealed class QuarantineHandler : IActionHandler
     private readonly string[] _protected;
     private readonly bool _duplicates;
 
+    public ActionKind Kind { get; }
+
     /// <param name="zones">Seuls dossiers où un fichier peut être pris, sous leur chemin réel. « * » remplace un nom de dossier.</param>
-    /// <param name="duplicates">Copies en trop : les dossiers personnels deviennent permis, mais une copie identique doit rester.</param>
-    public QuarantineHandler(IEnumerable<string> zones, string quarantine, IEnumerable<string>? extraProtected = null, bool duplicates = false)
+    /// <param name="kind">Copies en trop et fichiers choisis : les dossiers personnels deviennent permis. Pour une copie, une autre identique doit rester.</param>
+    public QuarantineHandler(IEnumerable<string> zones, string quarantine, IEnumerable<string>? extraProtected = null, ActionKind kind = ActionKind.QuarantineFile)
     {
         Directory.CreateDirectory(quarantine);
         _quarantine = NativeFile.Resolve(quarantine);
         _zones = [.. zones];
-        _duplicates = duplicates;
-        _protected = [.. (duplicates ? [] : ProtectedFolders()).Concat(extraProtected ?? []).Where(Directory.Exists).Select(ResolveOrKeep)];
+        (Kind, _duplicates) = (kind, kind == ActionKind.QuarantineDuplicate);
+        _protected = [.. (kind == ActionKind.QuarantineFile ? ProtectedFolders() : []).Concat(extraProtected ?? []).Where(Directory.Exists).Select(ResolveOrKeep)];
     }
 
-    public ActionKind Kind => _duplicates ? ActionKind.QuarantineDuplicate : ActionKind.QuarantineFile;
     public Reversibility Reversibility => Reversibility.Full;
 
     public Snapshot Capture(ActionRequest request)
@@ -106,7 +107,7 @@ internal sealed class QuarantineHandler : IActionHandler
     }
 
     /// <summary>Recrée un niveau à la fois, le précédent contrôlé et tenu ouvert : aucun ne peut être remplacé par un lien entre-temps.</summary>
-    private static Microsoft.Win32.SafeHandles.SafeFileHandle OpenOrCreate(string path)
+    internal static Microsoft.Win32.SafeHandles.SafeFileHandle OpenOrCreate(string path)
     {
         if (!Directory.Exists(path))
         {
@@ -195,7 +196,7 @@ internal sealed class QuarantineHandler : IActionHandler
         ];
         foreach (var folder in folders)
             if (Environment.GetFolderPath(folder) is { Length: > 0 } path) yield return path;
-        yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+        yield return Duplicates.Downloads ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
         foreach (var name in new[] { "OneDrive", "OneDriveCommercial", "OneDriveConsumer" })
             if (Environment.GetEnvironmentVariable(name) is { Length: > 0 } path) yield return path;
     }

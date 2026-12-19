@@ -14,6 +14,14 @@ public enum ActionKind
     RemoveRegistryEntry,
     /// <summary>Fichier choisi par l'utilisateur, écrasé puis supprimé. Sans retour possible.</summary>
     ShredFile,
+    /// <summary>Fichier ou contenu de dossier choisi par l'utilisateur, mis en quarantaine.</summary>
+    QuarantineChosen,
+    /// <summary>Branche de dossiers sans aucun fichier.</summary>
+    RemoveEmptyFolder,
+    /// <summary>Application livrée avec Windows. Cible : nom de famille du paquet, dans une liste fermée.</summary>
+    RemoveStoreApp,
+    /// <summary>Version de Windows proposée par Windows Update. Argument : la version, comme « 26H2 ».</summary>
+    UpgradeWindows,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }
@@ -62,7 +70,7 @@ public sealed record JournalEntry(
     string Before, string? Backup, long Size, ActionState State, string? Error)
 {
     public bool CanUndo => State == ActionState.Verified && Reversibility != Reversibility.None;
-    public bool CanPurge => State == ActionState.Verified && Request.Kind is (ActionKind.QuarantineFile or ActionKind.QuarantineDuplicate or ActionKind.ResetUpdateCache);
+    public bool CanPurge => State == ActionState.Verified && Request.Kind is (ActionKind.QuarantineFile or ActionKind.QuarantineDuplicate or ActionKind.QuarantineChosen or ActionKind.ResetUpdateCache);
 }
 
 public interface IActionHandler

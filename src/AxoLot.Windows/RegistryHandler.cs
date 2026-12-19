@@ -14,6 +14,9 @@ public sealed record RegistryData(RegistryValueKind Kind, string[] Data);
 /// </summary>
 internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHandler
 {
+    /// <summary>Autres cibles admises, reconnues par leur forme.</summary>
+    public Func<string, bool> Also { get; init; } = _ => false;
+
     private sealed record State(bool KeyExists, RegistryData? Value);
 
     /// <summary>Interrupteurs de démarrage de Windows, ceux qu'utilise le Gestionnaire des tâches.</summary>
@@ -107,7 +110,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
     {
         var bar = target.IndexOf('|');
         var key = bar < 0 ? target : target[..bar];
-        if (bar < 0 || (!allowedKeys.Contains(key, StringComparer.OrdinalIgnoreCase) && !allowedKeys.Contains(target, StringComparer.OrdinalIgnoreCase)))
+        if (bar < 0 || (!allowedKeys.Contains(key, StringComparer.OrdinalIgnoreCase) && !allowedKeys.Contains(target, StringComparer.OrdinalIgnoreCase) && !Also(target)))
             throw new SafetyException(string.Format(Messages.KeyForbidden, key));
         var hive = key.StartsWith(@"HKLM\", StringComparison.OrdinalIgnoreCase) ? RegistryHive.LocalMachine : RegistryHive.CurrentUser;
         return (RegistryKey.OpenBaseKey(hive, RegistryView.Registry64), key[5..], target[(bar + 1)..]);

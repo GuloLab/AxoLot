@@ -62,6 +62,15 @@ public static class DriverUpdates
         return [.. list.OrderBy(u => u.Title, StringComparer.CurrentCultureIgnoreCase)];
     }
 
+    /// <summary>Accès réseau. Garde ce que « read » reconnaît.</summary>
+    internal static List<T> SearchSoftware<T>(Func<dynamic, T?> read) where T : class => Guard(() =>
+    {
+        var found = new List<T>();
+        foreach (var update in Find((object)Create("Microsoft.Update.Session"), "IsInstalled=0 and IsHidden=0 and Type='Software'", online: true))
+            if (read(update) is T item) found.Add(item);
+        return found;
+    });
+
     internal static bool IsFirmware(string hardwareId, string? driverClass) =>
         hardwareId.StartsWith("UEFI\\", StringComparison.OrdinalIgnoreCase) || string.Equals(driverClass, "Firmware", StringComparison.OrdinalIgnoreCase);
 
@@ -88,7 +97,7 @@ public static class DriverUpdates
     }
 
     /// <summary>Télécharge puis installe une seule mise à jour. Windows contrôle lui-même la signature.</summary>
-    /// <param name="type">« Driver ». Les essais en machine virtuelle, sans vrai matériel, en utilisent un autre.</param>
+    /// <param name="type">« Driver », ou « Software » pour une version de Windows.</param>
     /// <param name="accept">Contrôle de la mise à jour trouvée, avant tout téléchargement.</param>
     /// <param name="starting">Appelé juste avant la première modification.</param>
     /// <returns>Vrai si un redémarrage est nécessaire.</returns>
@@ -197,7 +206,7 @@ public static class DriverUpdates
 /// </summary>
 internal sealed partial class DriverHandler(string data) : IActionHandler
 {
-    private const string Done = "AxoLot: OK", Started = "AxoLot: installation";
+    internal const string Done = "AxoLot: OK", Started = "AxoLot: installation";
 
     public ActionKind Kind => ActionKind.UpdateDriver;
     public Reversibility Reversibility => Reversibility.None;
@@ -226,11 +235,16 @@ internal sealed partial class DriverHandler(string data) : IActionHandler
             if (ToolHandler.Launch(report, "pnputil.exe", "/export-driver", driver.Inf, folder) is var code and not 0) throw new SafetyException(string.Format(Messages.DriversFailed, code));
             report.WriteLine(string.Format(Messages.DriversCopied, folder, folder));
         }
-        // Protection coupée, un ancien point peut rester dans la liste sans être utilisable.
+        EnsurePoint(report);
+        return Report(id);
+    }
+
+    /// <summary>Crée un point de restauration, ou refuse. Protection coupée, un ancien point peut rester dans la liste sans être utilisable.</summary>
+    internal static void EnsurePoint(TextWriter report)
+    {
         if (!IsProtected()) throw new SafetyException(Messages.RestoreOff);
         if (RecentPoint() is { } date) report.WriteLine(string.Format(Messages.RestoreReused, date));
         else if (ToolHandler.RestorePoint(report, ToolHandler.DriverInstall) is { } error) throw new SafetyException(error);
-        return Report(id);
     }
 
     public void Execute(JournalEntry entry) => Execute(entry, (_, _) => { });

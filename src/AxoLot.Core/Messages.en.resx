@@ -107,13 +107,13 @@ To reinstall them, as administrator: pnputil /add-driver "{1}\*.inf" /subdirs /i
   <data name="WindowsUntil" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="DuplicateNoCopy" xml:space="preserve"><value>The kept copy is no longer identical, or no longer there: nothing was moved.</value></data>
   <data name="AdminLauncherMissing" xml:space="preserve"><value>Nothing was started: the administrator launcher AxoLotAdmin.exe is missing next to AxoLot. Reinstall AxoLot.</value></data>
-  <data name="DriverGone" xml:space="preserve"><value>Windows Update no longer offers this driver. Search again.</value></data>
-  <data name="DriverLicence" xml:space="preserve"><value>This driver requires accepting a licence: install it from Windows Update.</value></data>
+  <data name="DriverGone" xml:space="preserve"><value>Windows Update no longer offers this update. Search again.</value></data>
+  <data name="DriverLicence" xml:space="preserve"><value>This update requires accepting a licence: install it from Windows Update.</value></data>
   <data name="DriverBusy" xml:space="preserve"><value>Windows is already installing an update. Try again later.</value></data>
   <data name="DriverSearchFailed" xml:space="preserve"><value>The Windows Update search did not complete. Check the connection, then try again.</value></data>
-  <data name="DriverNotDownloaded" xml:space="preserve"><value>The driver download failed (code {0}). Nothing was installed.</value></data>
-  <data name="DriverNotInstalled" xml:space="preserve"><value>Windows did not install this driver (code {0}).</value></data>
-  <data name="DriverRestartFirst" xml:space="preserve"><value>Windows is already waiting for a restart. Restart the PC before installing a driver.</value></data>
+  <data name="DriverNotDownloaded" xml:space="preserve"><value>The download failed (code {0}). Nothing was installed.</value></data>
+  <data name="DriverNotInstalled" xml:space="preserve"><value>Windows did not install this update (code {0}).</value></data>
+  <data name="DriverRestartFirst" xml:space="preserve"><value>Windows is already waiting for a restart. Restart the PC first.</value></data>
   <data name="DriverNoDevice" xml:space="preserve"><value>The target hardware is no longer connected.</value></data>
   <data name="DriversOff" xml:space="preserve"><value>Drivers are excluded from Windows Update on this PC by a Windows setting. AxoLot respects that choice.</value></data>
   <data name="DriverNoUndo" xml:space="preserve"><value>To go back: Device Manager, Properties, Driver, Roll Back Driver. Otherwise, use the restore point.</value></data>
@@ -133,4 +133,17 @@ To reinstall them, as administrator: pnputil /add-driver "{1}\*.inf" /subdirs /i
   <data name="ShredReadOnly" xml:space="preserve"><value>This file is read-only or belongs to the system: the shredder leaves it alone.</value></data>
   <data name="ShredElsewhere" xml:space="preserve"><value>This file is compressed, encrypted or kept online: overwriting it would not erase its old content. Delete it normally.</value></data>
   <data name="ShredLinked" xml:space="preserve"><value>This file has several names on the disk: shredding it would also destroy the others.</value></data>
+  <data name="FolderNotEmpty" xml:space="preserve"><value>This folder is no longer empty. It is left in place.</value></data>
+  <data name="FolderSpecial" xml:space="preserve"><value>This folder has special permissions or too many subfolders: AxoLot could not restore it exactly.</value></data>
+  <data name="CustomLink" xml:space="preserve"><value>This folder is a link to another one. Choose the real folder.</value></data>
+  <data name="CustomRefused" xml:space="preserve"><value>This folder is too important or too broad: Windows, programs, or one of your main personal folders. Choose a specific subfolder.</value></data>
+  <data name="AppNotRemoved" xml:space="preserve"><value>Windows did not remove this app (code {0}).</value></data>
+  <data name="AppNoUndo" xml:space="preserve"><value>To put it back, search for its name in the Microsoft Store.</value></data>
+  <data name="DefenderOff" xml:space="preserve"><value>Microsoft Defender is not the active antivirus on this PC. Run the scan from your antivirus.</value></data>
+  <data name="DefenderClean" xml:space="preserve"><value>Scan finished: no threat, or threats neutralised. Details are in Windows Security.</value></data>
+  <data name="DefenderFound" xml:space="preserve"><value>Defender needs a decision from you, or could not finish. Open Windows Security.</value></data>
+  <data name="DefenderFailed" xml:space="preserve"><value>The Defender scan stopped (code {0}).</value></data>
+  <data name="UpgradeSpace" xml:space="preserve"><value>At least 20 GB must be free on the Windows drive.</value></data>
+  <data name="UpgradePower" xml:space="preserve"><value>Plug the PC into mains power before starting.</value></data>
+  <data name="UpgradeNoUndo" xml:space="preserve"><value>To go back, within 10 days: Settings, System, Recovery.</value></data>
 </root>

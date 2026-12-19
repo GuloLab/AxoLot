@@ -631,6 +631,26 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 
 **Limites :** aucun essai sur un vrai disque dur, les disques de ce PC sont des SSD. Le journal interne de NTFS, que Windows ne laisse pas lire, n'a pas pu être contrôlé : il peut garder un temps un morceau d'un très petit fichier.
 
+## Autres fonctions de KUDU et version de Windows, version 1.8 (demandé le 19 décembre 2026)
+- [x] Nettoyer : Dossiers vides, Mes dossiers, Clic droit
+- [x] Protection : Antivirus (Defender), Durcissement, Pare-feu en lecture seule
+- [x] Logiciels : Version de Windows, Applications préinstallées
+- [x] Stockage : Téléchargements, Espace par programme, Historique de l'espace
+
+**Résultats :** 194 tests. En VM Windows 11 24H2 : deux applications retirées ; réglages de durcissement, entrée du clic droit et dossier vide modifiés puis remis ; analyse Defender terminée en 140 s. Sur le PC réel, en lecture seule : les écrans s'affichent, fenêtre large et étroite.
+
+**Non testé :**
+- **Le vrai passage de 24H2 à 25H2 ou 26H2.** La VM a une édition d'évaluation, et Windows Update ne lui propose aucune version plus récente. Seul le même chemin d'installation a été essayé, avec un correctif .NET
+- Le titre exact que Windows Update donne à ces versions : AxoLot s'appuie sur les titres publiés par Microsoft et sur la catégorie « Upgrades »
+- Une vraie menace trouvée par Defender, les nouveaux écrans au clavier et avec un lecteur d'écran
+
+**Non repris de KUDU, volontairement :**
+- Cloud : contraire au « 100 % local »
+- Fuites de mots de passe : l'adresse serait envoyée à un service extérieur
+- Mode jeu : promesse de FPS
+- Antivirus maison et listes de blocage téléchargées : Defender fait ce travail
+- Failles connues des programmes : les mises à jour winget y répondent
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

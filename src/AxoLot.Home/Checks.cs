@@ -21,7 +21,12 @@ public static class Checks
     /// <summary>Chaque contrôle est indépendant : un échec s'affiche « non vérifié » sans bloquer les autres.</summary>
     public static IReadOnlyList<(string Name, Func<IEnumerable<Check>> Run)> All =>
     [
-        (Strings.CheckDisk, () => HomeModule.Platform.Drives().Select(d => Disk(d.Name, d.TotalFreeSpace, d.TotalSize))),
+        (Strings.CheckDisk, () =>
+        {
+            var drives = HomeModule.Platform.Drives().ToList();
+            StorageLog.Record(drives, DateTimeOffset.Now);
+            return drives.Select(d => Disk(d.Name, d.TotalFreeSpace, d.TotalSize));
+        }),
         .. HomeModule.Platform.Checks,
         (Strings.CheckStartup, () => Startup(CareModule.Platform.Startup())),
         (Strings.History, ReadJournals),

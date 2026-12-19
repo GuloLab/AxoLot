@@ -26,7 +26,10 @@ public sealed class RepairView : ActionView
         new(RepairTool.DiskFix, Icons.Disk, Strings.RepairDisk, Risk.Medium, Disk),
         new(RepairTool.Winsock, Icons.Network, Strings.RepairNetwork, Risk.Medium, Network),
         new(RepairTool.TcpIp, Icons.Network, Strings.RepairNetwork, Risk.High, Network),
+        new(RepairTool.VirusScan, Icons.Shield, Strings.VirusGroup, Risk.Low, Antivirus),
     ];
+
+    private const string Antivirus = "https://learn.microsoft.com/defender-endpoint/command-line-arguments-microsoft-defender-antivirus";
 
     private readonly StackPanel _report = new() { Spacing = 10, IsVisible = false };
 
@@ -48,6 +51,8 @@ public sealed class RepairView : ActionView
                         [new(ActionKind.ResetUpdateCache, "Windows Update", null, Strings.ToolUpdateCache, Risk.Medium, Updates)],
                         admin: true, Strings.ToolUpdateCache + "\n" + Strings.ToolUpdateCacheText)))));
         }
+        if (shown.Contains(RepairTool.VirusScan))
+            List.Children.Add(Row(Icons.Windows, "AxoAccent", Strings.VirusWindows, Strings.VirusWindowsText, Action(Strings.RecoveryOpen, Strings.VirusWindows, () => Open("windowsdefender://threat"))));
         if (!shown.Contains(RepairTool.ExportDrivers)) return;
         List.Children.Add(Section(Strings.RecoveryBack));
         List.Children.Add(Row(Icons.History, "AxoAccent", Strings.RecoveryJournal, Strings.RecoveryJournalText, Action(Strings.RecoveryOpen, Strings.RecoveryJournal, () => AxoApp.Open(Strings.History))));

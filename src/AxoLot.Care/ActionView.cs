@@ -91,7 +91,7 @@ public abstract class ActionView : DockPanel
 
         // Les autres actions sont courtes, ou lancent un outil qui ne dit pas où il en est.
         var finished = false;
-        var steps = ready[0].Request.Kind is ActionKind.UpgradePackage or ActionKind.UpdateDriver or ActionKind.ShredFile
+        var steps = ready[0].Request.Kind is ActionKind.UpgradePackage or ActionKind.UpdateDriver or ActionKind.UpgradeWindows or ActionKind.ShredFile
             ? new Progress<ActionProgress>(step => { if (!finished) Progress.Show(step); }) : null;
         IReadOnlyList<JournalEntry> results;
         try { results = engine is null ? await CareModule.Platform.ExecuteAdmin(plan, steps) : await ToTheEnd(() => engine.Execute(plan.Confirm(), steps: steps)); }

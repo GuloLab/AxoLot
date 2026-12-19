@@ -131,6 +131,11 @@ Vérifiée > Annulée
 | Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
 | Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |
+| Dossier vide | Chemins des sous-dossiers vides dans le journal. Vérifié vide juste avant le retrait | Dossiers recréés |
+| Ancien téléchargement, dossier ajouté | Quarantaine, comme un fichier | Comme un fichier |
+| Entrée du clic droit, durcissement | Valeurs exactes avant modification | Réécriture des valeurs |
+| Application livrée avec Windows | Aucune | Irréversible depuis AxoLot, annoncée. Le Store permet souvent de la réinstaller |
+| Version de Windows | Point de restauration de moins de 24 heures. Sans lui, rien n'est installé | Irréversible depuis AxoLot, annoncée. Windows permet le retour pendant 10 jours |
 | Fichier broyé | Aucune, par nature | Irréversible, annoncée avant confirmation |
 | Démarrage, service, tâche | État précédent | Restauration de l'état |
 | Analyse planifiée | Définition précédente de la tâche | Remise en place ou suppression |
@@ -140,6 +145,11 @@ Vérifiée > Annulée
 | DISM, SFC, CHKDSK, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
+
+### Version de Windows
+- Le processus admin ne reçoit qu'un identifiant Windows Update et la version acceptée, comme « 26H2 ». Il retrouve lui-même la mise à jour et refuse si elle annonce une autre version. Un correctif mensuel, qui cite aussi une version, n'est jamais pris pour un passage de version.
+- Refus si la version n'est pas plus récente, s'il reste moins de 20 Go, si un redémarrage est en attente, sur batterie, ou sans point de restauration.
+- « Réussi » veut dire que Windows est prêt : le changement se termine au redémarrage, que l'utilisateur lance lui-même.
 
 ### Pilotes et avancement (version 1.6)
 - Le processus admin ne reçoit qu'un identifiant Windows Update et un nom de matériel. Il retrouve lui-même la mise à jour, de type « pilote », et refuse si le matériel ne correspond pas. Les microprogrammes (BIOS…) sont toujours refusés.

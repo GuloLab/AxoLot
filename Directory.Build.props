@@ -8,7 +8,7 @@
     <DebugType>embedded</DebugType>
     <NeutralLanguage>fr</NeutralLanguage>
     <Product>AxoLot</Product>
-    <Version>1.7.0</Version>
+    <Version>1.8.0</Version>
     <!-- Avec CET, .NET refuse de démarrer sur un Windows 10 sans mises à jour récentes : le PC qui a le plus besoin d'AxoLot.
          https://learn.microsoft.com/dotnet/core/compatibility/interop/9.0/cet-support -->
     <CETCompat>false</CETCompat>
