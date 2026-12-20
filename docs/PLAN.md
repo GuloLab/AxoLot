@@ -877,6 +877,13 @@ Apporte le lot 23. Le projet passe au compte GitHub GuloLab : AxoLot cherche ses
 
 **Non testé :** la recherche de version à la nouvelle adresse depuis la version installée, car l'essai a eu lieu avant le transfert. S'y ajoutent les limites du lot 23.
 
+## Version Windows 1.11.1
+Apporte l'adresse d'assistance, axolot@gulolab.fr, dans « À propos » d'AxoLot, d'AxoCare et d'AxoPulse, et .NET 10.0.16, qui corrige des failles de sécurité de .NET.
+
+**Résultats dans Windows Sandbox (Windows 11) :** mise à jour depuis la 1.11.0 avec AxoLot ouvert, trois programmes ouverts, adresse affichée dans chacun, désinstallation. 246 tests sous Windows.
+
+**Non testé :** la mise à jour depuis le bouton d'AxoLot, l'ouverture de la messagerie par le bouton de l'assistance, la version portable, Windows 10.
+
 ## Linux 2.0.0-beta.5 et macOS 3.0.0-alpha.6
 
 Apportent aux deux systèmes la recherche d'une nouvelle version des lots 22 et 23. AxoLot cherche sur demande, ou à l'ouverture si tu l'actives. Il ne télécharge rien : il ouvre la page de la version. Les guides l'expliquent.
