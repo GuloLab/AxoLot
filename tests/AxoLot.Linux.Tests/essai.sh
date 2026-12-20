@@ -22,6 +22,9 @@ fi
 if [ "${1:-}" = preparer ]; then tools > /tmp/outils.txt 2>&1 || { tail -20 /tmp/outils.txt; exit 1; }; exit 0; fi
 timeout 60 systemctl is-system-running --wait; busctl status org.freedesktop.PolicyKit1 > /dev/null 2>&1 || systemctl start polkit
 useradd -m essai; chown essai /captures
+# Aucune fenêtre de mot de passe ici : l'autorisation est donnée d'avance à ce compte d'essai.
+echo 'polkit.addRule(function(action, subject) { if (subject.user == "essai") return polkit.Result.YES; });' > /etc/polkit-1/rules.d/00-essai.rules
+systemctl restart polkit; sleep 1
 Xvfb :9 -screen 0 1400x1000x24 > /dev/null 2>&1 & sleep 2
 export DISPLAY=:9
 user() { runuser -u essai -- env HOME=/home/essai DISPLAY=:9 LANG=fr_FR.UTF-8 "$@"; }
@@ -38,7 +41,12 @@ launch() {
 about() { # Ctrl+K, « propos », Entrée
     xdotool windowactivate --sync "$window"; xdotool key ctrl+k; sleep 1; xdotool type propos; sleep 1; xdotool key Return; sleep 2
 }
-close() { xdotool windowclose "$window" 2> /dev/null; sleep 1; pkill -x "$1"; for i in $(seq 20); do pgrep -x "$1" > /dev/null || return 0; sleep 0.5; done; echo "ECHEC $1 encore ouvert"; failed=1; pkill -9 -x "$1"; }
+running() { for exe in /proc/[0-9]*/exe; do case "$(readlink "$exe" 2> /dev/null)" in */"$1") p=${exe#/proc/}; echo "${p%/exe}" ;; esac; done; }
+close() { # fermeture normale, puis arrêt si le programme reste dans la zone de notification
+    xdotool windowquit "$window" 2> /dev/null; sleep 2; kill $(running "$1") 2> /dev/null
+    for i in $(seq 20); do [ -z "$(running "$1")" ] && return; sleep 0.5; done
+    echo "ECHEC $1 encore ouvert"; failed=1; kill -9 $(running "$1")
+}
 
 install /depot/avant > /tmp/avant.txt 2>&1 || { tail -20 /tmp/avant.txt; exit 1; }
 old=$(version); echo "version publiée : $old"
