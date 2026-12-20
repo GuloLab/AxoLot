@@ -310,6 +310,7 @@ Source: {2}</value></data>
   <data name="SensorsTab" xml:space="preserve"><value>Sensors</value></data>
   <data name="AboutTab" xml:space="preserve"><value>About</value></data>
   <data name="AboutLicences" xml:space="preserve"><value>Licence texts</value></data>
+  <data name="AboutSupport" xml:space="preserve"><value>Contact support: {0}</value></data>
   <data name="PerformanceParts" xml:space="preserve"><value>Components</value></data>
   <data name="SlowTitle" xml:space="preserve"><value>What keeps your PC busy right now</value></data>
   <data name="SlowMeasuring" xml:space="preserve"><value>Measuring…</value></data>

@@ -32,11 +32,15 @@ public sealed class AboutView : DockPanel
     /// <summary>Version trouvée à l'ouverture par la vérification que l'utilisateur a activée.</summary>
     internal static string? Found { get; set; }
 
+    private const string Support = "axolot@gulolab.fr";
+
     private static Border Card()
     {
+        var support = AxoTheme.OpenButton(string.Format(Strings.AboutSupport, Support), "mailto:" + Support);
+        support.HorizontalAlignment = HorizontalAlignment.Left;
         var files = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Document(Strings.AboutGuide, "guide.html"), Document(Strings.AboutLicences, "LICENCES.txt") } };
         return Section(string.Format(Strings.SettingsAbout, Version),
-            AxoTheme.Text(Strings.SettingsPrivacy, 13), AxoTheme.Text(Strings.SettingsCredits, 13, secondary: true), files);
+            AxoTheme.Text(Strings.SettingsPrivacy, 13), AxoTheme.Text(Strings.SettingsCredits, 13, secondary: true), files, support);
     }
 
     /// <summary>Seul accès à Internet d'AxoLot lui-même : sur un clic, ou à l'ouverture si l'utilisateur l'a activé.</summary>
