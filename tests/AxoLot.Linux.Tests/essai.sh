@@ -1,5 +1,6 @@
 #!/bin/bash
-# Tests, mise à jour depuis la version publiée, ouverture des trois programmes et retrait. Dans un conteneur jetable seulement : voir .github/workflows/linux.yml.
+# « preparer » installe les outils et systemd ; sans argument, dans ce conteneur démarré par systemd, dont AxoLot a besoin :
+# tests, mise à jour depuis la version publiée, ouverture des trois programmes et retrait. Dans un conteneur jetable seulement : voir .github/workflows/linux.yml.
 set -uo pipefail
 [ -d /depot ] && [ -e /.dockerenv ] || { echo "Conteneur jetable seulement"; exit 1; }
 failed=0
@@ -8,17 +9,18 @@ check() { if [ "$2" = "$3" ]; then echo "OK $1"; else echo "ECHEC $1 : « $2 » 
 
 if command -v apt-get > /dev/null; then
     export DEBIAN_FRONTEND=noninteractive
-    tools() { apt-get update -q && apt-get install -qy xvfb xdotool openbox imagemagick procps adduser; }
+    tools() { apt-get update -q && apt-get install -qy systemd systemd-sysv dbus polkitd pkexec libicu-dev xvfb xdotool openbox imagemagick procps; }
     install() { apt-get install -qy "$1"/*.deb; }
     remove() { apt-get remove -qy axolot; }
     version() { dpkg-query -W -f '${Version}' axolot; }
 else
-    tools() { dnf install -qy xorg-x11-server-Xvfb xdotool openbox ImageMagick procps-ng util-linux; }
+    tools() { dnf install -qy systemd dbus-broker polkit libicu xorg-x11-server-Xvfb xdotool openbox ImageMagick procps-ng util-linux; }
     install() { dnf install -qy "$1"/*.rpm; }
     remove() { dnf remove -qy axolot; }
     version() { rpm -q --qf '%{VERSION}' axolot; }
 fi
-tools > /tmp/outils.txt 2>&1 || { tail -20 /tmp/outils.txt; exit 1; }
+if [ "${1:-}" = preparer ]; then tools > /tmp/outils.txt 2>&1 || { tail -20 /tmp/outils.txt; exit 1; }; exit 0; fi
+timeout 60 systemctl is-system-running --wait; busctl status org.freedesktop.PolicyKit1 > /dev/null 2>&1 || systemctl start polkit
 useradd -m essai; chown essai /captures
 Xvfb :9 -screen 0 1400x1000x24 > /dev/null 2>&1 & sleep 2
 export DISPLAY=:9
@@ -57,7 +59,7 @@ for name in AxoLot AxoCare AxoPulse; do
     close "$name"
 done
 
-remove > /tmp/retrait.txt 2>&1; check "retrait" "$(ls -d /usr/lib/axolot /usr/bin/axolot 2> /dev/null)" ""
 mkdir /tmp/archive; tar -xzf /depot/linux/*.tar.gz -C /tmp/archive
 launch /tmp/archive/AxoLot/AxoLot AxoLot archive; shot archive; close AxoLot
+remove > /tmp/retrait.txt 2>&1; check "retrait" "$(ls -d /usr/lib/axolot /usr/bin/axolot 2> /dev/null)" ""
 exit $failed
