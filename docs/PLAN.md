@@ -896,6 +896,18 @@ Apportent aux deux systèmes la recherche d'une nouvelle version des lots 22 et 
 
 **Non testé :** un vrai PC sous Linux, un vrai Mac, l'ouverture de la page dans le navigateur.
 
+## Linux 2.0.0-beta.6 et macOS 3.0.0-alpha.7
+
+Apportent aux deux systèmes l'adresse d'assistance dans « À propos » et .NET 10.0.16, comme la version Windows 1.11.1.
+
+**Paquets Linux chez GitHub :** `linux.yml` construit les paquets et les essaie sans WSL. Le lancer avec `gh workflow run linux.yml -R GuloLab/AxoLot --ref main`. `installer/build-linux.ps1` reste utilisable avec WSL.
+
+**Résultats sous Ubuntu 24.04, Debian 13 et Fedora 44 (conteneurs avec systemd) :** 28 tests, mise à jour depuis la bêta 5 refusée tant qu'AxoLot est ouvert puis réussie une fois fermé, données gardées, trois programmes ouverts, adresse affichée dans chacun, archive ouverte, retrait. L'autorisation administrateur est donnée d'avance au compte d'essai.
+
+**Résultats sur un Mac virtuel de GitHub (macOS 15) :** 19 tests, nettoyage et annulation, recherche sur GitHub, adresse affichée dans AxoLot, versions Apple et Intel ouvertes.
+
+**Non testé :** un vrai PC sous Linux, un vrai Mac, la fenêtre du mot de passe, la mise à jour depuis l'alpha 6 sur Mac, l'ouverture de la messagerie par le bouton de l'assistance.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

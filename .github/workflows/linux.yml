@@ -2,8 +2,6 @@
 name: Linux
 on:
   workflow_dispatch:
-  push:
-    branches: [linux]
 permissions:
   contents: read
 concurrency:
