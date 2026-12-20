@@ -883,9 +883,11 @@ Apportent aux deux systèmes la recherche d'une nouvelle version des lots 22 et 
 
 **Résultats sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL) :** 28 tests, mise à jour depuis la bêta 4, trois programmes ouverts. Une version d'essai numérotée bêta 3 trouve la vraie bêta 4 sur GitHub. La vérification à l'ouverture est coupée d'origine, et reste coupée après réouverture.
 
-**macOS :** version prête, pas encore construite ni essayée. Depuis le transfert chez GuloLab, GitHub ne lance plus les essais sur Mac.
+**Résultats sur un Mac virtuel de GitHub (macOS 15) :** 19 tests, nettoyage et annulation, bandeau de nouvelle version, recherche sur GitHub, coupure de la vérification, versions Apple et Intel ouvertes. Au premier essai, GitHub a refusé la recherche (403) : il limite à 60 par heure les requêtes anonymes d'une même adresse, et ses Mac en partagent. AxoLot l'a affiché sans se fermer ; le second essai est bon.
 
-**Non testé :** un vrai PC sous Linux, l'ouverture de la page dans le navigateur.
+**Essais Mac chez GuloLab :** pousser la branche `macos` ne les lance plus. Les lancer avec `gh workflow run macos.yml -R GuloLab/AxoLot --ref macos`.
+
+**Non testé :** un vrai PC sous Linux, un vrai Mac, l'ouverture de la page dans le navigateur.
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.

@@ -33,7 +33,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **2.0 bêta 4** et **3.0 alpha 5** | Rattrapage | Recherche au clavier, sessions, libération directe de l'espace et nouveaux titres sous Linux et macOS | 19 à 21 |
 | **1.10** | Finitions de l'audit | Mémoire de la fenêtre, raccourcis cassés, TRIM des SSD, recherche d'une nouvelle version sur un clic | 22 |
 | **1.11** | Mise à jour d'AxoLot | Téléchargement contrôlé et installation sur accord, vérification à l'ouverture en option | 23 |
-| **2.0 bêta 5** | Nouvelle version | Recherche d'une nouvelle version d'AxoLot sous Linux, sur demande ou à l'ouverture en option | 22 et 23 |
+| **2.0 bêta 5** et **3.0 alpha 6** | Nouvelle version | Recherche d'une nouvelle version d'AxoLot sous Linux et macOS, sur demande ou à l'ouverture en option | 22 et 23 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
