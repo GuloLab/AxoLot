@@ -16,7 +16,7 @@ Entretien et surveillance du PC, sans compte ni télémétrie. Interface en fran
 
 | Système | Fichier | État |
 |---|---|---|
-| Windows 10 et 11 | [Installateur 1.11.0](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.0/AxoLot-1.11.0-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.0/AxoLot-1.11.0-portable.zip) | Version stable, essayée sous Windows 11 |
+| Windows 10 et 11 | [Installateur 1.11.1](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.1/AxoLot-1.11.1-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.1/AxoLot-1.11.1-portable.zip) | Version stable, essayée sous Windows 11 |
 | Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.5/axolot_2.0.0-beta.5_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
 | Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.5/axolot-2.0.0-beta.5-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
 | Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.5/AxoLot-2.0.0-beta.5-linux-x64.tar.gz) | Bêta, sans installation |
