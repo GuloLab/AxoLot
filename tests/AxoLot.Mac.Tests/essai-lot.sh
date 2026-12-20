@@ -44,6 +44,8 @@ mkdir -p "$(dirname "$base")"; printf '%s 99.0.0' "$(date +%Y-%m-%d)" > "$(dirna
 env -u LANG -u LC_ALL open /Applications/AxoLot.app; sleep 14
 shot 1-accueil
 page Voir; sleep 1; shot 0-nouvelle-version
+# GitHub limite les requêtes anonymes par adresse, et ses Mac en partagent : un refus (403) n'accuse AxoLot que s'il reste des requêtes.
+limit 20 curl -s -D - -o /dev/null https://api.github.com/repos/GuloLab/AxoLot/releases | grep -iE '^HTTP|^x-ratelimit-(limit|remaining|used)'
 page "Chercher une nouvelle version"; sleep 6; shot 0-recherche-github
 page "Vérifier à l’ouverture"; sleep 1; [ -e "$(dirname "$base")/update-check" ] && { echo "ECHEC vérification coupée"; failed=1; } || echo "OK vérification coupée"
 page Accueil; sleep 1
