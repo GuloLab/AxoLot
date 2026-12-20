@@ -61,7 +61,7 @@ jobs:
           echo "nom=${IMAGE%%:*}" >> "$GITHUB_ENV"
           essai=/depot/tests/AxoLot.Linux.Tests/essai.sh
           docker run --name prepare -v "$PWD:/depot:ro" "$IMAGE" bash $essai preparer
-          docker commit -q prepare essai
+          docker commit prepare essai
           docker run -d --name essai --privileged --cgroupns=host -v /sys/fs/cgroup:/sys/fs/cgroup --tmpfs /run -v "$PWD:/depot:ro" -v "$PWD/captures:/captures" essai /sbin/init
           sleep 3; docker exec essai bash $essai
       - if: always()
