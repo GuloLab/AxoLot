@@ -1,0 +1,68 @@
+# Paquets Linux et essais dans trois distributions. À lancer à la main : gh workflow run linux.yml -R GuloLab/AxoLot --ref main
+name: Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [linux]
+permissions:
+  contents: read
+concurrency:
+  group: linux
+  cancel-in-progress: true
+jobs:
+  paquets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: sudo apt-get update -q && sudo apt-get install -qy rpm
+      # Comme installer/build-linux.ps1 : un seul dossier, une seule copie de .NET pour les trois programmes.
+      - run: for app in AxoLot AxoCare AxoPulse; do dotnet publish src/AppsLinux/$app -c Release -o artifacts/linux/paquet -p:PublishSingleFile=false -v quiet --nologo; done
+      - run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/AppsLinux/Directory.Build.props)
+          bash installer/linux/package.sh artifacts/linux/paquet "$version" "$PWD/artifacts/linux/livraison"
+          cd artifacts/linux/livraison && sha256sum *.deb *.rpm *.tar.gz > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - run: dotnet publish tests/AxoLot.Linux.Tests -c Release -o artifacts/linux/tests -v quiet --nologo
+      - run: tar -C artifacts/linux -cf tests.tar tests # garde les droits d'exécution
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: artifacts/linux/livraison
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tests
+          path: tests.tar
+          retention-days: 1
+  essai:
+    needs: paquets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:24.04', 'debian:13', 'fedora:44']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ${{ matrix.image }}
+        run: |
+          tar -xf tests/tests.tar -C tests; mkdir -p avant captures
+          avant=$(gh release list -R "$GITHUB_REPOSITORY" --json tagName --jq '[.[].tagName|select(startswith("linux-"))][0]')
+          gh release download "$avant" -R "$GITHUB_REPOSITORY" -D avant -p '*.deb' -p '*.rpm'
+          docker run --rm -v "$PWD:/depot:ro" -v "$PWD/captures:/captures" "$IMAGE" bash /depot/tests/AxoLot.Linux.Tests/essai.sh
+          echo "nom=${IMAGE%%:*}" >> "$GITHUB_ENV"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-${{ env.nom || strategy.job-index }}
+          path: captures
+          retention-days: 1
