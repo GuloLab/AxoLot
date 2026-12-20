@@ -3,6 +3,7 @@ name: macOS
 on:
   push:
     branches: [macos]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
