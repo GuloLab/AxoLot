@@ -1,10 +1,44 @@
-# AxoLot
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logos/axolot-lockup-dark.png">
+    <img src="docs/brand/logos/axolot-lockup-light.png" alt="AxoLot" width="374">
+  </picture>
+</p>
 
-Entretien et surveillance du PC, sans compte ni télémétrie. Interface en français et en anglais.
+<p align="center">
+  <strong>Entretien et surveillance du PC, sans compte ni télémétrie.</strong><br>
+  Pour Windows, Linux et macOS, en français et en anglais.
+</p>
 
-- **AxoLot** réunit tout dans une seule fenêtre
-- **AxoCare** : l'entretien seul (nettoyage, démarrage, mises à jour, réparation)
-- **AxoPulse** : les mesures seules (températures, charge, usure des disques et de la batterie)
+<p align="center">
+  <a href="#télécharger">Télécharger</a> ·
+  <a href="#principes">Principes</a> ·
+  <a href="#construire">Construire</a> ·
+  <a href="#documents">Documents</a> ·
+  <a href="#assistance">Assistance</a>
+</p>
+
+## Trois programmes
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/brand/logos/axolot-mark-256.png" alt="" width="112"><br>
+      <strong>AxoLot</strong><br>
+      Tout dans une seule fenêtre
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/brand/logos/axocare-mark-256.png" alt="" width="112"><br>
+      <strong>AxoCare</strong><br>
+      L'entretien seul : nettoyage, démarrage, mises à jour, réparation
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/brand/logos/axopulse-mark-256.png" alt="" width="112"><br>
+      <strong>AxoPulse</strong><br>
+      Les mesures seules : températures, charge, usure des disques et de la batterie
+    </td>
+  </tr>
+</table>
 
 ## Principes
 - Chaque modification est montrée avant d'être faite, puis gardée dans un historique.
