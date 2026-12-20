@@ -1,7 +1,7 @@
 Package: axolot
 Version: @VERSION@
 Architecture: amd64
-Maintainer: AxoLot <axolot@localhost>
+Maintainer: GuloLab <gulolab@gulolab.fr>
 Installed-Size: @SIZE@
 Section: utils
 Priority: optional

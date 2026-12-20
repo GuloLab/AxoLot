@@ -3,7 +3,7 @@
 <!-- Ne donne aucun droit de plus : remplace seulement la phrase générale de pkexec par une phrase claire. Mot de passe demandé à chaque lancement.
      https://www.freedesktop.org/software/polkit/docs/latest/pkexec.1.html -->
 <policyconfig>
-  <vendor>AxoLot</vendor>
+  <vendor>GuloLab</vendor>
   <action id="axolot.admin.axolot">
     <description>Run AxoLot maintenance actions</description>
     <description xml:lang="fr">Lancer les actions de maintenance d’AxoLot</description>

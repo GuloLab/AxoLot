@@ -38,4 +38,4 @@ Tests : `dotnet test --project tests/AxoLot.Tests`
 [Besoins et sources](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Plan](docs/PLAN.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Licence
-[MIT](LICENSE). Les composants livrés gardent la leur : [liste](docs/LICENCES.txt).
+[MIT](LICENSE) © 2026 GuloLab ([gulolab@gulolab.fr](mailto:gulolab@gulolab.fr)). Les composants livrés gardent la leur : [liste](docs/LICENCES.txt).
