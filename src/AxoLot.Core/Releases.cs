@@ -26,11 +26,12 @@ public static partial class Releases
         return await ReadAsync(async () => Newer(await client.GetStringAsync(List), System, current));
     }
 
-    /// <summary>L'installateur Windows de cette version, relu chez GitHub au moment de l'installer.</summary>
-    public static async Task<Installer> InstallerAsync(string version, HttpMessageHandler? handler = null)
+    /// <summary>Le fichier d'installation de cette version pour ce système, relu chez GitHub au moment de l'installer.</summary>
+    /// <param name="file">Nom exact du fichier publié : installateur Windows, paquet deb ou rpm.</param>
+    public static async Task<Installer> InstallerAsync(string version, string file, HttpMessageHandler? handler = null)
     {
         using var client = Client(handler);
-        return await ReadAsync(async () => InstallerOf(await client.GetStringAsync(List), version)) ?? throw new SafetyException(Messages.UpdateNoInstaller);
+        return await ReadAsync(async () => InstallerOf(await client.GetStringAsync(List), version, file)) ?? throw new SafetyException(Messages.UpdateNoInstaller);
     }
 
     /// <summary>Écrit l'installateur, sans dépasser la taille annoncée. Son empreinte reste à contrôler sur le fichier écrit.</summary>
@@ -80,10 +81,10 @@ public static partial class Releases
         }
     }
 
-    internal static Installer? InstallerOf(string json, string version)
+    internal static Installer? InstallerOf(string json, string version, string file)
     {
         if (!IsVersion(version)) return null;
-        var (tag, file) = ($"windows-{version}", $"AxoLot-{version}-installation.exe");
+        var tag = $"{System}-{version}";
         using var list = JsonDocument.Parse(json);
         foreach (var release in list.RootElement.EnumerateArray())
         {

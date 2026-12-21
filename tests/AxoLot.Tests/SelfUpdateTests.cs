@@ -69,14 +69,14 @@ public sealed class SelfUpdateTests : IDisposable
     [Fact]
     public void The_address_is_never_taken_from_the_answer()
     {
-        var installer = Releases.InstallerOf(Published(), "1.11.0")!;
+        var installer = Releases.InstallerOf(Published(), "1.11.0", "AxoLot-1.11.0-installation.exe")!;
         Assert.Equal(new("https://github.com/GuloLab/AxoLot/releases/download/windows-1.11.0/AxoLot-1.11.0-installation.exe", 3, Abc), installer);
         foreach (var (json, version) in new[]
         {
             (Published(), "1.12.0"), (Published(), "1.11.0/../x"), (Published(name: "autre.exe"), "1.11.0"), (Published(size: "0"), "1.11.0"),
             (Published(size: "99999999999"), "1.11.0"), (Published(digest: ""), "1.11.0"), (Published(digest: "md5:00"), "1.11.0"),
         })
-            Assert.Null(Releases.InstallerOf(json, version));
+            Assert.Null(Releases.InstallerOf(json, version, $"AxoLot-{version}-installation.exe"));
     }
 
     [Theory]

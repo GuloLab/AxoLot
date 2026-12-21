@@ -203,4 +203,25 @@ public sealed class CareLinuxTests : IDisposable
         Assert.Equal(ActionState.Undone, Assert.Single(engine.Undo([entry.Id])).State);
         Assert.False(File.Exists(Path.Combine(user, "x.desktop")));
     }
+
+    [Fact]
+    public void Mise_a_jour_d_AxoLot_seulement_vers_une_version_plus_recente_du_paquet()
+    {
+        Assert.Equal("2.0.0-beta.7", LinuxSelfUpdate.FromPackage("2.0.0~beta.7", rpm: false));
+        Assert.Equal("2.0.0-beta.7", LinuxSelfUpdate.FromPackage("2.0.0~beta.7-1", rpm: true));
+        Assert.Equal("2.1.0", LinuxSelfUpdate.FromPackage("2.1.0-1", rpm: true));
+        string? installed = "2.0.0-beta.6";
+        var handler = new LinuxSelfUpdateHandler(_data, () => installed);
+        ActionRequest To(string version, string? argument = null) => new(ActionKind.UpdateAxoLot, version, argument, "", Risk.Medium, "");
+        Assert.Equal("2.0.0-beta.6", handler.Capture(To("2.0.0-beta.7")).Before);
+        foreach (var request in new[] { To("2.0.0-beta.6"), To("2.0.0-beta.5"), To("2.0"), To("../x"), To("2.0.0-beta.7", "--x") }) Assert.Throws<SafetyException>(() => handler.Capture(request));
+        var entry = new JournalEntry("a", "s", default, To("2.0.0-beta.7"), Reversibility.None, "2.0.0-beta.6", null, 0, ActionState.Prepared, null);
+        foreach (var (version, state) in new[] { ("2.0.0-beta.6", ActualState.Before), ("2.0.0-beta.7", ActualState.After), (null, ActualState.Unknown) })
+        {
+            installed = version;
+            Assert.Equal(state, handler.Inspect(entry));
+        }
+        installed = null;
+        Assert.Throws<SafetyException>(() => handler.Capture(To("2.0.0-beta.7"))); // archive portable
+    }
 }

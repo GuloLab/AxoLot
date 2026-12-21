@@ -53,7 +53,7 @@ internal sealed class SelfUpdateHandler(string data, Func<string?> installed) : 
     public void Execute(JournalEntry entry, Action<ActionPhase, int?> report)
     {
         report(ActionPhase.Downloading, null);
-        var installer = Releases.InstallerAsync(entry.Request.Target).GetAwaiter().GetResult();
+        var installer = Releases.InstallerAsync(entry.Request.Target, $"AxoLot-{entry.Request.Target}-installation.exe").GetAwaiter().GetResult();
         SelfUpdate.CleanUp(data);
         Directory.CreateDirectory(_folder);
         var path = Path.Combine(_folder, "AxoLot-installation.exe");

@@ -908,6 +908,18 @@ Apportent aux deux systèmes l'adresse d'assistance dans « À propos » et .NET
 
 **Non testé :** un vrai PC sous Linux, un vrai Mac, la fenêtre du mot de passe, la mise à jour depuis l'alpha 6 sur Mac, l'ouverture de la messagerie par le bouton de l'assistance.
 
+## Lot 24 : AxoLot se met à jour sous Linux
+
+Comme sous Windows, « Télécharger et installer » dans « Réglages > À propos » installe la nouvelle version, sur accord. Le processus admin télécharge le paquet deb ou rpm publié sur GitHub dans un dossier de root, contrôle son empreinte, puis l'installe avec apt ou dnf. La fenêtre se relance ensuite, et Linux redemande le mot de passe.
+
+Les paquets refusaient de s'installer sous un AxoLot ouvert. Ils laissent maintenant ouverts les deux seuls processus de l'AxoLot qui installe : le processus admin écrit leurs numéros dans /run/axolot-update, que seul root peut modifier, et l'efface ensuite. AxoCare ou AxoPulse ouvert bloque toujours l'installation.
+
+**Limite :** cela vaut à partir de la bêta 7. Depuis la bêta 6 ou avant, la mise à jour reste à la main, AxoLot fermé : le verrou de l'ancienne version refuse sinon.
+
+**Résultats (WSL) :** 246 tests sous Windows, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13. Une fausse bêta 5 avec ce code s'est mise à jour seule vers la vraie bêta 6 publiée, sous Ubuntu et Debian, en 6 secondes, puis s'est rouverte ; journal « vérifié ». Sous Fedora, le verrou de la bêta 6 publiée a refusé, sans rien abîmer : c'est la limite ci-dessus. Le nouveau verrou, essayé avec un paquet bêta 7 local, refuse sans autorisation ou avec AxoPulse ouvert, et accepte l'AxoLot autorisé seul, avec dnf comme avec apt.
+
+**Non testé :** la mise à jour complète sous Fedora depuis GitHub, possible seulement après une bêta 8 ; un vrai PC sous Linux.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

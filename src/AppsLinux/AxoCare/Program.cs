@@ -13,6 +13,7 @@ internal static class Program
         Language.Use();
         CareModule.Platform = LinuxSafety.Platform;
         CareSettings.ShowNotice();
+        if (LinuxSelfUpdate.IsInstalled) AboutView.InstallUpdate = version => new InstallUpdateView(version, Strings.UpdateInstallTextLinux, Strings.UpdateConfirmLinux, admin: true, CareLinux.Reopen);
         return AxoApp.Run(args, "AxoCare", LinuxElevatedClient.Authorize, [.. CareLinux.Pages, AboutView.Page(CareSettings.Simulation, AboutView.Language)]);
     }
 }

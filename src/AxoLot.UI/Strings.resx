@@ -1399,4 +1399,10 @@ Après : redémarrage nécessaire. Le retour n’est possible que dans les Param
 Windows demandera ton autorisation. AxoLot, AxoCare et AxoPulse se fermeront, puis cette application se rouvrira.
 
 Tes réglages, ton historique et ta quarantaine restent en place. Pour revenir à l’ancienne version, il faudra la réinstaller à la main.</value></data>
+  <data name="UpdateInstallTextLinux" xml:space="preserve"><value>AxoLot télécharge le paquet depuis GitHub et contrôle son empreinte avant de l’installer.</value></data>
+  <data name="UpdateConfirmLinux" xml:space="preserve"><value>Installer AxoLot {0} ?
+
+Le gestionnaire de paquets de ta distribution installera le paquet téléchargé. Ferme d’abord AxoCare et AxoPulse s’ils sont ouverts. Ensuite, cette application se rouvrira et Linux redemandera ton mot de passe.
+
+Tes réglages, ton historique et ta quarantaine restent en place. Pour revenir à l’ancienne version, il faudra la réinstaller à la main.</value></data>
 </root>

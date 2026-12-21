@@ -1399,4 +1399,10 @@ After: a restart is needed. Going back is only possible in Windows Settings, for
 Windows will ask for your permission. AxoLot, AxoCare and AxoPulse will close, then this application will reopen.
 
 Your settings, history and quarantine stay in place. To go back to the old version, you will have to reinstall it by hand.</value></data>
+  <data name="UpdateInstallTextLinux" xml:space="preserve"><value>AxoLot downloads the package from GitHub and verifies its fingerprint before installing it.</value></data>
+  <data name="UpdateConfirmLinux" xml:space="preserve"><value>Install AxoLot {0}?
+
+Your distribution’s package manager will install the downloaded package. Close AxoCare and AxoPulse first if they are open. Then this application will reopen and Linux will ask for your password again.
+
+Your settings, history and quarantine stay in place. To go back to the old version, you will have to reinstall it by hand.</value></data>
 </root>

@@ -20,7 +20,7 @@ internal static class Program
         if (ScheduledScan.TryRun(args, out exitCode)) return exitCode;
         CareSettings.ShowNotice();
         SelfUpdate.CleanUp();
-        if (SelfUpdate.IsInstalled) AboutView.InstallUpdate = version => new InstallUpdateView(version);
+        if (SelfUpdate.IsInstalled) AboutView.InstallUpdate = version => new InstallUpdateView(version, Strings.UpdateInstallText, Strings.UpdateConfirm, admin: false);
         return AxoApp.Run(args, "AxoLot", () => ElevatedClient.Authorize(actions: true),
             [HomeModule.Page, .. CareWindows.Pages(() => new StorageView(part: true)), .. PulseModule.Pages, .. HomeModule.Understand, .. PulseModule.Settings(ScheduleSettings.Schedule, CareSettings.Simulation, AboutView.Language)]);
     }

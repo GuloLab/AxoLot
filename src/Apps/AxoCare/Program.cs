@@ -15,7 +15,7 @@ internal static class Program
         CareModule.Platform = WindowsSafety.Platform;
         CareSettings.ShowNotice();
         SelfUpdate.CleanUp();
-        if (SelfUpdate.IsInstalled) AboutView.InstallUpdate = version => new InstallUpdateView(version);
+        if (SelfUpdate.IsInstalled) AboutView.InstallUpdate = version => new InstallUpdateView(version, Strings.UpdateInstallText, Strings.UpdateConfirm, admin: false);
         return AxoApp.Run(args, "AxoCare", () => ElevatedClient.Authorize(actions: true), [.. CareWindows.Pages(), AboutView.Page(CareSettings.Simulation, AboutView.Language)]);
     }
 }

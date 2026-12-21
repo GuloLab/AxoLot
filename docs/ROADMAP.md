@@ -35,6 +35,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.11** | Mise à jour d'AxoLot | Téléchargement contrôlé et installation sur accord, vérification à l'ouverture en option | 23 |
 | **2.0 bêta 5** et **3.0 alpha 6** | Nouvelle version | Recherche d'une nouvelle version d'AxoLot sous Linux et macOS, sur demande ou à l'ouverture en option | 22 et 23 |
 | **2.0 bêta 6** et **3.0 alpha 7** | Assistance | Adresse d'assistance dans « À propos » et .NET 10.0.16 sous Linux et macOS | - |
+| **2.0 bêta 7** | Mise à jour Linux | AxoLot installe sa nouvelle version sous Linux, sur accord, avec apt ou dnf | 24 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 

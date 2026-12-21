@@ -23,7 +23,7 @@ public static class LinuxSafety
         };
     }
 
-    private static IActionHandler[] AdminHandlers() => [new LinuxToolHandler(AdminData), new LinuxUpgradeHandler(AdminData)];
+    private static IActionHandler[] AdminHandlers() => [new LinuxToolHandler(AdminData), new LinuxUpgradeHandler(AdminData), new LinuxSelfUpdateHandler(AdminData, LinuxSelfUpdate.Version)];
 
     private static Plan PreviewAdmin(IEnumerable<ActionRequest> requests) => SafetyEngine.Preview(AdminHandlers().ToDictionary(h => h.Kind), requests);
 

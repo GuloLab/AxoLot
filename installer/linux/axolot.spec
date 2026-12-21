@@ -23,8 +23,8 @@ Nothing is sent anywhere.
 %install
 cp -a @TREE@/. %{buildroot}/
 
-# Même précaution que le prerm de Debian : ne rien remplacer sous un programme ouvert.
-%global check for exe in /proc/[0-9]*/exe; do case "$(readlink "$exe" 2>/dev/null)" in /usr/lib/axolot/*) echo "AxoLot est ouvert : ferme AxoLot, AxoCare et AxoPulse, puis recommence. / AxoLot is running: close it, then try again." >&2; exit 1 ;; esac; done
+# Même précaution que le prerm de Debian : ne rien remplacer sous un programme ouvert, sauf l'AxoLot qui installe sa mise à jour.
+%global check allowed=" $(cat /run/axolot-update 2>/dev/null) "; for exe in /proc/[0-9]*/exe; do pid=${exe#/proc/}; pid=${pid%%/exe}; case "$allowed" in *" $pid "*) continue ;; esac; case "$(readlink "$exe" 2>/dev/null)" in /usr/lib/axolot/*) echo "AxoLot est ouvert : ferme AxoLot, AxoCare et AxoPulse, puis recommence. / AxoLot is running: close it, then try again." >&2; exit 1 ;; esac; done
 
 %pre
 %{check}
