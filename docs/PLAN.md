@@ -918,7 +918,9 @@ Les paquets refusaient de s'installer sous un AxoLot ouvert. Ils laissent mainte
 
 **Résultats (WSL) :** 246 tests sous Windows, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13. Une fausse bêta 5 avec ce code s'est mise à jour seule vers la vraie bêta 6 publiée, sous Ubuntu et Debian, en 6 secondes, puis s'est rouverte ; journal « vérifié ». Sous Fedora, le verrou de la bêta 6 publiée a refusé, sans rien abîmer : c'est la limite ci-dessus. Le nouveau verrou, essayé avec un paquet bêta 7 local, refuse sans autorisation ou avec AxoPulse ouvert, et accepte l'AxoLot autorisé seul, avec dnf comme avec apt.
 
-**Non testé :** la mise à jour complète sous Fedora depuis GitHub, possible seulement après une bêta 8 ; un vrai PC sous Linux.
+**Après publication :** la fausse bêta 5 s'est mise à jour seule vers la bêta 7 publiée, sous Fedora (6 s) comme sous Ubuntu (4 s), puis s'est rouverte.
+
+**Non testé :** un vrai PC sous Linux.
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
