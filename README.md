@@ -15,7 +15,8 @@
   <a href="#principes">Principes</a> ·
   <a href="#construire">Construire</a> ·
   <a href="#documents">Documents</a> ·
-  <a href="#assistance">Assistance</a>
+  <a href="#assistance">Assistance</a> ·
+  <a href="https://axolot.gulolab.fr">Site</a>
 </p>
 
 ## Trois programmes
@@ -42,7 +43,7 @@
 
 ## Principes
 - Chaque modification est montrée avant d'être faite, puis gardée dans un historique.
-- Ce qui peut être annulé s'annule. Le reste est annoncé comme définitif avant ton accord.
+- Ce qui peut être annulé s'annule. Le reste est annoncé comme définitif avant votre accord.
 - Aucune automatisation ne modifie le PC. Aucun gain de vitesse n'est promis.
 - Chaque règle de nettoyage et chaque réglage cite sa source.
 
@@ -61,7 +62,7 @@ Sur Mac, il faut macOS 15 ou plus récent. AxoLot seul suffit : il contient les 
 
 [Toutes les versions et leurs nouveautés](https://github.com/GuloLab/AxoLot/releases)
 
-Les programmes ne sont pas signés : Windows et macOS affichent un avertissement. Compare d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, présent dans chaque version. Les guides expliquent comment faire : [Windows](docs/guide.html), [Linux](docs/guide-linux.html), [macOS](docs/guide-mac.html).
+Les programmes ne sont pas signés : Windows et macOS affichent un avertissement. Comparez d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, présent dans chaque version. Les guides expliquent comment faire : [Windows](docs/guide.html), [Linux](docs/guide-linux.html), [macOS](docs/guide-mac.html).
 
 ## Construire
 Il faut le SDK .NET 10 et les Build Tools C++ de Microsoft, puis `installer/build.ps1`. L'installateur demande aussi Inno Setup 7.
@@ -72,7 +73,7 @@ Tests : `dotnet test --project tests/AxoLot.Tests`
 [Besoins et sources](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Plan](docs/PLAN.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Assistance
-Une question, un problème ? Écris à [axolot@gulolab.fr](mailto:axolot@gulolab.fr).
+Une question, un problème ? Écrivez à [axolot@gulolab.fr](mailto:axolot@gulolab.fr).
 
 ## Licence
 [MIT](LICENSE) © 2026 GuloLab ([gulolab@gulolab.fr](mailto:gulolab@gulolab.fr)). Les composants livrés gardent la leur : [liste](docs/LICENCES.txt).
