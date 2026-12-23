@@ -922,6 +922,37 @@ Les paquets refusaient de s'installer sous un AxoLot ouvert. Ils laissent mainte
 
 **Non testé :** un vrai PC sous Linux.
 
+## Lot 25 : faire de la place, avec des cases à cocher (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026, non publié. Constats E1 à E9 dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :**
+- **Nettoyage** : cases à cocher par section, source et fichier, recherche, tri par taille, âge ou nom. Le total coché et les actions restent visibles en bas.
+- **Trois sections** : « Sans risque » (caches, cochés d'avance sauf celui de la carte graphique), « À vérifier » (téléchargements de plus de 30 jours et Mes dossiers, jamais cochés d'avance), « Pour aller plus loin » (ancienne version de Windows, corbeille, liens vers les autres écrans).
+- **Deux actions** : « Mettre en quarantaine », ou « Libérer maintenant » pour les caches seulement. Tes fichiers passent toujours par la quarantaine.
+- **Quarantaine** : nouvel écran. Remettre ou supprimer définitivement une partie des fichiers. Ceux de plus de 7 jours sont en premier.
+- **Quatre règles** : npm, cache HTTP de NuGet, Go, nouveau Teams. Total : 21 sous Windows.
+- **Moteur** : annulation et purge lisent le journal par groupes et montrent leur avancement.
+
+**Retiré :** l'écran Téléchargements, réuni avec Nettoyage, et « Purger la quarantaine » dans Historique, remplacé par l'écran Quarantaine. Le menu garde 34 écrans.
+
+**Choix :**
+- `Windows.old` est seulement mesuré, à la demande. Son retrait est irréversible et supprime le retour à l'ancienne version : le bouton ouvre les réglages de Windows.
+- Un programme ouvert bloque toujours sa ligne. « Revérifier » évite de refaire toute l'analyse.
+- Les flèches du clavier déplacent le repère sans rien cocher ; Espace coche.
+
+**Résultats :**
+- 255 tests sous Windows, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- Parcours complet hors affichage sur 20 000 fichiers factices : détail ouvert en 0,1 s, libération en 21,6 s. Fichier utilisé, programme ouvert et dossier récent laissés en place. Les 3 fichiers personnels sont allés en quarantaine ; un a été remis seul
+- Sur ce PC, en lecture seule : analyse en 1 s, 3,9 Go de caches trouvés au lieu de 2,4. Une partie reste bloquée tant que ses programmes sont ouverts
+- Remettre 5 000 fichiers : 2,4 s au lieu de 3,8. Les purger : 1,1 s au lieu de 2,4
+
+**Non testé :**
+- suppression réelle des nouveaux caches, puis réinstallation de paquets avec npm ou NuGet
+- Go et Teams sur de vraies installations
+- éléments admin de la quarantaine, version publiée, VM Windows, Windows 10, lecteur d'écran
+- écrans sous Linux et macOS : les tests Linux ne les ouvrent pas, et le code macOS est seulement compilé
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

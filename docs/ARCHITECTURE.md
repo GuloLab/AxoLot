@@ -70,7 +70,7 @@ installer/           construction, version portable et Inno Setup ; linux/ : deb
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation, et s'ils existent fichiers personnels anciens et ancienne version du système), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
 
 **Capteurs macOS :** compteurs Mach, `sysctl` et registre IOKit, en lecture seule, sans outil lancé. `SensorCollector` (Core) calcule les débits pour Linux et macOS.
 
@@ -133,6 +133,7 @@ Vérifiée > Annulée
 | Action | Sauvegarde | Annulation |
 |---|---|---|
 | Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
+| « Libérer maintenant » | Quarantaine, puis purge aussitôt, règles à risque faible seulement. Un fichier dont la mise en quarantaine échoue reste en place | Irréversible, annoncée avant confirmation |
 | Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
 | Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |

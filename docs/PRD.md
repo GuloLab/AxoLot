@@ -58,15 +58,15 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | SEC-3 | Journal de toutes les actions, y compris celles qui échouent | P0 |
 | SEC-4 | Annulation par action ou par session quand elle est possible | P0 |
 | SEC-5 | Reprise propre après une coupure pendant une action | P0 |
-| SEC-6 | Purge de quarantaine proposée après 7 jours, jamais automatique | P0 |
+| SEC-6 | Écran Quarantaine : remettre ou supprimer une partie des fichiers. Suppression proposée après 7 jours, jamais automatique | P0 |
 | SEC-7 | Mode simulation permanent, activable dans les réglages | P1 |
 
-> **Conséquence à connaître :** un fichier en quarantaine occupe toujours le disque. L'interface affiche donc « espace récupérable après purge » séparément de « espace libéré ». Un bouton permet de purger tout de suite.
+> **Conséquence à connaître :** un fichier en quarantaine occupe toujours le disque. L'interface affiche donc « espace récupérable après purge » séparément de « espace libéré ». « Libérer maintenant » enchaîne quarantaine et purge après une seule confirmation, annoncée comme définitive, et seulement pour les caches sans risque.
 
 ### AxoCare (CARE)
 | ID | Exigence | Priorité |
 |---|---|---|
-| CARE-1 | Nettoyage des fichiers temporaires et caches de navigateurs, applications et jeux | P0 |
+| CARE-1 | Nettoyage des fichiers temporaires et caches de navigateurs, applications, jeux et outils de développement, avec cases à cocher par section, source et fichier | P0 |
 | CARE-2 | Programmes au démarrage : liste, éditeur, signature, désactivation réversible | P0 |
 | CARE-3 | Analyse de l'espace disque et des gros fichiers | P0 |
 | CARE-4 | Réparation : DISM, SFC, CHKDSK, réseau, cache Windows Update | P0 |
@@ -88,6 +88,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-20 | Place prise par chaque programme, et évolution de la place libre | P2 |
 | CARE-21 | Passage à une version plus récente de Windows (24H2 vers 26H2), seulement si Windows Update la propose | P1 |
 | CARE-22 | Corbeille : taille, puis vidage annoncé comme définitif. Windows seulement | P2 |
+| CARE-23 | Ancienne version de Windows (Windows.old) : mesurée à la demande, retrait laissé aux réglages de Windows | P2 |
 
 ### AxoPulse (PULSE)
 | ID | Exigence | Priorité |

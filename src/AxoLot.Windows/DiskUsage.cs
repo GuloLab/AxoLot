@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO.Enumeration;
 using AxoLot.Core;
 
@@ -75,6 +76,14 @@ public static class DiskUsage
             folder.Folders.Sort((a, b) => b.Size.CompareTo(a.Size));
         }
     }
+
+    /// <summary>Ouvre l'Explorateur de Windows sur le fichier, sans l'exécuter. Un chemin ne peut pas contenir de guillemet.</summary>
+    public static void Reveal(string path) =>
+        Process.Start(new ProcessStartInfo(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), $"/select,\"{path}\""))?.Dispose();
+
+    /// <summary>Dossier que Windows garde après une mise à niveau. Mesuré seulement : le retirer revient à Windows.</summary>
+    /// <remarks>Un fichier rangé sous plusieurs noms y est compté plusieurs fois : c'est un maximum.</remarks>
+    internal static string OldWindows { get; } = System.IO.Path.GetPathRoot(Environment.SystemDirectory) + "Windows.old";
 
     /// <summary>Ni lien ni jonction, pour ne rien compter deux fois. Un fichier resté en ligne n'occupe pas le disque.</summary>
     private static bool Counts(FileAttributes attributes, bool isDirectory) => isDirectory

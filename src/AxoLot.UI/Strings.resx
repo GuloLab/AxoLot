@@ -15,7 +15,6 @@
   <data name="UndoSession" xml:space="preserve"><value>Tout annuler ({0})</value></data>
   <data name="UndoOf" xml:space="preserve"><value>Annuler : {0}</value></data>
   <data name="UndoSessionOf" xml:space="preserve"><value>Annuler toutes les actions du {0}</value></data>
-  <data name="PurgeButton" xml:space="preserve"><value>Purger la quarantaine ({0})</value></data>
   <data name="QuarantineEmpty" xml:space="preserve"><value>La quarantaine est vide.</value></data>
   <data name="QuarantineSize" xml:space="preserve"><value>{0} élément(s) en quarantaine. Espace récupérable après purge : {1}.</value></data>
   <data name="QuarantineOld" xml:space="preserve"><value>Depuis plus de 7 jours : {0} élément(s).</value></data>
@@ -131,37 +130,27 @@ Windows demandera une autorisation administrateur. Il pourra être désinstallé
   <data name="StartupTab" xml:space="preserve"><value>Démarrage</value></data>
   <data name="DiskTab" xml:space="preserve"><value>Espace disque</value></data>
   <data name="CleanTitle" xml:space="preserve"><value>Nettoyer sans rien casser</value></data>
-  <data name="CleanIntro" xml:space="preserve"><value>L’analyse ne modifie rien. Les fichiers choisis vont ensuite en quarantaine, d’où tu peux les remettre en place.</value></data>
+  <data name="CleanIntro" xml:space="preserve"><value>L’analyse ne modifie rien. Coche ce qui doit partir, puis choisis : garder une copie en quarantaine, ou libérer la place tout de suite.</value></data>
   <data name="CleanScan" xml:space="preserve"><value>Analyser</value></data>
   <data name="CleanRescan" xml:space="preserve"><value>Analyser à nouveau</value></data>
   <data name="CleanScanning" xml:space="preserve"><value>Analyse en cours…</value></data>
   <data name="CleanNothing" xml:space="preserve"><value>Rien à nettoyer.</value></data>
-  <data name="CleanFound" xml:space="preserve"><value>{0:N0} fichiers trouvés, soit {1}. Rien n’a été modifié.</value></data>
+  <data name="CleanFound" xml:space="preserve"><value>{0} récupérables sans risque, {1} à vérifier. Rien n’a été modifié.</value></data>
   <data name="CleanDetailsOf" xml:space="preserve"><value>Fichiers et source : {0}</value></data>
   <data name="CleanSource" xml:space="preserve"><value>Source : {0} ({1})</value></data>
-  <data name="CleanClose" xml:space="preserve"><value>Ferme d’abord : {0}, puis relance l’analyse.</value></data>
-  <data name="CleanRun" xml:space="preserve"><value>Mettre en quarantaine : {0:N0} fichiers, {1}</value></data>
+  <data name="CleanClose" xml:space="preserve"><value>Ferme d’abord : {0}.</value></data>
+  <data name="CleanRun" xml:space="preserve"><value>Mettre en quarantaine</value></data>
   <data name="CleanChecking" xml:space="preserve"><value>Contrôle de chaque fichier…</value></data>
   <data name="CleanAction" xml:space="preserve"><value>Nettoyage : {0}</value></data>
-  <data name="CleanConfirm" xml:space="preserve"><value>Mettre {0:N0} fichiers en quarantaine, soit {1} ?
-
-{2}
-
-Réversible : oui, depuis l’historique.
-AxoLot te proposera ensuite de libérer l’espace.</value></data>
+  <data name="CleanConfirm" xml:space="preserve"><value>Mettre {0:N0} fichier(s) en quarantaine, soit {1} ?
+Réversible : oui, depuis l’écran Quarantaine. La place n’est rendue qu’après leur suppression définitive.</value></data>
   <data name="CleanRefused" xml:space="preserve"><value>Laissé en place : {0:N0} fichier(s) protégé(s) ou disparu(s).</value></data>
   <data name="CleanCancelled" xml:space="preserve"><value>Rien n’a été modifié.</value></data>
   <data name="CleanProgress" xml:space="preserve"><value>{0:N0} fichiers traités sur {1:N0}…</value></data>
-  <data name="CleanDone" xml:space="preserve"><value>{0:N0} fichiers en quarantaine, soit {1}. L’espace n’est pas encore libéré : tu pourras purger la quarantaine dans Historique.</value></data>
-  <data name="CleanSkipped" xml:space="preserve"><value>Laissé en place, car utilisé ou modifié entre-temps : {0:N0} fichier(s).</value></data>
-  <data name="FreeConfirm" xml:space="preserve"><value>{0} mis de côté ({1:N0} fichiers). Rien n’est encore supprimé.
-
-Libérer l’espace maintenant ? C’est définitif : ces fichiers ne pourront plus être remis en place.</value></data>
-  <data name="FreeYes" xml:space="preserve"><value>Libérer {0}</value></data>
-  <data name="FreeNo" xml:space="preserve"><value>Garder en quarantaine</value></data>
-  <data name="FreeRunning" xml:space="preserve"><value>Libération de l’espace…</value></data>
-  <data name="FreeDone" xml:space="preserve"><value>{0} libérés, {1:N0} fichiers supprimés définitivement.</value></data>
-  <data name="FreeLeft" xml:space="preserve"><value>{0:N0} n’ont pas pu l’être : le détail est dans Historique.</value></data>
+  <data name="CleanDone" xml:space="preserve"><value>En quarantaine : {0:N0} fichier(s), {1}. Cette place n’est pas encore libérée.</value></data>
+  <data name="CleanSkipped" xml:space="preserve"><value>Laissé en place : {0:N0} fichier(s).</value></data>
+  <data name="FreeRunning" xml:space="preserve"><value>Libération de l’espace : {0:N0} sur {1:N0}…</value></data>
+  <data name="FreeDone" xml:space="preserve"><value>{0} libérés, {1:N0} fichier(s) supprimé(s) définitivement.</value></data>
   <data name="BinTitle" xml:space="preserve"><value>Corbeille : {0}</value></data>
   <data name="BinNote" xml:space="preserve"><value>{0:N0} élément(s), tous disques réunis. Vider est définitif : rien ne passe par la quarantaine.</value></data>
   <data name="BinRun" xml:space="preserve"><value>Vider la corbeille</value></data>
@@ -345,7 +334,7 @@ Source : {2}</value></data>
   <data name="SearchHint" xml:space="preserve"><value>Rechercher un écran ou une fonction</value></data>
   <data name="SearchNone" xml:space="preserve"><value>Aucun écran ne correspond. Essaie un autre mot, comme « lent », « place » ou « batterie ».</value></data>
   <data name="SearchResults" xml:space="preserve"><value>Écrans trouvés</value></data>
-  <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporaire place espace libérer corbeille vider navigateur nettoyer poubelle
+  <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporaire place espace libérer corbeille vider navigateur nettoyer poubelle téléchargements anciens téléchargés windows.old
 StartupTab|lent allumage lancement automatique programmes boot
 RegTab|regedit clés orphelines raccourcis cassés lnk bureau
 EmptyTab|répertoires
@@ -364,7 +353,7 @@ ProgramsTab|supprimer logiciel programme enlever place taille espace par
 AppsTab|store bloatware préinstallé supprimer
 DiskTab|place taille dossiers plein volumineux lourd gros fichiers espace libre évolution disque
 DupTab|copies identiques double
-DownTab|anciens téléchargés
+QuarTab|purger remettre restaurer supprimer définitivement mis de côté libérer
 ShredTab|effacer définitivement supprimer fichier
 WearTab|batterie ssd santé vieillissement durée de vie
 StorageTab|place espace libre évolution disque plein
@@ -418,17 +407,8 @@ SpaceTab|place espace journaux paquets orphelins</value></data>
   <data name="GroupMilliseconds" xml:space="preserve"><value>Temps de réponse</value></data>
   <data name="GroupLinkSpeed" xml:space="preserve"><value>Lien PCIe</value></data>
   <data name="GroupFlag" xml:space="preserve"><value>Limites de performance</value></data>
-  <data name="CleanTotal" xml:space="preserve"><value>Récupérable</value></data>
-  <data name="CleanSelected" xml:space="preserve"><value>Sélectionné</value></data>
-  <data name="CleanAll" xml:space="preserve"><value>Tout cocher</value></data>
-  <data name="CleanNone" xml:space="preserve"><value>Tout décocher</value></data>
   <data name="CleanFiles" xml:space="preserve"><value>{0:N0} fichier(s)</value></data>
-  <data name="CleanEmptyCategory" xml:space="preserve"><value>Rien à nettoyer ici.</value></data>
-  <data name="CleanSafe" xml:space="preserve"><value>Mots de passe, cookies et documents ne sont jamais concernés.</value></data>
-  <data name="CategoryNoteWindows" xml:space="preserve"><value>Fichiers temporaires et rapports</value></data>
-  <data name="CategoryNoteBrowsers" xml:space="preserve"><value>Cache uniquement</value></data>
-  <data name="CategoryNoteApps" xml:space="preserve"><value>Caches d’applications</value></data>
-  <data name="CategoryNoteGames" xml:space="preserve"><value>Lanceurs et shaders</value></data>
+  <data name="CleanSafe" xml:space="preserve"><value>Caches que les programmes recréent. Mots de passe, cookies et documents ne sont jamais concernés.</value></data>
   <data name="StartupToggle" xml:space="preserve"><value>Lancer {0} au démarrage</value></data>
   <data name="StartupCount" xml:space="preserve"><value>{0} programme(s) lancé(s) à l’ouverture de session, {1} désactivé(s).</value></data>
   <data name="DiskStart" xml:space="preserve"><value>Choisis un lecteur</value></data>
@@ -931,8 +911,8 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="DupSource" xml:space="preserve"><value>Contenu identique à {0}, comparé octet par octet juste avant le déplacement</value></data>
   <data name="DupConfirm" xml:space="preserve"><value>Mettre {0:N0} copie(s) en quarantaine, soit {1} ?
 
-Juste avant chaque déplacement, AxoLot compare la copie octet par octet avec celle que tu gardes. Tout reste annulable depuis l’historique. La place ne revient qu’après la purge de la quarantaine.</value></data>
-  <data name="DupDone" xml:space="preserve"><value>{0:N0} copie(s) en quarantaine, soit {1}. Annulable depuis l’historique ; la place revient après la purge.</value></data>
+Juste avant chaque déplacement, AxoLot compare la copie octet par octet avec celle que tu gardes. Tout reste annulable depuis l’historique. La place ne revient qu’après leur suppression définitive, dans l’écran Quarantaine.</value></data>
+  <data name="DupDone" xml:space="preserve"><value>{0:N0} copie(s) en quarantaine, soit {1}. Annulable depuis l’historique ; la place revient après leur suppression définitive, dans l’écran Quarantaine.</value></data>
   <data name="WearTab" xml:space="preserve"><value>Usure</value></data>
   <data name="HomeGoWear" xml:space="preserve"><value>Voir l’usure</value></data>
   <data name="WearIntro" xml:space="preserve"><value>SSD, batterie et refroidissement. AxoLot garde un relevé par jour quand il est ouvert, et ne donne une tendance qu’après 60 jours.</value></data>
@@ -1002,7 +982,6 @@ Enregistre ton travail et branche le PC sur secteur. L’écran, le son ou le r�
 
 Pour revenir en arrière : Gestionnaire de périphériques, Propriétés, Pilote, Version précédente.</value></data>
   <data name="RuleCategoryLinux" xml:space="preserve"><value>Système</value></data>
-  <data name="CategoryNoteLinux" xml:space="preserve"><value>Miniatures des images et vidéos</value></data>
   <data name="Rule_thumbnails" xml:space="preserve"><value>Miniatures</value></data>
   <data name="RuleNote_thumbnails" xml:space="preserve"><value>Petites images d’aperçu du gestionnaire de fichiers. Elles sont recréées à la demande.</value></data>
   <data name="Rule_chromium" xml:space="preserve"><value>Chromium</value></data>
@@ -1083,7 +1062,6 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="StartupIntroMac" xml:space="preserve"><value>Désactiver un programme ne le supprime pas : il ne se lance plus tout seul. Ceux d’Apple ne sont pas montrés. Les éléments d’ouverture se règlent dans Réglages Système, Général.</value></data>
   <data name="StartupSourceMac" xml:space="preserve"><value>Apple, pages de manuel launchctl(1) et launchd.plist(5) : « launchctl disable », pour ton compte seulement. Le fichier du programme n’est pas touché.</value></data>
   <data name="RuleCategoryMac" xml:space="preserve"><value>macOS</value></data>
-  <data name="CategoryNoteMac" xml:space="preserve"><value>Rapports de plantage</value></data>
   <data name="Rule_mac-reports" xml:space="preserve"><value>Rapports de plantage</value></data>
   <data name="RuleNote_mac-reports" xml:space="preserve"><value>Plus de 30 jours. Utiles seulement pour analyser le plantage d’une application.</value></data>
   <data name="Rule_homebrew" xml:space="preserve"><value>Cache de Homebrew</value></data>
@@ -1185,7 +1163,7 @@ Aucun fichier n’est touché.</value></data>
   <data name="CustomConfirm" xml:space="preserve"><value>Mettre en quarantaine {0:N0} fichier(s), {1}, depuis :
 {2}
 
-La place est rendue quand tu purges la quarantaine, dans l’historique.</value></data>
+La place est rendue quand tu les supprimes définitivement, dans l’écran Quarantaine.</value></data>
   <data name="ChosenSource" xml:space="preserve"><value>Fichiers que tu as choisis</value></data>
   <data name="ContextTab" xml:space="preserve"><value>Clic droit</value></data>
   <data name="ContextIntro" xml:space="preserve"><value>Entrées ajoutées par tes programmes. Interrupteur éteint : l’entrée est masquée, jamais supprimée.</value></data>
@@ -1246,16 +1224,7 @@ La place est rendue quand tu purges la quarantaine, dans l’historique.</value>
 Les réglages associés sur ce PC sont perdus. Pour revenir en arrière, cherche le nom dans le Microsoft Store.</value></data>
   <data name="DownTab" xml:space="preserve"><value>Téléchargements</value></data>
   <data name="DownIntro" xml:space="preserve"><value>Ce que tu as téléchargé et que rien n’a modifié depuis {0} jours.</value></data>
-  <data name="DownReady" xml:space="preserve"><value>Les plus gros sont en tête. Ce que tu choisis part en quarantaine, d’où tu peux le remettre.</value></data>
-  <data name="DownFound" xml:space="preserve"><value>{0} élément(s), {1}.</value></data>
-  <data name="DownNone" xml:space="preserve"><value>Rien d’ancien</value></data>
-  <data name="DownNoneText" xml:space="preserve"><value>Tout a moins de {0} jours, ou le dossier est vide.</value></data>
-  <data name="DownRun" xml:space="preserve"><value>Mettre {0} élément(s) en quarantaine</value></data>
   <data name="DownAction" xml:space="preserve"><value>Mis en quarantaine : {0}</value></data>
-  <data name="DownConfirm" xml:space="preserve"><value>Mettre en quarantaine {0} élément(s), {2} :
-{1}
-
-La place est rendue quand tu purges la quarantaine, dans l’historique.</value></data>
   <data name="AppSpaceProgram" xml:space="preserve"><value>Programme : {0}</value></data>
   <data name="AppSpaceAnnounced" xml:space="preserve"><value>Programme : {0}, annoncé par l’éditeur</value></data>
   <data name="AppSpaceData" xml:space="preserve"><value>Données : {0}</value></data>
@@ -1405,4 +1374,52 @@ Tes réglages, ton historique et ta quarantaine restent en place. Pour revenir �
 Le gestionnaire de paquets de ta distribution installera le paquet téléchargé. Ferme d’abord AxoCare et AxoPulse s’ils sont ouverts. Ensuite, cette application se rouvrira et Linux redemandera ton mot de passe.
 
 Tes réglages, ton historique et ta quarantaine restent en place. Pour revenir à l’ancienne version, il faudra la réinstaller à la main.</value></data>
+  <data name="CleanSafeTitle" xml:space="preserve"><value>Sans risque</value></data>
+  <data name="CleanCheckTitle" xml:space="preserve"><value>À vérifier</value></data>
+  <data name="CleanCheck" xml:space="preserve"><value>Tes fichiers anciens. Rien n’est coché d’avance, et ils passent toujours par la quarantaine.</value></data>
+  <data name="CleanOtherTitle" xml:space="preserve"><value>Pour aller plus loin</value></data>
+  <data name="CleanOther" xml:space="preserve"><value>Hors du total : chaque ligne a sa propre action.</value></data>
+  <data name="CleanRecent" xml:space="preserve"><value>Gardé, car trop récent : {0}.</value></data>
+  <data name="CleanRecheck" xml:space="preserve"><value>Revérifier</value></data>
+  <data name="CleanFree" xml:space="preserve"><value>Libérer {0} maintenant</value></data>
+  <data name="CleanFreeNone" xml:space="preserve"><value>Libérer maintenant</value></data>
+  <data name="CleanFreeConfirm" xml:space="preserve"><value>Supprimer définitivement {0:N0} fichier(s) de cache, soit {1} ?
+C’est définitif : ils ne pourront plus être remis en place. Les programmes les recréeront au besoin.</value></data>
+  <data name="OldWindowsTitle" xml:space="preserve"><value>Ancienne version de Windows : jusqu’à {0}</value></data>
+  <data name="OldWindowsNote" xml:space="preserve"><value>Elle sert à revenir en arrière après une mise à niveau. AxoLot n’y touche pas : c’est à Windows de la retirer, depuis ses réglages de stockage.</value></data>
+  <data name="OldWindowsOpen" xml:space="preserve"><value>Ouvrir les réglages de stockage</value></data>
+  <data name="PickSearch" xml:space="preserve"><value>Rechercher un fichier ou un programme</value></data>
+  <data name="PickSort" xml:space="preserve"><value>Trier</value></data>
+  <data name="PickBySize" xml:space="preserve"><value>Les plus gros d’abord</value></data>
+  <data name="PickByAge" xml:space="preserve"><value>Les plus anciens d’abord</value></data>
+  <data name="PickByName" xml:space="preserve"><value>Par nom</value></data>
+  <data name="PickNone" xml:space="preserve"><value>Rien de coché</value></data>
+  <data name="PickChosen" xml:space="preserve"><value>{0:N0} fichier(s) coché(s) · {1}</value></data>
+  <data name="PickEmpty" xml:space="preserve"><value>Rien à montrer ici.</value></data>
+  <data name="QuarTab" xml:space="preserve"><value>Quarantaine</value></data>
+  <data name="QuarIntro" xml:space="preserve"><value>Ce qu’AxoLot a mis de côté. La place n’est rendue qu’après une suppression définitive, que toi seul décides.</value></data>
+  <data name="QuarOld" xml:space="preserve"><value>Depuis plus de 7 jours</value></data>
+  <data name="QuarOldNote" xml:space="preserve"><value>Si rien ne te manque depuis, tu peux libérer cette place.</value></data>
+  <data name="QuarRecent" xml:space="preserve"><value>Depuis moins de 7 jours</value></data>
+  <data name="QuarRecentNote" xml:space="preserve"><value>Attends un peu si tu as un doute.</value></data>
+  <data name="QuarDate" xml:space="preserve"><value>Mis de côté le {0:d MMMM yyyy, HH:mm}</value></data>
+  <data name="QuarChosen" xml:space="preserve"><value>Fichiers personnels</value></data>
+  <data name="QuarShortcuts" xml:space="preserve"><value>Raccourcis cassés</value></data>
+  <data name="QuarRestore" xml:space="preserve"><value>Remettre en place</value></data>
+  <data name="QuarPurge" xml:space="preserve"><value>Supprimer définitivement</value></data>
+  <data name="QuarFreed" xml:space="preserve"><value>Libéré : {0}.</value></data>
+  <data name="QuarOpen" xml:space="preserve"><value>Ouvrir la quarantaine</value></data>
+  <data name="HomeGoQuarantine" xml:space="preserve"><value>Voir la quarantaine</value></data>
+  <data name="RuleCategoryDev" xml:space="preserve"><value>Développement</value></data>
+  <data name="Rule_teams" xml:space="preserve"><value>Microsoft Teams</value></data>
+  <data name="RuleNote_teams" xml:space="preserve"><value>Cache uniquement : comptes, messages et réglages ne sont pas touchés. Le prochain démarrage peut être plus long.</value></data>
+  <data name="Rule_npm" xml:space="preserve"><value>Cache de npm (JavaScript)</value></data>
+  <data name="RuleNote_npm" xml:space="preserve"><value>Paquets téléchargés gardés pour réinstaller plus vite : tes projets ne sont pas touchés. Ils seront téléchargés à nouveau au besoin.</value></data>
+  <data name="Rule_nuget" xml:space="preserve"><value>Cache de NuGet (.NET)</value></data>
+  <data name="RuleNote_nuget" xml:space="preserve"><value>Réponses et paquets téléchargés : les paquets installés et tes projets ne sont pas touchés.</value></data>
+  <data name="Rule_go-build" xml:space="preserve"><value>Cache de compilation de Go</value></data>
+  <data name="RuleNote_go-build" xml:space="preserve"><value>Résultats de compilation : la prochaine sera plus longue. Le dossier « fuzz » est gardé.</value></data>
+  <data name="OldWindows" xml:space="preserve"><value>Ancienne version de Windows</value></data>
+  <data name="OldWindowsMeasure" xml:space="preserve"><value>Mesurer</value></data>
+  <data name="OldWindowsMeasuring" xml:space="preserve"><value>Mesure en cours…</value></data>
 </root>

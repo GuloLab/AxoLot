@@ -176,7 +176,7 @@
   },
   {
     "id": "pip",
-    "category": "Apps",
+    "category": "Dev",
     "paths": [
       "%CACHE%/pip"
     ],

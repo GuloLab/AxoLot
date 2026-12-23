@@ -21,7 +21,7 @@ public static class LinuxRules
 
     private static string Home => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
-    public static List<FoundFile> Scan(CleaningRule rule) => CleaningScanner.Scan(rule, rule.Paths.Select(Expand), DateTime.UtcNow);
+    public static FoundFiles Scan(CleaningRule rule) => CleaningScanner.Scan(rule, rule.Paths.Select(Expand), DateTime.UtcNow);
 
     internal static CleaningRule[] Parse(Stream json) => CleaningRule.Parse(json, Bases.Keys);
 

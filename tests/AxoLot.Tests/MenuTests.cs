@@ -18,7 +18,7 @@ public sealed class MenuTests
         Page[] pages = [HomeModule.Page, .. CareWindows.Pages(), .. HomeModule.Understand, .. PulseModule.Pages, .. PulseModule.Settings()];
         Assert.Equal(34, pages.Length);
         (string Former, string Now)[] moved = [("gros fichiers", Strings.DiskTab), ("place libre", Strings.DiskTab), ("espace par programme", Strings.ProgramsTab), ("antivirus", Strings.SecurityTab),
-            ("entretien du disque", Strings.RepairTab), ("réseau", Strings.RepairTab), ("analyse planifiée", Strings.SettingsTab)];
+            ("entretien du disque", Strings.RepairTab), ("réseau", Strings.RepairTab), ("analyse planifiée", Strings.SettingsTab), ("téléchargements", Strings.CleanTab), ("purger", Strings.QuarTab)];
         Assert.Equal(Strings.PerformanceTab, PageSearch.Find(pages, "session").First().Name);
         Assert.All(moved, m => Assert.Contains(m.Now, PageSearch.Find(pages, m.Former).Select(p => p.Name)));
     }

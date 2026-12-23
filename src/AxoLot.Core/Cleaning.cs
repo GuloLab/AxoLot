@@ -48,15 +48,22 @@ public sealed record CleaningRule(string Id, string Category, string[] Paths, st
     }
 }
 
-public sealed record FoundFile(string Path, long Size);
+/// <param name="NewestUtc">Création ou modification la plus récente, si l'analyse l'a lue.</param>
+public sealed record FoundFile(string Path, long Size, DateTime NewestUtc = default);
+
+public sealed class FoundFiles : List<FoundFile>
+{
+    /// <summary>Taille laissée de côté parce qu'un fichier du même dossier est trop récent.</summary>
+    public long Recent { get; internal set; }
+}
 
 /// <summary>Recherche les fichiers visés par une règle, sans rien modifier.</summary>
 public static class CleaningScanner
 {
-    public static List<FoundFile> Scan(CleaningRule rule, IEnumerable<string> paths, DateTime nowUtc, CancellationToken cancel = default)
+    public static FoundFiles Scan(CleaningRule rule, IEnumerable<string> paths, DateTime nowUtc, CancellationToken cancel = default)
     {
         var limit = nowUtc.AddDays(-rule.MinAgeDays);
-        var result = new List<FoundFile>();
+        var result = new FoundFiles();
         foreach (var root in paths.SelectMany(Roots))
         {
             foreach (var item in List(root, recurse: false, cancel))
@@ -64,8 +71,8 @@ public static class CleaningScanner
                 if (rule.Exclude.Contains(Path.GetFileName(item.Path), StringComparer.OrdinalIgnoreCase)) continue;
                 var files = item.IsDirectory ? List(item.Path, recurse: true, cancel).Where(f => !f.IsDirectory).ToList() : [item];
                 // Un seul fichier récent protège tout le dossier : il appartient sans doute à un programme en cours.
-                if (rule.MinAgeDays > 0 && files.Any(f => f.NewestUtc > limit)) continue;
-                result.AddRange(files.Select(f => new FoundFile(f.Path, f.Size)));
+                if (rule.MinAgeDays > 0 && files.Any(f => f.NewestUtc > limit)) result.Recent += files.Sum(f => f.Size);
+                else result.AddRange(files.Select(f => new FoundFile(f.Path, f.Size, f.NewestUtc)));
             }
         }
         return result;
@@ -73,7 +80,7 @@ public static class CleaningScanner
 
     /// <summary>Tous les fichiers d'un dossier, sans suivre les liens.</summary>
     public static List<FoundFile> Files(string folder) =>
-        [.. List(folder, recurse: true, default).Where(i => !i.IsDirectory).Select(i => new FoundFile(i.Path, i.Size))];
+        [.. List(folder, recurse: true, default).Where(i => !i.IsDirectory).Select(i => new FoundFile(i.Path, i.Size, i.NewestUtc))];
 
     private sealed record Item(string Path, bool IsDirectory, long Size, DateTime NewestUtc);
 

@@ -8,7 +8,7 @@ namespace AxoLot.Home;
 /// <summary>Du plus grave au plus rassurant : cet ordre est celui de l'accueil.</summary>
 public enum CheckState { Important, Warning, Advice, Unavailable, Ok }
 
-public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security, Crashes, Wear }
+public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security, Crashes, Wear, Quarantine }
 
 /// <param name="Proof">Mesure et seuil qui justifient l'état : jamais de note globale.</param>
 public sealed record Check(CheckState State, string Title, string Proof, Destination Open = Destination.None);
@@ -135,7 +135,7 @@ public static class Checks
         if (pending > 0) yield return new(CheckState.Warning, Strings.CheckPending, CareText.Format(Strings.CheckPendingProof, pending), Destination.History);
         if (old.Count > 0)
             yield return new(CheckState.Advice, CareText.Format(Strings.CheckQuarantine, CareText.Size(old.Sum(e => e.Size))),
-                CareText.Format(Strings.CheckQuarantineProof, old.Count), Destination.History);
+                CareText.Format(Strings.CheckQuarantineProof, old.Count), Destination.Quarantine);
         if (conflicts + pending + old.Count == 0)
             yield return new(CheckState.Ok, Strings.CheckHistoryOk, kept.Count == 0 ? Strings.QuarantineEmpty
                 : CareText.Format(Strings.QuarantineSize, kept.Count, CareText.Size(kept.Sum(e => e.Size))), Destination.History);

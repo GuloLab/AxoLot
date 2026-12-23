@@ -17,6 +17,7 @@ public static class CareLinux
     public static Page[] Pages =>
     [
         new(Strings.CleanTab, Icons.Clean, Menus.Clean, () => new CleaningView()),
+        new(Strings.QuarTab, Icons.Archive, Menus.Clean, () => new QuarantineView()),
         new(Strings.StartupTab, Icons.Startup, Menus.Clean, () => new StartupView()),
         new(Strings.UpdatesTab, Icons.Update, Menus.Software, () => new LinuxUpdatesView()),
         new(Strings.SpaceTab, Icons.Package, Menus.Clean, () => new LinuxSpaceView()),

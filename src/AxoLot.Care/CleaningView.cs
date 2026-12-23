@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using AxoLot.Core;
@@ -9,50 +8,44 @@ using AxoLot.UI;
 
 namespace AxoLot.Care;
 
-/// <summary>Nettoyage : analyse, aperçu de chaque fichier, confirmation, quarantaine, rapport.</summary>
+/// <summary>Nettoyage : tout ce qui peut rendre de la place, rangé par risque, à cocher jusqu'au fichier. Puis quarantaine ou libération, et bilan.</summary>
 public sealed class CleaningView : DockPanel
 {
-    private sealed record Found(CleaningRule Rule, List<FoundFile> Files, string[] Running)
-    {
-        public long Size { get; } = Files.Sum(f => f.Size);
-        public bool Selected { get; set; } = Rule.Selected && Running.Length == 0;
-    }
+    private sealed record Scan(List<PickGroup> Safe, List<PickGroup> Personal, BinContent Bin, string? BinError, bool OldSystem);
 
-    private readonly Button _scan = AxoTheme.Button(Strings.CleanRescan, Icons.Refresh);
-    private readonly Button _clean = new() { IsVisible = false, Classes = { "accent" } };
     private readonly TextBlock _status = AxoTheme.Text(Strings.CleanIntro, 13, secondary: true);
-    private readonly ContentControl _body = new() { VerticalContentAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
-    private readonly StackPanel _rows = new() { Spacing = 8 };
-    private readonly TextBlock _total = AxoTheme.Text("", 24, weight: FontWeight.SemiBold), _totalFiles = AxoTheme.Text("", 12, secondary: true),
-        _selected = AxoTheme.Text("", 16, weight: FontWeight.SemiBold);
-    private List<Found> _found = [];
-    private BinContent _bin;
-    private string? _binError;
-    private bool _narrow;
-    private string _category = CareModule.Platform.Rules[0].Category;
+    private readonly Button _keep = AxoTheme.Button(Strings.CleanRun, Icons.Archive), _free = new() { Classes = { "accent" } };
+    private readonly PickList _list;
+    private Scan? _scan;
+    private long? _oldSystem;
+    private CancellationTokenSource? _measure;
 
     public CleaningView()
     {
-        _scan.Click += (_, _) => Run(ScanAsync);
-        _clean.Click += (_, _) => Run(CleanAsync);
+        var scan = AxoTheme.Button(Strings.CleanRescan, Icons.Refresh);
+        scan.Click += (_, _) => Run(ScanAsync);
+        _keep.Click += (_, _) => Run(() => CleanAsync(free: false));
+        _free.Click += (_, _) => Run(() => CleanAsync(free: true));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(new ScreenTitle(Strings.CleanTab, Strings.CleanTitle), _status, _scan, _clean);
+        var header = AxoTheme.Header(new ScreenTitle(Strings.CleanTab, Strings.CleanTitle), _status, scan);
         SetDock(header, Dock.Top);
-        Children.Add(header);
-        Children.Add(_body);
-        SizeChanged += (_, e) =>
-        {
-            if (_narrow == e.NewSize.Width < 760) return;
-            _narrow = !_narrow;
-            if (_total.Parent is not null) Show(); // déjà analysé
-        };
+        _list = new PickList(_keep, _free);
+        _list.Changed += UpdateButtons;
+        UpdateButtons();
+        Children.AddRange([header, _list]);
     }
 
     /// <summary>Analyse courte, en lecture seule : elle part à la première ouverture.</summary>
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        if (_body.Content is null) Run(ScanAsync);
+        if (_scan is null) Run(ScanAsync);
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        _measure?.Cancel(); // écran quitté : le disque n'est plus lu
     }
 
     private async void Run(Func<Task<string?>> operation)
@@ -66,183 +59,107 @@ public sealed class CleaningView : DockPanel
     private async Task<string?> ScanAsync()
     {
         _status.Text = Strings.CleanScanning;
-        _found = await Task.Run(() => CareModule.Platform.Rules
-            .Select(r => new Found(r, CareModule.Platform.Scan(r), r.RunningProcesses()))
-            .Where(f => f.Files.Count > 0).ToList());
-        (_bin, _binError) = (default, null);
-        try { if (CareModule.Platform.Bin is { } bin) _bin = await Task.Run(bin.Read); }
-        catch (SafetyException e) { _binError = e.Message; } // le reste de l'analyse reste utile
+        _scan = await Task.Run(Read);
         Show();
-        return _found.Count == 0 ? Strings.CleanNothing : CareText.Format(Strings.CleanFound, _found.Sum(f => f.Files.Count), CareText.Size(_found.Sum(f => f.Size)));
+        var (safe, personal) = (Total(_scan.Safe), Total(_scan.Personal));
+        return safe + personal == 0 ? Strings.CleanNothing : CareText.Format(Strings.CleanFound, CareText.Size(safe), CareText.Size(personal));
+
+        static long Total(List<PickGroup> groups) => groups.Sum(g => g.Items.Sum(i => i.Size));
     }
 
-    /// <summary>Catégories et total à gauche, éléments de la catégorie choisie à droite.</summary>
-    private void Show()
+    private static Scan Read()
     {
-        var left = new StackPanel { Spacing = 4 };
-        foreach (var category in CareModule.Platform.Rules.Select(r => r.Category).Distinct()) left.Children.Add(BuildCategory(category));
-        (_total.Text, _totalFiles.Text) = (CareText.Size(_found.Sum(f => f.Size)), CareText.Format(Strings.CleanFiles, _found.Sum(f => f.Files.Count)));
-        Detach(_total, _totalFiles, _selected, _rows);
-        var total = AxoTheme.Card(new StackPanel
-        {
-            Spacing = 2,
-            Children =
-            {
-                AxoTheme.Text(Strings.CleanTotal, 12, secondary: true), _total, _totalFiles,
-                new Border { Height = 1, Background = AxoTheme.Brush("AxoBorderSubtle"), Margin = new Thickness(0, 10) },
-                AxoTheme.Text(Strings.CleanSelected, 12, secondary: true), _selected,
-            },
-        });
-        total.Margin = new Thickness(0, 12, 0, 0);
-        left.Children.Add(total);
-        (_rows.Margin, left.Margin) = (default, default);
-        if (_narrow) _body.Content = AxoTheme.Scroll(new StackPanel { Spacing = 18, Children = { left, _rows } });
-        else
-        {
-            var right = AxoTheme.Scroll(_rows);
-            Grid.SetColumn(right, 1);
-            _body.Content = new Grid { ColumnDefinitions = new("236,*"), ColumnSpacing = 20, Children = { AxoTheme.Scroll(left), right } };
-        }
-        ShowRows();
+        var platform = CareModule.Platform;
+        var rules = platform.Rules.Select(r => (Rule: r, Files: platform.Scan(r))).Where(r => r.Files.Count > 0 || r.Files.Recent >= Shown).ToList();
+        var (bin, error) = (default(BinContent), (string?)null);
+        try { bin = platform.Bin?.Read() ?? default; }
+        catch (SafetyException e) { error = e.Message; } // le reste de l'analyse reste utile
+        return new([.. rules.Where(r => r.Rule.Risk == Risk.Low).Select(r => Group(r.Rule, r.Files))],
+            [.. rules.Where(r => r.Rule.Risk != Risk.Low).Select(r => Group(r.Rule, r.Files)), .. (platform.Personal?.Invoke() ?? []).Where(s => s.Items.Count > 0).Select(Group)], bin, error, platform.OldSystem?.Exists() == true);
     }
 
-    private static void Detach(params Control[] controls)
-    {
-        foreach (var control in controls)
-            if (control.Parent is Panel panel) panel.Children.Remove(control);
-            else if (control.Parent is ContentControl holder) holder.Content = null;
-    }
+    /// <summary>En dessous, dire ce qui est gardé n'apprend rien.</summary>
+    private const long Shown = 100L << 20;
 
-    private RadioButton BuildCategory(string category)
+    private static PickGroup Group(CleaningRule rule, FoundFiles files)
     {
-        var files = _found.Where(f => f.Rule.Category == category).Sum(f => f.Files.Count);
-        var name = CareText.Get("RuleCategory" + category);
-        var count = AxoTheme.Badge(CareText.Format("{0:N0}", files));
-        SetDock(count, Dock.Right);
-        var title = new TextBlock { Text = name, FontSize = 14, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
-        var note = AxoTheme.Text(CareText.Get("CategoryNote" + category), 12, secondary: true);
-        var icon = AxoTheme.Icon(Icon(category));
-        icon.Margin = new Thickness(0, 0, 12, 0);
-        var entry = new RadioButton
+        var name = CareText.Get("Rule_" + rule.Id);
+        var note = CareText.Get("RuleNote_" + rule.Id) + (files.Recent >= Shown ? "\n" + CareText.Format(Strings.CleanRecent, CareText.Size(files.Recent)) : "");
+        string? Block() => rule.RunningProcesses().Length > 0 ? CareText.Format(Strings.CleanClose, name) : null;
+        var group = new PickGroup(name, note, Icon(rule.Category), [.. files.Select(f => new PickItem(f.Path, f.Path, f.Size, f.NewestUtc.ToLocalTime(), [f.Path]))])
         {
-            GroupName = "categories", IsChecked = category == _category, Classes = { "nav" },
-            Content = new DockPanel { Children = { count, icon, new StackPanel { Spacing = 2, Margin = new Thickness(0, 4), Children = { title, note } } } },
+            Rule = rule, Tag = CareText.Get("RuleCategory" + rule.Category), Details = CareText.Format(Strings.CleanSource, rule.Source, rule.License), Block = Block, Blocked = Block(),
         };
-        AutomationProperties.SetName(entry, $"{name}{Strings.Colon}{CareText.Format(Strings.CleanFiles, files)}");
-        entry.IsCheckedChanged += (_, _) =>
-        {
-            if (entry.IsChecked != true) return;
-            _category = category;
-            ShowRows();
-        };
-        return entry;
+        group.Select(group.Items, rule is { Selected: true, Risk: Risk.Low });
+        return group;
     }
+
+    private static PickGroup Group(PersonalSource source) => new(source.Folder ?? Strings.DownTab,
+        source.Folder is null ? CareText.Format(Strings.DownIntro, source.Days) : source.Days == 0 ? Strings.CustomAnyAge : CareText.Format(Strings.CustomAge, source.Days),
+        source.Folder is null ? Icons.Update : Icons.Folder,
+        [.. source.Items.Select(i => new PickItem(i.Path, source.Folder is null ? Path.GetFileName(i.Path) : i.Path, i.Size, i.Date, [.. i.Files.Select(f => f.Path)]))])
+    { Reveal = CareModule.Platform.Reveal };
 
     private static string Icon(string category) => category switch
     {
-        "Browsers" => Icons.Globe, "Apps" => Icons.App, "Games" => Icons.Games, "Linux" or "Mac" => Icons.Disk, _ => Icons.Windows,
+        "Browsers" => Icons.Globe, "Apps" => Icons.App, "Games" => Icons.Games, "Dev" => Icons.Package, "Linux" or "Mac" => Icons.Disk, _ => Icons.Windows,
     };
 
-    private void ShowRows()
+    private void Show()
     {
-        _rows.Children.Clear();
-        var shown = _found.Where(f => f.Rule.Category == _category).ToList();
-        var heading = AxoTheme.Heading(CareText.Get("RuleCategory" + _category));
-        heading.VerticalAlignment = VerticalAlignment.Center;
-        var head = new DockPanel { MinHeight = 28 };
-        var free = shown.Where(f => f.Running.Length == 0).ToList();
-        if (free.Count > 1)
+        var (safe, personal, bin, error, old) = _scan!;
+        var others = new List<Control>();
+        if (old) others.Add(OldSystem(CareModule.Platform.OldSystem!));
+        if (error is not null) others.Add(AxoTheme.Card(AxoTheme.Text(error, 13, secondary: true)));
+        if (bin.Items > 0)
         {
-            var none = free.All(f => f.Selected);
-            var all = new Button { Content = none ? Strings.CleanNone : Strings.CleanAll, Classes = { "link" } };
-            all.Click += (_, _) =>
-            {
-                foreach (var found in free) found.Selected = !none;
-                ShowRows();
-            };
-            SetDock(all, Dock.Right);
-            head.Children.Add(all);
+            var empty = new Button { Content = Strings.BinRun };
+            empty.Click += (_, _) => Run(EmptyBinAsync);
+            others.Add(Line(Icons.Trash, CareText.Format(Strings.BinTitle, CareText.Size(bin.Size)), CareText.Format(Strings.BinNote, bin.Items), empty));
         }
-        head.Children.Add(heading);
-        _rows.Children.Add(head);
-        foreach (var found in shown.OrderByDescending(f => f.Size)) _rows.Children.Add(BuildRule(found));
-        if (_category == "Windows" && _binError is not null) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(_binError, 13, secondary: true)));
-        if (_category == "Windows" && _bin.Items > 0) _rows.Children.Add(BuildBin());
-        else if (shown.Count == 0) _rows.Children.Add(AxoTheme.Card(AxoTheme.Text(Strings.CleanEmptyCategory, 13, secondary: true)));
-        _rows.Children.Add(AxoTheme.Text(Strings.CleanSafe, 12, secondary: true));
-        UpdateSelection();
+        if (OperatingSystem.IsWindows()) others.Add(Further());
+        _list.Show([new(Strings.CleanSafeTitle, Strings.CleanSafe, safe), new(Strings.CleanCheckTitle, Strings.CleanCheck, personal), new(Strings.CleanOtherTitle, Strings.CleanOther, [], others)]);
     }
 
-    private Border BuildRule(Found found)
+    /// <summary>Mesurée à la demande et à part : le reste de l'écran reste utilisable.</summary>
+    private Border OldSystem(OldSystemAccess old)
     {
-        var rule = found.Rule;
-        var name = CareText.Get("Rule_" + rule.Id);
-        var box = new CheckBox { IsChecked = found.Selected, IsEnabled = found.Running.Length == 0, MinWidth = 0, VerticalAlignment = VerticalAlignment.Center };
-        AutomationProperties.SetName(box, $"{name}, {CareText.Size(found.Size)}");
-        box.IsCheckedChanged += (_, _) =>
+        var open = new Button { Content = Strings.OldWindowsOpen };
+        open.Click += (_, _) => old.Open();
+        if (_oldSystem is { } size) return Line(Icons.Windows, CareText.Format(Strings.OldWindowsTitle, CareText.Size(size)), Strings.OldWindowsNote, open);
+        var measure = new Button { Content = _measure is null ? Strings.OldWindowsMeasure : Strings.OldWindowsMeasuring, IsEnabled = _measure is null };
+        measure.Click += async (_, _) =>
         {
-            found.Selected = box.IsChecked == true;
-            UpdateSelection();
+            (measure.Content, measure.IsEnabled) = (Strings.OldWindowsMeasuring, false);
+            using var cancel = _measure = new CancellationTokenSource();
+            try { _oldSystem = await Task.Run(() => old.Measure(cancel.Token)); }
+            catch (Exception e) when (e is OperationCanceledException || CareText.IsExpected(e)) { } // écran quitté : à redemander
+            _measure = null;
+            Show();
         };
-
-        var chevron = new ContentControl { Content = AxoTheme.Icon(Icons.Right, 14, AxoTheme.Brush("AxoTextSecondary")) };
-        var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { AxoTheme.Text(name, 14, weight: FontWeight.SemiBold), AxoTheme.Text(CareText.Get("RuleNote_" + rule.Id), 12, secondary: true) } };
-        if (found.Running.Length > 0) text.Children.Add(AxoTheme.Text("⚠ " + CareText.Format(Strings.CleanClose, name), 13));
-        var badge = AxoTheme.Badge(CareText.Format(Strings.CleanFiles, found.Files.Count));
-        var size = AxoTheme.Text(CareText.Size(found.Size), 14, weight: FontWeight.SemiBold);
-        (size.MinWidth, size.TextAlignment, size.VerticalAlignment) = (76, TextAlignment.Right, VerticalAlignment.Center);
-        var line = new Grid { ColumnDefinitions = new("Auto,Auto,*,Auto,Auto"), ColumnSpacing = 12 };
-        Control[] cells = [chevron, AxoTheme.Icon(Icon(rule.Category), 18, AxoTheme.Brush("AxoAccent")), text, badge, size];
-        for (var i = 0; i < cells.Length; i++)
-        {
-            Grid.SetColumn(cells[i], i);
-            line.Children.Add(cells[i]);
-        }
-        var open = new ToggleButton { Content = line, Classes = { "plain" }, Padding = new Thickness(8, 8) };
-        AutomationProperties.SetName(open, CareText.Format(Strings.CleanDetailsOf, name));
-
-        var details = new ContentControl { IsVisible = false, Margin = new Thickness(44, 4, 8, 8), HorizontalContentAlignment = HorizontalAlignment.Stretch };
-        open.IsCheckedChanged += (_, _) =>
-        {
-            details.IsVisible = open.IsChecked == true;
-            chevron.Content = AxoTheme.Icon(details.IsVisible ? Icons.Down : Icons.Right, 14, AxoTheme.Brush("AxoTextSecondary"));
-            details.Content ??= new StackPanel // construit à la demande : des milliers de lignes possibles
-            {
-                Spacing = 8,
-                Children =
-                {
-                    AxoTheme.Text(CareText.Format(Strings.CleanSource, rule.Source, rule.License), 12, secondary: true),
-                    new ListBox
-                    {
-                        MaxHeight = 240, FontSize = 12, FontFamily = AxoTheme.CodeFont,
-                        ItemsSource = found.Files.OrderByDescending(f => f.Size).Select(f => $"{CareText.Size(f.Size)} · {f.Path}").ToArray(),
-                    },
-                },
-            };
-        };
-        SetDock(box, Dock.Left);
-        SetDock(details, Dock.Bottom);
-        var card = AxoTheme.Card(new DockPanel { Children = { details, box, open } });
-        card.Padding = new Thickness(14, 4, 8, 4);
-        return card;
+        return Line(Icons.Windows, Strings.OldWindows, Strings.OldWindowsNote, measure, open);
     }
 
-    /// <summary>À part : la corbeille ne passe pas par la quarantaine, et n'entre donc dans aucun total.</summary>
-    private Border BuildBin()
+    private static Border Line(string icon, string title, string note, params Button[] actions)
     {
-        var empty = new Button { Content = Strings.BinRun, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
-        empty.Click += (_, _) => Run(EmptyBinAsync);
-        SetDock(empty, Dock.Right);
-        var icon = AxoTheme.Icon(Icons.Trash, 18, AxoTheme.Brush("AxoAccent"));
-        icon.Margin = new Thickness(0, 0, 14, 0);
-        return AxoTheme.Card(new DockPanel
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+        buttons.Children.AddRange(actions);
+        SetDock(buttons, Dock.Right);
+        var mark = AxoTheme.Icon(icon, 18, AxoTheme.Brush("AxoAccent"));
+        mark.Margin = new Thickness(0, 0, 14, 0);
+        return AxoTheme.Card(new DockPanel { Children = { buttons, mark, new StackPanel { Spacing = 2, Children = { AxoTheme.Text(title, 14, weight: FontWeight.SemiBold), AxoTheme.Text(note, 12, secondary: true) } } } });
+    }
+
+    private static WrapPanel Further()
+    {
+        var links = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 6, 0, 0) };
+        foreach (var page in new[] { Strings.DupTab, Strings.DiskTab, Strings.ProgramsTab, Strings.EmptyTab, Strings.CustomTab })
         {
-            Children =
-            {
-                empty, icon,
-                new StackPanel { Spacing = 2, Children = { AxoTheme.Text(CareText.Format(Strings.BinTitle, CareText.Size(_bin.Size)), 14, weight: FontWeight.SemiBold), AxoTheme.Text(CareText.Format(Strings.BinNote, _bin.Items), 12, secondary: true) } },
-            },
-        });
+            var link = new Button { Content = page };
+            link.Click += (_, _) => AxoApp.Open(page);
+            links.Children.Add(link);
+        }
+        return links;
     }
 
     private async Task<string?> EmptyBinAsync()
@@ -266,45 +183,85 @@ public sealed class CleaningView : DockPanel
         return message;
     }
 
-    private void UpdateSelection()
+    private void UpdateButtons()
     {
-        var selected = _found.Where(f => f.Selected).ToList();
-        var size = CareText.Size(selected.Sum(f => f.Size));
-        _selected.Text = size;
-        _clean.IsVisible = selected.Count > 0;
-        AxoTheme.SetContent(_clean, CareText.Format(Strings.CleanRun, selected.Sum(f => f.Files.Count), size), Icons.Archive);
+        var safe = _list.Groups.Where(IsSafe).Sum(g => g.Chosen.Sum(i => i.Size));
+        _keep.IsEnabled = _list.Groups.Any(g => g.Selected.Count > 0);
+        _free.IsEnabled = _list.Groups.Any(g => IsSafe(g) && g.Selected.Count > 0);
+        AxoTheme.SetContent(_free, _free.IsEnabled ? CareText.Format(Strings.CleanFree, CareText.Size(safe)) : Strings.CleanFreeNone, Icons.Trash);
     }
 
-    private async Task<string?> CleanAsync()
+    /// <summary>Seuls les caches sans risque peuvent être supprimés sans passer par la quarantaine.</summary>
+    private static bool IsSafe(PickGroup group) => group.Rule?.Risk == Risk.Low;
+
+    private static bool IsSafe(ActionRequest request) => request is { Kind: ActionKind.QuarantineFile, Risk: Risk.Low };
+
+    private static IEnumerable<ActionRequest> Requests(PickGroup group) => group.Chosen.SelectMany(i => i.Targets).Select(path => group.Rule is { } rule
+        ? new ActionRequest(ActionKind.QuarantineFile, path, null, CareText.Format(Strings.CleanAction, group.Name), rule.Risk, rule.Source)
+        : new ActionRequest(ActionKind.QuarantineChosen, path, null, CareText.Format(Strings.DownAction, Path.GetFileName(path)), Risk.Medium, Strings.ChosenSource));
+
+    /// <param name="free">Supprime aussitôt les caches sans risque. Tout passe d'abord par la quarantaine : une coupure ne perd rien.</param>
+    private async Task<string?> CleanAsync(bool free)
     {
-        var selected = _found.Where(f => f.Selected).ToList();
+        var chosen = _list.Groups.Where(g => g.Selected.Count > 0).ToList();
         _status.Text = Strings.CleanChecking;
         // Aperçu du moteur de sécurité : chaque fichier est contrôlé et son état retenu avant la question.
         var (engine, plan) = await Task.Run(() =>
         {
             var e = CareModule.Platform.CreateUserEngine();
             e.Recover();
-            return (e, e.Preview(selected.SelectMany(f => f.Files.Select(file => new ActionRequest(ActionKind.QuarantineFile, file.Path, null,
-                CareText.Format(Strings.CleanAction, CareText.Get("Rule_" + f.Rule.Id)), f.Rule.Risk, f.Rule.Source)))));
+            return (e, e.Preview(chosen.SelectMany(Requests)));
         });
         var ready = plan.Items.Where(i => i.Snapshot is not null).ToList();
-        var refused = plan.Items.Count - ready.Count;
-        if (ready.Count == 0) return Strings.CleanNothing;
-        var question = CareText.Format(Strings.CleanConfirm, ready.Count, CareText.Size(ready.Sum(i => i.Snapshot!.Size)),
-            string.Join("\n", selected.Select(f => "• " + CareText.Get("Rule_" + f.Rule.Id))))
-            + (refused > 0 ? "\n\n" + CareText.Format(Strings.CleanRefused, refused) : "");
-        if (!await CareText.AskAsync(this, question)) return Strings.CleanCancelled;
+        if (ready.Count == 0) return plan.Items.FirstOrDefault()?.Refusal ?? Strings.CleanNothing;
+        if (!await CareText.AskAsync(this, Question(free, chosen, ready, plan.Items.Count - ready.Count), free ? Strings.QuarPurge : Strings.CleanRun)) return Strings.CleanCancelled;
 
-        var running = selected.SelectMany(f => f.Rule.RunningProcesses()).ToList();
+        var running = chosen.Where(g => g.Rule?.RunningProcesses().Length > 0).Select(g => g.Name).ToList();
         if (running.Count > 0) return CareText.Format(Strings.CleanClose, string.Join(", ", running)); // rouvert entre-temps
         var progress = new Progress<int>(done => _status.Text = CareText.Format(Strings.CleanProgress, done, plan.Items.Count));
         var results = await Task.Run(() => engine.Execute(plan.Confirm(), progress));
-
-        var moved = results.Where(r => r.State == ActionState.Verified).ToList();
-        var skipped = results.Count - moved.Count;
-        var freed = await Quarantine.OfferAsync(this, engine, moved, text => _status.Text = text);
+        var kept = results.Where(r => r.State == ActionState.Verified).ToList();
+        var freed = new List<JournalEntry>();
+        if (free)
+        {
+            var ids = kept.Where(r => IsSafe(r.Request)).Select(r => r.Id).ToList();
+            var purging = new Progress<int>(done => _status.Text = CareText.Format(Strings.FreeRunning, done, ids.Count));
+            freed = await Task.Run(() => engine.Purge(ids, purging).Where(r => r.State == ActionState.Purged).ToList());
+            var gone = freed.Select(r => r.Id).ToHashSet();
+            kept.RemoveAll(r => gone.Contains(r.Id));
+        }
         await ScanAsync();
-        return (freed ?? CareText.Format(Strings.CleanDone, moved.Count, CareText.Size(moved.Sum(r => r.Size))))
-            + (skipped > 0 ? " " + CareText.Format(Strings.CleanSkipped, skipped) : "");
+        return Report(freed, kept, [.. results.Where(r => r.State != ActionState.Verified)]);
+    }
+
+    private static string Question(bool free, List<PickGroup> chosen, List<PlannedAction> ready, int refused)
+    {
+        var names = string.Join("\n", chosen.Take(MaxNames).Select(g => "• " + g.Name)) + (chosen.Count > MaxNames ? "\n…" : "");
+        var caches = ready.Where(i => free && IsSafe(i.Request)).ToList();
+        var others = ready.Except(caches).ToList();
+        var parts = new List<string>();
+        if (caches.Count > 0) parts.Add(CareText.Format(Strings.CleanFreeConfirm, caches.Count, CareText.Size(caches.Sum(i => i.Snapshot!.Size))));
+        if (others.Count > 0) parts.Add(CareText.Format(Strings.CleanConfirm, others.Count, CareText.Size(others.Sum(i => i.Snapshot!.Size))));
+        parts.Add(names);
+        if (refused > 0) parts.Add(CareText.Format(Strings.CleanRefused, refused));
+        return string.Join("\n\n", parts);
+    }
+
+    private const int MaxNames = 12, MaxReasons = 3;
+
+    /// <summary>Bilan : place rendue, place encore prise par la quarantaine, puis ce qui est resté et pourquoi.</summary>
+    internal static string Report(IReadOnlyCollection<JournalEntry> freed, IReadOnlyCollection<JournalEntry> kept, IReadOnlyCollection<JournalEntry> left)
+    {
+        var lines = new List<string>();
+        if (freed.Count > 0) lines.Add(CareText.Format(Strings.FreeDone, CareText.Size(freed.Sum(r => r.Size)), freed.Count));
+        if (kept.Count > 0) lines.Add(CareText.Format(Strings.CleanDone, kept.Count, CareText.Size(kept.Sum(r => r.Size))));
+        if (left.Count > 0)
+        {
+            lines.Add(CareText.Format(Strings.CleanSkipped, left.Count));
+            // Le même motif sur mille fichiers ne fait qu'une ligne : le chemin est retiré du message.
+            var reasons = left.GroupBy(r => (r.Error ?? "").Replace(r.Request.Target, "…", StringComparison.OrdinalIgnoreCase).TrimEnd('…', ' ', '\u00A0', '\u202F', ':')).OrderByDescending(g => g.Count()).ToList();
+            lines.AddRange(reasons.Take(MaxReasons).Select(g => $"• {g.Count()} × {g.Key}"));
+        }
+        return string.Join("\n", lines);
     }
 }

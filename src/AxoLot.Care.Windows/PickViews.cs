@@ -102,27 +102,10 @@ public abstract class PickView : ActionView
 public sealed class EmptyFoldersView() : PickView(new(Strings.EmptyTab, Strings.EmptyIntro + " " + Strings.EmptyReady, Strings.EmptyFound, Strings.EmptyNone, Strings.EmptyNoneText, Strings.EmptyRun, Strings.EmptyConfirm))
 {
     protected override List<Item> Find() => [.. EmptyFolders.Find().Select(f => new Item(f.Path, Path.GetFileName(f.Path), Path.GetDirectoryName(f.Path)!, Icons.Folder, 0,
-        f.Inside > 0 ? CareText.Format(Strings.EmptyInside, f.Inside) : null, () => DiskView.Reveal(f.Path)))];
+        f.Inside > 0 ? CareText.Format(Strings.EmptyInside, f.Inside) : null, () => DiskUsage.Reveal(f.Path)))];
 
     protected override List<ActionRequest> Requests(IReadOnlyCollection<string> ids) =>
         [.. ids.Select(p => new ActionRequest(ActionKind.RemoveEmptyFolder, p, null, CareText.Format(Strings.EmptyAction, Path.GetFileName(p)), Risk.Low, EmptyFolders.Source))];
-}
-
-/// <summary>Téléchargements que rien n'a modifiés depuis un mois.</summary>
-public sealed class DownloadsView() : PickView(new(Strings.DownTab, CareText.Format(Strings.DownIntro, OldDownloads.Days) + " " + Strings.DownReady, Strings.DownFound, Strings.DownNone, CareText.Format(Strings.DownNoneText, OldDownloads.Days), Strings.DownRun, Strings.DownConfirm))
-{
-    private Dictionary<string, OldItem> _items = [];
-
-    protected override List<Item> Find()
-    {
-        _items = OldDownloads.Find().ToDictionary(i => i.Path);
-        return [.. _items.Values.Select(i => new Item(i.Path, Path.GetFileName(i.Path),
-            string.Join(" · ", new[] { CareText.Size(i.Size), CareText.Format("{0:d}", i.Date), i.IsFolder ? CareText.Format(Strings.CleanFiles, i.Files.Count) : null }.OfType<string>()),
-            i.IsFolder ? Icons.Folder : Icons.File, i.Size, null, () => DiskView.Reveal(i.Path)))];
-    }
-
-    protected override List<ActionRequest> Requests(IReadOnlyCollection<string> ids) => [.. ids.SelectMany(id => _items[id].Files).Select(f =>
-        new ActionRequest(ActionKind.QuarantineChosen, f.Path, null, CareText.Format(Strings.DownAction, Path.GetFileName(f.Path)), Risk.Medium, Strings.ChosenSource))];
 }
 
 /// <summary>Dossiers de cache choisis par l'utilisateur, avec leur âge minimal.</summary>

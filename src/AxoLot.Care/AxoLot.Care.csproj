@@ -3,5 +3,6 @@
     <ProjectReference Include="../AxoLot.UI/AxoLot.UI.csproj" />
     <InternalsVisibleTo Include="AxoLot.Care.Windows" />
     <InternalsVisibleTo Include="AxoLot.Care.Linux" />
+    <InternalsVisibleTo Include="AxoLot.Tests" />
   </ItemGroup>
 </Project>

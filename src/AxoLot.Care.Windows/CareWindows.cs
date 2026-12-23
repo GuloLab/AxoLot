@@ -10,6 +10,7 @@ public static class CareWindows
     public static AxoLot.UI.Page[] Pages(Func<Control>? freeSpace = null) =>
     [
         new(Strings.CleanTab, Icons.Clean, Menus.Clean, () => new CleaningView()),
+        new(Strings.QuarTab, Icons.Archive, Menus.Clean, () => new QuarantineView()),
         new(Strings.StartupTab, Icons.Startup, Menus.Clean, () => new StartupView()),
         new(Strings.RegTab, Icons.Archive, Menus.Clean, () => new RegistryCleanView()),
         new(Strings.EmptyTab, Icons.Folder, Menus.Clean, () => new EmptyFoldersView()),
@@ -26,7 +27,6 @@ public static class CareWindows
         new(Strings.AppsTab, Icons.Package, Menus.Software, () => new StoreAppsView()),
         new(Strings.DiskTab, Icons.Disk, Menus.Storage, () => new DiskView(freeSpace?.Invoke())),
         new(Strings.DupTab, Icons.Copy, Menus.Storage, () => new DuplicatesView()),
-        new(Strings.DownTab, Icons.Archive, Menus.Storage, () => new DownloadsView()),
         new(Strings.ShredTab, Icons.Trash, Menus.Storage, () => new ShredderView()),
         new(Strings.RepairTab, Icons.Wrench, Menus.System, () => new RepairView(new ScreenTitle(Strings.RepairTab), Strings.RepairIntro,
             RepairTool.WindowsImage, RepairTool.SystemFiles, RepairTool.DiskScan, RepairTool.DiskFix, RepairTool.Trim, RepairTool.Winsock, RepairTool.TcpIp)),

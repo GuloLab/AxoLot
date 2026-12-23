@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -156,7 +155,7 @@ public sealed class DiskView : DockPanel
         {
             var open = new Button { Content = Strings.DiskOpen, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(open, CareText.Format(Strings.DiskOpenOf, file.Path));
-            open.Click += (_, _) => Reveal(file.Path);
+            open.Click += (_, _) => DiskUsage.Reveal(file.Path);
             SetDock(open, Dock.Right);
             files.Children.Add(new DockPanel { Children = { open, AxoTheme.Text($"{CareText.Size(file.Size)} · {file.Path}", 13) } });
         }
@@ -177,8 +176,4 @@ public sealed class DiskView : DockPanel
         }
         return grid;
     }
-
-    /// <summary>Ouvre l'Explorateur de Windows sur le fichier, sans l'exécuter. Un chemin ne peut pas contenir de guillemet.</summary>
-    internal static void Reveal(string path) =>
-        Process.Start(new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), $"/select,\"{path}\""))?.Dispose();
 }

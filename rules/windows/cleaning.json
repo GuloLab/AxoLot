@@ -224,8 +224,71 @@
     "license": "Documentation, aucun contenu repris"
   },
   {
-    "id": "pip",
+    "id": "teams",
     "category": "Apps",
+    "paths": [
+      "%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams\\EBWebView\\*\\Cache\\Cache_Data",
+      "%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams\\EBWebView\\*\\Code Cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "ms-teams"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/clear-teams-cache",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "npm",
+    "category": "Dev",
+    "paths": [
+      "%LOCALAPPDATA%\\npm-cache\\_cacache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://docs.npmjs.com/cli/v11/commands/npm-cache",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "nuget",
+    "category": "Dev",
+    "paths": [
+      "%LOCALAPPDATA%\\NuGet\\v3-cache"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://learn.microsoft.com/nuget/consume-packages/managing-the-global-packages-and-cache-folders",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "go-build",
+    "category": "Dev",
+    "paths": [
+      "%LOCALAPPDATA%\\go-build"
+    ],
+    "exclude": [
+      "fuzz"
+    ],
+    "minAgeDays": 0,
+    "processes": [
+      "go"
+    ],
+    "risk": "Low",
+    "selected": true,
+    "source": "https://pkg.go.dev/cmd/go",
+    "license": "Documentation, aucun contenu repris"
+  },
+  {
+    "id": "pip",
+    "category": "Dev",
     "paths": [
       "%LOCALAPPDATA%\\pip\\Cache"
     ],

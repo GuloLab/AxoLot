@@ -94,7 +94,7 @@ public sealed class DuplicatesView : DockPanel
             boxes.Add(box);
             var open = new Button { Content = Strings.DiskOpen, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(open, CareText.Format(Strings.DiskOpenOf, file.Path));
-            open.Click += (_, _) => DiskView.Reveal(file.Path);
+            open.Click += (_, _) => DiskUsage.Reveal(file.Path);
             SetDock(open, Dock.Right);
             list.Children.Add(new DockPanel { Children = { open, box } });
         }

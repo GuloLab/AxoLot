@@ -15,7 +15,7 @@ public static class CleaningRules
 
     public static IEnumerable<string> Zones => All.SelectMany(r => r.Paths).Select(Expand);
 
-    public static List<FoundFile> Scan(CleaningRule rule) => CleaningScanner.Scan(rule, rule.Paths.Select(Expand), DateTime.UtcNow);
+    public static FoundFiles Scan(CleaningRule rule) => CleaningScanner.Scan(rule, rule.Paths.Select(Expand), DateTime.UtcNow);
 
     internal static CleaningRule[] Parse(Stream json) => CleaningRule.Parse(json, Bases.Keys);
 

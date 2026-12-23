@@ -22,6 +22,7 @@ internal static class Program
         [
             HomeModule.Page,
             new(Strings.CleanTab, Icons.Clean, Menus.Clean, () => new CleaningView()),
+            new(Strings.QuarTab, Icons.Archive, Menus.Clean, () => new QuarantineView()),
             new(Strings.StartupTab, Icons.Startup, Menus.Clean, () => new StartupView()),
             new(Strings.History, Icons.History, Menus.Activity, () => new HistoryView()),
             .. PulseModule.Pages, .. HomeModule.Understand, .. PulseModule.Settings(CareSettings.Simulation, AboutView.Language),

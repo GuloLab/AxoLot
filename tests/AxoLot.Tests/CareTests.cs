@@ -51,6 +51,10 @@ public sealed class CareTests : IDisposable
     [InlineData("claude-desktop", @"Roaming\Claude", @"Cache\Cache_Data\f_000001|Code Cache\wasm\index|GPUCache\data_1", @"claude_desktop_config.json|Local Storage\leveldb\000005.ldb|IndexedDB\https_claude.ai_0.indexeddb.leveldb\000003.log")]
     [InlineData("whatsapp", @"Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalCache\EBWebView", @"Default\Cache\Cache_Data\f_000002|Default\Code Cache\js\index", @"Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb\000003.log|Default\Local Storage\leveldb\000003.log|Local State")]
     [InlineData("pip", @"Local\pip", @"Cache\http-v2\a\b\c|Cache\wheels\ab\x-1.0-py3-none-any.whl", @"pip.ini")]
+    [InlineData("teams", @"Local\Packages\MSTeams_8wekyb3d8bbwe", @"LocalCache\Microsoft\MSTeams\EBWebView\WV2Profile_tfw\Cache\Cache_Data\f_000001|LocalCache\Microsoft\MSTeams\EBWebView\WV2Profile_tfw\Code Cache\js\index", @"LocalCache\Microsoft\MSTeams\app_settings.json|LocalCache\Microsoft\MSTeams\EBWebView\WV2Profile_tfw\IndexedDB\https_teams.microsoft.com_0.indexeddb.leveldb\000003.log|LocalCache\Microsoft\MSTeams\EBWebView\WV2Profile_tfw\Network\Cookies|LocalCache\Microsoft\MSTeams\Backgrounds\Uploads\fond.png")]
+    [InlineData("npm", @"Local\npm-cache", @"_cacache\content-v2\sha512\ab\cd\ef|_cacache\index-v5\ab\cd\ef", @"_npx\ab\node_modules\outil\index.js|_logs\2026-12-01-debug-0.log")]
+    [InlineData("nuget", @"Local\NuGet", @"v3-cache\ab$ps_api.nuget.org_v3_index.json\list_x.dat|v3-cache\ab\x.nupkg.dat", @"plugins-cache\a\b.dat|NuGet.Config")]
+    [InlineData("go-build", @"Local\go-build", @"00\00ab-d|ff\ffab-a", @"fuzz\exemple.com\projet\FuzzLecture\abcdef")]
     public void Nouvelles_regles_ne_prennent_que_le_cache(string id, string app, string cache, string kept)
     {
         var rule = CleaningRules.All.Single(r => r.Id == id);
@@ -103,6 +107,10 @@ public sealed class CareTests : IDisposable
         Create(@"t\extrait.exe", daysOld: 1, modifiedDaysAgo: 900); // sorti d'une archive hier
         Create(@"t\Godot\a.tmp");
         Assert.Equal([@"t\ancien\a.dll", @"t\vieux.tmp"], Scan(Rule(7, "Godot"), "t"));
+        // Ce qui est gardé est compté, pour le dire à l'écran : les deux fichiers de « actif » et « extrait.exe ». Un dossier exclu n'est pas mesuré.
+        var found = CleaningScanner.Scan(Rule(7, "Godot"), [Path.Combine(_root, "t")], DateTime.UtcNow, TestContext.Current.CancellationToken);
+        Assert.Equal(3 * "contenu".Length, found.Recent);
+        Assert.All(found, f => Assert.True(f.NewestUtc < DateTime.UtcNow.AddDays(-7)));
     }
 
     [Fact]

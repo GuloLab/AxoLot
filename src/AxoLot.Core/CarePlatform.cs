@@ -32,17 +32,35 @@ public sealed class SimulationSwitch(string folder)
 
 /// <summary>Ce que les écrans communs de maintenance demandent au système. Chaque système a le sien, choisi par le programme.</summary>
 /// <param name="PreviewAdmin">Aperçu, sans droits, d'actions que le processus élevé contrôlera à nouveau.</param>
+/// <param name="Reveal">Montre un fichier dans l'explorateur du système, sans l'ouvrir.</param>
 /// <param name="AdminJournal">Journal admin en lecture seule, ou null s'il n'existe pas encore.</param>
 public sealed record CarePlatform(SimulationSwitch Simulation, Func<SafetyEngine> CreateUserEngine,
     Func<IEnumerable<ActionRequest>, Plan> PreviewAdmin, Func<Journal?> AdminJournal,
     Func<Plan, IProgress<ActionProgress>?, Task<IReadOnlyList<JournalEntry>>> ExecuteAdmin,
     Func<IReadOnlyCollection<string>, Task<IReadOnlyList<JournalEntry>>> UndoAdmin,
     Func<IReadOnlyCollection<string>, Task<IReadOnlyList<JournalEntry>>> PurgeAdmin,
-    IReadOnlyList<CleaningRule> Rules, Func<CleaningRule, List<FoundFile>> Scan,
+    IReadOnlyList<CleaningRule> Rules, Func<CleaningRule, FoundFiles> Scan,
     Func<List<StartupProgram>> Startup, Func<StartupProgram, string, string, ActionRequest> ToggleStartup,
-    RecycleBinAccess? Bin = null);
+    RecycleBinAccess? Bin = null, Func<List<PersonalSource>>? Personal = null, OldSystemAccess? OldSystem = null, Action<string>? Reveal = null);
 
 public readonly record struct BinContent(long Size, long Items);
 
 /// <param name="Target">Cible attendue par le moteur de sécurité.</param>
 public sealed record RecycleBinAccess(Func<BinContent> Read, string Target, string Source);
+
+/// <param name="Files">Le fichier lui-même, ou tous ceux du dossier.</param>
+/// <param name="Date">Création ou modification la plus récente.</param>
+public sealed record OldItem(string Path, bool IsFolder, List<FoundFile> Files, DateTime Date)
+{
+    public long Size { get; } = Files.Sum(f => f.Size);
+}
+
+/// <summary>Fichiers personnels anciens. Proposés, jamais cochés d'office, et toujours mis en quarantaine.</summary>
+/// <param name="Folder">Dossier ajouté par l'utilisateur, ou null pour ses téléchargements.</param>
+/// <param name="Days">Âge minimal appliqué.</param>
+public sealed record PersonalSource(string? Folder, int Days, List<OldItem> Items);
+
+/// <summary>Ancienne version du système, que seul le système doit retirer.</summary>
+/// <param name="Measure">Taille, à la demande : plus de trente secondes pour des centaines de milliers de fichiers.</param>
+/// <param name="Open">Ouvre les réglages du système qui la retirent.</param>
+public sealed record OldSystemAccess(Func<bool> Exists, Func<CancellationToken, long> Measure, Action Open);

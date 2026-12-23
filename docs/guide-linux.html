@@ -71,12 +71,15 @@ a{color:#a33023}
 <h2 id="place">Libérer de la place</h2>
 <ol>
 <li>Ouvre <strong>Nettoyage</strong>. L’analyse démarre seule et ne modifie rien.</li>
-<li>Choisis ce que tu veux nettoyer. « Fichiers et source » montre chaque fichier concerné.</li>
-<li>Clique sur <strong>Mettre en quarantaine</strong> et confirme.</li>
-<li>AxoLot propose de libérer la place tout de suite. C’est définitif. Dans le doute, choisis <strong>Garder en quarantaine</strong>.</li>
-<li>Si tu as gardé les fichiers, utilise ton PC quelques jours. Si tout va bien, ouvre <strong>Historique</strong> et clique sur <strong>Purger la quarantaine</strong>.</li>
+<li>Coche ce qui doit partir. La flèche à gauche d’une ligne montre ses fichiers et la source de la règle : tu peux aussi les cocher un par un.</li>
+<li>Choisis une des deux actions, puis confirme :
+<ul>
+<li><strong>Libérer maintenant</strong> rend la place tout de suite. C’est définitif, et réservé aux caches que les programmes recréent.</li>
+<li><strong>Mettre en quarantaine</strong> garde une copie. Dans le doute, choisis celle-ci.</li>
+</ul></li>
+<li>Après une mise en quarantaine, utilise ton PC quelques jours. Ouvre ensuite <strong>Quarantaine</strong>, coche les fichiers, puis choisis <strong>Remettre en place</strong> ou <strong>Supprimer définitivement</strong>.</li>
 </ol>
-<p><strong>La place n’est libérée qu’à la purge.</strong> Avant, tu peux remettre les fichiers. Après, ils sont perdus.</p>
+<p><strong>Un fichier en quarantaine occupe toujours le disque.</strong> La place revient quand tu le supprimes définitivement. Avant, tu peux remettre les fichiers. Après, ils sont perdus.</p>
 <p><strong>Paquets et journaux</strong> va plus loin : cet écran vide les paquets déjà installés que le système garde, et réduit les vieux journaux. Ces deux actions ne s’annulent pas. Réduire les journaux efface aussi des traces utiles pour comprendre une panne ancienne.</p>
 
 <h2 id="maj">Mettre le système et les pilotes à jour</h2>
@@ -96,9 +99,9 @@ a{color:#a33023}
 <p>Ouvre <strong>Historique</strong>. Chaque action réversible a un bouton <strong>Annuler</strong>, et <strong>Tout annuler</strong> revient sur une opération entière.</p>
 <table>
 <tr><th scope="col">Action</th><th scope="col">Annulable ?</th></tr>
-<tr><td>Nettoyage, avant la purge</td><td>Oui</td></tr>
+<tr><td>Fichiers mis en quarantaine</td><td>Oui</td></tr>
 <tr><td>Programme désactivé au démarrage</td><td>Oui</td></tr>
-<tr><td>Purge de la quarantaine</td><td>Non</td></tr>
+<tr><td>« Libérer maintenant » et « Supprimer définitivement »</td><td>Non</td></tr>
 <tr><td>Mise à jour de paquets</td><td>Non</td></tr>
 <tr><td>Paquets gardés et vieux journaux</td><td>Non</td></tr>
 </table>
@@ -131,7 +134,7 @@ a{color:#a33023}
 
 <h3>Comment désinstaller AxoLot ?</h3>
 <ol>
-<li>Dans <strong>Historique</strong>, annule les actions que tu veux défaire, puis purge la quarantaine.</li>
+<li>Dans <strong>Historique</strong>, annule les actions que tu veux défaire, puis vide <strong>Quarantaine</strong>.</li>
 <li>Ferme AxoLot, AxoCare et AxoPulse.</li>
 <li>Lance <code>sudo apt remove axolot</code> sur Ubuntu, ou <code>sudo dnf remove axolot</code> sur Fedora.</li>
 </ol>
