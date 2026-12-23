@@ -142,13 +142,13 @@ Windows will ask for administrator permission. You can uninstall it from AxoLot�
   <data name="CleanRun" xml:space="preserve"><value>Move to quarantine</value></data>
   <data name="CleanChecking" xml:space="preserve"><value>Checking each file…</value></data>
   <data name="CleanAction" xml:space="preserve"><value>Cleanup: {0}</value></data>
-  <data name="CleanConfirm" xml:space="preserve"><value>Move {0:N0} file(s) to quarantine, {1}?
+  <data name="CleanConfirm" xml:space="preserve"><value>Move {0:N0} item(s) to quarantine, {1}?
 Reversible: yes, from the Quarantine page. The space comes back only once they are permanently deleted.</value></data>
-  <data name="CleanRefused" xml:space="preserve"><value>Left in place: {0:N0} protected or missing file(s).</value></data>
+  <data name="CleanRefused" xml:space="preserve"><value>Left in place: {0:N0} protected or missing item(s).</value></data>
   <data name="CleanCancelled" xml:space="preserve"><value>Nothing was changed.</value></data>
-  <data name="CleanProgress" xml:space="preserve"><value>{0:N0} of {1:N0} files processed…</value></data>
-  <data name="CleanDone" xml:space="preserve"><value>In quarantine: {0:N0} file(s), {1}. This space is not free yet.</value></data>
-  <data name="CleanSkipped" xml:space="preserve"><value>Left in place: {0:N0} file(s).</value></data>
+  <data name="CleanProgress" xml:space="preserve"><value>{0:N0} of {1:N0} items processed…</value></data>
+  <data name="CleanDone" xml:space="preserve"><value>In quarantine: {0:N0} item(s), {1}. This space is not free yet.</value></data>
+  <data name="CleanSkipped" xml:space="preserve"><value>Left in place: {0:N0} item(s).</value></data>
   <data name="FreeRunning" xml:space="preserve"><value>Freeing space: {0:N0} of {1:N0}…</value></data>
   <data name="FreeDone" xml:space="preserve"><value>{0} freed, {1:N0} file(s) permanently deleted.</value></data>
   <data name="BinTitle" xml:space="preserve"><value>Recycle bin: {0}</value></data>
@@ -408,7 +408,7 @@ Write {1}</value></data>
   <data name="GroupMilliseconds" xml:space="preserve"><value>Response times</value></data>
   <data name="GroupLinkSpeed" xml:space="preserve"><value>PCIe link</value></data>
   <data name="GroupFlag" xml:space="preserve"><value>Performance limits</value></data>
-  <data name="CleanFiles" xml:space="preserve"><value>{0:N0} file(s)</value></data>
+  <data name="CleanFiles" xml:space="preserve"><value>{0:N0} item(s)</value></data>
   <data name="CleanSafe" xml:space="preserve"><value>Caches that programs create again. Passwords, cookies and documents are never touched.</value></data>
   <data name="StartupToggle" xml:space="preserve"><value>Start {0} with Windows</value></data>
   <data name="StartupCount" xml:space="preserve"><value>{0} program(s) started at sign-in, {1} disabled.</value></data>
@@ -1377,7 +1377,7 @@ Your distribution’s package manager will install the downloaded package. Close
 Your settings, history and quarantine stay in place. To go back to the old version, you will have to reinstall it by hand.</value></data>
   <data name="CleanSafeTitle" xml:space="preserve"><value>Safe to remove</value></data>
   <data name="CleanCheckTitle" xml:space="preserve"><value>To review</value></data>
-  <data name="CleanCheck" xml:space="preserve"><value>Your old files. Nothing is checked in advance, and they always go through quarantine.</value></data>
+  <data name="CleanCheck" xml:space="preserve"><value>You decide: nothing is checked in advance, and everything goes through quarantine.</value></data>
   <data name="CleanOtherTitle" xml:space="preserve"><value>Going further</value></data>
   <data name="CleanOther" xml:space="preserve"><value>Not in the total: each line has its own action.</value></data>
   <data name="CleanRecent" xml:space="preserve"><value>Kept because too recent: {0}.</value></data>
@@ -1395,7 +1395,7 @@ This is final: they cannot be put back. Programs will create them again when nee
   <data name="PickByAge" xml:space="preserve"><value>Oldest first</value></data>
   <data name="PickByName" xml:space="preserve"><value>By name</value></data>
   <data name="PickNone" xml:space="preserve"><value>Nothing checked</value></data>
-  <data name="PickChosen" xml:space="preserve"><value>{0:N0} file(s) checked · {1}</value></data>
+  <data name="PickChosen" xml:space="preserve"><value>{0:N0} item(s) checked · {1}</value></data>
   <data name="PickEmpty" xml:space="preserve"><value>Nothing to show here.</value></data>
   <data name="QuarTab" xml:space="preserve"><value>Quarantine</value></data>
   <data name="QuarIntro" xml:space="preserve"><value>What AxoLot has set aside. The space comes back only after a permanent deletion, which only you decide.</value></data>
@@ -1420,6 +1420,10 @@ This is final: they cannot be put back. Programs will create them again when nee
   <data name="RuleNote_nuget" xml:space="preserve"><value>Downloaded replies and packages: installed packages and your projects are not touched.</value></data>
   <data name="Rule_go-build" xml:space="preserve"><value>Go build cache</value></data>
   <data name="RuleNote_go-build" xml:space="preserve"><value>Build results: the next build will take longer. The “fuzz” folder is kept.</value></data>
+  <data name="Rule_nuget-packages" xml:space="preserve"><value>Installed NuGet packages (.NET)</value></data>
+  <data name="RuleNote_nuget-packages" xml:space="preserve"><value>Libraries of your .NET projects, one line per version. NuGet downloads them again when needed: you need Internet, and a package removed from its source will not come back. The date is the download date, not the last use.</value></data>
+  <data name="Rule_cargo" xml:space="preserve"><value>Rust packages (Cargo)</value></data>
+  <data name="RuleNote_cargo" xml:space="preserve"><value>Archives, sources and Git repositories of your Rust projects, downloaded again when needed: you need Internet. Your credentials and the programs installed with Cargo are not touched.</value></data>
   <data name="OldWindows" xml:space="preserve"><value>Previous version of Windows</value></data>
   <data name="OldWindowsMeasure" xml:space="preserve"><value>Measure</value></data>
   <data name="OldWindowsMeasuring" xml:space="preserve"><value>Measuring…</value></data>

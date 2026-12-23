@@ -1032,6 +1032,55 @@ Statut : validé le 23 décembre 2026 après essai en VM Windows 11 et Windows 1
 
 **Pour refaire l'essai en VM :** `AxoLot.Harness place` mesure ; `place composants`, `place distribution` et `place temp` agissent.
 
+## Lot 26 : paquets de développement (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026, non publié. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :** deux lignes de plus dans « Nettoyage > À vérifier ». Rien n'est coché d'avance, et « Libérer maintenant » ne les concerne pas.
+
+| Ligne | Ce qui est proposé | Jamais touché |
+|---|---|---|
+| Paquets NuGet installés | `.nuget\packages`, une case par version de paquet | Paquets incomplets, outils `.tools`, réglages |
+| Paquets Rust (Cargo) | `registry\cache`, `registry\src`, `git\db`, `git\checkouts`, une case chacun | Programmes installés (`bin`), identifiants, réglages, index |
+
+Total : 23 règles sous Windows.
+
+**Choix :**
+- **Un paquet part en entier ou pas du tout.** NuGet juge un paquet complet d'après un seul fichier, `.nupkg.metadata`. Si une partie des autres fichiers manque, il ne la remplace pas et la compilation échoue : c'est vérifié. Le moteur gagne donc une action, la quarantaine d'un dossier en un seul renommage.
+- Un paquet utilisé par un programme est refusé et reste entier. Visual Studio, MSBuild et Cargo doivent être fermés.
+- La remise en place est refusée si le paquet a été téléchargé à nouveau. Une purge interrompue peut seulement être terminée.
+- La date affichée est celle du téléchargement. NuGet ne note pas le dernier usage par défaut : AxoLot ne prétend pas savoir quels paquets ne servent plus.
+- `%USERPROFILE%` n'est pas admis dans une règle. Seuls `.nuget` et `.cargo` le sont, pour qu'aucune règle ne puisse viser les documents.
+
+**Changé dans les textes :** Nettoyage et Quarantaine comptent maintenant des « éléments » et non des « fichiers », puisqu'une case peut être un dossier. La phrase sous « À vérifier » ne parle plus seulement de fichiers anciens.
+
+**Résultats :**
+- 281 tests sous Windows, 46 tests d'écrans, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- Sur ce PC, en lecture seule : 96 paquets NuGet, 2,3 Go, trouvés en 0,1 s. Rien n'y a été supprimé
+
+**Essais réels, sur des projets factices et de faux profils, avec les vraies règles et le vrai moteur :**
+
+| Essai | NuGet (.NET 10) | Cargo 1.100.1 |
+|---|---|---|
+| Compiler sans les paquets, hors ligne | Échoue | Échoue |
+| Compiler après nettoyage, avec Internet | Réussi | Réussi |
+| Remettre en place, puis compiler hors ligne | Réussi | Réussi |
+| Purger, puis compiler avec Internet | Réussi | Réussi |
+
+- Une bibliothèque chargée par un autre programme : son paquet est resté entier, les deux autres sont partis
+- Cargo a été essayé avec les outils officiels de Rust, décompressés dans un dossier d'essai. Rien n'a été installé sur le PC
+
+**Limites :**
+- Un dossier déplacé par `NUGET_PACKAGES`, un `nuget.config` ou `CARGO_HOME` n'est pas cherché
+- Windows seulement : sous Linux et macOS, ces dossiers ne sont pas proposés
+
+**Non testé :**
+- Visual Studio ouvert, et les paquets d'une source privée
+- un vrai dossier `.cargo`, installé et utilisé au quotidien
+- le parcours dans l'application installée : il est joué par les tests d'écrans
+
+**Pour refaire l'essai :** `AxoLot.Harness paquets nuget-packages <faux profil>` liste ; `retirer`, `remettre` et `purger` agissent.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

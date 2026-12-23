@@ -37,6 +37,8 @@ public sealed class Sandbox : IDisposable
         Make(@"temp-admin\vieux.log", 5_000_000);
         Make(@"temp-admin\installation\b.cab", 7_000_000);
         Make(@"temp-admin\recent.log", 9_000_000, days: 1);
+        foreach (var package in new[] { @"alpha\1.0.0", @"beta\2.0.0" })
+            foreach (var file in new[] { ".nupkg.metadata", @"lib\a.dll", @"lib\b.dll" }) Make($@"nuget-packages\{package}\{file}", 40_000);
         Make(@"telechargements\installateur.msi", 3_000_000, days: 90);
         Make(@"telechargements\photos\a.jpg", 900_000, days: 60);
         Make(@"telechargements\photos\b.jpg", 800_000, days: 60);
@@ -59,7 +61,9 @@ public sealed class Sandbox : IDisposable
     {
         WindowsSafety.UseWindowsSqlite();
         UpdateCheck.Shared = new(Data);
-        CleaningRule[] rules = [Rule("npm", "Dev"), Rule("edge", "Browsers"), Rule("brave", "Browsers", 0, Process.GetCurrentProcess().ProcessName), Rule("windows-temp", "Windows", 7)];
+        CleaningRule[] rules = [Rule("npm", "Dev"), Rule("edge", "Browsers"), Rule("brave", "Browsers", 0, Process.GetCurrentProcess().ProcessName), Rule("windows-temp", "Windows", 7),
+            Rule("nuget-packages", "Dev") with { Risk = Risk.Medium, Selected = false, Whole = true, Marker = ".nupkg.metadata" }];
+        string Folder(CleaningRule r) => At(r.Id) + (r.Whole ? @"\*\*" : "");
         var quarantine = Path.Combine(Data, "quarantine");
         var now = DateTimeOffset.Now;
         SafetyEngine Admin() => new(At("admin"), [new QuarantineHandler([At("temp-admin")], At(@"admin\quarantine")), new FakeTool(Tools)]);
@@ -67,7 +71,7 @@ public sealed class Sandbox : IDisposable
         CareModule.Platform = WindowsSafety.Platform with
         {
             Simulation = new(Data),
-            CreateUserEngine = () => new(Data, [new QuarantineHandler([.. rules.Select(r => At(r.Id))], quarantine), new QuarantineHandler([At("telechargements")], quarantine, kind: ActionKind.QuarantineChosen)]),
+            CreateUserEngine = () => new(Data, [new QuarantineHandler([.. rules.Where(r => !r.Whole).Select(Folder)], quarantine), new FolderQuarantineHandler(rules.Where(r => r.Whole).Select(r => (Folder(r), r.Marker)), quarantine), new QuarantineHandler([At("telechargements")], quarantine, kind: ActionKind.QuarantineChosen)]),
             PreviewAdmin = r => Admin().Preview(r), AdminJournal = () => Admin().Journal, ExecuteAdmin = (plan, _) => Task.FromResult(Admin().Execute(plan.Confirm())),
             UndoAdmin = ids => Task.FromResult(Admin().Undo(ids)), PurgeAdmin = ids => Task.FromResult(Admin().Purge(ids)),
             Space = part => Task.FromResult(part switch
@@ -76,7 +80,7 @@ public sealed class Sandbox : IDisposable
                 SpacePart.DeliveryCache => new(null, false, []),
                 _ => Tools.Count == 0 ? new(3L << 30, true, []) : new SpaceFacts(1L << 30, false, []),
             }),
-            Rules = rules, Scan = r => CleaningScanner.Scan(r, [At(r.Id)], DateTime.UtcNow),
+            Rules = rules, Scan = r => CleaningScanner.Scan(r, [Folder(r)], DateTime.UtcNow),
             Startup = () => [new("Essai", "essai.exe", @"C:\essai.exe", true, "Éditeur", SignatureState.Valid, true, false, "x")],
             Bin = new(() => new(123_000_000, 12), "x", "https://exemple.test"),
             Personal = () => [new(null, 30, OldDownloads.Find(At("telechargements"), DateTime.UtcNow.AddDays(-30)))],

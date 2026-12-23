@@ -135,6 +135,7 @@ Vérifiée > Annulée
 |---|---|---|
 | Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
 | « Libérer maintenant » | Quarantaine, puis purge aussitôt, règles à risque faible seulement. Un fichier dont la mise en quarantaine échoue reste en place | Irréversible, annoncée avant confirmation |
+| Paquets NuGet et Cargo | Quarantaine d'un dossier entier, par un seul renommage : Windows le refuse si un seul de ses fichiers est utilisé. Dossiers d'une liste fermée. Un paquet NuGet sans `.nupkg.metadata`, écrit en dernier par NuGet, n'est pas proposé | Retour à l'emplacement d'origine, refusé si l'outil l'a téléchargé à nouveau ou si sa purge a commencé |
 | Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
 | Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |

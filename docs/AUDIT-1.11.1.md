@@ -53,7 +53,7 @@ Le moteur de sécurité est fiable. Le point faible était l'écran : on ne pouv
 | Fichiers temporaires | 47,1 Go | Récents pour la plupart | Oui, quarantaine | Aucun | Règle existante, seuil de 7 jours gardé |
 | `Windows\Installer` | 6,6 Go | Risqué | Non | Admin | Refusé |
 | Téléchargements | 4,8 Go | À vérifier | Oui, quarantaine | Aucun | Lot 25, plus de 30 jours |
-| Paquets NuGet (`global-packages`) | 2,3 Go | À vérifier | Retéléchargeable | Aucun | Lot 26 proposé ([source](https://learn.microsoft.com/nuget/consume-packages/managing-the-global-packages-and-cache-folders)) |
+| Paquets NuGet (`global-packages`) | 2,3 Go | À vérifier | Oui, quarantaine | Aucun | Lot 26 ([source](https://learn.microsoft.com/nuget/consume-packages/managing-the-global-packages-and-cache-folders)) |
 | Cache npm | 862 Mo | Sans risque | Retéléchargeable | Aucun | Lot 25 ([source](https://docs.npmjs.com/cli/v11/commands/npm-cache)) |
 | Cache HTTP de NuGet | 620 Mo | Sans risque | Retéléchargeable | Aucun | Lot 25 (même source que ci-dessus) |
 | Cache de Go | Absent ici | Sans risque | Recréé | Aucun | Lot 25 ([source](https://pkg.go.dev/cmd/go)) |
@@ -81,7 +81,7 @@ Le moteur de sécurité est fiable. Le point faible était l'écran : on ne pouv
 
 ## 6. Lots proposés
 
-Les lots 25, 27 et 28 sont réalisés et décrits dans le [plan](PLAN.md). Les autres attendent ton choix.
+Les lots 25 à 28 sont réalisés et décrits dans le [plan](PLAN.md). Le lot 29 attend ton choix.
 
 - **Lot 26 : paquets de développement.** NuGet `global-packages`, puis Cargo, dans « À vérifier ». Validé quand un projet factice se recompile après nettoyage et que rien n'est coché d'avance.
 - **Lot 27 : place tenue par Windows.** Magasin de composants, optimisation de la distribution et `Windows\Temp`, par des commandes admin typées. Validé quand chaque action a été essayée dans une VM et annoncée comme irréversible si elle l'est. Sans `/ResetBase`, qui empêche de désinstaller les mises à jour.

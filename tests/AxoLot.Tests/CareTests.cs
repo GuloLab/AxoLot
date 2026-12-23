@@ -87,6 +87,7 @@ public sealed class CareTests : IDisposable
     [InlineData(@"%LOCALAPPDATA%\\A\\Ca*he", false)]
     [InlineData(@"%LOCALAPPDATA%\\..\\A", false)]
     [InlineData(@"%USERPROFILE%\\Documents", false)]
+    [InlineData(@"%NUGET%\\packages\\*\\*", false)]
     [InlineData(@"C:\\Windows", false)]
     public void Regle_trop_large_refusee(string path, bool accepted)
     {

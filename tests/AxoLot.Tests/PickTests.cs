@@ -91,7 +91,7 @@ public sealed class PickTests
         Assert.Equal(4, report.Length);
         Assert.StartsWith("2 Ko libérés, 1 fichier supprimé", report[0]);
         Assert.Contains("1 Ko", report[1]);
-        Assert.Equal("Laissé en place : 2 fichiers.", report[2]);
+        Assert.Equal("Laissé en place : 2 éléments.", report[2]);
         Assert.Equal("• 2 × Utilisé par un autre programme", report[3]);
     }
 }

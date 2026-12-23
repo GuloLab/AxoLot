@@ -24,7 +24,7 @@ internal static class NativeFile
     public static SafeFileHandle Open(string path, bool forChange = false, bool directory = false, bool exclusive = false, bool read = false)
     {
         CheckSyntax(path);
-        var access = directory ? ReadAttributes | 0x21 : forChange ? ReadAttributes | Delete : ReadAttributes;
+        var access = directory ? ReadAttributes | 0x21 | (forChange ? Delete : 0) : forChange ? ReadAttributes | Delete : ReadAttributes;
         if (read) access |= ReadData;
         // Windows refuse l'accès en écriture à un programme chargé, mais aussi à tout fichier en lecture seule.
         if (exclusive && !File.GetAttributes(path).HasFlag(FileAttributes.ReadOnly)) access |= WriteData;

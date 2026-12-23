@@ -301,6 +301,47 @@
     "license": "Documentation, aucun contenu repris"
   },
   {
+    "id": "nuget-packages",
+    "category": "Dev",
+    "paths": [
+      "%NUGET%\\packages\\*\\*"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "devenv",
+      "MSBuild"
+    ],
+    "risk": "Medium",
+    "selected": false,
+    "source": "https://learn.microsoft.com/nuget/consume-packages/managing-the-global-packages-and-cache-folders",
+    "license": "Documentation, aucun contenu repris",
+    "whole": true,
+    "marker": ".nupkg.metadata"
+  },
+  {
+    "id": "cargo",
+    "category": "Dev",
+    "paths": [
+      "%CARGO%\\registry\\cache",
+      "%CARGO%\\registry\\src",
+      "%CARGO%\\git\\db",
+      "%CARGO%\\git\\checkouts"
+    ],
+    "exclude": [],
+    "minAgeDays": 0,
+    "processes": [
+      "cargo",
+      "rustc",
+      "rust-analyzer"
+    ],
+    "risk": "Medium",
+    "selected": false,
+    "source": "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+    "license": "Documentation, aucun contenu repris",
+    "whole": true
+  },
+  {
     "id": "steam",
     "category": "Games",
     "paths": [

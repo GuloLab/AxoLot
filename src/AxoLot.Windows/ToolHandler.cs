@@ -298,8 +298,7 @@ internal sealed class UpdateCacheHandler : IActionHandler
         if (!Directory.Exists(folder)) return;
         // Une partie de ces fichiers appartient à Windows : un administrateur ne peut les effacer qu'avec ces droits.
         using var rights = new TemporaryPrivileges("SeBackupPrivilege", "SeRestorePrivilege");
-        foreach (var file in CleaningScanner.Files(folder)) File.SetAttributes(file.Path, FileAttributes.Normal);
-        Directory.Delete(folder, recursive: true); // ne suit pas les jonctions
+        FolderQuarantineHandler.Delete(folder);
     }
 
     private static void Move(string from, string to)

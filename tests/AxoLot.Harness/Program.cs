@@ -6,6 +6,7 @@
 //   action <type> <cible> <valeur|-> [annuler] : joue une action réelle par le moteur. Réservé à une VM
 //   suite <annuler|purger> <id> : annule ou purge plus tard, par exemple après un redémarrage
 //   place [composants|distribution|temp] : mesure la place tenue par Windows, puis la rend. Réservé à une VM dès qu'une partie est nommée
+//   paquets <nuget-packages|cargo> <faux profil> [retirer|remettre|purger] : liste les paquets d'un faux profil, ou agit dessus. Ne touche jamais au vrai
 //   confidentialite : allume puis annule chaque réglage. Réservé à une VM
 using System.Diagnostics;
 using AxoLot.Core;
@@ -115,6 +116,23 @@ if (args is ["place", ..])
     await Measure(part);
     return 0;
 }
+if (args is ["paquets", var rule, var fake, ..])
+{
+    var profile = NativeFile.Resolve(fake);
+    var engine = Sandbox.PackageEngine(profile);
+    var kept = engine.Journal.WithStates(ActionState.Verified).Select(e => e.Id).ToArray();
+    var watch = Stopwatch.StartNew();
+    if (args is [.., "remettre"]) Show(engine.Undo(kept));
+    else if (args is [.., "purger"]) Show(engine.Purge(kept));
+    else
+    {
+        var plan = engine.Preview(Sandbox.Packages(profile, rule));
+        foreach (var item in plan.Items) Console.WriteLine($"{Path.GetRelativePath(profile, item.Request.Target)} : {item.Snapshot?.Size / 1024} Ko {item.Refusal}");
+        if (args is [.., "retirer"]) Show(engine.Execute(plan.Confirm()));
+    }
+    Console.WriteLine($"durée : {watch.Elapsed.TotalSeconds:N1} s");
+    return 0;
+}
 if (args is ["confidentialite"])
 {
     var bad = 0;
@@ -182,6 +200,25 @@ namespace AxoLot.Windows
 
         public static ActionRequest Quarantine(string path) =>
             new(ActionKind.QuarantineFile, path, null, "Essai", Risk.Low, "Test");
+
+        /// <summary>Moteur des paquets de développement, avec les vraies règles, sur un faux profil.</summary>
+        public static SafetyEngine PackageEngine(string profile)
+        {
+            WindowsSafety.UseWindowsSqlite();
+            var data = Path.Combine(profile, "data");
+            return new(data, [new FolderQuarantineHandler(CleaningRules.All.Where(r => r.Whole).SelectMany(r => Paths(profile, r).Select(p => (p, r.Marker))), Path.Combine(data, "quarantine"))]);
+        }
+
+        public static ActionRequest[] Packages(string profile, string id)
+        {
+            var rule = CleaningRules.All.Single(r => r.Id == id);
+            return [.. CleaningScanner.Scan(rule, Paths(profile, rule), DateTime.UtcNow).Select(f => Package(f.Path))];
+        }
+
+        public static ActionRequest Package(string path) => new(ActionKind.QuarantineFolder, path, null, "Essai", Risk.Medium, "Test");
+
+        private static IEnumerable<string> Paths(string profile, CleaningRule rule) =>
+            rule.Paths.Select(p => p.Replace("%NUGET%", Path.Combine(profile, ".nuget")).Replace("%CARGO%", Path.Combine(profile, ".cargo")));
 
         public static IEnumerable<ActionRequest> Requests(string root) =>
             Directory.GetFiles(Zone(root), "*", SearchOption.AllDirectories).Order().Select(Quarantine);

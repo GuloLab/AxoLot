@@ -115,7 +115,7 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
             await app.Click(Find<Button>(view, free));
             var question = await app.Answer(Strings.QuarPurge);
             Assert.Contains("C’est définitif", question);
-            Assert.Contains("Mettre 3 fichiers en quarantaine", question);
+            Assert.Contains("Mettre 3 éléments en quarantaine", question);
             await app.Ready(view);
         }
         Assert.Equal((0, 1, 1), (files.Count("npm"), files.Count("edge"), files.Count("brave"))); // libéré, utilisé, programme ouvert
@@ -137,6 +137,31 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
         Assert.Equal((1, 0), (files.Count("telechargements"), files.Kept));
 
         Assert.NotEmpty(All<Button>(await app.Open(Strings.History)));
+    });
+
+    [Fact]
+    public Task Packages_are_never_checked_in_advance_and_go_whole_to_the_quarantine() => app.Run(async () =>
+    {
+        var (files, view, name) = (app.Files, await Scan(), CareText.Get("Rule_nuget-packages"));
+        Assert.False(Box(view, name).IsChecked);
+        await app.Click(Box(view, Strings.CleanSafeTitle)); // seuls les paquets restent
+        await app.Click(Box(view, name));
+        Assert.False(Find<Button>(view, Strings.CleanFreeNone).IsEnabled); // jamais supprimés sans quarantaine
+
+        using (File.Open(files.At(@"nuget-packages\beta\2.0.0\lib\b.dll"), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+        {
+            await app.Click(Find<Button>(view, Strings.CleanRun));
+            Assert.Contains("Mettre 2 éléments en quarantaine", await app.Answer(Strings.CleanRun));
+            await app.Ready(view);
+        }
+        Assert.Equal((0, 3, 3), (files.Count(@"nuget-packages\alpha"), files.Count(@"nuget-packages\beta"), files.Kept)); // un paquet utilisé reste entier
+
+        view = await app.Open(Strings.QuarTab);
+        await app.Click(Box(view, Strings.QuarRecent));
+        await app.Click(Find<Button>(view, Strings.QuarRestore));
+        await app.Answer(Strings.QuarRestore);
+        await app.Ready(view);
+        Assert.Equal((3, 0), (files.Count(@"nuget-packages\alpha"), files.Kept));
     });
 
     [Fact]

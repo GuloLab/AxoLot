@@ -142,13 +142,13 @@ Windows demandera une autorisation administrateur. Il pourra être désinstallé
   <data name="CleanRun" xml:space="preserve"><value>Mettre en quarantaine</value></data>
   <data name="CleanChecking" xml:space="preserve"><value>Contrôle de chaque fichier…</value></data>
   <data name="CleanAction" xml:space="preserve"><value>Nettoyage : {0}</value></data>
-  <data name="CleanConfirm" xml:space="preserve"><value>Mettre {0:N0} fichier(s) en quarantaine, soit {1} ?
+  <data name="CleanConfirm" xml:space="preserve"><value>Mettre {0:N0} élément(s) en quarantaine, soit {1} ?
 Réversible : oui, depuis l’écran Quarantaine. La place n’est rendue qu’après leur suppression définitive.</value></data>
-  <data name="CleanRefused" xml:space="preserve"><value>Laissé en place : {0:N0} fichier(s) protégé(s) ou disparu(s).</value></data>
+  <data name="CleanRefused" xml:space="preserve"><value>Laissé en place : {0:N0} élément(s) protégé(s) ou disparu(s).</value></data>
   <data name="CleanCancelled" xml:space="preserve"><value>Rien n’a été modifié.</value></data>
-  <data name="CleanProgress" xml:space="preserve"><value>{0:N0} fichiers traités sur {1:N0}…</value></data>
-  <data name="CleanDone" xml:space="preserve"><value>En quarantaine : {0:N0} fichier(s), {1}. Cette place n’est pas encore libérée.</value></data>
-  <data name="CleanSkipped" xml:space="preserve"><value>Laissé en place : {0:N0} fichier(s).</value></data>
+  <data name="CleanProgress" xml:space="preserve"><value>{0:N0} éléments traités sur {1:N0}…</value></data>
+  <data name="CleanDone" xml:space="preserve"><value>En quarantaine : {0:N0} élément(s), {1}. Cette place n’est pas encore libérée.</value></data>
+  <data name="CleanSkipped" xml:space="preserve"><value>Laissé en place : {0:N0} élément(s).</value></data>
   <data name="FreeRunning" xml:space="preserve"><value>Libération de l’espace : {0:N0} sur {1:N0}…</value></data>
   <data name="FreeDone" xml:space="preserve"><value>{0} libérés, {1:N0} fichier(s) supprimé(s) définitivement.</value></data>
   <data name="BinTitle" xml:space="preserve"><value>Corbeille : {0}</value></data>
@@ -408,7 +408,7 @@ SpaceTab|place espace journaux paquets orphelins</value></data>
   <data name="GroupMilliseconds" xml:space="preserve"><value>Temps de réponse</value></data>
   <data name="GroupLinkSpeed" xml:space="preserve"><value>Lien PCIe</value></data>
   <data name="GroupFlag" xml:space="preserve"><value>Limites de performance</value></data>
-  <data name="CleanFiles" xml:space="preserve"><value>{0:N0} fichier(s)</value></data>
+  <data name="CleanFiles" xml:space="preserve"><value>{0:N0} élément(s)</value></data>
   <data name="CleanSafe" xml:space="preserve"><value>Caches que les programmes recréent. Mots de passe, cookies et documents ne sont jamais concernés.</value></data>
   <data name="StartupToggle" xml:space="preserve"><value>Lancer {0} au démarrage</value></data>
   <data name="StartupCount" xml:space="preserve"><value>{0} programme(s) lancé(s) à l’ouverture de session, {1} désactivé(s).</value></data>
@@ -1377,7 +1377,7 @@ Le gestionnaire de paquets de ta distribution installera le paquet téléchargé
 Tes réglages, ton historique et ta quarantaine restent en place. Pour revenir à l’ancienne version, il faudra la réinstaller à la main.</value></data>
   <data name="CleanSafeTitle" xml:space="preserve"><value>Sans risque</value></data>
   <data name="CleanCheckTitle" xml:space="preserve"><value>À vérifier</value></data>
-  <data name="CleanCheck" xml:space="preserve"><value>Tes fichiers anciens. Rien n’est coché d’avance, et ils passent toujours par la quarantaine.</value></data>
+  <data name="CleanCheck" xml:space="preserve"><value>À toi de décider : rien n’est coché d’avance, et tout passe par la quarantaine.</value></data>
   <data name="CleanOtherTitle" xml:space="preserve"><value>Pour aller plus loin</value></data>
   <data name="CleanOther" xml:space="preserve"><value>Hors du total : chaque ligne a sa propre action.</value></data>
   <data name="CleanRecent" xml:space="preserve"><value>Gardé, car trop récent : {0}.</value></data>
@@ -1395,7 +1395,7 @@ C’est définitif : ils ne pourront plus être remis en place. Les programmes l
   <data name="PickByAge" xml:space="preserve"><value>Les plus anciens d’abord</value></data>
   <data name="PickByName" xml:space="preserve"><value>Par nom</value></data>
   <data name="PickNone" xml:space="preserve"><value>Rien de coché</value></data>
-  <data name="PickChosen" xml:space="preserve"><value>{0:N0} fichier(s) coché(s) · {1}</value></data>
+  <data name="PickChosen" xml:space="preserve"><value>{0:N0} élément(s) coché(s) · {1}</value></data>
   <data name="PickEmpty" xml:space="preserve"><value>Rien à montrer ici.</value></data>
   <data name="QuarTab" xml:space="preserve"><value>Quarantaine</value></data>
   <data name="QuarIntro" xml:space="preserve"><value>Ce qu’AxoLot a mis de côté. La place n’est rendue qu’après une suppression définitive, que toi seul décides.</value></data>
@@ -1420,6 +1420,10 @@ C’est définitif : ils ne pourront plus être remis en place. Les programmes l
   <data name="RuleNote_nuget" xml:space="preserve"><value>Réponses et paquets téléchargés : les paquets installés et tes projets ne sont pas touchés.</value></data>
   <data name="Rule_go-build" xml:space="preserve"><value>Cache de compilation de Go</value></data>
   <data name="RuleNote_go-build" xml:space="preserve"><value>Résultats de compilation : la prochaine sera plus longue. Le dossier « fuzz » est gardé.</value></data>
+  <data name="Rule_nuget-packages" xml:space="preserve"><value>Paquets NuGet installés (.NET)</value></data>
+  <data name="RuleNote_nuget-packages" xml:space="preserve"><value>Bibliothèques de tes projets .NET, une ligne par version. NuGet les télécharge à nouveau au besoin : il faut Internet, et un paquet retiré de sa source ne reviendra pas. La date est celle du téléchargement, pas du dernier usage.</value></data>
+  <data name="Rule_cargo" xml:space="preserve"><value>Paquets Rust (Cargo)</value></data>
+  <data name="RuleNote_cargo" xml:space="preserve"><value>Archives, sources et dépôts Git de tes projets Rust, téléchargés à nouveau au besoin : il faut Internet. Tes identifiants et les programmes installés avec Cargo ne sont pas touchés.</value></data>
   <data name="OldWindows" xml:space="preserve"><value>Ancienne version de Windows</value></data>
   <data name="OldWindowsMeasure" xml:space="preserve"><value>Mesurer</value></data>
   <data name="OldWindowsMeasuring" xml:space="preserve"><value>Mesure en cours…</value></data>

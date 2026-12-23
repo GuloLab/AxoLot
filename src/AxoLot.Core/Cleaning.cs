@@ -9,8 +9,10 @@ namespace AxoLot.Core;
 /// <param name="Exclude">Noms à ignorer directement sous ces dossiers.</param>
 /// <param name="MinAgeDays">0 : tout. Sinon, un élément est gardé dès qu'un seul de ses fichiers est plus récent.</param>
 /// <param name="Processes">Programmes à fermer avant le nettoyage.</param>
+/// <param name="Whole">Chaque dossier part ou reste en un seul morceau : à moitié vide, il tromperait l'outil qui s'en sert.</param>
+/// <param name="Marker">Fichier que l'outil écrit en dernier. Sans lui, le dossier est inconnu ou en cours d'écriture : il n'est pas proposé.</param>
 public sealed record CleaningRule(string Id, string Category, string[] Paths, string[] Exclude, int MinAgeDays,
-    string[] Processes, Risk Risk, bool Selected, string Source, string License)
+    string[] Processes, Risk Risk, bool Selected, string Source, string License, bool Whole = false, string? Marker = null)
 {
     public string[] RunningProcesses() => [.. Processes.Where(name =>
     {
@@ -34,11 +36,14 @@ public sealed record CleaningRule(string Id, string Category, string[] Paths, st
             if (rule.Id.Length == 0 || rule.Category.Length == 0 || rule.License.Length == 0 || rule.MinAgeDays < 0 || rule.Paths.Length == 0
                 || !rule.Source.StartsWith("https://", StringComparison.Ordinal))
                 throw new InvalidDataException($"Règle incomplète : {rule.Id}");
+            // Un dossier entier n'est jamais coché d'avance ni supprimé sans quarantaine. Âge et exclusions n'y sont pas gérés.
+            if (rule.Whole ? rule.Risk == Risk.Low || rule.Selected || rule.MinAgeDays > 0 || rule.Exclude.Length > 0 : rule.Marker is not null)
+                throw new InvalidDataException($"Règle de dossier entier refusée : {rule.Id}");
             foreach (var path in rule.Paths)
             {
                 var parts = path.Split(Path.DirectorySeparatorChar);
                 // Jamais un profil entier : un nom fixe suit la base, et le dossier visé est toujours nommé.
-                if (parts.Length < 2 || !bases.Contains(parts[0]) || parts[1].Contains('*') || parts[^1].Contains('*')
+                if (parts.Length < 2 || !bases.Contains(parts[0]) || parts[1].Contains('*') || (parts[^1].Contains('*') && rule.Marker is null)
                     || parts[1..].Any(p => p.Length == 0 || p is "." or ".." || (p != "*" && p.AsSpan().IndexOfAny("*?%:/\\") >= 0)))
                     throw new InvalidDataException($"Chemin refusé dans la règle {rule.Id} : {path}");
             }
@@ -48,6 +53,7 @@ public sealed record CleaningRule(string Id, string Category, string[] Paths, st
     }
 }
 
+/// <param name="Path">Un fichier, ou un dossier entier selon la règle.</param>
 /// <param name="NewestUtc">Création ou modification la plus récente, si l'analyse l'a lue.</param>
 public sealed record FoundFile(string Path, long Size, DateTime NewestUtc = default);
 
@@ -64,6 +70,17 @@ public static class CleaningScanner
     {
         var limit = nowUtc.AddDays(-rule.MinAgeDays);
         var result = new FoundFiles();
+        if (rule.Whole)
+        {
+            // Le séparateur final fait aussi développer un « * » en dernière place.
+            foreach (var folder in paths.SelectMany(p => Roots(p + Path.DirectorySeparatorChar)).Select(Path.TrimEndingDirectorySeparator))
+            {
+                cancel.ThrowIfCancellationRequested();
+                if (rule.Marker is { } marker && !File.Exists(Path.Combine(folder, marker))) continue;
+                if (Files(folder) is { Count: > 0 } files) result.Add(new(folder, files.Sum(f => f.Size), files.Max(f => f.NewestUtc)));
+            }
+            return result;
+        }
         foreach (var root in paths.SelectMany(Roots))
         {
             foreach (var item in List(root, recurse: false, cancel))

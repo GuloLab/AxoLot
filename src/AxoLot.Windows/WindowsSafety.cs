@@ -39,6 +39,7 @@ public static class WindowsSafety
             new QuarantineHandler([.. CleaningRules.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
             new QuarantineHandler(Duplicates.Zones, Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineDuplicate),
             new QuarantineHandler([.. CustomFolders.Read().Select(f => f.Path), .. Duplicates.Downloads is { } downloads ? new[] { downloads } : []], Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineChosen),
+            new FolderQuarantineHandler(CleaningRules.Folders, Path.Combine(UserData, "quarantine")),
             ShortcutHandler(Shortcuts.UserZones, UserData),
             new EmptyFolderHandler(Duplicates.Zones),
             new StoreAppHandler(),

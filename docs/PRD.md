@@ -90,6 +90,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-22 | Corbeille : taille, puis vidage annoncé comme définitif. Windows seulement | P2 |
 | CARE-23 | Ancienne version de Windows (Windows.old) : mesurée à la demande, retrait laissé aux réglages de Windows | P2 |
 | CARE-24 | Place tenue par Windows : dossier temporaire en quarantaine, cache de l'optimisation de la distribution et anciens composants retirés par les outils de Windows. Mesure à la demande, sans `/ResetBase` | P2 |
+| CARE-25 | Paquets de développement (NuGet, Cargo) : à cocher, jamais d'avance, mis en quarantaine en un seul morceau. Windows seulement | P2 |
 
 ### AxoPulse (PULSE)
 | ID | Exigence | Priorité |
@@ -151,6 +152,7 @@ Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
 | Pare-feu | [Interface du pare-feu de Windows](https://learn.microsoft.com/windows/win32/api/netfw/nn-netfw-inetfwpolicy2), en lecture |
 | Corbeille | [SHQueryRecycleBin](https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shqueryrecyclebinw) et [SHEmptyRecycleBin](https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw) |
 | Place tenue par Windows | [Magasin de composants](https://learn.microsoft.com/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder) et [sa taille réelle](https://learn.microsoft.com/windows-hardware/manufacture/desktop/determine-the-actual-size-of-the-winsxs-folder), [optimisation de la distribution](https://learn.microsoft.com/powershell/module/deliveryoptimization/delete-deliveryoptimizationcache), [fichiers temporaires de plus d'une semaine](https://learn.microsoft.com/windows-server/administration/windows-commands/cleanmgr). **Cette dernière page ne nomme pas `Windows\Temp`** : c'est le Nettoyage de disque, relevé sur un PC, qui y applique 7 jours |
+| Paquets de développement | [Dossiers de NuGet](https://learn.microsoft.com/nuget/consume-packages/managing-the-global-packages-and-cache-folders) et [dossier de Cargo](https://doc.rust-lang.org/cargo/guide/cargo-home.html) |
 | Raccourcis | Spécification Microsoft [MS-SHLLINK](https://learn.microsoft.com/openspecs/windows_protocols/ms-shllink/16cb4ca1-9339-4d0c-a68d-bf1d6cc0f943) |
 | TRIM des SSD | [DEVICE_TRIM_DESCRIPTOR](https://learn.microsoft.com/windows/win32/api/winioctl/ns-winioctl-device_trim_descriptor), [fsutil behavior](https://learn.microsoft.com/windows-server/administration/windows-commands/fsutil-behavior) et [defrag /L](https://learn.microsoft.com/windows-server/administration/windows-commands/defrag) |
 | Nouvelle version d'AxoLot | [Versions publiées sur GitHub](https://docs.github.com/en/rest/releases/releases), sur un clic, ou à l'ouverture et au plus une fois par jour si l'utilisateur l'a activé. GitHub voit alors l'adresse Internet ; la version installée n'est pas envoyée. Installateur pris au même endroit, sur accord, après contrôle de l'empreinte calculée par GitHub |

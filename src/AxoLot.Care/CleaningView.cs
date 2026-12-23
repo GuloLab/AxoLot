@@ -85,7 +85,7 @@ public sealed class CleaningView : DockPanel
     {
         var name = CareText.Get("Rule_" + rule.Id);
         var note = CareText.Get("RuleNote_" + rule.Id) + (files.Recent >= Shown ? "\n" + CareText.Format(Strings.CleanRecent, CareText.Size(files.Recent)) : "");
-        string? Block() => rule.RunningProcesses().Length > 0 ? CareText.Format(Strings.CleanClose, name) : null;
+        string? Block() => ToClose(rule, name) is { } programs ? CareText.Format(Strings.CleanClose, programs) : null;
         var group = new PickGroup(name, note, Icon(rule.Category), [.. files.Select(f => new PickItem(f.Path, f.Path, f.Size, f.NewestUtc.ToLocalTime(), [f.Path]))])
         {
             Rule = rule, Tag = CareText.Get("RuleCategory" + rule.Category), Details = CareText.Format(Strings.CleanSource, rule.Source, rule.License), Block = Block, Blocked = Block(),
@@ -93,6 +93,10 @@ public sealed class CleaningView : DockPanel
         group.Select(group.Items, rule is { Selected: true, Risk: Risk.Low });
         return group;
     }
+
+    /// <summary>Programme à fermer, ou null. Une règle de paquets ne porte pas le nom d'un programme : les siens sont nommés.</summary>
+    private static string? ToClose(CleaningRule rule, string name) =>
+        rule.RunningProcesses() is { Length: > 0 } running ? rule.Whole ? string.Join(", ", running) : name : null;
 
     private static PickGroup Group(PersonalSource source) => new(source.Folder ?? Strings.DownTab,
         source.Folder is null ? CareText.Format(Strings.DownIntro, source.Days) : source.Days == 0 ? Strings.CustomAnyAge : CareText.Format(Strings.CustomAge, source.Days),
@@ -197,7 +201,7 @@ public sealed class CleaningView : DockPanel
     private static bool IsSafe(ActionRequest request) => request is { Kind: ActionKind.QuarantineFile, Risk: Risk.Low };
 
     private static IEnumerable<ActionRequest> Requests(PickGroup group) => group.Chosen.SelectMany(i => i.Targets).Select(path => group.Rule is { } rule
-        ? new ActionRequest(ActionKind.QuarantineFile, path, null, CareText.Format(Strings.CleanAction, group.Name), rule.Risk, rule.Source)
+        ? new ActionRequest(rule.Whole ? ActionKind.QuarantineFolder : ActionKind.QuarantineFile, path, null, CareText.Format(Strings.CleanAction, group.Name), rule.Risk, rule.Source)
         : new ActionRequest(ActionKind.QuarantineChosen, path, null, CareText.Format(Strings.DownAction, Path.GetFileName(path)), Risk.Medium, Strings.ChosenSource));
 
     /// <param name="free">Supprime aussitôt les caches sans risque. Tout passe d'abord par la quarantaine : une coupure ne perd rien.</param>
@@ -216,7 +220,7 @@ public sealed class CleaningView : DockPanel
         if (ready.Count == 0) return plan.Items.FirstOrDefault()?.Refusal ?? Strings.CleanNothing;
         if (!await CareText.AskAsync(this, Question(free, chosen, ready, plan.Items.Count - ready.Count), free ? Strings.QuarPurge : Strings.CleanRun)) return Strings.CleanCancelled;
 
-        var running = chosen.Where(g => g.Rule?.RunningProcesses().Length > 0).Select(g => g.Name).ToList();
+        var running = chosen.Select(g => g.Rule is { } rule ? ToClose(rule, g.Name) : null).OfType<string>().ToList();
         if (running.Count > 0) return CareText.Format(Strings.CleanClose, string.Join(", ", running)); // rouvert entre-temps
         var progress = new Progress<int>(done => _status.Text = CareText.Format(Strings.CleanProgress, done, plan.Items.Count));
         var results = await Task.Run(() => engine.Execute(plan.Confirm(), progress));
