@@ -64,7 +64,8 @@ src/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée Linux
   AxoLot.Mac/  AppsMac/   capteurs, maintenance et points d'entrée macOS
 rules/windows/  rules/linux/        règles de nettoyage en JSON
-tests/AxoLot.Tests/  tests/AxoLot.Linux.Tests/ (à lancer sous Linux)  tests/AxoLot.Mac.Tests/ (à lancer sous macOS)
+tests/AxoLot.Tests/  tests/AxoLot.Screens.Tests/ (vraie fenêtre, sans affichage)
+tests/AxoLot.Linux.Tests/ (à lancer sous Linux)  tests/AxoLot.Mac.Tests/ (à lancer sous macOS)
 installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive ; mac/ : application et image disque
 ```
 
@@ -312,6 +313,7 @@ Français et anglais. Les textes sont dans `Strings.resx` (interface) et `Messag
 |---|---|
 | Unitaires | Chemins piégés, jonctions, règles, agrégats, alertes |
 | Intégration | Quarantaine et annulation sur dossiers factices, registre dans une clé de test |
+| Écrans | Les 34 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage et Quarantaine joués à la souris et au clavier sur un dossier jetable |
 | Coupure | Processus tué à chaque étape d'une action, puis reprise |
 | Processus élevé | Commandes inconnues, paramètres invalides, client non autorisé |
 | VM Windows 10 et 11 | Réparation, services, installateur, désinstallation |

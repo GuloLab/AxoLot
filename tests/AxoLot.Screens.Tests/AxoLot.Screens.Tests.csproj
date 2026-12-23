@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- À part des autres tests : une seule application Avalonia par processus, et des plateformes factices pour tout le processus. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <WindowsOnly>true</WindowsOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Avalonia.Headless" />
+    <ProjectReference Include="../../src/AxoLot.Home.Windows/AxoLot.Home.Windows.csproj" />
+  </ItemGroup>
+</Project>

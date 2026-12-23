@@ -23,6 +23,9 @@ public abstract class ActionView : DockPanel
     /// <summary>Sous le titre, visible seulement pendant un travail qui sait dire où il en est.</summary>
     private protected ProgressCard Progress { get; } = new();
 
+    /// <summary>Ce qui a empêché la dernière lecture. L'écran l'affiche à la place de son introduction ; les tests le contrôlent.</summary>
+    internal string? LoadError { get; private set; }
+
     /// <param name="title">Null quand la vue est une partie d'un autre écran.</param>
     protected ActionView(ScreenTitle? title, string intro, params Control[] actions)
     {
@@ -56,11 +59,11 @@ public abstract class ActionView : DockPanel
         var timer = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background,
             (_, _) => _status.Text = _watch.IsRunning ? CareText.Format(Strings.Working, _watch.Elapsed.ToString(@"m\:ss", null)) : Strings.WaitingConsent);
         timer.Start();
-        string? message = null;
+        string? message = LoadError = null;
         try { message = operation is null ? null : await operation(); }
         catch (Exception e) when (CareText.IsExpected(e)) { message = e.Message; }
         try { await LoadAsync(); }
-        catch (Exception e) when (CareText.IsExpected(e)) { message ??= e.Message; }
+        catch (Exception e) when (CareText.IsExpected(e)) { message ??= LoadError = e.Message; }
         timer.Stop();
         Progress.IsVisible = false;
         _status.Text = message ?? _intro;

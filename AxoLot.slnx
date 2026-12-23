@@ -33,6 +33,7 @@
     <Project Path="tests/AxoLot.Harness/AxoLot.Harness.csproj" />
     <Project Path="tests/AxoLot.Linux.Tests/AxoLot.Linux.Tests.csproj" />
     <Project Path="tests/AxoLot.Mac.Tests/AxoLot.Mac.Tests.csproj" />
+    <Project Path="tests/AxoLot.Screens.Tests/AxoLot.Screens.Tests.csproj" />
     <Project Path="tests/AxoLot.Tests/AxoLot.Tests.csproj" />
   </Folder>
 </Solution>

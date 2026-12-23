@@ -953,6 +953,33 @@ Statut : validé le 23 décembre 2026, non publié. Constats E1 à E9 dans l'[au
 - éléments admin de la quarantaine, version publiée, VM Windows, Windows 10, lecteur d'écran
 - écrans sous Linux et macOS : les tests Linux ne les ouvrent pas, et le code macOS est seulement compilé
 
+## Lot 28 : écrans testés automatiquement
+
+Statut : validé le 23 décembre 2026. Corrige G1 de l'[audit 1.11.1](AUDIT-1.11.1.md). Rien ne change pour l'utilisateur.
+
+**Contenu :** un nouveau projet, `tests/AxoLot.Screens.Tests`, ouvre la vraie fenêtre d'AxoLot sans l'afficher.
+- **Les 34 écrans** s'ouvrent l'un après l'autre. Un test échoue si un écran plante, ne finit pas de charger ou n'arrive pas à lire ses données, si un bouton n'a pas de nom pour un lecteur d'écran, ou s'il est coupé à 720 points de large.
+- **Nettoyage et Quarantaine** sont joués avec de vrais clics et de vraies touches : cocher, refuser, libérer, remettre un seul fichier, supprimer le reste.
+- **Six écrans cassés exprès** restent dans les tests. Ils prouvent que chaque contrôle voit encore son défaut.
+
+**Sécurité :** les fichiers d'essai, le journal, les réglages et la quarantaine vont dans un dossier jetable. Aucun processus admin n'est lancé. Les autres écrans lisent ce PC sans le modifier.
+
+**Dépendance ajoutée :** `Avalonia.Headless` 12.2.2 (MIT), pour les tests seulement. Elle n'est pas livrée avec AxoLot.
+
+**Corrigé au passage :** un ancien test de l'accueil écrivait ses relevés dans les vraies données d'AxoLot (`events.db`, `wear.db`), et un autre laissait deux dossiers temporaires à chaque passage.
+
+**Résultats :**
+- 43 tests d'écrans réussis en 15 à 18 secondes, quatre passages de suite, et 255 tests existants
+- Quatre défauts ajoutés dans une copie d'AxoLot : quatre échecs, chacun au bon endroit
+- Vraies données d'AxoLot identiques avant et après les deux suites
+
+**Captures :** la variable `AXOLOT_CAPTURES` donne un dossier où enregistrer chaque écran. Elles montrent les programmes et dossiers du PC : à ne pas publier.
+
+**Non testé :**
+- les actions des 32 autres écrans, seulement ouverts
+- les fenêtres d'AxoCare et d'AxoPulse, la version anglaise, les écrans sous Linux et macOS
+- un lancement automatique sur GitHub : ces tests se lancent à la main
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

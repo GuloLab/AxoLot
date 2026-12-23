@@ -4,7 +4,7 @@ namespace AxoLot.Core;
 /// <remarks>Un seul fichier, commun aux trois programmes : présent quand la fonction est active, il contient la date de la dernière réponse et la version trouvée.</remarks>
 public sealed class UpdateCheck(string folder)
 {
-    public static UpdateCheck Shared { get; } = new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AxoLot"));
+    public static UpdateCheck Shared { get; internal set; } = new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AxoLot"));
 
     private readonly string _file = Path.Combine(folder, "update-check");
 

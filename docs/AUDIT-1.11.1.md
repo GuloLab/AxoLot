@@ -2,7 +2,7 @@
 
 Fait le 23 décembre 2026 sur un portable sous Windows 11, au commit `2c0f11c`. Analyses en lecture seule ; suppressions essayées seulement sur des fichiers factices. Suite de l'[audit 1.8.2](AUDIT.md), dont les défauts déjà corrigés ne sont pas repris.
 
-**Échelles.** Gravité : critique, majeur, mineur, cosmétique. Effort : S (petit), M (moyen), L (gros). Les défauts E1 à E9 sont corrigés par le [lot 25](PLAN.md).
+**Échelles.** Gravité : critique, majeur, mineur, cosmétique. Effort : S (petit), M (moyen), L (gros). Les défauts E1 à E9 sont corrigés par le [lot 25](PLAN.md), et G1 par le lot 28.
 
 ## 1. Résumé
 
@@ -81,14 +81,14 @@ Le moteur de sécurité est fiable. Le point faible était l'écran : on ne pouv
 
 ## 6. Lots proposés
 
-Le lot 25 est réalisé et décrit dans le [plan](PLAN.md). Les suivants attendent ton choix.
+Les lots 25 et 28 sont réalisés et décrits dans le [plan](PLAN.md). Les autres attendent ton choix.
 
 - **Lot 26 : paquets de développement.** NuGet `global-packages`, puis Cargo, dans « À vérifier ». Validé quand un projet factice se recompile après nettoyage et que rien n'est coché d'avance.
 - **Lot 27 : place tenue par Windows.** Magasin de composants, optimisation de la distribution et `Windows\Temp`, par des commandes admin typées. Validé quand chaque action a été essayée dans une VM et annoncée comme irréversible si elle l'est. Sans `/ResetBase`, qui empêche de désinstaller les mises à jour.
 - **Lot 28 : écrans testés automatiquement** (G1). Validé quand un écran cassé exprès fait échouer les tests.
 - **Lot 29 : agir depuis Espace disque et Doublons** (G3, G4). Validé quand un fichier hors des dossiers personnels est refusé.
 
-**Ordre conseillé :** 28, puis 27, 26 et 29. Le lot 28 protège tous les suivants.
+**Ordre conseillé :** 27, 26, puis 29.
 
 ## 7. Non vérifié
 

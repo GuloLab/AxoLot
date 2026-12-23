@@ -1,0 +1,104 @@
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using AxoLot.Care;
+using AxoLot.Core;
+using AxoLot.Home;
+using AxoLot.Pulse;
+using AxoLot.Windows;
+
+namespace AxoLot.Screens.Tests;
+
+/// <summary>Dossier jetable et plateformes factices : ni journal, ni réglages, ni fichiers de l'utilisateur, ni processus admin, ni réseau.</summary>
+public sealed class Sandbox : IDisposable
+{
+    public string Root { get; } = NativeFile.Resolve(Directory.CreateTempSubdirectory("axolot-ecrans").FullName);
+
+    private string Data => Path.Combine(Root, "donnees");
+
+    public string At(string relative) => Path.Combine(Root, relative);
+
+    public int Count(string relative) => Directory.Exists(At(relative)) ? Directory.GetFiles(At(relative), "*", SearchOption.AllDirectories).Length : 0;
+
+    public int Kept => Count(@"donnees\quarantine");
+
+    /// <summary>Remet les fichiers d'essai, pour que chaque test soit indépendant des autres.</summary>
+    public void Fill()
+    {
+        for (var i = 0; i < 60; i++) Make($@"npm\d{i / 20}\{i:00}.bin", 1000 + i);
+        for (var i = 0; i < 3; i++) Make($@"edge\f_{i}", 50_000);
+        Make(@"brave\f_0", 90_000);
+        Make(@"windows-temp\vieux.tmp", 400_000);
+        Make(@"windows-temp\actif\gros.bin", 150_000_000, days: 1);
+        Make(@"telechargements\installateur.msi", 3_000_000, days: 90);
+        Make(@"telechargements\photos\a.jpg", 900_000, days: 60);
+        Make(@"telechargements\photos\b.jpg", 800_000, days: 60);
+    }
+
+    private void Make(string relative, long size, int days = 30)
+    {
+        var path = At(relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        using (var file = File.Create(path)) file.SetLength(size);
+        File.SetCreationTime(path, DateTime.Now.AddDays(-days));
+        File.SetLastWriteTime(path, DateTime.Now.AddDays(-days));
+    }
+
+    private static CleaningRule Rule(string id, string category, int days = 0, params string[] processes) =>
+        new(id, category, ["x"], [], days, processes, Risk.Low, true, "https://exemple.test", "Essai");
+
+    /// <summary>Mêmes moteur, gestionnaires et analyse que la version livrée, sur le dossier jetable.</summary>
+    public void UseFakes()
+    {
+        WindowsSafety.UseWindowsSqlite();
+        UpdateCheck.Shared = new(Data);
+        CleaningRule[] rules = [Rule("npm", "Dev"), Rule("edge", "Browsers"), Rule("brave", "Browsers", 0, Process.GetCurrentProcess().ProcessName), Rule("windows-temp", "Windows", 7)];
+        var quarantine = Path.Combine(Data, "quarantine");
+        var now = DateTimeOffset.Now;
+
+        CareModule.Platform = WindowsSafety.Platform with
+        {
+            Simulation = new(Data),
+            CreateUserEngine = () => new(Data, [new QuarantineHandler([.. rules.Select(r => At(r.Id))], quarantine), new QuarantineHandler([At("telechargements")], quarantine, kind: ActionKind.QuarantineChosen)]),
+            PreviewAdmin = _ => throw new NotSupportedException(), AdminJournal = () => null, ExecuteAdmin = (_, _) => throw new NotSupportedException(),
+            UndoAdmin = _ => throw new NotSupportedException(), PurgeAdmin = _ => throw new NotSupportedException(),
+            Rules = rules, Scan = r => CleaningScanner.Scan(r, [At(r.Id)], DateTime.UtcNow),
+            Startup = () => [new("Essai", "essai.exe", @"C:\essai.exe", true, "Éditeur", SignatureState.Valid, true, false, "x")],
+            Bin = new(() => new(123_000_000, 12), "x", "https://exemple.test"),
+            Personal = () => [new(null, 30, OldDownloads.Find(At("telechargements"), DateTime.UtcNow.AddDays(-30)))],
+            OldSystem = new(() => true, _ => 61_647_800_000, () => { }), Reveal = _ => { },
+        };
+        PulseModule.Platform = WindowsPulse.Platform("", "") with
+        {
+            UserData = Data, Facts = () => new("PC d'essai", "Processeur d'essai", 8, 16L << 30, "Windows 11", "1.0"), Read = Sensors,
+            Full = new(_ => throw new NotSupportedException(), () => false, () => throw new NotSupportedException()),
+            Programs = new(() => [new("Programme d'essai", "essai", 1, 12, 500 << 20, 3)], "Taskmgr.exe"),
+        };
+        HomeModule.Platform = WindowsHome.Platform with
+        {
+            Events = (_, _) =>
+            [
+                new(now.AddDays(-3), EventKind.Program, "p", "Programme d'essai 2.0", "", "Essai", Subject: "Programme d'essai"),
+                new(now.AddDays(-2), EventKind.Crash, "c", "Arrêt d'essai", "", "Essai", Crash: new(0x9F, [3, 0, 0, 0], now.AddDays(-2))),
+            ],
+            Programs = () => [], AdminReports = () => Task.FromResult<IReadOnlyList<PcEvent>>([]), Driver = name => new(name, null, null, null),
+            Ssds = () => [new("SSD d'essai", "1", 0, 3, 100, 10, 12.5, 2000, 0)], Batteries = () => [new("Batterie d'essai", 60_000, 55_000, 120, [])],
+        };
+    }
+
+    private static async IAsyncEnumerable<SensorFrame> Sensors([EnumeratorCancellation] CancellationToken cancel)
+    {
+        while (true)
+        {
+            yield return new(DateTimeOffset.Now,
+            [
+                new("/cpu/t", "Processeur d'essai", HardwareKind.Cpu, "CPU Package", SensorUnit.Temperature, 55),
+                new("/cpu/l", "Processeur d'essai", HardwareKind.Cpu, "CPU Total", SensorUnit.Load, 12),
+                new("/gpu/t", "NVIDIA d'essai", HardwareKind.Gpu, "GPU Core", SensorUnit.Temperature, null),
+                new("/mem/l", "Mémoire", HardwareKind.Memory, "Memory", SensorUnit.Load, 40),
+            ], GpuPaused: false);
+            await Task.Delay(500, cancel);
+        }
+    }
+
+    public void Dispose() => Directory.Delete(Root, true);
+}
