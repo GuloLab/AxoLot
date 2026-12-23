@@ -335,6 +335,7 @@ Source: {2}</value></data>
   <data name="SearchNone" xml:space="preserve"><value>No screen matches. Try another word, such as “slow”, “space” or “battery”.</value></data>
   <data name="SearchResults" xml:space="preserve"><value>Screens found</value></data>
   <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporary space free recycle bin empty trash browser clean downloads old downloaded windows.old
+WinSpaceTab|winsxs component store dism temp delivery optimization updates system disk cleanup
 StartupTab|slow boot launch automatic programs
 RegTab|regedit keys orphan broken shortcuts lnk desktop
 EmptyTab|directories
@@ -1422,4 +1423,17 @@ This is final: they cannot be put back. Programs will create them again when nee
   <data name="OldWindows" xml:space="preserve"><value>Previous version of Windows</value></data>
   <data name="OldWindowsMeasure" xml:space="preserve"><value>Measure</value></data>
   <data name="OldWindowsMeasuring" xml:space="preserve"><value>Measuring…</value></data>
+  <data name="WinSpaceTab" xml:space="preserve"><value>Windows space</value></data>
+  <data name="WinSpaceTitle" xml:space="preserve"><value>What Windows keeps for itself</value></data>
+  <data name="WinSpaceIntro" xml:space="preserve"><value>Measuring changes nothing and can take a few minutes.</value></data>
+  <data name="WinSpaceUnread" xml:space="preserve"><value>Not measured</value></data>
+  <data name="WinSpaceNothing" xml:space="preserve"><value>Nothing to remove for now.</value></data>
+  <data name="WinSpaceNotAdvised" xml:space="preserve"><value>Windows does not recommend this cleanup for now.</value></data>
+  <data name="WinSpaceResult" xml:space="preserve"><value>Before: {0}. After: {1}.</value></data>
+  <data name="ToolWindowsTemp" xml:space="preserve"><value>Windows temporary folder</value></data>
+  <data name="ToolWindowsTempText" xml:space="preserve"><value>Files left by installers and services, unchanged for 7 days. Moved to quarantine: the space is freed once you delete them from the Quarantine screen.</value></data>
+  <data name="ToolDeliveryCache" xml:space="preserve"><value>Shared downloads</value></data>
+  <data name="ToolDeliveryCacheText" xml:space="preserve"><value>Updates and apps already downloaded, kept by Windows to share with other PCs. Permanent removal: Windows downloads them again if needed.</value></data>
+  <data name="ToolComponentCleanup" xml:space="preserve"><value>Old component versions</value></data>
+  <data name="ToolComponentCleanupText" xml:space="preserve"><value>DISM removes at once the versions replaced by updates, which Windows otherwise keeps for 30 days. Permanent removal: a recent update may no longer be uninstallable. The size shown is a maximum.</value></data>
 </root>

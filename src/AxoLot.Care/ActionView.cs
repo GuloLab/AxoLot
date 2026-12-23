@@ -78,7 +78,13 @@ public abstract class ActionView : DockPanel
     protected async Task<IReadOnlyList<JournalEntry>?> ApplyAsync(IReadOnlyList<ActionRequest> requests, bool admin, string details, Action<string> report)
     {
         var engine = admin ? null : await Task.Run(() => CareModule.Platform.CreateUserEngine());
-        var plan = await Task.Run(() => engine?.Preview(requests) ?? CareModule.Platform.PreviewAdmin(requests));
+        return await ApplyAsync(await Task.Run(() => engine?.Preview(requests) ?? CareModule.Platform.PreviewAdmin(requests)), engine, details, report);
+    }
+
+    /// <param name="plan">Aperçu déjà fait, par exemple par le processus admin quand lui seul peut lire les cibles.</param>
+    /// <param name="engine">Null pour le processus admin.</param>
+    private protected async Task<IReadOnlyList<JournalEntry>?> ApplyAsync(Plan plan, SafetyEngine? engine, string details, Action<string> report)
+    {
         var ready = plan.Items.Where(i => i.Refusal is null).ToList();
         if (ready.Count == 0)
         {
@@ -88,7 +94,7 @@ public abstract class ActionView : DockPanel
         var refused = string.Concat(plan.Items.Where(i => i.Refusal is not null).Select(i => $"\n• {i.Request.Description}{Strings.Colon}{i.Refusal}"));
         var question = details + "\n\n" + CareText.Format(Strings.ActionFacts, CareText.Get("Risk" + ready.Max(i => i.Request.Risk)),
                 CareText.Get("Reversibility" + ready.Max(i => i.Reversibility)), string.Join("\n", ready.Select(i => i.Request.Source).Distinct()))
-            + (refused.Length > 0 ? "\n\n" + Strings.ActionRefused + refused : "") + (admin ? Strings.AdminNotice : "");
+            + (refused.Length > 0 ? "\n\n" + Strings.ActionRefused + refused : "") + (engine is null ? Strings.AdminNotice : "");
         _watch.Reset(); // rien ne tourne tant que l'utilisateur n'a pas répondu
         var agreed = await CareText.AskAsync(this, question);
         _watch.Start();

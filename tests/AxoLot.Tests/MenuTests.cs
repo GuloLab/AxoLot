@@ -13,12 +13,12 @@ namespace AxoLot.Tests;
 public sealed class MenuTests
 {
     [Fact]
-    public void AxoLot_has_34_screens_and_every_former_name_still_finds_one()
+    public void AxoLot_has_35_screens_and_every_former_name_still_finds_one()
     {
         Page[] pages = [HomeModule.Page, .. CareWindows.Pages(), .. HomeModule.Understand, .. PulseModule.Pages, .. PulseModule.Settings()];
-        Assert.Equal(34, pages.Length);
+        Assert.Equal(35, pages.Length);
         (string Former, string Now)[] moved = [("gros fichiers", Strings.DiskTab), ("place libre", Strings.DiskTab), ("espace par programme", Strings.ProgramsTab), ("antivirus", Strings.SecurityTab),
-            ("entretien du disque", Strings.RepairTab), ("réseau", Strings.RepairTab), ("analyse planifiée", Strings.SettingsTab), ("téléchargements", Strings.CleanTab), ("purger", Strings.QuarTab)];
+            ("entretien du disque", Strings.RepairTab), ("réseau", Strings.RepairTab), ("analyse planifiée", Strings.SettingsTab), ("téléchargements", Strings.CleanTab), ("purger", Strings.QuarTab), ("winsxs", Strings.WinSpaceTab)];
         Assert.Equal(Strings.PerformanceTab, PageSearch.Find(pages, "session").First().Name);
         Assert.All(moved, m => Assert.Contains(m.Now, PageSearch.Find(pages, m.Former).Select(p => p.Name)));
     }

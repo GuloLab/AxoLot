@@ -33,6 +33,7 @@ public sealed class SimulationSwitch(string folder)
 /// <summary>Ce que les écrans communs de maintenance demandent au système. Chaque système a le sien, choisi par le programme.</summary>
 /// <param name="PreviewAdmin">Aperçu, sans droits, d'actions que le processus élevé contrôlera à nouveau.</param>
 /// <param name="Reveal">Montre un fichier dans l'explorateur du système, sans l'ouvrir.</param>
+/// <param name="Space">Windows : mesure, par le processus admin, une partie de la place que le système garde. Ne modifie rien.</param>
 /// <param name="AdminJournal">Journal admin en lecture seule, ou null s'il n'existe pas encore.</param>
 public sealed record CarePlatform(SimulationSwitch Simulation, Func<SafetyEngine> CreateUserEngine,
     Func<IEnumerable<ActionRequest>, Plan> PreviewAdmin, Func<Journal?> AdminJournal,
@@ -41,7 +42,8 @@ public sealed record CarePlatform(SimulationSwitch Simulation, Func<SafetyEngine
     Func<IReadOnlyCollection<string>, Task<IReadOnlyList<JournalEntry>>> PurgeAdmin,
     IReadOnlyList<CleaningRule> Rules, Func<CleaningRule, FoundFiles> Scan,
     Func<List<StartupProgram>> Startup, Func<StartupProgram, string, string, ActionRequest> ToggleStartup,
-    RecycleBinAccess? Bin = null, Func<List<PersonalSource>>? Personal = null, OldSystemAccess? OldSystem = null, Action<string>? Reveal = null);
+    RecycleBinAccess? Bin = null, Func<List<PersonalSource>>? Personal = null, OldSystemAccess? OldSystem = null, Action<string>? Reveal = null,
+    Func<SpacePart, Task<SpaceFacts>>? Space = null);
 
 public readonly record struct BinContent(long Size, long Items);
 

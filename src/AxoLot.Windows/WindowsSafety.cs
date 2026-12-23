@@ -27,7 +27,7 @@ public static class WindowsSafety
         ElevatedClient.ExecuteAsync, ElevatedClient.UndoAsync, ElevatedClient.PurgeAsync, CleaningRules.All, CleaningRules.Scan, StartupPrograms.Read, StartupPrograms.Toggle,
         new(RecycleBin.Read, RecycleBin.Target, RecycleBin.Source), PersonalFiles.Read,
         // Page « Stockage » des Paramètres : https://learn.microsoft.com/windows/apps/develop/launch/launch-settings
-        new(() => Directory.Exists(DiskUsage.OldWindows), cancel => DiskUsage.Measure(DiskUsage.OldWindows, cancel: cancel).Root.Size, () => Process.Start(new ProcessStartInfo("ms-settings:storagesense") { UseShellExecute = true })?.Dispose()), DiskUsage.Reveal);
+        new(() => Directory.Exists(DiskUsage.OldWindows), cancel => DiskUsage.Measure(DiskUsage.OldWindows, cancel: cancel).Root.Size, () => Process.Start(new ProcessStartInfo("ms-settings:storagesense") { UseShellExecute = true })?.Dispose()), DiskUsage.Reveal, ElevatedClient.ReadSpaceAsync);
 
     /// <summary>Actions sans droits admin, dans le profil de l'utilisateur.</summary>
     /// <param name="leftovers">Dossiers d'un programme désinstallé, choisis un par un par l'utilisateur.</param>
@@ -85,7 +85,7 @@ public static class WindowsSafety
         return new(AdminData,
         [
             new QuarantineHandler(
-                [Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp")],
+                [WindowsSpace.Temp],
                 Path.Combine(AdminData, "quarantine")),
             ShortcutHandler(Shortcuts.AdminZones, AdminData),
             .. AdminHandlers(),

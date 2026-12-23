@@ -21,7 +21,7 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
     public static TheoryData<string> Names => [.. Pages.Select(p => p.Name)];
 
     [Fact]
-    public void There_are_34_screens() => Assert.Equal(34, Names.Count);
+    public void There_are_35_screens() => Assert.Equal(35, Names.Count);
 
     [Theory, MemberData(nameof(Names))]
     public Task The_screen_opens(string page) => app.Run(() => Inspect(page));
@@ -137,6 +137,46 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
         Assert.Equal((1, 0), (files.Count("telechargements"), files.Kept));
 
         Assert.NotEmpty(All<Button>(await app.Open(Strings.History)));
+    });
+
+    [Fact]
+    public Task Windows_space_is_measured_then_freed_on_agreement() => app.Run(async () =>
+    {
+        var files = app.Files;
+        files.Fill();
+        var view = await app.Open(Strings.WinSpaceTab);
+        Button Do(string text, string tool) => Find<Button>(view, $"{text}{Strings.Colon}{CareText.Get("Tool" + tool)}");
+        Assert.All(new[] { Do(Strings.CleanRun, "WindowsTemp"), Do(Strings.RepairRun, "DeliveryCache"), Do(Strings.RepairRun, "ComponentCleanup") }, b => Assert.False(b.IsEnabled));
+
+        await app.Click(Find<Button>(view, Strings.OldWindowsMeasure));
+        await app.Ready(view);
+        Assert.False(Do(Strings.RepairRun, "DeliveryCache").IsEnabled); // non disponible : rien à lancer
+        Assert.Contains(All<TextBlock>(view), t => t.Text == Strings.Unavailable);
+
+        await app.Click(Do(Strings.RepairRun, "ComponentCleanup"));
+        await app.Answer(Strings.Cancel);
+        await app.Ready(view);
+        Assert.Empty(files.Tools);
+        await app.Click(Do(Strings.RepairRun, "ComponentCleanup"));
+        var question = await app.Answer(Strings.Confirm);
+        Assert.Contains("Suppression définitive", question);
+        Assert.Contains(CareText.Get("ReversibilityNone"), question);
+        await app.Ready(view);
+        Assert.Equal(["ComponentCleanup"], files.Tools);
+        Assert.False(Do(Strings.RepairRun, "ComponentCleanup").IsEnabled);
+        Assert.Contains(All<TextBlock>(view), t => t.Text?.Contains(CareText.Format(Strings.WinSpaceResult, CareText.Size(3L << 30), CareText.Size(1L << 30))) == true);
+
+        await app.Click(Do(Strings.CleanRun, "WindowsTemp"));
+        await app.Answer(Strings.Confirm);
+        await app.Ready(view);
+        Assert.Equal((1, true, 2), (files.Count("temp-admin"), File.Exists(files.At(@"temp-admin\recent.log")), files.KeptByAdmin));
+
+        view = await app.Open(Strings.QuarTab);
+        await app.Click(Box(view, CareText.Get("ToolWindowsTemp")));
+        await app.Click(Find<Button>(view, Strings.QuarRestore));
+        await app.Answer(Strings.QuarRestore);
+        await app.Ready(view);
+        Assert.Equal((3, 0), (files.Count("temp-admin"), files.KeptByAdmin));
     });
 }
 

@@ -980,6 +980,58 @@ Statut : validé le 23 décembre 2026. Corrige G1 de l'[audit 1.11.1](AUDIT-1.11
 - les fenêtres d'AxoCare et d'AxoPulse, la version anglaise, les écrans sous Linux et macOS
 - un lancement automatique sur GitHub : ces tests se lancent à la main
 
+## Lot 27 : place tenue par Windows (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026 après essai en VM Windows 11 et Windows 10, non publié. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :** un nouvel écran, « Nettoyer > Place de Windows ». « Mesurer » lit trois endroits qu'un compte sans droits admin ne voit pas, sans rien modifier. Chaque ligne a ensuite son bouton, actif seulement s'il y a quelque chose à retirer, et l'endroit est remesuré après l'action.
+
+| Ligne | Action | Retour possible |
+|---|---|---|
+| Dossier temporaire de Windows | Fichiers inchangés depuis 7 jours mis en quarantaine. Un seul fichier récent protège tout son dossier | Oui, tant que la quarantaine n'est pas vidée |
+| Téléchargements partagés | Cache de l'optimisation de la distribution vidé par Windows, sauf les fichiers épinglés | Non, annoncé |
+| Anciennes versions des composants | DISM `/StartComponentCleanup` | Non, annoncé |
+
+**Choix :**
+- Jamais de `/ResetBase`. Même sans lui, les versions remplacées partent sans le délai de 30 jours de Windows. La page de Microsoft ne dit pas si une mise à jour récente se désinstalle encore ensuite : l'écran prévient que cela pourrait ne plus être possible.
+- Le nettoyage des composants n'est proposé que si Windows le conseille. La taille affichée est un maximum : sauvegardes, fonctions désactivées et cache.
+- Le cache partagé est vidé par la commande de Microsoft, `Delete-DeliveryOptimizationCache`. PowerShell n'y cherche ses modules que dans le dossier de Windows : ceux de l'utilisateur, qu'un autre programme peut modifier, seraient lancés en admin.
+- Le processus admin gagne une seule commande de lecture, avec trois valeurs possibles. Elle ne reçoit aucun chemin.
+- Une taille que Windows ne donne pas s'affiche « Non disponible ».
+
+**Résultats :**
+- 261 tests sous Windows, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- 45 tests d'écrans : mesure, refus, accord, quarantaine et remise en place joués à la souris, avec des outils factices
+- Sur ce PC, sans droits et en lecture seule : le cache partagé répond, et il est vide
+
+**Résultats en VM, par le vrai processus admin :**
+
+| Essai | Windows 11 26H2 | Windows 10 22H2 |
+|---|---|---|
+| Dossier temporaire, fichiers factices | 201 sur 202 mis en quarantaine, le fichier ouvert laissé en place ; 100 remis, 101 purgés | Pareil |
+| Téléchargements partagés | 9,7 Mo rendus en 1 s | 1,6 Go rendus en 2 s |
+| Mesure des composants | 2 min 45 à 6 min 40 | 7 à 24 s |
+| Nettoyage des composants | 5 min | 7 min 20 |
+| Taille annoncée des composants | 12,8 Go, puis 6,7 Go | 7,4 Go, puis 2,4 Go |
+
+- Windows 10 : mesure, accord, quarantaine et purge joués dans la vraie application, en anglais
+- Un faux module PowerShell rangé dans le dossier de l'utilisateur n'est pas exécuté en admin. Lancé sans précaution, le même piège fonctionne
+- Pendant un nettoyage, une deuxième fenêtre est refusée avec un message clair
+
+**Trois défauts trouvés en VM et corrigés :**
+- Windows 11 : le cache partagé était vidé, mais le processus admin s'arrêtait avant de le confirmer
+- Windows 10 : l'interface WMI ne sait pas vider ce cache, d'où le passage à la commande de Microsoft
+- DISM écrit « 0 bytes » avec une espace de plus : la taille devenait « Non disponible ». Ce rapport réel est maintenant dans les tests
+
+**À savoir :** les deux Windows conseillent encore le nettoyage juste après. Un second passage, essayé sous Windows 10, n'a rien rendu.
+
+**Non testé :**
+- la désinstallation d'une mise à jour après le nettoyage des composants
+- les boutons des téléchargements partagés et des composants dans la vraie application : lancés par l'outil d'essai, avec le même processus admin
+- le nouvel écran dans la vraie application sous Windows 11
+
+**Pour refaire l'essai en VM :** `AxoLot.Harness place` mesure ; `place composants`, `place distribution` et `place temp` agissent.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

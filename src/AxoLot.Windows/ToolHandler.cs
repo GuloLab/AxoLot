@@ -10,7 +10,7 @@ using Microsoft.Win32.SafeHandles;
 
 namespace AxoLot.Windows;
 
-public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, DiskFix, Winsock, TcpIp, ExportDrivers, VirusScan, Trim }
+public enum RepairTool { RestorePoint, WindowsImage, SystemFiles, DiskScan, DiskFix, Winsock, TcpIp, ExportDrivers, VirusScan, Trim, DeliveryCache, ComponentCleanup }
 
 /// <summary>
 /// Lance un outil de Microsoft d'une liste fermée. Cible : nom de l'outil, suivi du lecteur pour un disque.
@@ -99,8 +99,9 @@ internal sealed class ToolHandler(string data) : IActionHandler
     {
         switch (tool)
         {
-            case RepairTool.WindowsImage:
-                return Launch(report, "Dism.exe", "/Online", "/Cleanup-Image", "/RestoreHealth") switch
+            // Jamais « /ResetBase » : plus aucune mise à jour déjà installée ne pourrait être retirée.
+            case RepairTool.WindowsImage or RepairTool.ComponentCleanup:
+                return Launch(report, "Dism.exe", "/Online", "/Cleanup-Image", tool == RepairTool.WindowsImage ? "/RestoreHealth" : "/StartComponentCleanup") switch
                 {
                     0 => null,
                     3010 => Say(report, Messages.RestartToFinish),
@@ -140,6 +141,7 @@ internal sealed class ToolHandler(string data) : IActionHandler
                 Directory.CreateDirectory(folder);
                 if (Launch(report, "pnputil.exe", "/export-driver", "*", folder) is var export and not 0) return string.Format(Messages.DriversFailed, export);
                 return Say(report, string.Format(Messages.DriversCopied, folder, folder));
+            case RepairTool.DeliveryCache: return WindowsSpace.EmptyDeliveryCache(report);
             case RepairTool.RestorePoint: return RestorePoint(report, SettingsChange);
             case RepairTool.VirusScan:
                 return Launch(report, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Windows Defender", "MpCmdRun.exe"), "-Scan", "-ScanType", "1") switch

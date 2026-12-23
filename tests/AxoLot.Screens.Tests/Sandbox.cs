@@ -21,6 +21,11 @@ public sealed class Sandbox : IDisposable
 
     public int Kept => Count(@"donnees\quarantine");
 
+    public int KeptByAdmin => Count(@"admin\quarantine");
+
+    /// <summary>Outils que l'écran a demandés. Aucun n'est lancé.</summary>
+    public List<string> Tools { get; } = [];
+
     /// <summary>Remet les fichiers d'essai, pour que chaque test soit indépendant des autres.</summary>
     public void Fill()
     {
@@ -29,6 +34,9 @@ public sealed class Sandbox : IDisposable
         Make(@"brave\f_0", 90_000);
         Make(@"windows-temp\vieux.tmp", 400_000);
         Make(@"windows-temp\actif\gros.bin", 150_000_000, days: 1);
+        Make(@"temp-admin\vieux.log", 5_000_000);
+        Make(@"temp-admin\installation\b.cab", 7_000_000);
+        Make(@"temp-admin\recent.log", 9_000_000, days: 1);
         Make(@"telechargements\installateur.msi", 3_000_000, days: 90);
         Make(@"telechargements\photos\a.jpg", 900_000, days: 60);
         Make(@"telechargements\photos\b.jpg", 800_000, days: 60);
@@ -54,13 +62,20 @@ public sealed class Sandbox : IDisposable
         CleaningRule[] rules = [Rule("npm", "Dev"), Rule("edge", "Browsers"), Rule("brave", "Browsers", 0, Process.GetCurrentProcess().ProcessName), Rule("windows-temp", "Windows", 7)];
         var quarantine = Path.Combine(Data, "quarantine");
         var now = DateTimeOffset.Now;
+        SafetyEngine Admin() => new(At("admin"), [new QuarantineHandler([At("temp-admin")], At(@"admin\quarantine")), new FakeTool(Tools)]);
 
         CareModule.Platform = WindowsSafety.Platform with
         {
             Simulation = new(Data),
             CreateUserEngine = () => new(Data, [new QuarantineHandler([.. rules.Select(r => At(r.Id))], quarantine), new QuarantineHandler([At("telechargements")], quarantine, kind: ActionKind.QuarantineChosen)]),
-            PreviewAdmin = _ => throw new NotSupportedException(), AdminJournal = () => null, ExecuteAdmin = (_, _) => throw new NotSupportedException(),
-            UndoAdmin = _ => throw new NotSupportedException(), PurgeAdmin = _ => throw new NotSupportedException(),
+            PreviewAdmin = r => Admin().Preview(r), AdminJournal = () => Admin().Journal, ExecuteAdmin = (plan, _) => Task.FromResult(Admin().Execute(plan.Confirm())),
+            UndoAdmin = ids => Task.FromResult(Admin().Undo(ids)), PurgeAdmin = ids => Task.FromResult(Admin().Purge(ids)),
+            Space = part => Task.FromResult(part switch
+            {
+                SpacePart.WindowsTemp => WindowsSpace.Read(Admin(), At("temp-admin")),
+                SpacePart.DeliveryCache => new(null, false, []),
+                _ => Tools.Count == 0 ? new(3L << 30, true, []) : new SpaceFacts(1L << 30, false, []),
+            }),
             Rules = rules, Scan = r => CleaningScanner.Scan(r, [At(r.Id)], DateTime.UtcNow),
             Startup = () => [new("Essai", "essai.exe", @"C:\essai.exe", true, "Éditeur", SignatureState.Valid, true, false, "x")],
             Bin = new(() => new(123_000_000, 12), "x", "https://exemple.test"),
@@ -101,4 +116,16 @@ public sealed class Sandbox : IDisposable
     }
 
     public void Dispose() => Directory.Delete(Root, true);
+
+    private sealed class FakeTool(List<string> launched) : IActionHandler
+    {
+        public ActionKind Kind => ActionKind.RunTool;
+        public Reversibility Reversibility => Reversibility.None;
+        public Snapshot Capture(ActionRequest request) => new("", 0);
+        public string? Prepare(string id, ActionRequest request) => null;
+        public void Execute(JournalEntry entry) => launched.Add(entry.Request.Target);
+        public void Undo(JournalEntry entry) => throw new NotSupportedException();
+        public void Purge(JournalEntry entry) => throw new NotSupportedException();
+        public ActualState Inspect(JournalEntry entry) => launched.Contains(entry.Request.Target) ? ActualState.After : ActualState.Before;
+    }
 }

@@ -14,6 +14,7 @@ namespace AxoLot.Core;
 [JsonDerivedType(typeof(SearchPackagesCommand), "packages")]
 [JsonDerivedType(typeof(JournalCommand), "journal")]
 [JsonDerivedType(typeof(SsdsCommand), "ssds")]
+[JsonDerivedType(typeof(SpaceCommand), "space")]
 internal abstract record ElevatedCommand;
 
 /// <param name="Before">État vu par l'utilisateur dans l'aperçu : s'il a changé, l'action est refusée.</param>
@@ -35,12 +36,26 @@ internal sealed record JournalCommand(DateTimeOffset Since) : ElevatedCommand;
 /// <summary>Linux : journal de santé des SSD NVMe, que le noyau réserve à root. Lecture seule et sans paramètre.</summary>
 internal sealed record SsdsCommand : ElevatedCommand;
 
+/// <summary>Windows : place tenue par une partie du système. Lecture seule.</summary>
+internal sealed record SpaceCommand(SpacePart Part) : ElevatedCommand;
+
+/// <summary>Place que Windows garde pour lui et que seul un administrateur peut mesurer.</summary>
+public enum SpacePart { WindowsTemp, DeliveryCache, ComponentCleanup }
+
+/// <param name="Size">Null si Windows ne l'a pas donnée.</param>
+/// <param name="Worth">Il y a quelque chose à retirer, d'après Windows pour ses composants.</param>
+/// <param name="Files">Seulement pour le dossier temporaire.</param>
+public sealed record SpaceFacts(long? Size, bool Worth, SpaceFile[] Files);
+
+/// <param name="Before">État vu par le processus admin : s'il change avant l'action, le fichier est laissé en place.</param>
+public sealed record SpaceFile(string Path, long Size, string Before);
+
 /// <param name="Version">Version installée.</param>
 public sealed record PackageUpdate(string Name, string Id, string Version, string Available);
 
 /// <param name="Warning">Avertissement de l'outil, quand la liste des paquets peut être incomplète.</param>
 internal sealed record ElevatedReply(JournalEntry[]? Entries, string? Error, PcEvent[]? Reports = null, ActionProgress? Progress = null,
-    PackageUpdate[]? Packages = null, string? Warning = null, SsdHealth[]? Ssds = null);
+    PackageUpdate[]? Packages = null, string? Warning = null, SsdHealth[]? Ssds = null, SpaceFacts? Space = null);
 
 /// <summary>
 /// Envoie l'avancement sans jamais retenir l'action : si l'interface ne lit pas encore le message précédent, celui-ci est sauté.

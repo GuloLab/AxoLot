@@ -335,6 +335,7 @@ Source : {2}</value></data>
   <data name="SearchNone" xml:space="preserve"><value>Aucun écran ne correspond. Essaie un autre mot, comme « lent », « place » ou « batterie ».</value></data>
   <data name="SearchResults" xml:space="preserve"><value>Écrans trouvés</value></data>
   <data name="SearchWords" xml:space="preserve"><value>CleanTab|cache temporaire place espace libérer corbeille vider navigateur nettoyer poubelle téléchargements anciens téléchargés windows.old
+WinSpaceTab|winsxs composants dism temp optimisation distribution mises à jour place système nettoyage de disque
 StartupTab|lent allumage lancement automatique programmes boot
 RegTab|regedit clés orphelines raccourcis cassés lnk bureau
 EmptyTab|répertoires
@@ -1422,4 +1423,17 @@ C’est définitif : ils ne pourront plus être remis en place. Les programmes l
   <data name="OldWindows" xml:space="preserve"><value>Ancienne version de Windows</value></data>
   <data name="OldWindowsMeasure" xml:space="preserve"><value>Mesurer</value></data>
   <data name="OldWindowsMeasuring" xml:space="preserve"><value>Mesure en cours…</value></data>
+  <data name="WinSpaceTab" xml:space="preserve"><value>Place de Windows</value></data>
+  <data name="WinSpaceTitle" xml:space="preserve"><value>Ce que Windows garde pour lui</value></data>
+  <data name="WinSpaceIntro" xml:space="preserve"><value>La mesure ne modifie rien et peut durer quelques minutes.</value></data>
+  <data name="WinSpaceUnread" xml:space="preserve"><value>À mesurer</value></data>
+  <data name="WinSpaceNothing" xml:space="preserve"><value>Rien à retirer pour l’instant.</value></data>
+  <data name="WinSpaceNotAdvised" xml:space="preserve"><value>Windows ne conseille pas ce nettoyage pour l’instant.</value></data>
+  <data name="WinSpaceResult" xml:space="preserve"><value>Avant : {0}. Après : {1}.</value></data>
+  <data name="ToolWindowsTemp" xml:space="preserve"><value>Dossier temporaire de Windows</value></data>
+  <data name="ToolWindowsTempText" xml:space="preserve"><value>Fichiers laissés par des installations et des services, inchangés depuis 7 jours. Mis en quarantaine : la place est rendue quand tu les supprimes depuis l’écran Quarantaine.</value></data>
+  <data name="ToolDeliveryCache" xml:space="preserve"><value>Téléchargements partagés</value></data>
+  <data name="ToolDeliveryCacheText" xml:space="preserve"><value>Mises à jour et applications déjà téléchargées, que Windows garde pour les partager avec d’autres PC. Suppression définitive : il les télécharge à nouveau au besoin.</value></data>
+  <data name="ToolComponentCleanup" xml:space="preserve"><value>Anciennes versions des composants</value></data>
+  <data name="ToolComponentCleanupText" xml:space="preserve"><value>DISM retire tout de suite les versions remplacées par les mises à jour, que Windows garde sinon 30 jours. Suppression définitive : une mise à jour récente pourrait ne plus se désinstaller. La taille affichée est un maximum.</value></data>
 </root>

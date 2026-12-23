@@ -153,7 +153,7 @@ public sealed class CleaningView : DockPanel
     private static WrapPanel Further()
     {
         var links = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 6, 0, 0) };
-        foreach (var page in new[] { Strings.DupTab, Strings.DiskTab, Strings.ProgramsTab, Strings.EmptyTab, Strings.CustomTab })
+        foreach (var page in new[] { Strings.WinSpaceTab, Strings.DupTab, Strings.DiskTab, Strings.ProgramsTab, Strings.EmptyTab, Strings.CustomTab })
         {
             var link = new Button { Content = page };
             link.Click += (_, _) => AxoApp.Open(page);

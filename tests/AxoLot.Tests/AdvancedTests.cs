@@ -63,6 +63,8 @@ public sealed class AdvancedTests : IDisposable
     [InlineData("cmd.exe")]
     [InlineData("3")]
     [InlineData("SystemFiles /x")]
+    [InlineData("ComponentCleanup /ResetBase")]
+    [InlineData("WindowsTemp")]
     [InlineData("DiskScan")]
     [InlineData("DiskScan c:")]
     [InlineData("DiskScan C:\\")]
@@ -83,6 +85,51 @@ public sealed class AdvancedTests : IDisposable
         Assert.Equal(ActualState.Unknown, handler.Inspect(entry));
         File.WriteAllText(entry.Backup!, "Fin.\r\nAxoLot: OK\r\n");
         Assert.Equal(ActualState.After, handler.Inspect(entry));
+    }
+
+    /// <summary>Sortie de la documentation de Microsoft, puis une région qui écrit les nombres autrement.</summary>
+    [Fact]
+    public void Magasin_de_composants_mesure_sans_rien_inventer()
+    {
+        const string report = "Component Store (WinSxS) information:\r\n\r\nWindows Explorer Reported Size of Component Store : 4.98 GB\r\n\r\nActual Size of Component Store : 4.88 GB\r\n\r\n"
+            + "    Shared with Windows : 4.38 GB\r\n    Backups and Disabled Features : 506.90 MB\r\n    Cache and Temporary Data : 279.52 KB\r\n\r\nDate of Last Cleanup : 2021-06-24 23:32:22\r\n\r\n"
+            + "Number of Reclaimable Packages : 0\r\nComponent Store Cleanup Recommended : No\r\n\r\nThe operation completed successfully.\r\n";
+        var expected = (long)(506.90 * 1024 * 1024) + (long)(279.52 * 1024);
+        Assert.Equal((expected, false), (WindowsSpace.Components(report).Size, WindowsSpace.Components(report).Worth));
+        Assert.Equal((expected, true), (WindowsSpace.Components(report.Replace("6.90", "6,90").Replace("9.52", "9,52").Replace(": No", ": Yes")).Size, WindowsSpace.Components(report.Replace(": No", ": Yes")).Worth));
+        Assert.Equal(1L << 30, WindowsSpace.Components("    Backups and Disabled Features : 1,024.00 MB\r\n    Cache and Temporary Data : 0 bytes\r\n").Size);
+        // Relevé dans une VM Windows 10 après un nettoyage : deux espaces devant « 0 bytes ».
+        Assert.Equal((long)(2.44 * (1L << 30)), WindowsSpace.Components("    Backups and Disabled Features : 2.44 GB\r\n    Cache and Temporary Data :  0 bytes\r\n").Size);
+        Assert.Equal((null, false), (WindowsSpace.Components("Erreur : 87").Size, WindowsSpace.Components("Erreur : 87").Worth));
+    }
+
+    [Fact]
+    public void Dossier_temporaire_de_Windows_garde_ce_qui_a_moins_de_sept_jours()
+    {
+        WindowsSafety.UseWindowsSqlite();
+        var root = NativeFile.Resolve(_root);
+        var temp = Path.Combine(root, "temp");
+        void Make(string name, int days)
+        {
+            var path = Path.Combine(temp, name);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, name);
+            File.SetCreationTimeUtc(path, DateTime.UtcNow.AddDays(-days));
+            File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddDays(-days));
+        }
+        Make("vieux.log", 8);
+        Make("recent.log", 6);
+        Make(@"installation\vieux.cab", 30);
+        Make(@"installation\recent.txt", 1);
+        Make("change.log", 9);
+        var engine = new SafetyEngine(Path.Combine(root, "admin"), [new QuarantineHandler([temp], Path.Combine(root, "admin", "quarantine"))]);
+        var facts = WindowsSpace.Read(engine, temp);
+        Assert.Equal(["change.log", "vieux.log"], facts.Files.Select(f => Path.GetFileName(f.Path)).Order());
+        File.AppendAllText(Path.Combine(temp, "change.log"), "un service écrit encore"); // après la mesure
+        var plan = WindowsSpace.Quarantine(facts, "Essai");
+        var results = engine.Execute(engine.Preview(plan.Items.Select(i => i.Request)).Expecting([.. plan.Items.Select(i => i.Snapshot!.Before)]).Confirm());
+        Assert.Equal([ActionState.Verified], results.Where(r => r.Request.Target.EndsWith("vieux.log", StringComparison.Ordinal)).Select(r => r.State));
+        Assert.Equal(["change.log", "recent.log", "recent.txt", "vieux.cab"], Directory.GetFiles(temp, "*", SearchOption.AllDirectories).Select(Path.GetFileName).Order());
     }
 
     [Fact]

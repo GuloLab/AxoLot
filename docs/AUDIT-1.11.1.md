@@ -58,9 +58,9 @@ Le moteur de sécurité est fiable. Le point faible était l'écran : on ne pouv
 | Cache HTTP de NuGet | 620 Mo | Sans risque | Retéléchargeable | Aucun | Lot 25 (même source que ci-dessus) |
 | Cache de Go | Absent ici | Sans risque | Recréé | Aucun | Lot 25 ([source](https://pkg.go.dev/cmd/go)) |
 | Cache du nouveau Teams | Absent ici | Sans risque | Recréé | Aucun | Lot 25 ([source](https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/clear-teams-cache)) |
-| Magasin de composants (WinSxS) | Non mesuré | Sans risque avec l'outil de Windows | Non | Admin | Lot 27 proposé |
-| Optimisation de la distribution | Illisible sans admin | Sans risque avec l'outil de Windows | Non | Admin | Lot 27 proposé |
-| `Windows\Temp` | Illisible sans admin | Sans risque après 7 jours | Oui, quarantaine | Admin | Lot 27 proposé |
+| Magasin de composants (WinSxS) | Non mesuré | Sans risque avec l'outil de Windows | Non | Admin | Lot 27 ([source](https://learn.microsoft.com/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder)) |
+| Optimisation de la distribution | Vide ici | Sans risque avec l'outil de Windows | Non | Admin | Lot 27 ([source](https://learn.microsoft.com/powershell/module/deliveryoptimization/delete-deliveryoptimizationcache)) |
+| `Windows\Temp` | Illisible sans admin | Sans risque après 7 jours | Oui, quarantaine | Admin | Lot 27 ([source](https://learn.microsoft.com/windows-server/administration/windows-commands/cleanmgr)) |
 
 **Écartés, et pourquoi**
 - `Windows\Installer` et Package Cache (1,1 Go) : ils servent à réparer et à désinstaller les programmes.
@@ -81,14 +81,14 @@ Le moteur de sécurité est fiable. Le point faible était l'écran : on ne pouv
 
 ## 6. Lots proposés
 
-Les lots 25 et 28 sont réalisés et décrits dans le [plan](PLAN.md). Les autres attendent ton choix.
+Les lots 25, 27 et 28 sont réalisés et décrits dans le [plan](PLAN.md). Les autres attendent ton choix.
 
 - **Lot 26 : paquets de développement.** NuGet `global-packages`, puis Cargo, dans « À vérifier ». Validé quand un projet factice se recompile après nettoyage et que rien n'est coché d'avance.
 - **Lot 27 : place tenue par Windows.** Magasin de composants, optimisation de la distribution et `Windows\Temp`, par des commandes admin typées. Validé quand chaque action a été essayée dans une VM et annoncée comme irréversible si elle l'est. Sans `/ResetBase`, qui empêche de désinstaller les mises à jour.
 - **Lot 28 : écrans testés automatiquement** (G1). Validé quand un écran cassé exprès fait échouer les tests.
 - **Lot 29 : agir depuis Espace disque et Doublons** (G3, G4). Validé quand un fichier hors des dossiers personnels est refusé.
 
-**Ordre conseillé :** 27, 26, puis 29.
+**Ordre conseillé :** 26, puis 29.
 
 ## 7. Non vérifié
 

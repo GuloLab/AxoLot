@@ -11,6 +11,7 @@ public static class CareWindows
     [
         new(Strings.CleanTab, Icons.Clean, Menus.Clean, () => new CleaningView()),
         new(Strings.QuarTab, Icons.Archive, Menus.Clean, () => new QuarantineView()),
+        new(Strings.WinSpaceTab, Icons.Windows, Menus.Clean, () => new WindowsSpaceView()),
         new(Strings.StartupTab, Icons.Startup, Menus.Clean, () => new StartupView()),
         new(Strings.RegTab, Icons.Archive, Menus.Clean, () => new RegistryCleanView()),
         new(Strings.EmptyTab, Icons.Folder, Menus.Clean, () => new EmptyFoldersView()),

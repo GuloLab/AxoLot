@@ -151,7 +151,8 @@ Vérifiée > Annulée
 | Désinstallation, mise à jour | Version notée | Irréversible, annoncée avant confirmation |
 | Pilote de Windows Update | Copie du pilote actuel s'il a été ajouté à Windows, et point de restauration de moins de 24 heures. Sans l'un ou l'autre, rien n'est installé | Irréversible depuis AxoLot, annoncée ; le rapport indique comment revenir en arrière |
 | Mise à jour d'AxoLot | Aucune : l'ancienne version se réinstalle à la main | Irréversible, annoncée avant confirmation |
-| DISM, SFC, CHKDSK, TRIM, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
+| Dossier temporaire de Windows | Quarantaine des administrateurs, dans `ProgramData\AxoLot` | Remise en place exacte, impossible après purge |
+| DISM, SFC, CHKDSK, TRIM, réseau, cache de l'optimisation de la distribution, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
 
@@ -313,7 +314,7 @@ Français et anglais. Les textes sont dans `Strings.resx` (interface) et `Messag
 |---|---|
 | Unitaires | Chemins piégés, jonctions, règles, agrégats, alertes |
 | Intégration | Quarantaine et annulation sur dossiers factices, registre dans une clé de test |
-| Écrans | Les 34 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage et Quarantaine joués à la souris et au clavier sur un dossier jetable |
+| Écrans | Les 35 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage, Quarantaine et Place de Windows joués à la souris et au clavier sur un dossier jetable |
 | Coupure | Processus tué à chaque étape d'une action, puis reprise |
 | Processus élevé | Commandes inconnues, paramètres invalides, client non autorisé |
 | VM Windows 10 et 11 | Réparation, services, installateur, désinstallation |

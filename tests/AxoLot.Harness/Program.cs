@@ -5,6 +5,7 @@
 //   service <nom> : change puis rétablit le démarrage d'un service. Réservé à une VM
 //   action <type> <cible> <valeur|-> [annuler] : joue une action réelle par le moteur. Réservé à une VM
 //   suite <annuler|purger> <id> : annule ou purge plus tard, par exemple après un redémarrage
+//   place [composants|distribution|temp] : mesure la place tenue par Windows, puis la rend. Réservé à une VM dès qu'une partie est nommée
 //   confidentialite : allume puis annule chaque réglage. Réservé à une VM
 using System.Diagnostics;
 using AxoLot.Core;
@@ -80,6 +81,38 @@ if (args is ["suite", var next, var entryId])
     var user = local.Journal.Find(entryId) is not null;
     Show(next == "purger" ? user ? local.Purge([entryId]) : await ElevatedClient.PurgeAsync([entryId])
         : user ? local.Undo([entryId]) : await ElevatedClient.UndoAsync([entryId]));
+    return 0;
+}
+if (args is ["place", ..])
+{
+    async Task<SpaceFacts> Measure(SpacePart part)
+    {
+        var watch = Stopwatch.StartNew();
+        var facts = await ElevatedClient.ReadSpaceAsync(part);
+        Console.WriteLine($"{part} : {(facts.Size is { } size ? $"{size / 1048576d:N1} Mo" : "non disponible")} ; à retirer : {facts.Worth} ; fichiers : {facts.Files.Length} ; {watch.Elapsed.TotalSeconds:N0} s");
+        return facts;
+    }
+    if (args is ["place"])
+    {
+        foreach (var each in Enum.GetValues<SpacePart>()) await Measure(each);
+        return 0;
+    }
+    var part = args[1] switch { "composants" => SpacePart.ComponentCleanup, "distribution" => SpacePart.DeliveryCache, _ => SpacePart.WindowsTemp };
+    var measured = await Measure(part);
+    var clean = Stopwatch.StartNew();
+    if (part != SpacePart.WindowsTemp) await Play([new(ActionKind.RunTool, part.ToString(), null, $"Essai {part}", Risk.Low, "Test AxoLot")], undo: false);
+    else
+    {
+        var moved = await ElevatedClient.ExecuteAsync(WindowsSpace.Quarantine(measured, "Essai temp"));
+        var ids = moved.Where(e => e.State == ActionState.Verified).Select(e => e.Id).ToArray();
+        Console.WriteLine($"en quarantaine : {ids.Length} sur {moved.Count}");
+        foreach (var reason in moved.Where(e => e.Error is not null).GroupBy(e => e.Error!.Replace(e.Request.Target, "…"))) Console.WriteLine($"  {reason.Count()} × {reason.Key}");
+        var half = ids.Length / 2;
+        Console.WriteLine($"remis en place : {(await ElevatedClient.UndoAsync(ids[..half])).Count(e => e.State == ActionState.Undone)} sur {half}");
+        Console.WriteLine($"purgés : {(await ElevatedClient.PurgeAsync(ids[half..])).Count(e => e.State == ActionState.Purged)} sur {ids.Length - half}");
+    }
+    Console.WriteLine($"durée : {clean.Elapsed.TotalSeconds:N0} s");
+    await Measure(part);
     return 0;
 }
 if (args is ["confidentialite"])
