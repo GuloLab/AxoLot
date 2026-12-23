@@ -212,7 +212,7 @@ Source : {2}</value></data>
   <data name="StartupDone" xml:space="preserve"><value>{0}. Effet à la prochaine ouverture de session.</value></data>
   <data name="StartupSource" xml:space="preserve"><value>interrupteur du Gestionnaire des tâches (StartupApproved), format observé et non documenté par Microsoft. Clés Run : https://learn.microsoft.com/windows/win32/setupapi/run-and-runonce-registry-keys</value></data>
   <data name="DiskTitle" xml:space="preserve"><value>Où est passée la place ?</value></data>
-  <data name="DiskIntro" xml:space="preserve"><value>Lecture seule : rien ne peut être supprimé depuis cet écran.</value></data>
+  <data name="DiskIntro" xml:space="preserve"><value>L’analyse ne modifie rien. Ensuite, tu peux mettre en quarantaine tes gros fichiers personnels, un par un.</value></data>
   <data name="DiskStop" xml:space="preserve"><value>Arrêter</value></data>
   <data name="DiskChoose" xml:space="preserve"><value>Lecteur à mesurer</value></data>
   <data name="DiskDrive" xml:space="preserve"><value>{0}  {1} libres sur {2}</value></data>
@@ -226,6 +226,17 @@ Source : {2}</value></data>
   <data name="DiskFolders" xml:space="preserve"><value>Dossiers</value></data>
   <data name="DiskOpen" xml:space="preserve"><value>Ouvrir l’emplacement</value></data>
   <data name="DiskOpenOf" xml:space="preserve"><value>Ouvrir l’emplacement de {0}</value></data>
+  <data name="DiskMine" xml:space="preserve"><value>Tes plus gros fichiers</value></data>
+  <data name="DiskMineNote" xml:space="preserve"><value>Dans tes dossiers personnels, à partir de 1 Mo. Rien n’est coché d’avance, et tout passe par la quarantaine.</value></data>
+  <data name="DiskOthers" xml:space="preserve"><value>Autres gros fichiers</value></data>
+  <data name="DiskOthersNote" xml:space="preserve"><value>À regarder seulement : Windows ou un programme peut en avoir besoin.</value></data>
+  <data name="DiskRun" xml:space="preserve"><value>Mettre {0:N0} fichier(s) en quarantaine ({1})</value></data>
+  <data name="DiskStale" xml:space="preserve"><value>Les tailles des dossiers datent de l’analyse : relance-la pour les mettre à jour.</value></data>
+  <data name="OneDriveNote" xml:space="preserve"><value>Un fichier retiré d’un dossier OneDrive peut aussi disparaître en ligne et sur tes autres appareils.</value></data>
+  <data name="DupOldest" xml:space="preserve"><value>Garder la plus ancienne</value></data>
+  <data name="DupOldestOf" xml:space="preserve"><value>Garder la plus ancienne copie de {0}</value></data>
+  <data name="DupClear" xml:space="preserve"><value>Tout décocher</value></data>
+  <data name="DupClearOf" xml:space="preserve"><value>Tout décocher : {0}</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>L’état de ton PC</value></data>
   <data name="WelcomeTitle" xml:space="preserve"><value>Bienvenue dans AxoLot</value></data>
   <data name="WelcomeDoes" xml:space="preserve"><value>AxoLot contrôle ton PC, le nettoie et surveille son matériel.</value></data>
@@ -897,7 +908,7 @@ Réversible : oui, depuis l’historique</value></data>
   <data name="DayLong" xml:space="preserve"><value>{0:dddd d MMMM yyyy}</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>Guide d’utilisation</value></data>
   <data name="DupTab" xml:space="preserve"><value>Doublons</value></data>
-  <data name="DupIntro" xml:space="preserve"><value>Compare le contenu de tes fichiers personnels. Rien n’est coché à ta place.</value></data>
+  <data name="DupIntro" xml:space="preserve"><value>Compare le contenu de tes fichiers personnels. Rien n’est coché sans toi. La date est celle de l’arrivée du fichier à cet endroit, ou de sa dernière modification.</value></data>
   <data name="DupStart" xml:space="preserve"><value>Trouver les copies inutiles</value></data>
   <data name="DupStartText" xml:space="preserve"><value>AxoLot compare le contenu des fichiers d’au moins {0}, sans rien modifier. Les fichiers restés dans le cloud ne sont pas téléchargés, et une copie de chaque fichier reste toujours. Dossiers lus :
 {1}</value></data>
@@ -1078,7 +1089,7 @@ Espace libéré : {2}. Cette action est définitive.</value></data>
   <data name="DriversReadyText" xml:space="preserve"><value>Clique sur « Analyser ». Windows contrôle la signature de chaque pilote avant de l’installer.</value></data>
   <data name="ServicesIntro" xml:space="preserve"><value>Ne change que ce que tu connais. Chaque changement s’annule depuis l’historique.</value></data>
   <data name="TasksIntro" xml:space="preserve"><value>Tâches ajoutées par les programmes. Chaque changement s’annule depuis l’historique.</value></data>
-  <data name="BigStartText" xml:space="preserve"><value>AxoLot montre les 100 plus gros fichiers du lecteur et ouvre leur emplacement. Sur un disque bien rempli, cela prend quelques minutes.</value></data>
+  <data name="BigStartText" xml:space="preserve"><value>AxoLot montre tes plus gros fichiers, puis ceux du reste du lecteur. Rien n’est coché à ta place. Sur un disque bien rempli, cela prend quelques minutes.</value></data>
   <data name="DiskCareIntro" xml:space="preserve"><value>Contrôle, réparation et entretien avec les outils de Microsoft.</value></data>
   <data name="NetworkIntro" xml:space="preserve"><value>À n’utiliser que si la connexion pose problème, dans cet ordre. Redémarre ensuite le PC.</value></data>
   <data name="RecoveryTab" xml:space="preserve"><value>Récupération</value></data>

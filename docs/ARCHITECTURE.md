@@ -141,7 +141,7 @@ Vérifiée > Annulée
 | Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |
 | Raccourci cassé | Quarantaine, comme un fichier. Vérifié cassé juste avant le retrait | Comme un fichier |
 | Dossier vide | Chemins des sous-dossiers vides dans le journal. Vérifié vide juste avant le retrait | Dossiers recréés |
-| Ancien téléchargement, dossier ajouté | Quarantaine, comme un fichier | Comme un fichier |
+| Ancien téléchargement, gros fichier personnel, dossier ajouté | Quarantaine, comme un fichier. Seulement dans les dossiers personnels et ceux que l'utilisateur a ajoutés. Un dossier personnel qui contiendrait tout le profil n'est pas retenu | Comme un fichier |
 | Entrée du clic droit, durcissement | Valeurs exactes avant modification | Réécriture des valeurs |
 | Application livrée avec Windows | Aucune | Irréversible depuis AxoLot, annoncée. Le Store permet souvent de la réinstaller |
 | Version de Windows | Point de restauration de moins de 24 heures. Sans lui, rien n'est installé | Irréversible depuis AxoLot, annoncée. Windows permet le retour pendant 10 jours |
@@ -315,7 +315,7 @@ Français et anglais. Les textes sont dans `Strings.resx` (interface) et `Messag
 |---|---|
 | Unitaires | Chemins piégés, jonctions, règles, agrégats, alertes |
 | Intégration | Quarantaine et annulation sur dossiers factices, registre dans une clé de test |
-| Écrans | Les 35 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage, Quarantaine et Place de Windows joués à la souris et au clavier sur un dossier jetable |
+| Écrans | Les 35 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage, Quarantaine, Place de Windows, Espace disque et Doublons joués à la souris et au clavier sur un dossier jetable |
 | Coupure | Processus tué à chaque étape d'une action, puis reprise |
 | Processus élevé | Commandes inconnues, paramètres invalides, client non autorisé |
 | VM Windows 10 et 11 | Réparation, services, installateur, désinstallation |

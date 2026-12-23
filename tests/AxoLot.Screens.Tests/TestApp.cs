@@ -45,7 +45,7 @@ public sealed class TestApp : IDisposable
         Files.Fill();
         Files.UseFakes();
         // L'écran garde sa vue : la retenir ici évite de la chercher dans la fenêtre.
-        Page[] pages = [.. Pages.Concat(Broken.Pages).Select(p => p with { CreateView = () => _views[p.Name] = p.CreateView() })];
+        Page[] pages = [.. Pages.Concat(Broken.Pages).Concat(Files.Pages).Select(p => p with { CreateView = () => _views[p.Name] = p.CreateView() })];
         _thread = new(() =>
         {
             try

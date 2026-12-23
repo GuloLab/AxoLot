@@ -4,6 +4,7 @@
     <WindowsOnly>true</WindowsOnly>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="AxoLot.Screens.Tests" />
     <ProjectReference Include="../AxoLot.Care/AxoLot.Care.csproj" />
     <ProjectReference Include="../AxoLot.Windows/AxoLot.Windows.csproj" />
   </ItemGroup>

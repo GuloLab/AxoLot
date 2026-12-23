@@ -10,6 +10,9 @@ public sealed record DuplicateGroup(long Size, List<FoundFile> Files)
 {
     /// <summary>Espace rendu si une seule copie reste.</summary>
     public long Extra => Size * (Files.Count - 1);
+
+    /// <summary>Copie arrivée la première à sa place.</summary>
+    public FoundFile Oldest => Files.MinBy(f => f.NewestUtc)!;
 }
 
 /// <summary>
@@ -36,16 +39,24 @@ public static class Duplicates
     [DllImport("shell32", CharSet = CharSet.Unicode), DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     private static extern int SHGetKnownFolderPath(in Guid id, uint flags, nint token, out string path);
 
-    /// <summary>Dossiers personnels, sous leur chemin réel. Les seuls où un doublon peut être pris.</summary>
-    public static string[] Zones { get; } = [.. Personal().Where(Directory.Exists).Select(Resolve).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
+    private static readonly string Profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+    /// <summary>Dossiers personnels, sous leur chemin réel. Les seuls où un doublon ou un gros fichier peut être pris.</summary>
+    public static string[] Zones { get; } = [.. Personal().Where(Directory.Exists).Select(Resolve).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)
+        .Where(f => !Holds(f, Resolve(Profile) ?? Profile))];
+
+    /// <summary>Un dossier personnel déplacé à la racine du disque de Windows contiendrait aussi Windows et les programmes : il n'est pas retenu.</summary>
+    internal static bool Holds(string folder, string profile) => (profile + '\\').StartsWith(folder.TrimEnd('\\') + '\\', StringComparison.OrdinalIgnoreCase);
+
+    public static bool InOneDrive(string path) => OneDrive().Any(f => path.StartsWith(f.TrimEnd('\\') + '\\', StringComparison.OrdinalIgnoreCase));
 
     /// <param name="progress">Nombre de fichiers lus.</param>
     public static List<DuplicateGroup> Find(IEnumerable<string> folders, long minimum = Minimum, IProgress<int>? progress = null, CancellationToken cancel = default)
     {
-        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // un dossier peut en contenir un autre de la liste
+        var paths = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase); // un dossier peut en contenir un autre de la liste
         var bySize = new Dictionary<long, List<string>>();
         foreach (var folder in folders)
-            foreach (var (path, size) in new FileSystemEnumerable<(string, long)>(folder, (ref FileSystemEntry e) => (e.ToFullPath(), e.Length),
+            foreach (var (path, size, newest) in new FileSystemEnumerable<(string, long, DateTime)>(folder, (ref FileSystemEntry e) => (e.ToFullPath(), e.Length, CleaningScanner.Newest(ref e)),
                 new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = Skipped })
             {
                 ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory && e.Length >= minimum,
@@ -53,7 +64,7 @@ public static class Duplicates
             })
             {
                 cancel.ThrowIfCancellationRequested();
-                if (paths.Add(path)) (bySize.TryGetValue(size, out var list) ? list : bySize[size] = []).Add(path);
+                if (paths.TryAdd(path, newest)) (bySize.TryGetValue(size, out var list) ? list : bySize[size] = []).Add(path);
             }
 
         var read = 0;
@@ -67,7 +78,7 @@ public static class Duplicates
             {
                 var full = size <= Start ? same.Select(f => (f.Path, f.Hash)) : same.Select(f => Read(f.Path, long.MaxValue)).OfType<(string Path, string Id, string Hash)>().Select(f => (f.Path, f.Hash));
                 foreach (var group in full.GroupBy(f => f.Hash).Where(g => g.Count() > 1))
-                    groups.Add(new(size, [.. group.Select(f => new FoundFile(f.Path, size)).OrderBy(f => f.Path, StringComparer.CurrentCultureIgnoreCase)]));
+                    groups.Add(new(size, [.. group.Select(f => new FoundFile(f.Path, size, paths[f.Path])).OrderBy(f => f.Path, StringComparer.CurrentCultureIgnoreCase)]));
             }
         }
         return [.. groups.OrderByDescending(g => g.Extra)];
@@ -117,7 +128,9 @@ public static class Duplicates
         })
             if (Environment.GetFolderPath(folder) is { Length: > 0 } path) yield return path;
         if (Downloads is { } downloads) yield return downloads;
-        foreach (var name in new[] { "OneDrive", "OneDriveCommercial", "OneDriveConsumer" })
-            if (Environment.GetEnvironmentVariable(name) is { Length: > 0 } path) yield return path;
+        foreach (var path in OneDrive()) yield return path;
     }
+
+    private static IEnumerable<string> OneDrive() =>
+        new[] { "OneDrive", "OneDriveCommercial", "OneDriveConsumer" }.Select(Environment.GetEnvironmentVariable).OfType<string>().Where(p => p.Length > 0);
 }

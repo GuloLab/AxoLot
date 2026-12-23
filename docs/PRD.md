@@ -68,7 +68,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 |---|---|---|
 | CARE-1 | Nettoyage des fichiers temporaires et caches de navigateurs, applications, jeux et outils de développement, avec cases à cocher par section, source et fichier | P0 |
 | CARE-2 | Programmes au démarrage : liste, éditeur, signature, désactivation réversible | P0 |
-| CARE-3 | Analyse de l'espace disque et des gros fichiers | P0 |
+| CARE-3 | Analyse de l'espace disque et des gros fichiers. Ceux des dossiers personnels peuvent partir en quarantaine, cochés un par un | P0 |
 | CARE-4 | Réparation : DISM, SFC, CHKDSK, réseau, cache Windows Update | P0 |
 | CARE-5 | Mises à jour d'applications avec winget | P0 |
 | CARE-6 | État de sécurité : Defender, pare-feu, BitLocker, Secure Boot, mises à jour | P0 |
@@ -77,7 +77,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-9 | Services et tâches planifiées, en vue expert | P1 |
 | CARE-10 | Réglages de confidentialité documentés et réversibles | P1 |
 | CARE-11 | Planification des analyses, avec notification | P1 |
-| CARE-12 | Recherche de doublons par contenu, aucune sélection automatique | P2 |
+| CARE-12 | Recherche de doublons par contenu, aucune sélection automatique. Un bouton par groupe coche tout sauf la copie la plus ancienne | P2 |
 | CARE-13 | Registre : seulement les entrées dont le fichier a disparu, dans cinq emplacements documentés, chacune annulable. Aucun gain de vitesse annoncé | P2 |
 | CARE-14 | Broyeur de fichiers choisis un par un, qui dit quand l'effacement n'est pas garanti | P2 |
 | CARE-15 | Dossiers vides, anciens téléchargements (30 jours) et dossiers ajoutés par l'utilisateur. Rien de coché d'avance | P2 |

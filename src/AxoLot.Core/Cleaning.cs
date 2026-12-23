@@ -95,6 +95,9 @@ public static class CleaningScanner
         return result;
     }
 
+    /// <summary>Un fichier extrait d'une archive, ou copié, garde sa vieille date de modification : sa création compte aussi.</summary>
+    public static DateTime Newest(ref FileSystemEntry e) => (e.CreationTimeUtc > e.LastWriteTimeUtc ? e.CreationTimeUtc : e.LastWriteTimeUtc).UtcDateTime;
+
     /// <summary>Tous les fichiers d'un dossier, sans suivre les liens.</summary>
     public static List<FoundFile> Files(string folder) =>
         [.. List(folder, recurse: true, default).Where(i => !i.IsDirectory).Select(i => new FoundFile(i.Path, i.Size, i.NewestUtc))];
@@ -107,9 +110,7 @@ public static class CleaningScanner
         var options = new EnumerationOptions { RecurseSubdirectories = recurse, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
         IEnumerable<Item> items = new FileSystemEnumerable<Item>(folder, (ref FileSystemEntry e) =>
         {
-            // Un fichier extrait d'une archive garde sa vieille date de modification : sa création compte aussi.
-            var newest = e.CreationTimeUtc > e.LastWriteTimeUtc ? e.CreationTimeUtc : e.LastWriteTimeUtc;
-            return new(e.ToFullPath(), e.IsDirectory, e.IsDirectory ? 0 : e.Length, newest.UtcDateTime);
+            return new(e.ToFullPath(), e.IsDirectory, e.IsDirectory ? 0 : e.Length, Newest(ref e));
         }, options);
         foreach (var item in items)
         {

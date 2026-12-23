@@ -42,21 +42,32 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
         var view = await app.Open(page, seconds);
         Assert.Contains(All<TextBlock>(view), t => t.Text == page);
         Assert.Null(view.GetSelfAndVisualDescendants().OfType<ActionView>().Select(v => v.LoadError).FirstOrDefault(e => e is not null));
-        // Pour les relire à l'œil. Elles montrent le contenu de ce PC : à ne pas publier.
-        if (Environment.GetEnvironmentVariable("AXOLOT_CAPTURES") is { } folder)
-            app.Window.CaptureRenderedFrame()!.Save(Path.Combine(folder, page.Replace('/', '-') + ".png"), PngBitmapEncoderOptions.Default);
+        await Capture(page);
+        await Usable(view);
+    }
 
+    /// <summary>Chaque commande a un nom et reste visible en entier dans la plus petite fenêtre.</summary>
+    private async Task Usable(Control view)
+    {
         // Ce que l'utilisateur peut actionner, sans les pièces internes des contrôles.
-        Control[] Usable() => [.. All<Control>(view).Where(c => c is Button or ComboBox or TextBox or ToggleSwitch && c.TemplatedParent is null)];
-        Assert.All(Usable(), c => Assert.False(string.IsNullOrWhiteSpace(Name(c)), $"{c.GetType().Name} sans nom pour un lecteur d'écran"));
+        Control[] Commands() => [.. All<Control>(view).Where(c => c is Button or ComboBox or TextBox or ToggleSwitch && c.TemplatedParent is null)];
+        Assert.All(Commands(), c => Assert.False(string.IsNullOrWhiteSpace(Name(c)), $"{c.GetType().Name} sans nom pour un lecteur d'écran"));
         var width = app.Window.Width;
         app.Window.Width = Narrowest;
         try
         {
             await app.Until(() => app.Window.ClientSize.Width == Narrowest, "la fenêtre ne se réduit pas");
-            Assert.All(Usable(), c => Assert.InRange(c.TranslatePoint(new(c.Bounds.Width, 0), app.Window)!.Value.X, 0, Narrowest));
+            Assert.All(Commands(), c => Assert.InRange(c.TranslatePoint(new(c.Bounds.Width, 0), app.Window)!.Value.X, 0, Narrowest));
         }
         finally { app.Window.Width = width; }
+    }
+
+    /// <summary>Pour les relire à l'œil. Elles montrent le contenu de ce PC : à ne pas publier.</summary>
+    private async Task Capture(string name)
+    {
+        if (Environment.GetEnvironmentVariable("AXOLOT_CAPTURES") is not { } folder) return;
+        await app.Until(() => true, "");
+        app.Window.CaptureRenderedFrame()!.Save(Path.Combine(folder, name.Replace('/', '-') + ".png"), PngBitmapEncoderOptions.Default);
     }
 
     private async Task<Control> Scan()
@@ -163,6 +174,77 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
         await app.Ready(view);
         Assert.Equal((3, 0), (files.Count(@"nuget-packages\alpha"), files.Kept));
     });
+
+    [Fact]
+    public Task Only_large_personal_files_can_be_checked_on_the_disk_screen() => app.Run(async () =>
+    {
+        var files = app.Files;
+        files.Fill();
+        var view = await app.Open(Sandbox.Disk);
+        await app.Click(Find<Button>(view, Strings.CleanScan));
+        await app.Until(() => Find<Button>(view, Strings.CleanScan).IsEnabled, "l'analyse ne finit pas");
+        await app.Click(Find<RadioButton>(view, Strings.DiskLargest));
+        Assert.Equal(["film.mkv", "a.bin", "b.bin", "c.bin"], All<CheckBox>(view).Select(b => Path.GetFileName(Name(b))).OrderBy(n => n.Length == 5).ThenBy(n => n));
+        Assert.All(All<CheckBox>(view), b => Assert.False(b.IsChecked));
+        Assert.Contains(All<TextBlock>(view), t => t.Text?.EndsWith("niveau.pak", StringComparison.Ordinal) == true); // montré, sans case
+
+        await app.Click(Box(view, "film.mkv"));
+        await app.Click(Find<Button>(view, "Mettre 1 fichier en quarantaine"));
+        await app.Answer(Strings.Cancel);
+        await app.Ready(view);
+        Assert.Equal((6, 0), (files.Count("disque"), files.Kept));
+
+        await app.Click(Box(view, "a.bin"));
+        using (File.Open(files.At(@"disque\perso\copies\a.bin"), FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            await app.Click(Find<Button>(view, "Mettre 2 fichiers en quarantaine"));
+            Assert.Contains("• film.mkv", await app.Answer(Strings.CleanRun));
+            await app.Ready(view);
+        }
+        Assert.Equal((false, 5, 1), (File.Exists(files.At(@"disque\perso\film.mkv")), files.Count("disque"), files.Kept)); // a.bin, utilisé, reste
+        Assert.Equal(3, All<CheckBox>(view).Length);
+        await Capture(Sandbox.Disk);
+        await Usable(view);
+        await RestoreAll(Strings.QuarChosen);
+        Assert.Equal((6, 0), (files.Count("disque"), files.Kept));
+    });
+
+    [Fact]
+    public Task Keeping_the_oldest_copy_checks_the_others_only_on_a_click() => app.Run(async () =>
+    {
+        var files = app.Files;
+        files.Fill();
+        var view = await app.Open(Sandbox.Copies);
+        await app.Click(Find<Button>(view, Strings.CleanScan));
+        await app.Until(() => Find<Button>(view, Strings.CleanScan).IsEnabled, "l'analyse ne finit pas");
+        bool?[] Boxes() => [.. All<CheckBox>(view).Select(b => b.IsChecked)];
+        Assert.Equal([false, false, false], Boxes());
+
+        await app.Click(Find<Button>(view, Strings.DupOldest));
+        Assert.Equal([true, false, true], Boxes()); // b.bin est arrivé le premier
+        Assert.False(Box(view, "b.bin").IsEnabled); // la dernière copie ne peut pas partir
+        await Capture(Sandbox.Copies);
+        await Usable(view);
+        await app.Click(Find<Button>(view, Strings.DupClear));
+        Assert.Equal([false, false, false], Boxes());
+
+        await app.Click(Find<Button>(view, Strings.DupOldest));
+        await app.Click(Find<Button>(view, "Mettre 2 copies en quarantaine"));
+        await app.Answer(Strings.CleanRun);
+        await app.Ready(view);
+        Assert.Equal((true, 1, 2), (File.Exists(files.At(@"disque\perso\copies\b.bin")), files.Count(@"disque\perso\copies"), files.Kept));
+        await RestoreAll(Strings.DupTab);
+        Assert.Equal((3, 0), (files.Count(@"disque\perso\copies"), files.Kept));
+    });
+
+    private async Task RestoreAll(string source)
+    {
+        var view = await app.Open(Strings.QuarTab);
+        await app.Click(Box(view, source));
+        await app.Click(Find<Button>(view, Strings.QuarRestore));
+        await app.Answer(Strings.QuarRestore);
+        await app.Ready(view);
+    }
 
     [Fact]
     public Task Windows_space_is_measured_then_freed_on_agreement() => app.Run(async () =>

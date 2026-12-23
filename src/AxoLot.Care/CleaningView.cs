@@ -202,7 +202,10 @@ public sealed class CleaningView : DockPanel
 
     private static IEnumerable<ActionRequest> Requests(PickGroup group) => group.Chosen.SelectMany(i => i.Targets).Select(path => group.Rule is { } rule
         ? new ActionRequest(rule.Whole ? ActionKind.QuarantineFolder : ActionKind.QuarantineFile, path, null, CareText.Format(Strings.CleanAction, group.Name), rule.Risk, rule.Source)
-        : new ActionRequest(ActionKind.QuarantineChosen, path, null, CareText.Format(Strings.DownAction, Path.GetFileName(path)), Risk.Medium, Strings.ChosenSource));
+        : Chosen(path));
+
+    /// <summary>Fichier personnel choisi par l'utilisateur.</summary>
+    internal static ActionRequest Chosen(string path) => new(ActionKind.QuarantineChosen, path, null, CareText.Format(Strings.DownAction, Path.GetFileName(path)), Risk.Medium, Strings.ChosenSource);
 
     /// <param name="free">Supprime aussitôt les caches sans risque. Tout passe d'abord par la quarantaine : une coupure ne perd rien.</param>
     private async Task<string?> CleanAsync(bool free)

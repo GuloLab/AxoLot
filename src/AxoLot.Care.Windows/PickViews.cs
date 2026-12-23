@@ -145,8 +145,7 @@ public sealed class CustomFoldersView : ActionView
                 CustomFolders.Save(CustomFolders.Read().Select(f => f.Path == folder.Path ? f with { Days = Ages[age.SelectedIndex] } : f));
                 return Task.FromResult<string?>(null);
             });
-            var clean = Action(Strings.CustomClean, folder.Path, () => Run(() => ApplyAsync([.. files.Select(f =>
-                    new ActionRequest(ActionKind.QuarantineChosen, f.Path, null, CareText.Format(Strings.DownAction, Path.GetFileName(f.Path)), Risk.Medium, Strings.ChosenSource))],
+            var clean = Action(Strings.CustomClean, folder.Path, () => Run(() => ApplyAsync([.. files.Select(f => CleaningView.Chosen(f.Path))],
                 admin: false, CareText.Format(Strings.CustomConfirm, files.Count, CareText.Size(files.Sum(f => f.Size)), folder.Path))));
             clean.IsEnabled = files.Count > 0;
             List.Children.Add(Row(Icons.Folder, "AxoAccent", folder.Path, CareText.Format(Strings.CustomFiles, files.Count, CareText.Size(files.Sum(f => f.Size))), age, clean,

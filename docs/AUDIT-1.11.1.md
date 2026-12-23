@@ -81,7 +81,7 @@ Le moteur de sécurité est fiable. Le point faible était l'écran : on ne pouv
 
 ## 6. Lots proposés
 
-Les lots 25 à 28 sont réalisés et décrits dans le [plan](PLAN.md). Le lot 29 attend ton choix.
+Les lots 25 à 29 sont réalisés et décrits dans le [plan](PLAN.md).
 
 - **Lot 26 : paquets de développement.** NuGet `global-packages`, puis Cargo, dans « À vérifier ». Validé quand un projet factice se recompile après nettoyage et que rien n'est coché d'avance.
 - **Lot 27 : place tenue par Windows.** Magasin de composants, optimisation de la distribution et `Windows\Temp`, par des commandes admin typées. Validé quand chaque action a été essayée dans une VM et annoncée comme irréversible si elle l'est. Sans `/ResetBase`, qui empêche de désinstaller les mises à jour.

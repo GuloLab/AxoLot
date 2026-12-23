@@ -212,7 +212,7 @@ Source: {2}</value></data>
   <data name="StartupDone" xml:space="preserve"><value>{0}. Takes effect the next time you sign in.</value></data>
   <data name="StartupSource" xml:space="preserve"><value>Task Manager switch (StartupApproved), a format observed but not documented by Microsoft. Run keys: https://learn.microsoft.com/windows/win32/setupapi/run-and-runonce-registry-keys</value></data>
   <data name="DiskTitle" xml:space="preserve"><value>Where did the space go?</value></data>
-  <data name="DiskIntro" xml:space="preserve"><value>Read-only: nothing can be deleted from this screen.</value></data>
+  <data name="DiskIntro" xml:space="preserve"><value>The scan changes nothing. You can then quarantine your large personal files, one by one.</value></data>
   <data name="DiskStop" xml:space="preserve"><value>Stop</value></data>
   <data name="DiskChoose" xml:space="preserve"><value>Drive to measure</value></data>
   <data name="DiskDrive" xml:space="preserve"><value>{0}  {1} free of {2}</value></data>
@@ -226,6 +226,17 @@ Source: {2}</value></data>
   <data name="DiskFolders" xml:space="preserve"><value>Folders</value></data>
   <data name="DiskOpen" xml:space="preserve"><value>Open location</value></data>
   <data name="DiskOpenOf" xml:space="preserve"><value>Open the location of {0}</value></data>
+  <data name="DiskMine" xml:space="preserve"><value>Your largest files</value></data>
+  <data name="DiskMineNote" xml:space="preserve"><value>In your personal folders, from 1 MB. Nothing is ticked in advance, and everything goes through quarantine.</value></data>
+  <data name="DiskOthers" xml:space="preserve"><value>Other large files</value></data>
+  <data name="DiskOthersNote" xml:space="preserve"><value>For information only: Windows or a program may need them.</value></data>
+  <data name="DiskRun" xml:space="preserve"><value>Quarantine {0:N0} file(s) ({1})</value></data>
+  <data name="DiskStale" xml:space="preserve"><value>Folder sizes date from the scan: run it again to update them.</value></data>
+  <data name="OneDriveNote" xml:space="preserve"><value>A file removed from a OneDrive folder may also disappear online and from your other devices.</value></data>
+  <data name="DupOldest" xml:space="preserve"><value>Keep the oldest</value></data>
+  <data name="DupOldestOf" xml:space="preserve"><value>Keep the oldest copy of {0}</value></data>
+  <data name="DupClear" xml:space="preserve"><value>Untick all</value></data>
+  <data name="DupClearOf" xml:space="preserve"><value>Untick all: {0}</value></data>
   <data name="HomeTitle" xml:space="preserve"><value>Your PC’s condition</value></data>
   <data name="WelcomeTitle" xml:space="preserve"><value>Welcome to AxoLot</value></data>
   <data name="WelcomeDoes" xml:space="preserve"><value>AxoLot checks your PC, cleans it and monitors its hardware.</value></data>
@@ -897,7 +908,7 @@ Reversible: yes, from the history</value></data>
   <data name="DayLong" xml:space="preserve"><value>{0:dddd, MMMM d, yyyy}</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>User guide (in French)</value></data>
   <data name="DupTab" xml:space="preserve"><value>Duplicates</value></data>
-  <data name="DupIntro" xml:space="preserve"><value>Compares the content of your personal files. Nothing is ticked for you.</value></data>
+  <data name="DupIntro" xml:space="preserve"><value>Compares the content of your personal files. Nothing is ticked without you. The date is when the file arrived in this place, or was last changed.</value></data>
   <data name="DupStart" xml:space="preserve"><value>Find useless copies</value></data>
   <data name="DupStartText" xml:space="preserve"><value>AxoLot compares the content of files of at least {0}, without changing anything. Files kept in the cloud are not downloaded, and one copy of each file always stays. Folders read:
 {1}</value></data>
@@ -1078,7 +1089,7 @@ Space freed: {2}. This action is permanent.</value></data>
   <data name="DriversReadyText" xml:space="preserve"><value>Click “Scan”. Windows checks each driver’s signature before installing it.</value></data>
   <data name="ServicesIntro" xml:space="preserve"><value>Only change what you know. Every change can be undone from the history.</value></data>
   <data name="TasksIntro" xml:space="preserve"><value>Tasks added by programs. Every change can be undone from the history.</value></data>
-  <data name="BigStartText" xml:space="preserve"><value>AxoLot shows the drive’s 100 largest files and opens their location. On a well-filled disk, this takes a few minutes.</value></data>
+  <data name="BigStartText" xml:space="preserve"><value>AxoLot shows your largest files, then those of the rest of the drive. Nothing is ticked for you. On a well-filled disk, this takes a few minutes.</value></data>
   <data name="DiskCareIntro" xml:space="preserve"><value>Check, repair and maintenance with Microsoft’s tools.</value></data>
   <data name="NetworkIntro" xml:space="preserve"><value>Use only if the connection has problems, in this order. Then restart the PC.</value></data>
   <data name="RecoveryTab" xml:space="preserve"><value>Recovery</value></data>

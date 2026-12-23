@@ -4,6 +4,7 @@ using AxoLot.Care;
 using AxoLot.Core;
 using AxoLot.Home;
 using AxoLot.Pulse;
+using AxoLot.UI;
 using AxoLot.Windows;
 
 namespace AxoLot.Screens.Tests;
@@ -39,10 +40,23 @@ public sealed class Sandbox : IDisposable
         Make(@"temp-admin\recent.log", 9_000_000, days: 1);
         foreach (var package in new[] { @"alpha\1.0.0", @"beta\2.0.0" })
             foreach (var file in new[] { ".nupkg.metadata", @"lib\a.dll", @"lib\b.dll" }) Make($@"nuget-packages\{package}\{file}", 40_000);
+        Make(@"disque\perso\film.mkv", 5_000_000);
+        Make(@"disque\perso\projet\.git\objet.pack", 6_000_000);
+        Make(@"disque\jeu\niveau.pak", 8_000_000);
+        for (var i = 0; i < 3; i++) Make($@"disque\perso\copies\{"abc"[i]}.bin", 2_000_000, days: i == 1 ? 90 : 40);
         Make(@"telechargements\installateur.msi", 3_000_000, days: 90);
         Make(@"telechargements\photos\a.jpg", 900_000, days: 60);
         Make(@"telechargements\photos\b.jpg", 800_000, days: 60);
     }
+
+    /// <summary>Écrans qui parcourent un disque ou les dossiers personnels, sur le dossier jetable.</summary>
+    public AxoLot.UI.Page[] Pages =>
+    [
+        new(Disk, Icons.Disk, Menus.Storage, () => new DiskView(null, [(At("disque"), "Disque d'essai")], [At(@"disque\perso")])),
+        new(Copies, Icons.Copy, Menus.Storage, () => new DuplicatesView([At(@"disque\perso")])),
+    ];
+
+    public const string Disk = "Disque d'essai", Copies = "Doublons d'essai";
 
     private void Make(string relative, long size, int days = 30)
     {
@@ -71,7 +85,8 @@ public sealed class Sandbox : IDisposable
         CareModule.Platform = WindowsSafety.Platform with
         {
             Simulation = new(Data),
-            CreateUserEngine = () => new(Data, [new QuarantineHandler([.. rules.Where(r => !r.Whole).Select(Folder)], quarantine), new FolderQuarantineHandler(rules.Where(r => r.Whole).Select(r => (Folder(r), r.Marker)), quarantine), new QuarantineHandler([At("telechargements")], quarantine, kind: ActionKind.QuarantineChosen)]),
+            CreateUserEngine = () => new(Data, [new QuarantineHandler([.. rules.Where(r => !r.Whole).Select(Folder)], quarantine), new FolderQuarantineHandler(rules.Where(r => r.Whole).Select(r => (Folder(r), r.Marker)), quarantine), new QuarantineHandler([At("telechargements"), At(@"disque\perso")], quarantine, kind: ActionKind.QuarantineChosen),
+                new QuarantineHandler([At(@"disque\perso")], quarantine, kind: ActionKind.QuarantineDuplicate)]),
             PreviewAdmin = r => Admin().Preview(r), AdminJournal = () => Admin().Journal, ExecuteAdmin = (plan, _) => Task.FromResult(Admin().Execute(plan.Confirm())),
             UndoAdmin = ids => Task.FromResult(Admin().Undo(ids)), PurgeAdmin = ids => Task.FromResult(Admin().Purge(ids)),
             Space = part => Task.FromResult(part switch

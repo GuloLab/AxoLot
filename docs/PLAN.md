@@ -1081,6 +1081,36 @@ Total : 23 règles sous Windows.
 
 **Pour refaire l'essai :** `AxoLot.Harness paquets nuget-packages <faux profil>` liste ; `retirer`, `remettre` et `purger` agissent.
 
+## Lot 29 : agir depuis Espace disque et Doublons (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026, non publié. Corrige G3 et G4 de l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :**
+- **Espace disque** : une liste « Tes plus gros fichiers », avec une case par fichier et un bouton « Mettre en quarantaine ». Elle s'affiche dans l'onglet des plus gros fichiers et dans chaque dossier ouvert. Les autres gros fichiers sont montrés sans case.
+- **Doublons** : un bouton « Garder la plus ancienne » par groupe. Il coche toutes les autres copies, puis devient « Tout décocher ».
+- **Date** de chaque fichier dans les deux écrans : la plus récente entre son arrivée à cet endroit et sa dernière modification.
+- **OneDrive** : la demande de confirmation prévient qu'un fichier retiré peut aussi disparaître en ligne et sur les autres appareils.
+
+**Choix :**
+- Une liste à part pour les fichiers personnels. Sur ce PC, seulement 6 des 100 plus gros fichiers du disque sont personnels : des cases sur la liste existante n'auraient presque rien proposé. La nouvelle en montre 100, soit 16,2 Go.
+- Sont personnels : Documents, Bureau, Images, Musique, Vidéos, Téléchargements et OneDrive. Les fichiers cachés, système ou restés en ligne ne sont pas proposés, ni ceux des dossiers d'outils comme `.git` ou `node_modules`.
+- Le moteur contrôle lui-même le dossier : un fichier d'ailleurs est refusé, même si un écran le demandait par erreur.
+- Un dossier personnel déplacé à la racine du disque de Windows, ou au niveau du profil, contiendrait Windows ou les réglages des programmes. Il n'est plus retenu, ici comme dans Doublons et Dossiers vides.
+- Le bouton d'aide existe par groupe seulement, pas pour toute la liste : chaque groupe reste regardé avant d'être coché.
+
+**Changé dans les textes :** Espace disque ne dit plus « Lecture seule ». Dans Doublons, la confirmation nomme les fichiers et son bouton dit « Mettre en quarantaine ».
+
+**Résultats :**
+- 290 tests sous Windows, 48 tests d'écrans, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- Un fichier hors des dossiers personnels est refusé, comme un chemin qui en sort par « .. »
+- Les deux parcours joués à la souris sur un dossier jetable : refus, accord, fichier utilisé laissé en place, remise en place
+- Analyse du disque de ce PC, en lecture seule : 908 659 fichiers en 29 s. Aucun fichier personnel n'a été déplacé
+
+**Non testé :**
+- un vrai dossier OneDrive. La page de Microsoft parle d'un fichier supprimé du dossier, pas d'un fichier déplacé ailleurs : d'où le « peut »
+- des dossiers personnels placés sur un autre lecteur. La quarantaine refuse alors, avec sa raison, comme dans Doublons
+- l'application installée
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.
