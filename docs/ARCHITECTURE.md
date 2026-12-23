@@ -189,7 +189,8 @@ L'autorisation administrateur est obligatoire (1.5) : elle est demandée une foi
 - **Canal privé** : nom aléatoire, accès limité à l'utilisateur, une connexion, identité du processus client contrôlée.
 - **Nouvelle validation** côté élevé. Les données de l'interface ne sont pas considérées comme fiables. Un nom contenant un caractère nul est refusé : Windows ne lirait que son début.
 - **Dossier temporaire** : les outils lancés en administrateur utilisent `ProgramData\AxoLot\temp`, réservé aux administrateurs, jamais celui de l'utilisateur.
-- **Recréation d'un dossier** à l'annulation : un niveau à la fois, le niveau supérieur tenu ouvert, pour qu'aucun ne soit remplacé par un lien.
+- **Recréation d'un dossier** à l'annulation : un niveau à la fois, le niveau supérieur tenu ouvert, pour qu'il ne soit ni déplacé ni supprimé. Vide, il peut encore devenir une jonction : l'étape suivante est alors refusée et aucun fichier n'y passe.
+- **Jonctions** : le processus admin active [RedirectionGuard](https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-process-mitigation-redirection-trust-policy) avant de servir. Ni lui ni les outils qu'il lance ne suivent une jonction créée sans droits admin. C'est un second verrou : si Windows ne connaît pas cette protection, le contrôle de chaque chemin reste seul.
 - **Outils système** lancés par chemin absolu, sans interpréteur de commandes.
 - **Bibliothèques natives** : livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
 - **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe avant la demande UAC. La version installée dans `Program Files` réduit ce risque.

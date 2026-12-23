@@ -114,7 +114,11 @@ internal sealed class QuarantineHandler : IActionHandler
         NativeFile.Move(file, folder, Path.GetFileName(target));
     }
 
-    /// <summary>Recrée un niveau à la fois, le précédent contrôlé et tenu ouvert : aucun ne peut être remplacé par un lien entre-temps.</summary>
+    /// <summary>Recrée un niveau à la fois, le précédent contrôlé et tenu ouvert : il ne peut être ni déplacé ni supprimé.</summary>
+    /// <remarks>
+    /// Vide, il peut encore devenir une jonction. Le dossier créé serait alors ailleurs, mais resterait vide : « Open » refuse la suite.
+    /// Le processus admin ne suit pas une telle jonction : voir <see cref="ElevatedServer.BlockUntrustedJunctions"/>.
+    /// </remarks>
     internal static Microsoft.Win32.SafeHandles.SafeFileHandle OpenOrCreate(string path)
     {
         if (!Directory.Exists(path))

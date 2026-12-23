@@ -36,6 +36,8 @@ public static class ElevatedServer
             using var client = Process.GetProcessById(pid);
             _ = client.SafeHandle;
             if (!string.Equals(ImageOf(client), Environment.ProcessPath, StringComparison.OrdinalIgnoreCase)) return true;
+            // Un Windows qui ne connaît pas cette protection la refuse sans dommage : NativeFile contrôle déjà chaque chemin.
+            _ = BlockUntrustedJunctions();
 
             using var stop = new CancellationTokenSource();
             _ = client.WaitForExitAsync(stop.Token).ContinueWith(_ => stop.Cancel(), TaskScheduler.Default);
@@ -53,6 +55,12 @@ public static class ElevatedServer
         return true;
     }
 
+    /// <summary>
+    /// RedirectionGuard : ce processus et les outils qu'il lance ne suivent plus une jonction créée sans droits admin. Sans retour possible.
+    /// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-process-mitigation-redirection-trust-policy
+    /// </summary>
+    internal static bool BlockUntrustedJunctions() => SetProcessMitigationPolicy(16, 1, sizeof(uint)); // ProcessRedirectionTrustPolicy, EnforceRedirectionTrust
+
     /// <summary>Chemin donné par le noyau. Celui de MainModule vient de la mémoire du client, qui peut mentir.</summary>
     private static string ImageOf(Process process)
     {
@@ -63,6 +71,9 @@ public static class ElevatedServer
 
     [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool QueryFullProcessImageNameW(SafeHandle process, uint flags, [Out] char[] path, ref int size);
+
+    [DllImport("kernel32", SetLastError = true)]
+    private static extern bool SetProcessMitigationPolicy(int policy, in uint flags, nint size);
 
     internal static string[] Arguments(string flag, string pipe) =>
         [flag, pipe, Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture),

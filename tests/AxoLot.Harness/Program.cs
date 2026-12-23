@@ -1,5 +1,6 @@
 // Outil de test, jamais distribué.
 //   crash <dossier> <execute|undo|purge> <étape> : se tue brutalement à l'étape donnée
+//   jonction <dossier> : active la protection du processus admin, puis tente de passer par cette jonction
 //   uac : essai réel du processus administrateur sur un fichier factice de Windows\Temp
 //   capteurs <limites|complets> <relevés> : affiche les mesures, sans rien modifier
 //   service <nom> : change puis rétablit le démarrage d'un service. Réservé à une VM
@@ -27,6 +28,20 @@ if (args is ["crash", var root, var operation, var step])
         case "purge": engine.Purge(ids); break;
     }
     return 2; // l'étape n'a jamais été atteinte
+}
+
+if (args is ["jonction", var link])
+{
+    var inside = Path.Combine(link, "a.txt");
+    if (!File.Exists(inside)) return 2; // la jonction doit marcher avant la protection
+    if (!ElevatedServer.BlockUntrustedJunctions()) return 3;
+    if (File.Exists(inside)) return 4;
+    try { Directory.CreateDirectory(Path.Combine(link, "sous")); return 5; }
+    catch (IOException) { }
+    // Les outils lancés par le processus admin sont protégés aussi.
+    using var tool = Process.Start(Path.Combine(Environment.SystemDirectory, "cmd.exe"), ["/c", "type", inside]);
+    tool.WaitForExit();
+    return tool.ExitCode == 0 ? 6 : 0;
 }
 
 if (args is ["uac"])

@@ -163,6 +163,20 @@ public sealed class QuarantineTests : IDisposable
         Assert.True(File.Exists(entry.Backup));
     }
 
+    /// <summary>Dans un processus à part : la protection ne se retire plus.</summary>
+    [Fact]
+    public void Le_processus_admin_ne_suit_pas_une_jonction_creee_sans_droits()
+    {
+        Assert.SkipWhen(Environment.IsPrivilegedProcess, "Une jonction créée avec les droits admin est suivie.");
+        var outside = Path.GetDirectoryName(Create(@"dehors\a.txt"))!;
+        var link = Path.Combine(_zone, "jonction");
+        Junction(link, outside);
+        using var child = Process.Start(Path.Combine(AppContext.BaseDirectory, "AxoLot.Harness.exe"), ["jonction", link]);
+        Assert.True(child.WaitForExit(30_000));
+        Assert.Equal(0, child.ExitCode);
+        Assert.Empty(Directory.GetDirectories(outside));
+    }
+
     [Fact]
     public void Fichier_modifie_verrouille_ou_en_double()
     {
