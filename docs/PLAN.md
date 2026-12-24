@@ -924,7 +924,7 @@ Les paquets refusaient de s'installer sous un AxoLot ouvert. Ils laissent mainte
 
 ## Lot 25 : faire de la place, avec des cases à cocher (demandé le 23 décembre 2026)
 
-Statut : validé le 23 décembre 2026, non publié. Constats E1 à E9 dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+Statut : validé le 23 décembre 2026, publié dans la 1.12.0. Constats E1 à E9 dans l'[audit 1.11.1](AUDIT-1.11.1.md).
 
 **Contenu :**
 - **Nettoyage** : cases à cocher par section, source et fichier, recherche, tri par taille, âge ou nom. Le total coché et les actions restent visibles en bas.
@@ -983,7 +983,7 @@ Statut : validé le 23 décembre 2026. Corrige G1 de l'[audit 1.11.1](AUDIT-1.11
 
 ## Lot 27 : place tenue par Windows (demandé le 23 décembre 2026)
 
-Statut : validé le 23 décembre 2026 après essai en VM Windows 11 et Windows 10, non publié. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+Statut : validé le 23 décembre 2026 après essai en VM Windows 11 et Windows 10, publié dans la 1.12.0. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
 
 **Contenu :** un nouvel écran, « Nettoyer > Place de Windows ». « Mesurer » lit trois endroits qu'un compte sans droits admin ne voit pas, sans rien modifier. Chaque ligne a ensuite son bouton, actif seulement s'il y a quelque chose à retirer, et l'endroit est remesuré après l'action.
 
@@ -1036,7 +1036,7 @@ Le nouvel écran a été essayé depuis sous Windows 11 : [essai de l'applicatio
 
 ## Lot 26 : paquets de développement (demandé le 23 décembre 2026)
 
-Statut : validé le 23 décembre 2026, non publié. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+Statut : validé le 23 décembre 2026, publié dans la 1.12.0. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
 
 **Contenu :** deux lignes de plus dans « Nettoyage > À vérifier ». Rien n'est coché d'avance, et « Libérer maintenant » ne les concerne pas.
 
@@ -1085,7 +1085,7 @@ Total : 23 règles sous Windows.
 
 ## Lot 29 : agir depuis Espace disque et Doublons (demandé le 23 décembre 2026)
 
-Statut : validé le 23 décembre 2026, non publié. Corrige G3 et G4 de l'[audit 1.11.1](AUDIT-1.11.1.md).
+Statut : validé le 23 décembre 2026, publié dans la 1.12.0. Corrige G3 et G4 de l'[audit 1.11.1](AUDIT-1.11.1.md).
 
 **Contenu :**
 - **Espace disque** : une liste « Tes plus gros fichiers », avec une case par fichier et un bouton « Mettre en quarantaine ». Elle s'affiche dans l'onglet des plus gros fichiers et dans chaque dossier ouvert. Les autres gros fichiers sont montrés sans case.
@@ -1115,7 +1115,7 @@ Statut : validé le 23 décembre 2026, non publié. Corrige G3 et G4 de l'[audit
 
 ## Application installée, essayée en VM (24 décembre 2026)
 
-Statut : essais terminés, non publié. Les lots 25 à 29 et le blocage des jonctions, dans une version d'essai 1.11.9 jamais publiée.
+Statut : essais terminés. Les lots 25 à 29 et le blocage des jonctions, dans une version d'essai 1.11.9 jamais publiée. Repris par la 1.12.0.
 
 **Résultats :**
 
@@ -1140,7 +1140,7 @@ Une jonction créée sans droits n'est suivie ni par le processus admin, ni par 
 
 **Non testé :**
 - l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
-- la mise à jour proposée par l'application, qui demande une version publiée
+- la mise à jour proposée par l'application, essayée depuis avec la [1.12.0](#version-windows-1120)
 - le retrait des anciens composants depuis la version installée : seule leur mesure a été faite
 - la nouvelle taille de la fenêtre sous Linux et macOS, sur un vrai écran agrandi à 125 % ou plus, et avec plusieurs écrans
 
@@ -1148,7 +1148,7 @@ Une jonction créée sans droits n'est suivie ni par le processus admin, ni par 
 
 ## Version Windows 1.12.0
 
-Statut : préparée le 24 décembre 2026, non publiée. Apporte les lots 25 à 29, le blocage des jonctions et la fenêtre adaptée aux petits écrans.
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.12.0) le 24 décembre 2026. Apporte les lots 25 à 29, le blocage des jonctions et la fenêtre adaptée aux petits écrans.
 
 **Résultats en VM Windows 10 22H2 (en anglais) et Windows 11 26H2 (en français), identiques :**
 - Mise à jour de la 1.11.1 publiée vers la 1.12.0 avec AxoLot ouvert : fermé, remplacé, rouvert sans droits admin
@@ -1157,18 +1157,20 @@ Statut : préparée le 24 décembre 2026, non publiée. Apporte les lots 25 à 2
 - Installation neuve, puis désinstallation : programme et raccourcis retirés, données gardées
 - Version portable : les trois programmes s'ouvrent, et leur fenêtre tient sur un écran 1024 × 768
 
+**Mise à jour par le bouton, après publication :** dans les deux VM, une 1.11.1 installée a trouvé la 1.12.0, l'a téléchargée depuis GitHub, l'a installée et s'est rouverte sans droits admin. Essayé depuis AxoLot, et pour la première fois depuis AxoCare : 8 à 32 s. L'historique indique « Effectuée » et le fichier téléchargé est effacé.
+
 295 tests sous Windows et 48 tests d'écrans. .NET 10.0.16 est à jour, et aucun paquet vulnérable n'est signalé.
 
 **Non testé :**
-- la mise à jour par le bouton d'AxoLot, qui demande une version publiée : l'installateur a été lancé avec les mêmes options
 - l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
 - un vrai PC : ces essais ont eu lieu en machines virtuelles
+- le refus de l'autorisation de Windows et la coupure de la connexion pendant le téléchargement
 
-**Pour publier, dans cet ordre :**
-1. Poser l'étiquette `windows-1.12.0` sur le commit de cette version et pousser l'étiquette seule
-2. Créer la version sur GitHub à partir d'elle, avec l'installateur, la version portable et `SHA256SUMS.txt`
-3. Pousser ensuite `main` : les liens de téléchargement du README ne marchent qu'une fois la version publiée
-4. Essayer « Chercher une nouvelle version » depuis une 1.11.1 installée
+**Ordre suivi pour publier, à reprendre la prochaine fois :**
+1. Pousser l'étiquette seule, sans `main`
+2. Créer la version en brouillon, comparer les empreintes affichées par GitHub à celles de `SHA256SUMS.txt`, puis publier
+3. Pousser `main` : les liens de téléchargement du README ne marchent qu'une fois la version publiée
+4. Essayer « Chercher une nouvelle version » depuis la version précédente installée
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
