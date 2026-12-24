@@ -23,6 +23,15 @@ public sealed class MenuTests
         Assert.All(moved, m => Assert.Contains(m.Now, PageSearch.Find(pages, m.Former).Select(p => p.Name)));
     }
 
+    /// <summary>Place hors barre des tâches : grand écran, portable en 1366 × 768, écran 1024 × 768, Full HD agrandi à 200 %.</summary>
+    [Theory]
+    [InlineData(1920, 1032, 1240, 820)]
+    [InlineData(1366, 720, 1240, 672)]
+    [InlineData(1024, 720, 1008, 672)]
+    [InlineData(960, 492, 944, 444)]
+    public void The_window_opens_no_larger_than_the_screen(double width, double height, double expectedWidth, double expectedHeight) =>
+        Assert.Equal(new Avalonia.Size(expectedWidth, expectedHeight), AxoApp.Fit(new(width, height)));
+
     [Theory]
     [InlineData("{0} dossier(s) vide(s)", 1, "1 dossier vide")]
     [InlineData("{0} dossier(s) vide(s)", 0, "0 dossier vide")]

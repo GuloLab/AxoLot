@@ -950,7 +950,7 @@ Statut : validé le 23 décembre 2026, non publié. Constats E1 à E9 dans l'[au
 **Non testé :**
 - suppression réelle des nouveaux caches, puis réinstallation de paquets avec npm ou NuGet
 - Go et Teams sur de vraies installations
-- éléments admin de la quarantaine, version publiée, VM Windows, Windows 10, lecteur d'écran
+- version publiée, lecteur d'écran. Les éléments admin de la quarantaine, Windows 10 et Windows 11 en VM ont été essayés depuis : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026)
 - écrans sous Linux et macOS : les tests Linux ne les ouvrent pas, et le code macOS est seulement compilé
 
 ## Lot 28 : écrans testés automatiquement
@@ -977,7 +977,8 @@ Statut : validé le 23 décembre 2026. Corrige G1 de l'[audit 1.11.1](AUDIT-1.11
 
 **Non testé :**
 - les actions des 32 autres écrans, seulement ouverts
-- les fenêtres d'AxoCare et d'AxoPulse, la version anglaise, les écrans sous Linux et macOS
+- les fenêtres d'AxoCare et d'AxoPulse et la version anglaise, ouvertes depuis en VM seulement : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026)
+- les écrans sous Linux et macOS
 - un lancement automatique sur GitHub : ces tests se lancent à la main
 
 ## Lot 27 : place tenue par Windows (demandé le 23 décembre 2026)
@@ -1028,7 +1029,8 @@ Statut : validé le 23 décembre 2026 après essai en VM Windows 11 et Windows 1
 **Non testé :**
 - la désinstallation d'une mise à jour après le nettoyage des composants
 - les boutons des téléchargements partagés et des composants dans la vraie application : lancés par l'outil d'essai, avec le même processus admin
-- le nouvel écran dans la vraie application sous Windows 11
+
+Le nouvel écran a été essayé depuis sous Windows 11 : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026).
 
 **Pour refaire l'essai en VM :** `AxoLot.Harness place` mesure ; `place composants`, `place distribution` et `place temp` agissent.
 
@@ -1109,7 +1111,40 @@ Statut : validé le 23 décembre 2026, non publié. Corrige G3 et G4 de l'[audit
 **Non testé :**
 - un vrai dossier OneDrive. La page de Microsoft parle d'un fichier supprimé du dossier, pas d'un fichier déplacé ailleurs : d'où le « peut »
 - des dossiers personnels placés sur un autre lecteur. La quarantaine refuse alors, avec sa raison, comme dans Doublons
-- l'application installée
+- Doublons dans l'application installée. Espace disque y a été essayé depuis : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026)
+
+## Application installée, essayée en VM (24 décembre 2026)
+
+Statut : essais terminés, non publié. Les lots 25 à 29 et le blocage des jonctions, dans une version d'essai 1.11.9 jamais publiée.
+
+**Résultats :**
+
+| Essai | Windows 10 22H2, en anglais | Windows 11 26H2, en français |
+|---|---|---|
+| Installation de la 1.11.1 publiée | Réussie | Réussie |
+| Mise à jour avec AxoLot ouvert : fermé, remplacé, rouvert sans droits admin | Réussie | Réussie |
+| Blocage des jonctions dans le processus admin des trois programmes | Actif | Actif |
+| Écrans ouverts dans AxoLot, AxoCare et AxoPulse, sans défaut | 34 et l'accueil, 26, 4 | 35, 26, 4 |
+| Espace disque : fichier factice de 300 Mo en quarantaine, puis remis | Réussi | Réussi |
+| Place de Windows : 20 fichiers factices en quarantaine admin, puis remis | Réussi, dates gardées | Réussi, dates gardées |
+| Mesure de Place de Windows | 23 s | 174 s |
+| Désinstallation | Programme et raccourcis retirés, données gardées | Programme et raccourcis retirés, données gardées |
+
+Une jonction créée sans droits n'est suivie ni par le processus admin, ni par les outils qu'il lance. DISM et SFC fonctionnent toujours
+
+**Défaut trouvé et corrigé :** la fenêtre s'ouvrait toujours en 1240 × 820. Sur un écran 1024 × 768, le bas passait sous la barre des tâches et rognait les boutons de Quarantaine. Elle s'ouvre maintenant à la taille de l'écran s'il est plus petit.
+
+- Avant : le bas de la fenêtre dépassait de 26 points sous la barre des tâches
+- Après, dans la même VM Windows 11 en 1024 × 768 : la fenêtre entière tient au-dessus, avec la barre de boutons de Nettoyage
+- 295 tests et 48 tests d'écrans. La taille est calculée pour quatre écrans, dont 1366 × 768 et un Full HD agrandi à 200 %
+
+**Non testé :**
+- l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
+- la mise à jour proposée par l'application, qui demande une version publiée
+- le retrait des anciens composants depuis la version installée : seule leur mesure a été faite
+- la nouvelle taille de la fenêtre sous Linux et macOS, sur un vrai écran agrandi à 125 % ou plus, avec plusieurs écrans, et dans AxoCare et AxoPulse (même code)
+
+**Pour refaire l'essai des jonctions en VM :** sans droits admin, créer une jonction vers un dossier factice qui contient `a.txt`, puis lancer `AxoLot.Harness jonction <jonction>`. Code 0 : elle n'est plus suivie.
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
