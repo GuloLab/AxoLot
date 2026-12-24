@@ -1130,7 +1130,7 @@ Statut : essais terminés, non publié. Les lots 25 à 29 et le blocage des jonc
 | Mesure de Place de Windows | 23 s | 174 s |
 | Désinstallation | Programme et raccourcis retirés, données gardées | Programme et raccourcis retirés, données gardées |
 
-Une jonction créée sans droits n'est suivie ni par le processus admin, ni par les outils qu'il lance. DISM et SFC fonctionnent toujours
+Une jonction créée sans droits n'est suivie ni par le processus admin, ni par les outils qu'il lance. DISM et SFC fonctionnent toujours.
 
 **Défaut trouvé et corrigé :** la fenêtre s'ouvrait toujours en 1240 × 820. Sur un écran 1024 × 768, le bas passait sous la barre des tâches et rognait les boutons de Quarantaine. Elle s'ouvre maintenant à la taille de l'écran s'il est plus petit.
 
@@ -1142,9 +1142,33 @@ Une jonction créée sans droits n'est suivie ni par le processus admin, ni par 
 - l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
 - la mise à jour proposée par l'application, qui demande une version publiée
 - le retrait des anciens composants depuis la version installée : seule leur mesure a été faite
-- la nouvelle taille de la fenêtre sous Linux et macOS, sur un vrai écran agrandi à 125 % ou plus, avec plusieurs écrans, et dans AxoCare et AxoPulse (même code)
+- la nouvelle taille de la fenêtre sous Linux et macOS, sur un vrai écran agrandi à 125 % ou plus, et avec plusieurs écrans
 
 **Pour refaire l'essai des jonctions en VM :** sans droits admin, créer une jonction vers un dossier factice qui contient `a.txt`, puis lancer `AxoLot.Harness jonction <jonction>`. Code 0 : elle n'est plus suivie.
+
+## Version Windows 1.12.0
+
+Statut : préparée le 24 décembre 2026, non publiée. Apporte les lots 25 à 29, le blocage des jonctions et la fenêtre adaptée aux petits écrans.
+
+**Résultats en VM Windows 10 22H2 (en anglais) et Windows 11 26H2 (en français), identiques :**
+- Mise à jour de la 1.11.1 publiée vers la 1.12.0 avec AxoLot ouvert : fermé, remplacé, rouvert sans droits admin
+- 35 écrans dans AxoLot, 26 dans AxoCare, 4 dans AxoPulse, sans défaut. Blocage des jonctions actif dans le processus admin des trois
+- Quarantaine et remise en place : un fichier personnel factice de 300 Mo, puis 20 fichiers factices de `Windows\Temp` avec droits admin, revenus avec leurs dates
+- Installation neuve, puis désinstallation : programme et raccourcis retirés, données gardées
+- Version portable : les trois programmes s'ouvrent, et leur fenêtre tient sur un écran 1024 × 768
+
+295 tests sous Windows et 48 tests d'écrans. .NET 10.0.16 est à jour, et aucun paquet vulnérable n'est signalé.
+
+**Non testé :**
+- la mise à jour par le bouton d'AxoLot, qui demande une version publiée : l'installateur a été lancé avec les mêmes options
+- l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
+- un vrai PC : ces essais ont eu lieu en machines virtuelles
+
+**Pour publier, dans cet ordre :**
+1. Poser l'étiquette `windows-1.12.0` sur le commit de cette version et pousser l'étiquette seule
+2. Créer la version sur GitHub à partir d'elle, avec l'installateur, la version portable et `SHA256SUMS.txt`
+3. Pousser ensuite `main` : les liens de téléchargement du README ne marchent qu'une fois la version publiée
+4. Essayer « Chercher une nouvelle version » depuis une 1.11.1 installée
 
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
