@@ -67,19 +67,26 @@ a{color:#a33023}
 <h2 id="place">Libérer de la place</h2>
 <ol>
 <li>Ouvre <strong>Nettoyage</strong>. L’analyse démarre seule et ne modifie rien.</li>
-<li>Choisis ce que tu veux nettoyer. « Fichiers et source » montre chaque fichier concerné.</li>
-<li>Si AxoLot te demande de fermer un programme, ferme-le et relance l’analyse.</li>
-<li>Clique sur <strong>Mettre en quarantaine</strong> et confirme.</li>
-<li>AxoLot propose de libérer la place tout de suite. C’est définitif. Dans le doute, choisis <strong>Garder en quarantaine</strong>.</li>
-<li>Si tu as gardé les fichiers, utilise ton PC quelques jours. Si tout va bien, ouvre <strong>Historique</strong> et clique sur <strong>Purger la quarantaine</strong>.</li>
+<li>Coche ce qui doit partir. La flèche à gauche d’une ligne montre ses fichiers et la source de la règle : tu peux aussi les cocher un par un.</li>
+<li>Si AxoLot te demande de fermer un programme, ferme-le et clique sur <strong>Revérifier</strong>.</li>
+<li>Choisis une des deux actions, puis confirme :
+<ul>
+<li><strong>Libérer maintenant</strong> rend la place tout de suite. C’est définitif, et réservé aux caches que les programmes recréent.</li>
+<li><strong>Mettre en quarantaine</strong> garde une copie. Dans le doute, choisis celle-ci.</li>
+</ul></li>
+<li>Après une mise en quarantaine, utilise ton PC quelques jours. Ouvre ensuite <strong>Quarantaine</strong>, coche les fichiers, puis choisis <strong>Remettre en place</strong> ou <strong>Supprimer définitivement</strong>.</li>
 </ol>
-<p><strong>La place n’est libérée qu’à la purge.</strong> Avant, les fichiers sont seulement mis de côté et tu peux les remettre. Après, ils sont perdus.</p>
-<p>Le même écran montre la <strong>corbeille</strong>, si elle contient quelque chose. La vider est définitif, et l’historique ne peut pas la remettre.</p>
-<p>Pour savoir ce qui remplit le disque, ouvre <strong>Espace disque</strong> et clique sur <strong>Analyser</strong>. Les onglets <strong>Dossiers</strong> et <strong>Plus gros fichiers</strong> montrent le résultat, et <strong>Place libre</strong> suit l’évolution. Cet écran ne supprime rien.</p>
-<p>Pour retrouver les fichiers en plusieurs exemplaires, ouvre <strong>Doublons</strong> et clique sur <strong>Analyser</strong>. AxoLot lit tes Documents, ton Bureau, tes Images, ta Musique, tes Vidéos, tes Téléchargements et OneDrive, et compare le contenu des fichiers d’au moins 1 Mo. Rien n’est coché à ta place : coche les copies dont tu n’as pas besoin. La dernière copie d’un fichier ne peut pas être cochée, et AxoLot compare encore les fichiers juste avant de déplacer une copie. Les copies partent en quarantaine, comme pour le nettoyage.</p>
+<p><strong>Un fichier en quarantaine occupe toujours le disque.</strong> La place revient quand tu le supprimes définitivement. Avant, les fichiers sont seulement mis de côté et tu peux les remettre. Après, ils sont perdus.</p>
+<p>Sous « À vérifier », le même écran montre tes <strong>téléchargements</strong> de plus de 30 jours et les dossiers que tu as ajoutés dans <strong>Mes dossiers</strong>. Rien n’y est coché d’avance, et ces fichiers passent toujours par la quarantaine.</p>
+<p>Si tu programmes, tu y verras aussi les <strong>paquets NuGet et Cargo</strong>. Ils sont téléchargés à nouveau à la prochaine compilation : garde-les si tu travailles sans Internet, ou si un paquet n’existe plus en ligne. Un paquet utilisé par un programme ouvert reste en place.</p>
+<p>« Pour aller plus loin » montre l’ancienne version de Windows, qu’AxoLot mesure sans y toucher, et la <strong>corbeille</strong>, si elle contient quelque chose. La vider est définitif, et l’historique ne peut pas la remettre.</p>
+<p>Windows garde aussi de la place pour lui. Ouvre <strong>Place de Windows</strong> et clique sur <strong>Mesurer</strong> : rien n’est modifié, et cela peut durer quelques minutes. Le dossier temporaire passe par la quarantaine. Les <strong>téléchargements partagés</strong> et les <strong>anciennes versions des composants</strong> partent <strong>définitivement</strong>. Après avoir retiré ces anciennes versions, une mise à jour récente pourrait ne plus se désinstaller : attends si la dernière te pose un problème. Windows peut encore conseiller ce nettoyage juste après : si la taille ne baisse plus, inutile de recommencer.</p>
+<p>Pour savoir ce qui remplit le disque, ouvre <strong>Espace disque</strong> et clique sur <strong>Analyser</strong>. Les onglets <strong>Dossiers</strong> et <strong>Plus gros fichiers</strong> montrent le résultat, et <strong>Place libre</strong> suit l’évolution. Sous « Tes plus gros fichiers », coche ceux dont tu n’as plus besoin : ils partent en quarantaine. Les autres gros fichiers sont montrés sans case, car Windows ou un programme peut en avoir besoin.</p>
+<p>Pour retrouver les fichiers en plusieurs exemplaires, ouvre <strong>Doublons</strong> et clique sur <strong>Analyser</strong>. AxoLot lit tes Documents, ton Bureau, tes Images, ta Musique, tes Vidéos, tes Téléchargements et OneDrive, et compare le contenu des fichiers d’au moins 1 Mo. Rien n’est coché à ta place : coche les copies dont tu n’as pas besoin, ou clique sur <strong>Garder la plus ancienne</strong> pour cocher toutes les autres d’un groupe. La dernière copie d’un fichier ne peut pas être cochée, et AxoLot compare encore les fichiers juste avant de déplacer une copie. Les copies partent en quarantaine, comme pour le nettoyage.</p>
+<p><strong>Si tu utilises OneDrive</strong>, un fichier retiré de son dossier peut aussi disparaître en ligne et sur tes autres appareils. AxoLot te le rappelle avant de le déplacer.</p>
 
 <p><strong>Registre et raccourcis</strong> retire les entrées et les raccourcis dont le fichier a disparu. Cela range le PC sans l’accélérer, et chaque retrait s’annule depuis l’historique.</p>
-<p>D’autres écrans rangent le reste : <strong>Dossiers vides</strong>, <strong>Téléchargements</strong> de plus de 30 jours, <strong>Mes dossiers</strong> pour ceux que tu ajoutes, et <strong>Clic droit</strong> pour masquer les entrées ajoutées par tes programmes. Rien n’est coché à ta place.</p>
+<p>D’autres écrans rangent le reste : <strong>Dossiers vides</strong>, <strong>Mes dossiers</strong> pour ceux que tu ajoutes, et <strong>Clic droit</strong> pour masquer les entrées ajoutées par tes programmes. Rien n’est coché à ta place.</p>
 <p><strong>Broyeur</strong> écrase des fichiers avant de les supprimer. <strong>Ils sont perdus pour toujours.</strong> Sur un SSD ou une clé USB, l’ancien contenu peut quand même rester dans le disque : seul le chiffrement du disque entier protège vraiment.</p>
 
 <h2 id="version">Passer à une version plus récente de Windows</h2>
@@ -95,7 +102,7 @@ a{color:#a33023}
 <p>Ouvre <strong>Historique</strong>. Chaque action réversible a un bouton <strong>Annuler</strong>, et <strong>Tout annuler</strong> revient sur une opération entière.</p>
 <table>
 <tr><th scope="col">Action</th><th scope="col">Annulable ?</th></tr>
-<tr><td>Nettoyage, avant la purge</td><td>Oui</td></tr>
+<tr><td>Fichiers mis en quarantaine</td><td>Oui</td></tr>
 <tr><td>Programme désactivé au démarrage</td><td>Oui</td></tr>
 <tr><td>Entrée du registre ou raccourci retiré</td><td>Oui</td></tr>
 <tr><td>Dossier vide retiré, entrée du clic droit masquée</td><td>Oui</td></tr>
@@ -104,7 +111,8 @@ a{color:#a33023}
 <tr><td>Fichier broyé</td><td>Non</td></tr>
 <tr><td>Réglage de confidentialité, service, tâche planifiée</td><td>Oui</td></tr>
 <tr><td>Corbeille vidée</td><td>Non</td></tr>
-<tr><td>Purge de la quarantaine</td><td>Non</td></tr>
+<tr><td>Téléchargements partagés et anciennes versions des composants de Windows</td><td>Non</td></tr>
+<tr><td>« Libérer maintenant » et « Supprimer définitivement »</td><td>Non</td></tr>
 <tr><td>Désinstallation ou mise à jour d’un programme</td><td>Non</td></tr>
 <tr><td>Installation d’un pilote</td><td>Pas depuis AxoLot. Dans le Gestionnaire de périphériques : Propriétés, Pilote, Version précédente</td></tr>
 <tr><td>Outils de réparation de Windows</td><td>Non, sauf la remise à neuf du cache de Windows Update</td></tr>
@@ -183,7 +191,7 @@ a{color:#a33023}
 
 <h3>Comment désinstaller AxoLot ?</h3>
 <ol>
-<li>Dans <strong>Historique</strong>, annule les actions que tu veux défaire, puis purge la quarantaine.</li>
+<li>Dans <strong>Historique</strong>, annule les actions que tu veux défaire, puis vide <strong>Quarantaine</strong>.</li>
 <li>Si tu as activé l’analyse planifiée avec la version portable, remets-la sur « Jamais ».</li>
 <li>Désinstalle AxoLot depuis les Paramètres de Windows, ou supprime le dossier portable.</li>
 <li>Si tu n’en as plus besoin, désinstalle PawnIO depuis les Paramètres de Windows.</li>

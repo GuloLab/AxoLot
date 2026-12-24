@@ -88,6 +88,10 @@ public sealed class Journal
 
     public JournalEntry? Find(string id) => Query("WHERE id=$0", id).SingleOrDefault();
 
+    /// <summary>Une connexion par paquet, et non par action : une purge peut en demander des milliers.</summary>
+    public IReadOnlyList<JournalEntry> Find(IEnumerable<string> ids) => [.. ids.Distinct().Chunk(500).SelectMany(part =>
+        Query($"WHERE id IN ({string.Join(',', part.Select((_, i) => "$" + i))})", [.. part]))];
+
     public IReadOnlyList<JournalEntry> WithStates(params ActionState[] states) =>
         Query($"WHERE state IN ({string.Join(',', states.Select((_, i) => "$" + i))}) ORDER BY seq",
             [.. states.Select(s => (object)s.ToString())]);

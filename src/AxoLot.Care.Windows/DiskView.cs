@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -10,7 +9,7 @@ using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
-/// <summary>Place libre dans le temps, espace par dossier et plus gros fichiers. Lecture seule : rien ne peut être supprimé d'ici.</summary>
+/// <summary>Place libre dans le temps, espace par dossier et plus gros fichiers. Seuls les fichiers personnels peuvent être cochés, un par un, puis mis en quarantaine.</summary>
 public sealed class DiskView : DockPanel
 {
     private const int MaxFolders = 50;
@@ -22,24 +21,30 @@ public sealed class DiskView : DockPanel
     private readonly ContentControl _body = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
     private readonly Control? _free;
     private readonly RadioButton _byFolder, _byFile;
+    private readonly Button _remove = new() { IsVisible = false, Classes = { "accent" } };
+    private readonly HashSet<string> _selected = new(StringComparer.OrdinalIgnoreCase);
+    private readonly string[] _personal;
     private DiskReport? _report;
     private FolderUsage? _folder;
     private CancellationTokenSource? _cancel;
 
     /// <param name="free">Évolution de la place libre, quand le programme la suit. Affichée d'abord : elle est immédiate.</param>
-    public DiskView(Control? free = null)
+    public DiskView(Control? free = null) : this(free, [.. DriveInfo.GetDrives().Where(d => d.IsReady && d.DriveType is DriveType.Fixed or DriveType.Removable)
+        .Select(d => (d.Name, CareText.Format(Strings.DiskDrive, d.Name, CareText.Size(d.TotalFreeSpace), CareText.Size(d.TotalSize))))], Duplicates.Zones) { }
+
+    internal DiskView(Control? free, (string Path, string Label)[] drives, string[] personal)
     {
-        _free = free;
+        (_free, _personal) = (free, personal);
         _stop.IsVisible = false;
-        var drives = DriveInfo.GetDrives().Where(d => d.IsReady && d.DriveType is DriveType.Fixed or DriveType.Removable).ToList();
-        _drives.ItemsSource = drives.Select(d => CareText.Format(Strings.DiskDrive, d.Name, CareText.Size(d.TotalFreeSpace), CareText.Size(d.TotalSize))).ToArray();
+        _drives.ItemsSource = drives.Select(d => d.Label).ToArray();
         _drives.SelectedIndex = 0;
         AutomationProperties.SetName(_drives, Strings.DiskChoose);
-        _start.IsEnabled = drives.Count > 0;
-        _start.Click += (_, _) => Measure(drives[_drives.SelectedIndex].Name);
+        _start.IsEnabled = drives.Length > 0;
+        _start.Click += (_, _) => Measure(drives[_drives.SelectedIndex].Path);
+        _remove.Click += (_, _) => Remove();
         _stop.Click += (_, _) => _cancel?.Cancel();
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-        var header = AxoTheme.Header(new ScreenTitle(Strings.DiskTab, Strings.DiskTitle), _status, _drives, _start, _stop);
+        var header = AxoTheme.Header(new ScreenTitle(Strings.DiskTab, Strings.DiskTitle), _status, _drives, _start, _stop, _remove);
         var tabs = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 0, 0, 14) };
         if (free is not null) tabs.Children.Add(Tab(Strings.StorageTab));
         tabs.Children.AddRange([_byFolder = Tab(Strings.DiskFolders), _byFile = Tab(Strings.DiskLargest)]);
@@ -67,13 +72,15 @@ public sealed class DiskView : DockPanel
         using var cancel = _cancel = new CancellationTokenSource();
         (_start.IsEnabled, _drives.IsEnabled, _stop.IsVisible) = (false, false, true);
         (_report, _folder) = (null, null);
+        _selected.Clear();
+        Update();
         if (_byFile.IsChecked != true) _byFolder.IsChecked = true;
         Show();
         _status.Text = Strings.CleanScanning;
         try
         {
             var progress = new Progress<int>(n => { if (_cancel is not null) _status.Text = CareText.Format(Strings.DiskProgress, n); });
-            var report = await Task.Run(() => DiskUsage.Measure(path, progress, cancel.Token));
+            var report = await Task.Run(() => DiskUsage.Measure(path, progress, cancel.Token, _personal));
             _cancel = null;
             _status.Text = CareText.Format(Strings.DiskResult, report.Root.Files, CareText.Size(report.Root.Size))
                 + (report.Unreadable > 0 ? " " + CareText.Format(Strings.DiskUnreadable, report.Unreadable) : "");
@@ -96,14 +103,14 @@ public sealed class DiskView : DockPanel
         else
         {
             var content = new StackPanel { Spacing = 12 };
-            if (files) content.Children.Add(Largest(report.Largest));
-            else
-            {
-                content.Children.Add(Folders(folder));
-                var prefix = folder.Path.TrimEnd('\\') + '\\';
-                var largest = report.Largest.Where(f => f.Path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).Take(30).ToList();
-                if (largest.Count > 0) content.Children.Add(Largest(largest));
-            }
+            if (!files) content.Children.Add(Folders(folder));
+            var prefix = (files ? report.Root : folder).Path.TrimEnd('\\') + '\\';
+            List<FoundFile> Below(IEnumerable<FoundFile> all) => [.. all.Where(f => f.Path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).Take(files ? 100 : 30)];
+            var mine = Below(report.Personal);
+            var known = report.Personal.Select(f => f.Path).ToHashSet();
+            var others = Below(report.Largest.Where(f => !known.Contains(f.Path)));
+            if (mine.Count > 0) content.Children.Add(Files(Strings.DiskMine, Strings.DiskMineNote, mine, check: true));
+            if (others.Count > 0) content.Children.Add(Files(mine.Count > 0 ? Strings.DiskOthers : Strings.DiskLargest, Strings.DiskOthersNote, others, check: false));
             _body.Content = AxoTheme.Scroll(content);
         }
     }
@@ -149,18 +156,60 @@ public sealed class DiskView : DockPanel
         return AxoTheme.Card(folders);
     }
 
-    private static Border Largest(IReadOnlyList<FoundFile> largest)
+    /// <param name="check">Une case devant chaque fichier. Les autres sont montrés seulement.</param>
+    private Border Files(string title, string note, IReadOnlyList<FoundFile> found, bool check)
     {
-        var files = new StackPanel { Spacing = 6, Children = { AxoTheme.Text(Strings.DiskLargest, 16, weight: FontWeight.SemiBold) } };
-        foreach (var file in largest)
+        var files = new StackPanel { Spacing = 6, Children = { AxoTheme.Text(title, 16, weight: FontWeight.SemiBold), AxoTheme.Text(note, 12, secondary: true) } };
+        foreach (var file in found)
         {
             var open = new Button { Content = Strings.DiskOpen, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(open, CareText.Format(Strings.DiskOpenOf, file.Path));
-            open.Click += (_, _) => Reveal(file.Path);
+            open.Click += (_, _) => DiskUsage.Reveal(file.Path);
             SetDock(open, Dock.Right);
-            files.Children.Add(new DockPanel { Children = { open, AxoTheme.Text($"{CareText.Size(file.Size)} · {file.Path}", 13) } });
+            Control line = AxoTheme.Text(CareText.Format("{0} · {1:d} · {2}", CareText.Size(file.Size), file.NewestUtc.ToLocalTime(), file.Path), 13);
+            if (check)
+            {
+                var box = new CheckBox { Content = line, IsChecked = _selected.Contains(file.Path), MinWidth = 0 };
+                AutomationProperties.SetName(box, CareText.Format(Strings.DupBox, file.Path));
+                box.IsCheckedChanged += (_, _) =>
+                {
+                    if (box.IsChecked == true) _selected.Add(file.Path);
+                    else _selected.Remove(file.Path);
+                    Update();
+                };
+                line = box;
+            }
+            files.Children.Add(new DockPanel { Children = { open, line } });
         }
         return AxoTheme.Card(files);
+    }
+
+    private void Update()
+    {
+        _remove.IsVisible = _selected.Count > 0;
+        AxoTheme.SetContent(_remove, CareText.Format(Strings.DiskRun, _selected.Count, CareText.Size(_report?.Personal.Where(f => _selected.Contains(f.Path)).Sum(f => f.Size) ?? 0)), Icons.Archive);
+    }
+
+    private async void Remove()
+    {
+        IsEnabled = false;
+        try { _status.Text = await RemoveAsync(); }
+        catch (Exception e) when (CareText.IsExpected(e)) { _status.Text = e.Message; }
+        IsEnabled = true;
+    }
+
+    private async Task<string> RemoveAsync()
+    {
+        var (results, stopped) = await ChosenFiles.QuarantineAsync(this, _status, [.. _selected.Select(CleaningView.Chosen)], Strings.CleanConfirm);
+        if (stopped is not null) return stopped;
+        var moved = results.Where(r => r.State == ActionState.Verified).ToList();
+        var gone = moved.Select(r => r.Request.Target).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        _report!.Personal.RemoveAll(f => gone.Contains(f.Path));
+        _report.Largest.RemoveAll(f => gone.Contains(f.Path));
+        _selected.ExceptWith(gone);
+        Update();
+        Show();
+        return CleaningView.Report([], moved, [.. results.Except(moved)]) + (moved.Count > 0 ? "\n" + Strings.DiskStale : "");
     }
 
     /// <summary>Nom, barre proportionnelle au dossier ouvert, puis taille écrite.</summary>
@@ -177,8 +226,4 @@ public sealed class DiskView : DockPanel
         }
         return grid;
     }
-
-    /// <summary>Ouvre l'Explorateur de Windows sur le fichier, sans l'exécuter. Un chemin ne peut pas contenir de guillemet.</summary>
-    internal static void Reveal(string path) =>
-        Process.Start(new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), $"/select,\"{path}\""))?.Dispose();
 }

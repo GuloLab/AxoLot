@@ -88,8 +88,8 @@ public sealed class SafetyEngine
     }
 
     /// <summary>Annule les actions données, de la plus récente à la plus ancienne.</summary>
-    public IReadOnlyList<JournalEntry> Undo(IEnumerable<string> ids) =>
-        Change(ids, e => e.CanUndo, ActionState.Undoing, "undo", (handler, entry) =>
+    public IReadOnlyList<JournalEntry> Undo(IEnumerable<string> ids, IProgress<int>? progress = null) =>
+        Change(ids, progress, e => e.CanUndo, ActionState.Undoing, "undo", (handler, entry) =>
         {
             var error = Try(() => handler.Undo(entry));
             return handler.Inspect(entry) == ActualState.Before
@@ -98,8 +98,8 @@ public sealed class SafetyEngine
         });
 
     /// <summary>Supprime définitivement des éléments en quarantaine.</summary>
-    public IReadOnlyList<JournalEntry> Purge(IEnumerable<string> ids) =>
-        Change(ids, e => e.CanPurge, ActionState.Purging, "purge", (handler, entry) =>
+    public IReadOnlyList<JournalEntry> Purge(IEnumerable<string> ids, IProgress<int>? progress = null) =>
+        Change(ids, progress, e => e.CanPurge, ActionState.Purging, "purge", (handler, entry) =>
         {
             var error = Try(() => handler.Purge(entry));
             return handler.Inspect(entry) == ActualState.After
@@ -180,13 +180,13 @@ public sealed class SafetyEngine
         };
     }
 
-    private List<JournalEntry> Change(IEnumerable<string> ids, Func<JournalEntry, bool> allowed, ActionState during,
+    private List<JournalEntry> Change(IEnumerable<string> ids, IProgress<int>? progress, Func<JournalEntry, bool> allowed, ActionState during,
         string step, Func<IActionHandler, JournalEntry, JournalEntry> change)
     {
         if (Simulated()) throw new SafetyException(SimulationNotice(ids.Count()));
         using var guard = Lock();
         // Relecture sous verrou : une autre fenêtre a pu traiter ces actions entre-temps.
-        var entries = ids.Distinct().Select(Journal.Find).OfType<JournalEntry>()
+        var entries = Journal.Find(ids)
             .Where(e => allowed(e) && _handlers.ContainsKey(e.Request.Kind))
             .OrderByDescending(e => e.CreatedAt).ToList();
         var results = new List<JournalEntry>();
@@ -203,6 +203,7 @@ public sealed class SafetyEngine
             }
             Journal.SetState(done);
             results.AddRange(done);
+            progress?.Report(results.Count);
         }
         return results;
     }

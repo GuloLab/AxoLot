@@ -58,17 +58,17 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | SEC-3 | Journal de toutes les actions, y compris celles qui échouent | P0 |
 | SEC-4 | Annulation par action ou par session quand elle est possible | P0 |
 | SEC-5 | Reprise propre après une coupure pendant une action | P0 |
-| SEC-6 | Purge de quarantaine proposée après 7 jours, jamais automatique | P0 |
+| SEC-6 | Écran Quarantaine : remettre ou supprimer une partie des fichiers. Suppression proposée après 7 jours, jamais automatique | P0 |
 | SEC-7 | Mode simulation permanent, activable dans les réglages | P1 |
 
-> **Conséquence à connaître :** un fichier en quarantaine occupe toujours le disque. L'interface affiche donc « espace récupérable après purge » séparément de « espace libéré ». Un bouton permet de purger tout de suite.
+> **Conséquence à connaître :** un fichier en quarantaine occupe toujours le disque. L'interface affiche donc « espace récupérable après purge » séparément de « espace libéré ». « Libérer maintenant » enchaîne quarantaine et purge après une seule confirmation, annoncée comme définitive, et seulement pour les caches sans risque.
 
 ### AxoCare (CARE)
 | ID | Exigence | Priorité |
 |---|---|---|
-| CARE-1 | Nettoyage des fichiers temporaires et caches de navigateurs, applications et jeux | P0 |
+| CARE-1 | Nettoyage des fichiers temporaires et caches de navigateurs, applications, jeux et outils de développement, avec cases à cocher par section, source et fichier | P0 |
 | CARE-2 | Programmes au démarrage : liste, éditeur, signature, désactivation réversible | P0 |
-| CARE-3 | Analyse de l'espace disque et des gros fichiers | P0 |
+| CARE-3 | Analyse de l'espace disque et des gros fichiers. Ceux des dossiers personnels peuvent partir en quarantaine, cochés un par un | P0 |
 | CARE-4 | Réparation : DISM, SFC, CHKDSK, réseau, cache Windows Update | P0 |
 | CARE-5 | Mises à jour d'applications avec winget | P0 |
 | CARE-6 | État de sécurité : Defender, pare-feu, BitLocker, Secure Boot, mises à jour | P0 |
@@ -77,7 +77,7 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-9 | Services et tâches planifiées, en vue expert | P1 |
 | CARE-10 | Réglages de confidentialité documentés et réversibles | P1 |
 | CARE-11 | Planification des analyses, avec notification | P1 |
-| CARE-12 | Recherche de doublons par contenu, aucune sélection automatique | P2 |
+| CARE-12 | Recherche de doublons par contenu, aucune sélection automatique. Un bouton par groupe coche tout sauf la copie la plus ancienne | P2 |
 | CARE-13 | Registre : seulement les entrées dont le fichier a disparu, dans cinq emplacements documentés, chacune annulable. Aucun gain de vitesse annoncé | P2 |
 | CARE-14 | Broyeur de fichiers choisis un par un, qui dit quand l'effacement n'est pas garanti | P2 |
 | CARE-15 | Dossiers vides, anciens téléchargements (30 jours) et dossiers ajoutés par l'utilisateur. Rien de coché d'avance | P2 |
@@ -88,6 +88,9 @@ Priorités : **P0** indispensable à la 1.0 · **P1** prévu pour la 1.0, peut g
 | CARE-20 | Place prise par chaque programme, et évolution de la place libre | P2 |
 | CARE-21 | Passage à une version plus récente de Windows (24H2 vers 26H2), seulement si Windows Update la propose | P1 |
 | CARE-22 | Corbeille : taille, puis vidage annoncé comme définitif. Windows seulement | P2 |
+| CARE-23 | Ancienne version de Windows (Windows.old) : mesurée à la demande, retrait laissé aux réglages de Windows | P2 |
+| CARE-24 | Place tenue par Windows : dossier temporaire en quarantaine, cache de l'optimisation de la distribution et anciens composants retirés par les outils de Windows. Mesure à la demande, sans `/ResetBase` | P2 |
+| CARE-25 | Paquets de développement (NuGet, Cargo) : à cocher, jamais d'avance, mis en quarantaine en un seul morceau. Windows seulement | P2 |
 
 ### AxoPulse (PULSE)
 | ID | Exigence | Priorité |
@@ -148,6 +151,8 @@ Les valeurs chiffrées sont des **objectifs à mesurer**, pas des résultats.
 | Clic droit | [Valeur `ProgrammaticAccessOnly`](https://learn.microsoft.com/windows/win32/shell/context-menu-handlers). Pour les extensions, clé `Shell Extensions\Blocked` : **aucune page de Microsoft trouvée**, comportement et retour vérifiés en VM |
 | Pare-feu | [Interface du pare-feu de Windows](https://learn.microsoft.com/windows/win32/api/netfw/nn-netfw-inetfwpolicy2), en lecture |
 | Corbeille | [SHQueryRecycleBin](https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shqueryrecyclebinw) et [SHEmptyRecycleBin](https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw) |
+| Place tenue par Windows | [Magasin de composants](https://learn.microsoft.com/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder) et [sa taille réelle](https://learn.microsoft.com/windows-hardware/manufacture/desktop/determine-the-actual-size-of-the-winsxs-folder), [optimisation de la distribution](https://learn.microsoft.com/powershell/module/deliveryoptimization/delete-deliveryoptimizationcache), [fichiers temporaires de plus d'une semaine](https://learn.microsoft.com/windows-server/administration/windows-commands/cleanmgr). **Cette dernière page ne nomme pas `Windows\Temp`** : c'est le Nettoyage de disque, relevé sur un PC, qui y applique 7 jours |
+| Paquets de développement | [Dossiers de NuGet](https://learn.microsoft.com/nuget/consume-packages/managing-the-global-packages-and-cache-folders) et [dossier de Cargo](https://doc.rust-lang.org/cargo/guide/cargo-home.html) |
 | Raccourcis | Spécification Microsoft [MS-SHLLINK](https://learn.microsoft.com/openspecs/windows_protocols/ms-shllink/16cb4ca1-9339-4d0c-a68d-bf1d6cc0f943) |
 | TRIM des SSD | [DEVICE_TRIM_DESCRIPTOR](https://learn.microsoft.com/windows/win32/api/winioctl/ns-winioctl-device_trim_descriptor), [fsutil behavior](https://learn.microsoft.com/windows-server/administration/windows-commands/fsutil-behavior) et [defrag /L](https://learn.microsoft.com/windows-server/administration/windows-commands/defrag) |
 | Nouvelle version d'AxoLot | [Versions publiées sur GitHub](https://docs.github.com/en/rest/releases/releases), sur un clic, ou à l'ouverture et au plus une fois par jour si l'utilisateur l'a activé. GitHub voit alors l'adresse Internet ; la version installée n'est pas envoyée. Installateur pris au même endroit, sur accord, après contrôle de l'empreinte calculée par GitHub |

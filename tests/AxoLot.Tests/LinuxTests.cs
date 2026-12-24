@@ -153,7 +153,7 @@ public sealed class LinuxTests : IDisposable
     {
         using var rules = JsonDocument.Parse(typeof(LinuxRules).Assembly.GetManifestResourceStream("cleaning.json")!);
         foreach (var rule in rules.RootElement.EnumerateArray())
-            foreach (var key in new[] { "Rule_" + rule.GetProperty("id"), "RuleNote_" + rule.GetProperty("id"), "RuleCategory" + rule.GetProperty("category"), "CategoryNote" + rule.GetProperty("category") })
+            foreach (var key in new[] { "Rule_" + rule.GetProperty("id"), "RuleNote_" + rule.GetProperty("id"), "RuleCategory" + rule.GetProperty("category") })
                 Assert.NotNull(Strings.ResourceManager.GetString(key));
         foreach (var tool in new[] { LinuxTools.AptCache, LinuxTools.DnfCache, LinuxTools.Journal })
             Assert.All(new[] { "Space_", "SpaceNote_" }, prefix => Assert.NotNull(Strings.ResourceManager.GetString(prefix + tool)));

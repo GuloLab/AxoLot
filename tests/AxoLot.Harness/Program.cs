@@ -1,10 +1,13 @@
 // Outil de test, jamais distribué.
 //   crash <dossier> <execute|undo|purge> <étape> : se tue brutalement à l'étape donnée
+//   jonction <dossier> : active la protection du processus admin, puis tente de passer par cette jonction
 //   uac : essai réel du processus administrateur sur un fichier factice de Windows\Temp
 //   capteurs <limites|complets> <relevés> : affiche les mesures, sans rien modifier
 //   service <nom> : change puis rétablit le démarrage d'un service. Réservé à une VM
 //   action <type> <cible> <valeur|-> [annuler] : joue une action réelle par le moteur. Réservé à une VM
 //   suite <annuler|purger> <id> : annule ou purge plus tard, par exemple après un redémarrage
+//   place [composants|distribution|temp] : mesure la place tenue par Windows, puis la rend. Réservé à une VM dès qu'une partie est nommée
+//   paquets <nuget-packages|cargo> <faux profil> [retirer|remettre|purger] : liste les paquets d'un faux profil, ou agit dessus. Ne touche jamais au vrai
 //   confidentialite : allume puis annule chaque réglage. Réservé à une VM
 using System.Diagnostics;
 using AxoLot.Core;
@@ -25,6 +28,20 @@ if (args is ["crash", var root, var operation, var step])
         case "purge": engine.Purge(ids); break;
     }
     return 2; // l'étape n'a jamais été atteinte
+}
+
+if (args is ["jonction", var link])
+{
+    var inside = Path.Combine(link, "a.txt");
+    if (!File.Exists(inside)) return 2; // la jonction doit marcher avant la protection
+    if (!ElevatedServer.BlockUntrustedJunctions()) return 3;
+    if (File.Exists(inside)) return 4;
+    try { Directory.CreateDirectory(Path.Combine(link, "sous")); return 5; }
+    catch (IOException) { }
+    // Les outils lancés par le processus admin sont protégés aussi.
+    using var tool = Process.Start(Path.Combine(Environment.SystemDirectory, "cmd.exe"), ["/c", "type", inside]);
+    tool.WaitForExit();
+    return tool.ExitCode == 0 ? 6 : 0;
 }
 
 if (args is ["uac"])
@@ -80,6 +97,55 @@ if (args is ["suite", var next, var entryId])
     var user = local.Journal.Find(entryId) is not null;
     Show(next == "purger" ? user ? local.Purge([entryId]) : await ElevatedClient.PurgeAsync([entryId])
         : user ? local.Undo([entryId]) : await ElevatedClient.UndoAsync([entryId]));
+    return 0;
+}
+if (args is ["place", ..])
+{
+    async Task<SpaceFacts> Measure(SpacePart part)
+    {
+        var watch = Stopwatch.StartNew();
+        var facts = await ElevatedClient.ReadSpaceAsync(part);
+        Console.WriteLine($"{part} : {(facts.Size is { } size ? $"{size / 1048576d:N1} Mo" : "non disponible")} ; à retirer : {facts.Worth} ; fichiers : {facts.Files.Length} ; {watch.Elapsed.TotalSeconds:N0} s");
+        return facts;
+    }
+    if (args is ["place"])
+    {
+        foreach (var each in Enum.GetValues<SpacePart>()) await Measure(each);
+        return 0;
+    }
+    var part = args[1] switch { "composants" => SpacePart.ComponentCleanup, "distribution" => SpacePart.DeliveryCache, _ => SpacePart.WindowsTemp };
+    var measured = await Measure(part);
+    var clean = Stopwatch.StartNew();
+    if (part != SpacePart.WindowsTemp) await Play([new(ActionKind.RunTool, part.ToString(), null, $"Essai {part}", Risk.Low, "Test AxoLot")], undo: false);
+    else
+    {
+        var moved = await ElevatedClient.ExecuteAsync(WindowsSpace.Quarantine(measured, "Essai temp"));
+        var ids = moved.Where(e => e.State == ActionState.Verified).Select(e => e.Id).ToArray();
+        Console.WriteLine($"en quarantaine : {ids.Length} sur {moved.Count}");
+        foreach (var reason in moved.Where(e => e.Error is not null).GroupBy(e => e.Error!.Replace(e.Request.Target, "…"))) Console.WriteLine($"  {reason.Count()} × {reason.Key}");
+        var half = ids.Length / 2;
+        Console.WriteLine($"remis en place : {(await ElevatedClient.UndoAsync(ids[..half])).Count(e => e.State == ActionState.Undone)} sur {half}");
+        Console.WriteLine($"purgés : {(await ElevatedClient.PurgeAsync(ids[half..])).Count(e => e.State == ActionState.Purged)} sur {ids.Length - half}");
+    }
+    Console.WriteLine($"durée : {clean.Elapsed.TotalSeconds:N0} s");
+    await Measure(part);
+    return 0;
+}
+if (args is ["paquets", var rule, var fake, ..])
+{
+    var profile = NativeFile.Resolve(fake);
+    var engine = Sandbox.PackageEngine(profile);
+    var kept = engine.Journal.WithStates(ActionState.Verified).Select(e => e.Id).ToArray();
+    var watch = Stopwatch.StartNew();
+    if (args is [.., "remettre"]) Show(engine.Undo(kept));
+    else if (args is [.., "purger"]) Show(engine.Purge(kept));
+    else
+    {
+        var plan = engine.Preview(Sandbox.Packages(profile, rule));
+        foreach (var item in plan.Items) Console.WriteLine($"{Path.GetRelativePath(profile, item.Request.Target)} : {item.Snapshot?.Size / 1024} Ko {item.Refusal}");
+        if (args is [.., "retirer"]) Show(engine.Execute(plan.Confirm()));
+    }
+    Console.WriteLine($"durée : {watch.Elapsed.TotalSeconds:N1} s");
     return 0;
 }
 if (args is ["confidentialite"])
@@ -149,6 +215,25 @@ namespace AxoLot.Windows
 
         public static ActionRequest Quarantine(string path) =>
             new(ActionKind.QuarantineFile, path, null, "Essai", Risk.Low, "Test");
+
+        /// <summary>Moteur des paquets de développement, avec les vraies règles, sur un faux profil.</summary>
+        public static SafetyEngine PackageEngine(string profile)
+        {
+            WindowsSafety.UseWindowsSqlite();
+            var data = Path.Combine(profile, "data");
+            return new(data, [new FolderQuarantineHandler(CleaningRules.All.Where(r => r.Whole).SelectMany(r => Paths(profile, r).Select(p => (p, r.Marker))), Path.Combine(data, "quarantine"))]);
+        }
+
+        public static ActionRequest[] Packages(string profile, string id)
+        {
+            var rule = CleaningRules.All.Single(r => r.Id == id);
+            return [.. CleaningScanner.Scan(rule, Paths(profile, rule), DateTime.UtcNow).Select(f => Package(f.Path))];
+        }
+
+        public static ActionRequest Package(string path) => new(ActionKind.QuarantineFolder, path, null, "Essai", Risk.Medium, "Test");
+
+        private static IEnumerable<string> Paths(string profile, CleaningRule rule) =>
+            rule.Paths.Select(p => p.Replace("%NUGET%", Path.Combine(profile, ".nuget")).Replace("%CARGO%", Path.Combine(profile, ".cargo")));
 
         public static IEnumerable<ActionRequest> Requests(string root) =>
             Directory.GetFiles(Zone(root), "*", SearchOption.AllDirectories).Order().Select(Quarantine);

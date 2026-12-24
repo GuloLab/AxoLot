@@ -160,4 +160,6 @@ To reinstall them, as administrator: pnputil /add-driver "{1}\*.inf" /subdirs /i
   <data name="UpdateDamaged" xml:space="preserve"><value>The downloaded file is not the one that was published. It was not run.</value></data>
   <data name="UpdatePortable" xml:space="preserve"><value>Only the installed version of AxoLot can update itself. For the portable version, download the new one.</value></data>
   <data name="UpdateNotDone" xml:space="preserve"><value>The installation did not happen: permission denied or installer interrupted.</value></data>
+  <data name="DeliverySizes" xml:space="preserve"><value>Cache before: {0:N1} MB. After: {1:N1} MB.</value></data>
+  <data name="DeliveryKept" xml:space="preserve"><value>Windows kept this cache (code {0}). A download in progress may be using it.</value></data>
 </root>

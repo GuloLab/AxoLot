@@ -36,11 +36,7 @@ internal sealed class QuarantineHandler : IActionHandler
     public Snapshot Capture(ActionRequest request)
     {
         CheckZone(request.Target);
-        // ponytail: toutes les règles visent le volume du profil ; une quarantaine par volume si une règle en sort un jour.
-        if (!SameVolume(request.Target, _quarantine))
-            throw new SafetyException(Messages.QuarantineDrive);
-        if (new DriveInfo(request.Target[..1]).DriveFormat is not ("NTFS" or "ReFS"))
-            throw new SafetyException(Messages.QuarantineFormat);
+        CheckVolume(request.Target, _quarantine);
         using var file = NativeFile.Open(request.Target);
         var info = NativeFile.Read(file);
         if (!_duplicates) return new(Describe(info), info.Size);
@@ -49,6 +45,15 @@ internal sealed class QuarantineHandler : IActionHandler
         if (copy.Id == info.Id || copy.Size != info.Size || Online(info) || Online(copy))
             throw new SafetyException(Messages.DuplicateNoCopy);
         return new(Describe(info) + "|" + Describe(copy), info.Size);
+    }
+
+    // ponytail: toutes les règles visent le volume du profil ; une quarantaine par volume si une règle en sort un jour.
+    internal static void CheckVolume(string path, string quarantine)
+    {
+        if (!SameVolume(path, quarantine))
+            throw new SafetyException(Messages.QuarantineDrive);
+        if (new DriveInfo(path[..1]).DriveFormat is not ("NTFS" or "ReFS"))
+            throw new SafetyException(Messages.QuarantineFormat);
     }
 
     /// <summary>La copie gardée, dans les mêmes zones. Ouverte en lecture, personne ne peut la modifier pendant la comparaison.</summary>
@@ -109,7 +114,11 @@ internal sealed class QuarantineHandler : IActionHandler
         NativeFile.Move(file, folder, Path.GetFileName(target));
     }
 
-    /// <summary>Recrée un niveau à la fois, le précédent contrôlé et tenu ouvert : aucun ne peut être remplacé par un lien entre-temps.</summary>
+    /// <summary>Recrée un niveau à la fois, le précédent contrôlé et tenu ouvert : il ne peut être ni déplacé ni supprimé.</summary>
+    /// <remarks>
+    /// Vide, il peut encore devenir une jonction. Le dossier créé serait alors ailleurs, mais resterait vide : « Open » refuse la suite.
+    /// Le processus admin ne suit pas une telle jonction : voir <see cref="ElevatedServer.BlockUntrustedJunctions"/>.
+    /// </remarks>
     internal static Microsoft.Win32.SafeHandles.SafeFileHandle OpenOrCreate(string path)
     {
         if (!Directory.Exists(path))
@@ -168,11 +177,12 @@ internal sealed class QuarantineHandler : IActionHandler
             throw new SafetyException(string.Format(Messages.ProtectedPlace, path));
     }
 
-    private static bool InZone(string path, string zone)
+    /// <param name="exact">La zone nomme la cible elle-même, et non un dossier qui la contient.</param>
+    internal static bool InZone(string path, string zone, bool exact = false)
     {
         var parts = path.Split('\\');
         var expected = zone.TrimEnd('\\').Split('\\');
-        return parts.Length > expected.Length
+        return (exact ? parts.Length == expected.Length : parts.Length > expected.Length)
             && expected.Zip(parts).All(p => p.First == "*" || string.Equals(p.First, p.Second, StringComparison.OrdinalIgnoreCase));
     }
 

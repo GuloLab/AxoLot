@@ -11,31 +11,30 @@ using Microsoft.Data.Sqlite;
 
 namespace AxoLot.Care;
 
-/// <summary>Machine à remonter : journal de toutes les actions, annulation et purge.</summary>
+/// <summary>Machine à remonter : journal de toutes les actions et annulation. La purge a son écran, Quarantaine.</summary>
 public sealed class HistoryView : DockPanel
 {
     private const int MaxSessions = 50, MaxRows = 20;
 
     private sealed record Session(SessionSummary Summary, List<JournalEntry> Rows, bool Admin);
-    private sealed record Row(string Id, long Size, DateTimeOffset CreatedAt, bool Admin);
+    private sealed record Row(long Size, DateTimeOffset CreatedAt);
     private sealed record Content(SafetyEngine Engine, List<Session> Sessions, List<Row> Quarantine, string? Notice);
 
     private readonly StackPanel _sessions = new() { Spacing = 12 };
     private readonly TextBlock _status = AxoTheme.Text("", 13);
     private readonly TextBlock _quarantineText = AxoTheme.Text("", 13);
-    private readonly Button _purge = new();
+    private readonly Button _open = AxoTheme.Button(Strings.QuarOpen, Icons.Archive);
     private SafetyEngine? _engine;
-    private List<Row> _quarantine = [];
 
     public HistoryView()
     {
-        _purge.Click += (_, _) => Run(PurgeAsync);
+        _open.Click += (_, _) => AxoApp.Open(Strings.QuarTab);
         var refresh = AxoTheme.Button(Strings.Refresh, Icons.Refresh);
         refresh.Click += (_, _) => Run(() => Task.FromResult<string?>(null));
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
 
         var header = AxoTheme.Header(new ScreenTitle(Strings.History, Strings.HistoryTitle),
-            new StackPanel { Spacing = 6, Children = { AxoTheme.Text(Strings.HistoryIntro, 13, secondary: true), _quarantineText, _status } }, refresh, _purge);
+            new StackPanel { Spacing = 6, Children = { AxoTheme.Text(Strings.HistoryIntro, 13, secondary: true), _quarantineText, _status } }, refresh, _open);
         SetDock(header, Dock.Top);
         Children.Add(header);
         Children.Add(AxoTheme.Scroll(_sessions));
@@ -97,20 +96,19 @@ public sealed class HistoryView : DockPanel
         void Add(Journal journal, bool isAdmin)
         {
             sessions.AddRange(journal.Sessions(MaxSessions).Select(s => new Session(s, [.. journal.InSession(s.Id, MaxRows)], isAdmin)));
-            kept.AddRange(journal.WithStates(ActionState.Verified).Where(e => e.CanPurge).Select(e => new Row(e.Id, e.Size, e.CreatedAt, isAdmin)));
+            kept.AddRange(journal.WithStates(ActionState.Verified).Where(e => e.CanPurge).Select(e => new Row(e.Size, e.CreatedAt)));
         }
     }
 
     private void Show(Content loaded)
     {
-        _quarantine = loaded.Quarantine;
-        var old = _quarantine.Count(r => r.CreatedAt < DateTimeOffset.Now.AddDays(-7));
-        _quarantineText.Text = _quarantine.Count == 0
+        var kept = loaded.Quarantine;
+        var old = kept.Count(r => r.CreatedAt < DateTimeOffset.Now.AddDays(-QuarantineView.OldDays));
+        _quarantineText.Text = kept.Count == 0
             ? Strings.QuarantineEmpty
-            : CareText.Format(Strings.QuarantineSize, _quarantine.Count, CareText.Size(_quarantine.Sum(r => r.Size)))
+            : CareText.Format(Strings.QuarantineSize, kept.Count, CareText.Size(kept.Sum(r => r.Size)))
                 + (old > 0 ? " " + CareText.Format(Strings.QuarantineOld, old) : "");
-        AxoTheme.SetContent(_purge, CareText.Format(Strings.PurgeButton, _quarantine.Count), Icons.Trash);
-        _purge.IsVisible = _quarantine.Count > 0;
+        _open.IsVisible = kept.Count > 0;
 
         _sessions.Children.Clear();
         if (loaded.Sessions.Count == 0) _sessions.Children.Add(AxoTheme.Empty(Icons.History, Strings.HistoryEmpty, Strings.HistoryEmptyText));
@@ -196,18 +194,5 @@ public sealed class HistoryView : DockPanel
         if (!await CareText.AskAsync(this, CareText.Format(Strings.ConfirmUndo, ids.Count) + (admin ? Strings.AdminNotice : ""))) return null;
         var results = admin ? await CareModule.Platform.UndoAdmin(ids) : await Task.Run(() => _engine!.Undo(ids));
         return CareText.Report(results, ids.Count, ActionState.Undone);
-    }
-
-    private async Task<string?> PurgeAsync()
-    {
-        var rows = _quarantine;
-        var admin = rows.Where(r => r.Admin).Select(r => r.Id).ToList();
-        var own = rows.Where(r => !r.Admin).Select(r => r.Id).ToList();
-        if (!await CareText.AskAsync(this, CareText.Format(Strings.ConfirmPurge, rows.Count, CareText.Size(rows.Sum(r => r.Size)))
-            + (admin.Count > 0 ? Strings.AdminNotice : ""))) return null;
-        var results = new List<JournalEntry>();
-        if (own.Count > 0) results.AddRange(await Task.Run(() => _engine!.Purge(own)));
-        if (admin.Count > 0) results.AddRange(await CareModule.Platform.PurgeAdmin(admin));
-        return CareText.Report(results, rows.Count, ActionState.Purged);
     }
 }

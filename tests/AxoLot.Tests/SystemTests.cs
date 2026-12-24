@@ -122,6 +122,8 @@ public sealed class SystemTests : IDisposable
     [Theory]
     [InlineData("""{"op":"run","command":"cmd.exe"}""")]
     [InlineData("""{"op":"undo","Ids":[],"extra":1}""")]
+    [InlineData("""{"op":"space","Part":"C:\\\\Windows"}""")]
+    [InlineData("""{"op":"space","Part":0}""")]
     [InlineData("""{"op":"undo"}""")]
     [InlineData("""{"op":"undo","Ids":null}""")]
     [InlineData("""{"op":"execute","Actions":[{"Before":"","Request":{"Kind":1,"Target":"","Argument":null,"Description":"","Risk":"Low","Source":""}}]}""")]

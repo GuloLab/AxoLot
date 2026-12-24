@@ -28,6 +28,8 @@ public enum ActionKind
     QuarantineShortcut,
     /// <summary>AxoLot lui-même, par son installateur publié sur GitHub. Cible : la version. Sans retour depuis AxoLot.</summary>
     UpdateAxoLot,
+    /// <summary>Dossier entier d'un outil de développement, mis en quarantaine en un seul morceau.</summary>
+    QuarantineFolder,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }
@@ -76,7 +78,7 @@ public sealed record JournalEntry(
     string Before, string? Backup, long Size, ActionState State, string? Error)
 {
     public bool CanUndo => State == ActionState.Verified && Reversibility != Reversibility.None;
-    public bool CanPurge => State == ActionState.Verified && Request.Kind is (ActionKind.QuarantineFile or ActionKind.QuarantineDuplicate or ActionKind.QuarantineChosen or ActionKind.QuarantineShortcut or ActionKind.ResetUpdateCache);
+    public bool CanPurge => State == ActionState.Verified && Request.Kind is (ActionKind.QuarantineFile or ActionKind.QuarantineDuplicate or ActionKind.QuarantineChosen or ActionKind.QuarantineShortcut or ActionKind.QuarantineFolder or ActionKind.ResetUpdateCache);
 }
 
 public interface IActionHandler

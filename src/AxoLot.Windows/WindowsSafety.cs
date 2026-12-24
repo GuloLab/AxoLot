@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using AxoLot.Core;
@@ -24,7 +25,9 @@ public static class WindowsSafety
     /// <summary>Pour les écrans de maintenance communs à Windows et Linux.</summary>
     public static CarePlatform Platform { get; } = new(Switch, () => CreateUserEngine(), PreviewAdmin, OpenAdminJournal,
         ElevatedClient.ExecuteAsync, ElevatedClient.UndoAsync, ElevatedClient.PurgeAsync, CleaningRules.All, CleaningRules.Scan, StartupPrograms.Read, StartupPrograms.Toggle,
-        new(RecycleBin.Read, RecycleBin.Target, RecycleBin.Source));
+        new(RecycleBin.Read, RecycleBin.Target, RecycleBin.Source), PersonalFiles.Read,
+        // Page « Stockage » des Paramètres : https://learn.microsoft.com/windows/apps/develop/launch/launch-settings
+        new(() => Directory.Exists(DiskUsage.OldWindows), cancel => DiskUsage.Measure(DiskUsage.OldWindows, cancel: cancel).Root.Size, () => Process.Start(new ProcessStartInfo("ms-settings:storagesense") { UseShellExecute = true })?.Dispose()), DiskUsage.Reveal, ElevatedClient.ReadSpaceAsync);
 
     /// <summary>Actions sans droits admin, dans le profil de l'utilisateur.</summary>
     /// <param name="leftovers">Dossiers d'un programme désinstallé, choisis un par un par l'utilisateur.</param>
@@ -35,7 +38,8 @@ public static class WindowsSafety
         [
             new QuarantineHandler([.. CleaningRules.Zones, .. leftovers.Where(Leftovers.IsAllowed)], Path.Combine(UserData, "quarantine")),
             new QuarantineHandler(Duplicates.Zones, Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineDuplicate),
-            new QuarantineHandler([.. CustomFolders.Read().Select(f => f.Path), .. Duplicates.Downloads is { } downloads ? new[] { downloads } : []], Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineChosen),
+            new QuarantineHandler([.. CustomFolders.Read().Select(f => f.Path), .. Duplicates.Zones], Path.Combine(UserData, "quarantine"), kind: ActionKind.QuarantineChosen),
+            new FolderQuarantineHandler(CleaningRules.Folders, Path.Combine(UserData, "quarantine")),
             ShortcutHandler(Shortcuts.UserZones, UserData),
             new EmptyFolderHandler(Duplicates.Zones),
             new StoreAppHandler(),
@@ -82,7 +86,7 @@ public static class WindowsSafety
         return new(AdminData,
         [
             new QuarantineHandler(
-                [Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp")],
+                [WindowsSpace.Temp],
                 Path.Combine(AdminData, "quarantine")),
             ShortcutHandler(Shortcuts.AdminZones, AdminData),
             .. AdminHandlers(),

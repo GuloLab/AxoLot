@@ -4,11 +4,14 @@ using AxoLot.Core;
 
 namespace AxoLot.Windows;
 
-/// <param name="Files">Le fichier lui-même, ou tous ceux du dossier.</param>
-/// <param name="Date">Création ou modification la plus récente.</param>
-public sealed record OldItem(string Path, bool IsFolder, List<FoundFile> Files, DateTime Date)
+/// <summary>Sources personnelles du nettoyage : les téléchargements anciens, puis chaque dossier ajouté par l'utilisateur.</summary>
+public static class PersonalFiles
 {
-    public long Size { get; } = Files.Sum(f => f.Size);
+    public static List<PersonalSource> Read() =>
+    [
+        new(null, OldDownloads.Days, OldDownloads.Find()),
+        .. CustomFolders.Read().Select(f => new PersonalSource(f.Path, f.Days, [.. CustomFolders.Scan(f).Select(x => new OldItem(x.Path, false, [x], x.NewestUtc.ToLocalTime()))])),
+    ];
 }
 
 /// <summary>Contenu ancien du dossier Téléchargements, en lecture seule.</summary>
@@ -54,7 +57,7 @@ public static class CustomFolders
         File.WriteAllText(Store, JsonSerializer.Serialize(folders));
     }
 
-    public static List<FoundFile> Scan(CustomFolder folder) =>
+    public static FoundFiles Scan(CustomFolder folder) =>
         CleaningScanner.Scan(new("custom", "Custom", [folder.Path], [], folder.Days, [], Risk.Medium, false, "", ""), [folder.Path], DateTime.UtcNow);
 
     /// <returns>Raison du refus, ou null si ce dossier peut être ajouté.</returns>

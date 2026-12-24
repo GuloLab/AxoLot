@@ -9,7 +9,7 @@ using AxoLot.Windows;
 
 namespace AxoLot.Care;
 
-/// <summary>Doublons des dossiers personnels. Rien n'est coché d'office et la dernière copie d'un groupe ne peut pas l'être.</summary>
+/// <summary>Doublons des dossiers personnels. Rien n'est coché sans un clic et la dernière copie d'un groupe ne peut pas l'être.</summary>
 public sealed class DuplicatesView : DockPanel
 {
     private const int MaxGroups = 200;
@@ -20,11 +20,15 @@ public sealed class DuplicatesView : DockPanel
     private readonly TextBlock _status = AxoTheme.Text(Strings.DupIntro, 13, secondary: true);
     private readonly StackPanel _content = new() { Spacing = 10 };
     private readonly HashSet<string> _selected = new(StringComparer.OrdinalIgnoreCase);
+    private readonly string[] _zones;
     private List<DuplicateGroup> _groups = [];
     private CancellationTokenSource? _cancel;
 
-    public DuplicatesView()
+    public DuplicatesView() : this(Duplicates.Zones) { }
+
+    internal DuplicatesView(string[] zones)
     {
+        _zones = zones;
         _stop.IsVisible = false;
         _scan.Click += (_, _) => Scan();
         _stop.Click += (_, _) => _cancel?.Cancel();
@@ -33,7 +37,7 @@ public sealed class DuplicatesView : DockPanel
         var header = AxoTheme.Header(Strings.DupTab, _status, _scan, _stop, _remove);
         SetDock(header, Dock.Top);
         Children.Add(header);
-        var folders = string.Join("\n", Duplicates.Zones);
+        var folders = string.Join("\n", zones);
         _content.Children.Add(AxoTheme.Empty(Icons.Copy, Strings.DupStart, CareText.Format(Strings.DupStartText, CareText.Size(Duplicates.Minimum), folders)));
         Children.Add(AxoTheme.Scroll(_content));
     }
@@ -54,7 +58,7 @@ public sealed class DuplicatesView : DockPanel
         try
         {
             var progress = new Progress<int>(n => { if (_cancel is not null) _status.Text = CareText.Format(Strings.DupProgress, n); });
-            _groups = await Task.Run(() => Duplicates.Find(Duplicates.Zones, progress: progress, cancel: cancel.Token));
+            _groups = await Task.Run(() => Duplicates.Find(_zones, progress: progress, cancel: cancel.Token));
             _cancel = null;
             Show();
         }
@@ -77,28 +81,42 @@ public sealed class DuplicatesView : DockPanel
     private Border Build(DuplicateGroup group)
     {
         var list = new StackPanel { Spacing = 4 };
-        list.Children.Add(AxoTheme.Text(CareText.Format(Strings.DupGroup, group.Files.Count, CareText.Size(group.Size), Path.GetFileName(group.Files[0].Path)),
-            14, weight: FontWeight.SemiBold));
+        var name = Path.GetFileName(group.Files[0].Path);
+        var help = new Button { Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
+        SetDock(help, Dock.Right);
+        list.Children.Add(new DockPanel { Children = { help, AxoTheme.Text(CareText.Format(Strings.DupGroup, group.Files.Count, CareText.Size(group.Size), name), 14, weight: FontWeight.SemiBold) } });
         var boxes = new List<CheckBox>();
+        void Refresh()
+        {
+            Lock(boxes);
+            var any = boxes.Exists(b => b.IsChecked == true);
+            help.Content = any ? Strings.DupClear : Strings.DupOldest;
+            AutomationProperties.SetName(help, CareText.Format(any ? Strings.DupClearOf : Strings.DupOldestOf, name));
+        }
+        help.Click += (_, _) =>
+        {
+            var keep = boxes.Exists(b => b.IsChecked == true) ? null : group.Oldest;
+            for (var i = 0; i < boxes.Count; i++) boxes[i].IsChecked = keep is not null && group.Files[i].Path != keep.Path;
+        };
         foreach (var file in group.Files)
         {
-            var box = new CheckBox { Content = AxoTheme.Text(file.Path, 13), IsChecked = _selected.Contains(file.Path), MinWidth = 0 };
+            var box = new CheckBox { Content = AxoTheme.Text(CareText.Format("{0:d} · {1}", file.NewestUtc.ToLocalTime(), file.Path), 13), IsChecked = _selected.Contains(file.Path), MinWidth = 0 };
             AutomationProperties.SetName(box, CareText.Format(Strings.DupBox, file.Path));
             box.IsCheckedChanged += (_, _) =>
             {
                 if (box.IsChecked == true) _selected.Add(file.Path);
                 else _selected.Remove(file.Path);
-                Lock(boxes);
+                Refresh();
                 Update();
             };
             boxes.Add(box);
             var open = new Button { Content = Strings.DiskOpen, Classes = { "link" }, VerticalAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(open, CareText.Format(Strings.DiskOpenOf, file.Path));
-            open.Click += (_, _) => DiskView.Reveal(file.Path);
+            open.Click += (_, _) => DiskUsage.Reveal(file.Path);
             SetDock(open, Dock.Right);
             list.Children.Add(new DockPanel { Children = { open, box } });
         }
-        Lock(boxes);
+        Refresh();
         return AxoTheme.Card(list);
     }
 
@@ -133,24 +151,9 @@ public sealed class DuplicatesView : DockPanel
 
     private async Task<string> RemoveAsync()
     {
-        var chosen = Chosen().ToList();
-        _status.Text = Strings.CleanChecking;
-        var (engine, plan) = await Task.Run(() =>
-        {
-            var e = WindowsSafety.CreateUserEngine();
-            e.Recover();
-            return (e, e.Preview(chosen.Select(c => new ActionRequest(ActionKind.QuarantineDuplicate, c.File.Path, c.Kept,
-                CareText.Format(Strings.DupAction, Path.GetFileName(c.File.Path)), Risk.Medium, CareText.Format(Strings.DupSource, c.Kept)))));
-        });
-        var ready = plan.Items.Where(i => i.Snapshot is not null).ToList();
-        var refused = plan.Items.Count - ready.Count;
-        if (ready.Count == 0) return plan.Items.FirstOrDefault()?.Refusal ?? Strings.AlreadyDone;
-        var question = CareText.Format(Strings.DupConfirm, ready.Count, CareText.Size(ready.Sum(i => i.Snapshot!.Size)))
-            + (refused > 0 ? "\n\n" + CareText.Format(Strings.CleanRefused, refused) : "");
-        if (!await CareText.AskAsync(this, question)) return Strings.CleanCancelled;
-
-        var progress = new Progress<int>(done => _status.Text = CareText.Format(Strings.CleanProgress, done, plan.Items.Count));
-        var results = await Task.Run(() => engine.Execute(plan.Confirm(), progress));
+        var (results, stopped) = await ChosenFiles.QuarantineAsync(this, _status, [.. Chosen().Select(c => new ActionRequest(ActionKind.QuarantineDuplicate, c.File.Path, c.Kept,
+            CareText.Format(Strings.DupAction, Path.GetFileName(c.File.Path)), Risk.Medium, CareText.Format(Strings.DupSource, c.Kept)))], Strings.DupConfirm);
+        if (stopped is not null) return stopped;
         var moved = results.Where(r => r.State == ActionState.Verified).ToList();
         var gone = moved.Select(r => r.Request.Target).ToHashSet(StringComparer.OrdinalIgnoreCase);
         _groups = [.. _groups.Select(g => g with { Files = [.. g.Files.Where(f => !gone.Contains(f.Path))] }).Where(g => g.Files.Count > 1)];

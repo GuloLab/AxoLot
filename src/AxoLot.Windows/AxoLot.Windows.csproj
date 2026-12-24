@@ -10,6 +10,7 @@
     <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />
     <EmbeddedResource Include="../../rules/windows/cleaning.json" LogicalName="cleaning.json" />
     <InternalsVisibleTo Include="AxoLot.Tests" />
+    <InternalsVisibleTo Include="AxoLot.Screens.Tests" />
     <InternalsVisibleTo Include="AxoLot.Harness" />
   </ItemGroup>
 </Project>

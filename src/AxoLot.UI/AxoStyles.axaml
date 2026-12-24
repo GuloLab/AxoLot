@@ -122,6 +122,26 @@
   <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource AxoAccentSoft}" />
   </Style>
+  <!-- Liste à cocher : la sélection de la ligne est la coche -->
+  <Style Selector="ListBox.check ListBoxItem">
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Root" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <CheckBox IsChecked="{TemplateBinding IsSelected}" IsHitTestVisible="False" Focusable="False" MinWidth="0" MinHeight="0" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.check ListBoxItem:pointerover /template/ Border#Root">
+    <Setter Property="Background" Value="{DynamicResource AxoHover}" />
+  </Style>
+  <Style Selector="ListBox.check ListBoxItem:focus-visible /template/ Border#Root">
+    <Setter Property="Background" Value="{DynamicResource AxoAccentSoft}" />
+  </Style>
   <Style Selector="ProgressBar">
     <Setter Property="Height" Value="6" />
     <Setter Property="MinHeight" Value="6" />

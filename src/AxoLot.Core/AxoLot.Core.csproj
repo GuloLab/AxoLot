@@ -7,6 +7,7 @@
     <InternalsVisibleTo Include="AxoLot.Linux.Tests" />
     <InternalsVisibleTo Include="AxoLot.Mac.Tests" />
     <InternalsVisibleTo Include="AxoLot.Tests" />
+    <InternalsVisibleTo Include="AxoLot.Screens.Tests" />
     <InternalsVisibleTo Include="AxoLot.Harness" />
     <EmbeddedResource Update="Messages.resx">
       <Generator>MSBuild:Compile</Generator>

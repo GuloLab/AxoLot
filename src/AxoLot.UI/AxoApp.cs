@@ -96,11 +96,21 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
                 WindowStartupLocation = WindowStartupLocation.CenterScreen,
                 Content = _shell = new Shell(title, pages),
             };
+            if (notice is null && (window.Screens.ScreenFromWindow(window) ?? window.Screens.Primary)?.WorkingArea is { Width: > 0, Height: > 0 } area)
+            {
+                var size = Fit(area.Size.ToSize(window.DesktopScaling));
+                (window.MinWidth, window.MinHeight) = (Math.Min(window.MinWidth, size.Width), Math.Min(window.MinHeight, size.Height));
+                (window.Width, window.Height) = (size.Width, size.Height);
+            }
             ReleaseMemory(window);
             desktop.MainWindow = window;
         }
         base.OnFrameworkInitializationCompleted();
     }
+
+    /// <summary>Taille d'ouverture : 1240 × 820, ou moins si l'écran est plus petit. Sinon les boutons du bas passent sous la barre des tâches.</summary>
+    /// <param name="area">Place disponible, barre des tâches retirée. Il faut en ôter 16 × 48 pour les bords et la barre de titre.</param>
+    public static Size Fit(Size area) => new(Math.Clamp(area.Width - 16, 320, 1240), Math.Clamp(area.Height - 48, 320, 820));
 
     /// <summary>Rend à l'ordinateur la mémoire de la construction des écrans, après l'ouverture puis à chaque réduction. Mesuré : environ 15 Mo.</summary>
     private static void ReleaseMemory(Window window)

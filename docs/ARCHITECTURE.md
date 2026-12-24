@@ -64,13 +64,14 @@ src/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée Linux
   AxoLot.Mac/  AppsMac/   capteurs, maintenance et points d'entrée macOS
 rules/windows/  rules/linux/        règles de nettoyage en JSON
-tests/AxoLot.Tests/  tests/AxoLot.Linux.Tests/ (à lancer sous Linux)  tests/AxoLot.Mac.Tests/ (à lancer sous macOS)
+tests/AxoLot.Tests/  tests/AxoLot.Screens.Tests/ (vraie fenêtre, sans affichage)
+tests/AxoLot.Linux.Tests/ (à lancer sous Linux)  tests/AxoLot.Mac.Tests/ (à lancer sous macOS)
 installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive ; mac/ : application et image disque
 ```
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation, et s'ils existent fichiers personnels anciens et ancienne version du système), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
 
 **Capteurs macOS :** compteurs Mach, `sysctl` et registre IOKit, en lecture seule, sans outil lancé. `SensorCollector` (Core) calcule les débits pour Linux et macOS.
 
@@ -133,12 +134,14 @@ Vérifiée > Annulée
 | Action | Sauvegarde | Annulation |
 |---|---|---|
 | Fichier ou cache | Déplacement en quarantaine sur le même volume | Retour à l'emplacement d'origine, sans écraser un nouveau fichier |
+| « Libérer maintenant » | Quarantaine, puis purge aussitôt, règles à risque faible seulement. Un fichier dont la mise en quarantaine échoue reste en place | Irréversible, annoncée avant confirmation |
+| Paquets NuGet et Cargo | Quarantaine d'un dossier entier, par un seul renommage : Windows le refuse si un seul de ses fichiers est utilisé. Dossiers d'une liste fermée. Un paquet NuGet sans `.nupkg.metadata`, écrit en dernier par NuGet, n'est pas proposé | Retour à l'emplacement d'origine, refusé si l'outil l'a téléchargé à nouveau ou si sa purge a commencé |
 | Copie en double | Quarantaine, comme un fichier. Seulement dans les dossiers personnels, et seulement si la copie gardée existe, n'est pas le même fichier sous un autre nom, et a un contenu identique octet par octet au moment du déplacement. Elle reste ouverte en lecture seule jusqu'au déplacement | Retour à l'emplacement d'origine |
 | Registre | Valeurs exactes avant modification | Réécriture des valeurs |
 | Entrée orpheline du registre | Clé entière ou valeur, avec ses types, dans le journal | Recréée à l'identique, sauf si le programme est revenu. Une clé aux droits particuliers est refusée |
 | Raccourci cassé | Quarantaine, comme un fichier. Vérifié cassé juste avant le retrait | Comme un fichier |
 | Dossier vide | Chemins des sous-dossiers vides dans le journal. Vérifié vide juste avant le retrait | Dossiers recréés |
-| Ancien téléchargement, dossier ajouté | Quarantaine, comme un fichier | Comme un fichier |
+| Ancien téléchargement, gros fichier personnel, dossier ajouté | Quarantaine, comme un fichier. Seulement dans les dossiers personnels et ceux que l'utilisateur a ajoutés. Un dossier personnel qui contiendrait tout le profil n'est pas retenu | Comme un fichier |
 | Entrée du clic droit, durcissement | Valeurs exactes avant modification | Réécriture des valeurs |
 | Application livrée avec Windows | Aucune | Irréversible depuis AxoLot, annoncée. Le Store permet souvent de la réinstaller |
 | Version de Windows | Point de restauration de moins de 24 heures. Sans lui, rien n'est installé | Irréversible depuis AxoLot, annoncée. Windows permet le retour pendant 10 jours |
@@ -149,7 +152,8 @@ Vérifiée > Annulée
 | Désinstallation, mise à jour | Version notée | Irréversible, annoncée avant confirmation |
 | Pilote de Windows Update | Copie du pilote actuel s'il a été ajouté à Windows, et point de restauration de moins de 24 heures. Sans l'un ou l'autre, rien n'est installé | Irréversible depuis AxoLot, annoncée ; le rapport indique comment revenir en arrière |
 | Mise à jour d'AxoLot | Aucune : l'ancienne version se réinstalle à la main | Irréversible, annoncée avant confirmation |
-| DISM, SFC, CHKDSK, TRIM, réseau, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
+| Dossier temporaire de Windows | Quarantaine des administrateurs, dans `ProgramData\AxoLot` | Remise en place exacte, impossible après purge |
+| DISM, SFC, CHKDSK, TRIM, réseau, cache de l'optimisation de la distribution, purge | Aucune sauvegarde complète | Irréversible, annoncée avant confirmation |
 
 Un point de restauration Windows est un filet supplémentaire : il peut être désactivé ou limité en fréquence par Windows, et n'est donc jamais la seule protection d'une action dite réversible.
 
@@ -185,7 +189,8 @@ L'autorisation administrateur est obligatoire (1.5) : elle est demandée une foi
 - **Canal privé** : nom aléatoire, accès limité à l'utilisateur, une connexion, identité du processus client contrôlée.
 - **Nouvelle validation** côté élevé. Les données de l'interface ne sont pas considérées comme fiables. Un nom contenant un caractère nul est refusé : Windows ne lirait que son début.
 - **Dossier temporaire** : les outils lancés en administrateur utilisent `ProgramData\AxoLot\temp`, réservé aux administrateurs, jamais celui de l'utilisateur.
-- **Recréation d'un dossier** à l'annulation : un niveau à la fois, le niveau supérieur tenu ouvert, pour qu'aucun ne soit remplacé par un lien.
+- **Recréation d'un dossier** à l'annulation : un niveau à la fois, le niveau supérieur tenu ouvert, pour qu'il ne soit ni déplacé ni supprimé. Vide, il peut encore devenir une jonction : l'étape suivante est alors refusée et aucun fichier n'y passe.
+- **Jonctions** : le processus admin active [RedirectionGuard](https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-process-mitigation-redirection-trust-policy) avant de servir. Ni lui ni les outils qu'il lance ne suivent une jonction créée sans droits admin. C'est un second verrou : si Windows ne connaît pas cette protection, le contrôle de chaque chemin reste seul.
 - **Outils système** lancés par chemin absolu, sans interpréteur de commandes.
 - **Bibliothèques natives** : livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
 - **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe avant la demande UAC. La version installée dans `Program Files` réduit ce risque.
@@ -311,6 +316,7 @@ Français et anglais. Les textes sont dans `Strings.resx` (interface) et `Messag
 |---|---|
 | Unitaires | Chemins piégés, jonctions, règles, agrégats, alertes |
 | Intégration | Quarantaine et annulation sur dossiers factices, registre dans une clé de test |
+| Écrans | Les 35 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage, Quarantaine, Place de Windows, Espace disque et Doublons joués à la souris et au clavier sur un dossier jetable |
 | Coupure | Processus tué à chaque étape d'une action, puis reprise |
 | Processus élevé | Commandes inconnues, paramètres invalides, client non autorisé |
 | VM Windows 10 et 11 | Réparation, services, installateur, désinstallation |

@@ -922,6 +922,230 @@ Les paquets refusaient de s'installer sous un AxoLot ouvert. Ils laissent mainte
 
 **Non testé :** un vrai PC sous Linux.
 
+## Lot 25 : faire de la place, avec des cases à cocher (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026, non publié. Constats E1 à E9 dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :**
+- **Nettoyage** : cases à cocher par section, source et fichier, recherche, tri par taille, âge ou nom. Le total coché et les actions restent visibles en bas.
+- **Trois sections** : « Sans risque » (caches, cochés d'avance sauf celui de la carte graphique), « À vérifier » (téléchargements de plus de 30 jours et Mes dossiers, jamais cochés d'avance), « Pour aller plus loin » (ancienne version de Windows, corbeille, liens vers les autres écrans).
+- **Deux actions** : « Mettre en quarantaine », ou « Libérer maintenant » pour les caches seulement. Tes fichiers passent toujours par la quarantaine.
+- **Quarantaine** : nouvel écran. Remettre ou supprimer définitivement une partie des fichiers. Ceux de plus de 7 jours sont en premier.
+- **Quatre règles** : npm, cache HTTP de NuGet, Go, nouveau Teams. Total : 21 sous Windows.
+- **Moteur** : annulation et purge lisent le journal par groupes et montrent leur avancement.
+
+**Retiré :** l'écran Téléchargements, réuni avec Nettoyage, et « Purger la quarantaine » dans Historique, remplacé par l'écran Quarantaine. Le menu garde 34 écrans.
+
+**Choix :**
+- `Windows.old` est seulement mesuré, à la demande. Son retrait est irréversible et supprime le retour à l'ancienne version : le bouton ouvre les réglages de Windows.
+- Un programme ouvert bloque toujours sa ligne. « Revérifier » évite de refaire toute l'analyse.
+- Les flèches du clavier déplacent le repère sans rien cocher ; Espace coche.
+
+**Résultats :**
+- 255 tests sous Windows, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- Parcours complet hors affichage sur 20 000 fichiers factices : détail ouvert en 0,1 s, libération en 21,6 s. Fichier utilisé, programme ouvert et dossier récent laissés en place. Les 3 fichiers personnels sont allés en quarantaine ; un a été remis seul
+- Sur ce PC, en lecture seule : analyse en 1 s, 3,9 Go de caches trouvés au lieu de 2,4. Une partie reste bloquée tant que ses programmes sont ouverts
+- Remettre 5 000 fichiers : 2,4 s au lieu de 3,8. Les purger : 1,1 s au lieu de 2,4
+
+**Non testé :**
+- suppression réelle des nouveaux caches, puis réinstallation de paquets avec npm ou NuGet
+- Go et Teams sur de vraies installations
+- version publiée, lecteur d'écran. Les éléments admin de la quarantaine, Windows 10 et Windows 11 en VM ont été essayés depuis : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026)
+- écrans sous Linux et macOS : les tests Linux ne les ouvrent pas, et le code macOS est seulement compilé
+
+## Lot 28 : écrans testés automatiquement
+
+Statut : validé le 23 décembre 2026. Corrige G1 de l'[audit 1.11.1](AUDIT-1.11.1.md). Rien ne change pour l'utilisateur.
+
+**Contenu :** un nouveau projet, `tests/AxoLot.Screens.Tests`, ouvre la vraie fenêtre d'AxoLot sans l'afficher.
+- **Les 34 écrans** s'ouvrent l'un après l'autre. Un test échoue si un écran plante, ne finit pas de charger ou n'arrive pas à lire ses données, si un bouton n'a pas de nom pour un lecteur d'écran, ou s'il est coupé à 720 points de large.
+- **Nettoyage et Quarantaine** sont joués avec de vrais clics et de vraies touches : cocher, refuser, libérer, remettre un seul fichier, supprimer le reste.
+- **Six écrans cassés exprès** restent dans les tests. Ils prouvent que chaque contrôle voit encore son défaut.
+
+**Sécurité :** les fichiers d'essai, le journal, les réglages et la quarantaine vont dans un dossier jetable. Aucun processus admin n'est lancé. Les autres écrans lisent ce PC sans le modifier.
+
+**Dépendance ajoutée :** `Avalonia.Headless` 12.2.2 (MIT), pour les tests seulement. Elle n'est pas livrée avec AxoLot.
+
+**Corrigé au passage :** un ancien test de l'accueil écrivait ses relevés dans les vraies données d'AxoLot (`events.db`, `wear.db`), et un autre laissait deux dossiers temporaires à chaque passage.
+
+**Résultats :**
+- 43 tests d'écrans réussis en 15 à 18 secondes, quatre passages de suite, et 255 tests existants
+- Quatre défauts ajoutés dans une copie d'AxoLot : quatre échecs, chacun au bon endroit
+- Vraies données d'AxoLot identiques avant et après les deux suites
+
+**Captures :** la variable `AXOLOT_CAPTURES` donne un dossier où enregistrer chaque écran. Elles montrent les programmes et dossiers du PC : à ne pas publier.
+
+**Non testé :**
+- les actions des 32 autres écrans, seulement ouverts
+- les fenêtres d'AxoCare et d'AxoPulse et la version anglaise, ouvertes depuis en VM seulement : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026)
+- les écrans sous Linux et macOS
+- un lancement automatique sur GitHub : ces tests se lancent à la main
+
+## Lot 27 : place tenue par Windows (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026 après essai en VM Windows 11 et Windows 10, non publié. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :** un nouvel écran, « Nettoyer > Place de Windows ». « Mesurer » lit trois endroits qu'un compte sans droits admin ne voit pas, sans rien modifier. Chaque ligne a ensuite son bouton, actif seulement s'il y a quelque chose à retirer, et l'endroit est remesuré après l'action.
+
+| Ligne | Action | Retour possible |
+|---|---|---|
+| Dossier temporaire de Windows | Fichiers inchangés depuis 7 jours mis en quarantaine. Un seul fichier récent protège tout son dossier | Oui, tant que la quarantaine n'est pas vidée |
+| Téléchargements partagés | Cache de l'optimisation de la distribution vidé par Windows, sauf les fichiers épinglés | Non, annoncé |
+| Anciennes versions des composants | DISM `/StartComponentCleanup` | Non, annoncé |
+
+**Choix :**
+- Jamais de `/ResetBase`. Même sans lui, les versions remplacées partent sans le délai de 30 jours de Windows. La page de Microsoft ne dit pas si une mise à jour récente se désinstalle encore ensuite : l'écran prévient que cela pourrait ne plus être possible.
+- Le nettoyage des composants n'est proposé que si Windows le conseille. La taille affichée est un maximum : sauvegardes, fonctions désactivées et cache.
+- Le cache partagé est vidé par la commande de Microsoft, `Delete-DeliveryOptimizationCache`. PowerShell n'y cherche ses modules que dans le dossier de Windows : ceux de l'utilisateur, qu'un autre programme peut modifier, seraient lancés en admin.
+- Le processus admin gagne une seule commande de lecture, avec trois valeurs possibles. Elle ne reçoit aucun chemin.
+- Une taille que Windows ne donne pas s'affiche « Non disponible ».
+
+**Résultats :**
+- 261 tests sous Windows, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- 45 tests d'écrans : mesure, refus, accord, quarantaine et remise en place joués à la souris, avec des outils factices
+- Sur ce PC, sans droits et en lecture seule : le cache partagé répond, et il est vide
+
+**Résultats en VM, par le vrai processus admin :**
+
+| Essai | Windows 11 26H2 | Windows 10 22H2 |
+|---|---|---|
+| Dossier temporaire, fichiers factices | 201 sur 202 mis en quarantaine, le fichier ouvert laissé en place ; 100 remis, 101 purgés | Pareil |
+| Téléchargements partagés | 9,7 Mo rendus en 1 s | 1,6 Go rendus en 2 s |
+| Mesure des composants | 2 min 45 à 6 min 40 | 7 à 24 s |
+| Nettoyage des composants | 5 min | 7 min 20 |
+| Taille annoncée des composants | 12,8 Go, puis 6,7 Go | 7,4 Go, puis 2,4 Go |
+
+- Windows 10 : mesure, accord, quarantaine et purge joués dans la vraie application, en anglais
+- Un faux module PowerShell rangé dans le dossier de l'utilisateur n'est pas exécuté en admin. Lancé sans précaution, le même piège fonctionne
+- Pendant un nettoyage, une deuxième fenêtre est refusée avec un message clair
+
+**Trois défauts trouvés en VM et corrigés :**
+- Windows 11 : le cache partagé était vidé, mais le processus admin s'arrêtait avant de le confirmer
+- Windows 10 : l'interface WMI ne sait pas vider ce cache, d'où le passage à la commande de Microsoft
+- DISM écrit « 0 bytes » avec une espace de plus : la taille devenait « Non disponible ». Ce rapport réel est maintenant dans les tests
+
+**À savoir :** les deux Windows conseillent encore le nettoyage juste après. Un second passage, essayé sous Windows 10, n'a rien rendu.
+
+**Non testé :**
+- la désinstallation d'une mise à jour après le nettoyage des composants
+- les boutons des téléchargements partagés et des composants dans la vraie application : lancés par l'outil d'essai, avec le même processus admin
+
+Le nouvel écran a été essayé depuis sous Windows 11 : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026).
+
+**Pour refaire l'essai en VM :** `AxoLot.Harness place` mesure ; `place composants`, `place distribution` et `place temp` agissent.
+
+## Lot 26 : paquets de développement (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026, non publié. Constats dans l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :** deux lignes de plus dans « Nettoyage > À vérifier ». Rien n'est coché d'avance, et « Libérer maintenant » ne les concerne pas.
+
+| Ligne | Ce qui est proposé | Jamais touché |
+|---|---|---|
+| Paquets NuGet installés | `.nuget\packages`, une case par version de paquet | Paquets incomplets, outils `.tools`, réglages |
+| Paquets Rust (Cargo) | `registry\cache`, `registry\src`, `git\db`, `git\checkouts`, une case chacun | Programmes installés (`bin`), identifiants, réglages, index |
+
+Total : 23 règles sous Windows.
+
+**Choix :**
+- **Un paquet part en entier ou pas du tout.** NuGet juge un paquet complet d'après un seul fichier, `.nupkg.metadata`. Si une partie des autres fichiers manque, il ne la remplace pas et la compilation échoue : c'est vérifié. Le moteur gagne donc une action, la quarantaine d'un dossier en un seul renommage.
+- Un paquet utilisé par un programme est refusé et reste entier. Visual Studio, MSBuild et Cargo doivent être fermés.
+- La remise en place est refusée si le paquet a été téléchargé à nouveau. Une purge interrompue peut seulement être terminée.
+- La date affichée est celle du téléchargement. NuGet ne note pas le dernier usage par défaut : AxoLot ne prétend pas savoir quels paquets ne servent plus.
+- `%USERPROFILE%` n'est pas admis dans une règle. Seuls `.nuget` et `.cargo` le sont, pour qu'aucune règle ne puisse viser les documents.
+
+**Changé dans les textes :** Nettoyage et Quarantaine comptent maintenant des « éléments » et non des « fichiers », puisqu'une case peut être un dossier. La phrase sous « À vérifier » ne parle plus seulement de fichiers anciens.
+
+**Résultats :**
+- 281 tests sous Windows, 46 tests d'écrans, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- Sur ce PC, en lecture seule : 96 paquets NuGet, 2,3 Go, trouvés en 0,1 s. Rien n'y a été supprimé
+
+**Essais réels, sur des projets factices et de faux profils, avec les vraies règles et le vrai moteur :**
+
+| Essai | NuGet (.NET 10) | Cargo 1.100.1 |
+|---|---|---|
+| Compiler sans les paquets, hors ligne | Échoue | Échoue |
+| Compiler après nettoyage, avec Internet | Réussi | Réussi |
+| Remettre en place, puis compiler hors ligne | Réussi | Réussi |
+| Purger, puis compiler avec Internet | Réussi | Réussi |
+
+- Une bibliothèque chargée par un autre programme : son paquet est resté entier, les deux autres sont partis
+- Cargo a été essayé avec les outils officiels de Rust, décompressés dans un dossier d'essai. Rien n'a été installé sur le PC
+
+**Limites :**
+- Un dossier déplacé par `NUGET_PACKAGES`, un `nuget.config` ou `CARGO_HOME` n'est pas cherché
+- Windows seulement : sous Linux et macOS, ces dossiers ne sont pas proposés
+
+**Non testé :**
+- Visual Studio ouvert, et les paquets d'une source privée
+- un vrai dossier `.cargo`, installé et utilisé au quotidien
+- le parcours dans l'application installée : il est joué par les tests d'écrans
+
+**Pour refaire l'essai :** `AxoLot.Harness paquets nuget-packages <faux profil>` liste ; `retirer`, `remettre` et `purger` agissent.
+
+## Lot 29 : agir depuis Espace disque et Doublons (demandé le 23 décembre 2026)
+
+Statut : validé le 23 décembre 2026, non publié. Corrige G3 et G4 de l'[audit 1.11.1](AUDIT-1.11.1.md).
+
+**Contenu :**
+- **Espace disque** : une liste « Tes plus gros fichiers », avec une case par fichier et un bouton « Mettre en quarantaine ». Elle s'affiche dans l'onglet des plus gros fichiers et dans chaque dossier ouvert. Les autres gros fichiers sont montrés sans case.
+- **Doublons** : un bouton « Garder la plus ancienne » par groupe. Il coche toutes les autres copies, puis devient « Tout décocher ».
+- **Date** de chaque fichier dans les deux écrans : la plus récente entre son arrivée à cet endroit et sa dernière modification.
+- **OneDrive** : la demande de confirmation prévient qu'un fichier retiré peut aussi disparaître en ligne et sur les autres appareils.
+
+**Choix :**
+- Une liste à part pour les fichiers personnels. Sur ce PC, seulement 6 des 100 plus gros fichiers du disque sont personnels : des cases sur la liste existante n'auraient presque rien proposé. La nouvelle en montre 100, soit 16,2 Go.
+- Sont personnels : Documents, Bureau, Images, Musique, Vidéos, Téléchargements et OneDrive. Les fichiers cachés, système ou restés en ligne ne sont pas proposés, ni ceux des dossiers d'outils comme `.git` ou `node_modules`.
+- Le moteur contrôle lui-même le dossier : un fichier d'ailleurs est refusé, même si un écran le demandait par erreur.
+- Un dossier personnel déplacé à la racine du disque de Windows, ou au niveau du profil, contiendrait Windows ou les réglages des programmes. Il n'est plus retenu, ici comme dans Doublons et Dossiers vides.
+- Le bouton d'aide existe par groupe seulement, pas pour toute la liste : chaque groupe reste regardé avant d'être coché.
+
+**Changé dans les textes :** Espace disque ne dit plus « Lecture seule ». Dans Doublons, la confirmation nomme les fichiers et son bouton dit « Mettre en quarantaine ».
+
+**Résultats :**
+- 290 tests sous Windows, 48 tests d'écrans, 29 sous Ubuntu 24.04, Fedora 44 et Debian 13 (WSL)
+- Un fichier hors des dossiers personnels est refusé, comme un chemin qui en sort par « .. »
+- Les deux parcours joués à la souris sur un dossier jetable : refus, accord, fichier utilisé laissé en place, remise en place
+- Analyse du disque de ce PC, en lecture seule : 908 659 fichiers en 29 s. Aucun fichier personnel n'a été déplacé
+
+**Non testé :**
+- un vrai dossier OneDrive. La page de Microsoft parle d'un fichier supprimé du dossier, pas d'un fichier déplacé ailleurs : d'où le « peut »
+- des dossiers personnels placés sur un autre lecteur. La quarantaine refuse alors, avec sa raison, comme dans Doublons
+- Doublons dans l'application installée. Espace disque y a été essayé depuis : [essai de l'application installée](#application-installée-essayée-en-vm-24-décembre-2026)
+
+## Application installée, essayée en VM (24 décembre 2026)
+
+Statut : essais terminés, non publié. Les lots 25 à 29 et le blocage des jonctions, dans une version d'essai 1.11.9 jamais publiée.
+
+**Résultats :**
+
+| Essai | Windows 10 22H2, en anglais | Windows 11 26H2, en français |
+|---|---|---|
+| Installation de la 1.11.1 publiée | Réussie | Réussie |
+| Mise à jour avec AxoLot ouvert : fermé, remplacé, rouvert sans droits admin | Réussie | Réussie |
+| Blocage des jonctions dans le processus admin des trois programmes | Actif | Actif |
+| Écrans ouverts dans AxoLot, AxoCare et AxoPulse, sans défaut | 34 et l'accueil, 26, 4 | 35, 26, 4 |
+| Espace disque : fichier factice de 300 Mo en quarantaine, puis remis | Réussi | Réussi |
+| Place de Windows : 20 fichiers factices en quarantaine admin, puis remis | Réussi, dates gardées | Réussi, dates gardées |
+| Mesure de Place de Windows | 23 s | 174 s |
+| Désinstallation | Programme et raccourcis retirés, données gardées | Programme et raccourcis retirés, données gardées |
+
+Une jonction créée sans droits n'est suivie ni par le processus admin, ni par les outils qu'il lance. DISM et SFC fonctionnent toujours
+
+**Défaut trouvé et corrigé :** la fenêtre s'ouvrait toujours en 1240 × 820. Sur un écran 1024 × 768, le bas passait sous la barre des tâches et rognait les boutons de Quarantaine. Elle s'ouvre maintenant à la taille de l'écran s'il est plus petit.
+
+- Avant : le bas de la fenêtre dépassait de 26 points sous la barre des tâches
+- Après, dans la même VM Windows 11 en 1024 × 768 : la fenêtre entière tient au-dessus, avec la barre de boutons de Nettoyage
+- 295 tests et 48 tests d'écrans. La taille est calculée pour quatre écrans, dont 1366 × 768 et un Full HD agrandi à 200 %
+
+**Non testé :**
+- l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
+- la mise à jour proposée par l'application, qui demande une version publiée
+- le retrait des anciens composants depuis la version installée : seule leur mesure a été faite
+- la nouvelle taille de la fenêtre sous Linux et macOS, sur un vrai écran agrandi à 125 % ou plus, avec plusieurs écrans, et dans AxoCare et AxoPulse (même code)
+
+**Pour refaire l'essai des jonctions en VM :** sans droits admin, créer une jonction vers un dossier factice qui contient `a.txt`, puis lancer `AxoLot.Harness jonction <jonction>`. Code 0 : elle n'est plus suivie.
+
 ## Définition de « terminé »
 1. Le code compile sans avertissement.
 2. Les tests passent.

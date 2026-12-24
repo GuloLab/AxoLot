@@ -67,7 +67,7 @@ Les programmes ne sont pas signés : Windows et macOS affichent un avertissement
 ## Construire
 Il faut le SDK .NET 10 et les Build Tools C++ de Microsoft, puis `installer/build.ps1`. L'installateur demande aussi Inno Setup 7.
 
-Tests : `dotnet test --project tests/AxoLot.Tests`
+Tests : `dotnet test --project tests/AxoLot.Tests`, et `dotnet test --project tests/AxoLot.Screens.Tests` pour les écrans
 
 ## Documents
 [Besoins et sources](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Plan](docs/PLAN.md) · [Roadmap](docs/ROADMAP.md)

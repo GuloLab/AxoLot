@@ -57,7 +57,7 @@ public sealed class ProgramsView : ActionView
             string?[] parts = [place is { Program: > 0 } ? CareText.Format(place.Announced ? Strings.AppSpaceAnnounced : Strings.AppSpaceProgram, CareText.Size(place.Program)) : null,
                 place is { Data: > 0 } ? CareText.Format(Strings.AppSpaceData, CareText.Size(place.Data)) : null];
             var right = new List<Control>();
-            if (place?.Folder is { } folder) right.Add(Action(Strings.DiskOpen, program.Name, () => DiskView.Reveal(folder)));
+            if (place?.Folder is { } folder) right.Add(Action(Strings.DiskOpen, program.Name, () => DiskUsage.Reveal(folder)));
             right.Add(Action(Strings.ProgramsRemove, program.Name, () => Run(() => RemoveAsync(program))));
             if (usage is not null)
             {
