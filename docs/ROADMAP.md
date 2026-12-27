@@ -37,6 +37,8 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **2.0 bêta 6** et **3.0 alpha 7** | Assistance | Adresse d'assistance dans « À propos » et .NET 10.0.16 sous Linux et macOS | - |
 | **2.0 bêta 7** | Mise à jour Linux | AxoLot installe sa nouvelle version sous Linux, sur accord, avec apt ou dnf | 24 |
 | **1.12** | Place | Cases à cocher, libération directe, écran Quarantaine, caches et paquets de développement, place tenue par Windows, gros fichiers personnels et doublons | 25 à 29 |
+| **1.13** | Audit et alimentation | Pourquoi le PC chauffe, souffle ou ralentit, avec preuves. Un objectif par source d'énergie, des réglages annulables, une comparaison avant et après | 30 à 32 |
+| - | Ventilateurs | [Étude de risque](ETUDE-VENTILATEURS.md), sans code. Lecture seule conservée | 33 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
@@ -65,7 +67,8 @@ Lancée le 18 décembre 2026, sans Mac disponible : les essais passent par les M
 |---|---|
 | Signature des programmes, vérification juridique du nom | Avant de faire connaître AxoLot |
 | Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
-| Contrôle des ventilateurs | Seulement sur demande, avec une étude de risque dédiée |
+| Puissance de la carte NVIDIA | Un PC dont la carte accepte ce réglage, pour l'essayer. Le portable actuel le refuse |
+| Contrôle des ventilateurs | Lecture seule, décidé le 27 décembre 2026. À reprendre seulement avec un PC fixe à carte NVIDIA pour les essais ([étude](ETUDE-VENTILATEURS.md)) |
 
 ## Règle de priorité
 En cas d'arbitrage : **sécurité des données, exactitude des mesures, clarté, puis nombre de fonctions.**

@@ -1172,7 +1172,130 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.12.
 3. Pousser `main` : les liens de téléchargement du README ne marchent qu'une fois la version publiée
 4. Essayer « Chercher une nouvelle version » depuis la version précédente installée
 
+## Lot 30 : audit en lecture seule (demandé le 27 décembre 2026)
+
+Statut : validé le 27 décembre 2026. Couvre PULSE-12. Windows seulement : l'écran n'apparaît pas sous Linux ni macOS.
+
+**Contenu :** un écran « Audit » dans Monitoring, qui ne modifie rien.
+- **Réglages d'alimentation** en cours, sur secteur et sur batterie : plan, mode, préférence énergétique, vitesses minimale et maximale, turbo, économies en arrière-plan. Vérifiés dès l'ouverture, relus à chaque relevé.
+- **Mesure au repos** : 20 s d'attente, puis 100 s de mesure. Charge, programmes les plus actifs, températures, mémoire, ventilateurs. Changer d'écran ne l'arrête pas.
+- **Dernière session enregistrée** : limites de température atteintes, carte graphique freinée par la chaleur.
+- Chaque constat montre sa valeur, son origine et une explication, avec un niveau de confiance et une source quand un réglage est en cause. Aucune note globale.
+
+**Choix :**
+- Un mode d'alimentation ne remplace que les réglages qu'il fixe lui-même. Pour les autres, Windows répond par une valeur d'usine : c'est celle du plan qui est montrée.
+- La chaleur n'est jugée que si le processeur était vraiment au repos, sous 10 % de charge. Sinon, le constat est « non concluant ».
+- Une zone de la carte mère n'est jamais prise pour la température du processeur.
+- Une veille, un arrêt des relevés ou un changement de source d'énergie annule la mesure.
+- Les seuils (50 %, 10 %, 65 °C) sont des choix d'AxoLot, faute de source. Ils sont écrits au bas de l'écran.
+
+**Trouvé pendant l'essai réel :** sur secteur, les relevés d'AxoLot réveillent la carte NVIDIA d'un portable. Sur ce PC, elle dort 30 fois sur 30 sans AxoLot, et elle est éveillée 27 fois sur 60 pendant les relevés, avec environ 30 W lus à 0 % de charge. L'audit classait donc cette puissance en « non concluant ». Corrigé au lot 31.
+
+**Résultats :**
+- 308 tests sous Windows et 50 tests d'écrans
+- État du 17 décembre reproduit en essai : vitesse minimale à 100 %, préférence à 0 %, mode « Meilleures performances » et économies désactivées sont trouvés. État du 27 : seul le mode sur batterie reste signalé
+- Valeurs du plan identiques à celles de `powercfg` sur ce PC
+- Deux audits réels de deux minutes sur ce PC, relevés limités : 3,9 % puis 7,3 % de charge, 0,1 % du processeur utilisé par la mesure
+
+**Non testé :**
+- la mesure au repos avec les relevés complets, donc une vraie température de processeur
+- un PC fixe, un processeur AMD, une carte AMD, Windows 10
+- un PC dont les ventilateurs sont lisibles, une vraie coupure de secteur ou une mise en veille pendant la mesure
+- la charge d'AxoPulse réduit, avec sa fenêtre
+
+## Lot 31 : réglages d'alimentation (demandé le 27 décembre 2026)
+
+Statut : validé le 27 décembre 2026. Couvre PULSE-13, sauf les économies en arrière-plan, qui demandent les droits admin (lot 32). Windows seulement.
+
+**Contenu :**
+- **Écran « Alimentation »**, dans Monitoring. Un objectif pour le secteur, un autre pour la batterie : Silence, Équilibre, Performance soutenue, Autonomie ou Sur mesure.
+- **Proposition** : valeur actuelle, valeur proposée, effet et contrepartie. Chaque ligne se décoche. Seul ce qui change vraiment quelque chose est proposé, sinon AxoLot dit de chercher ailleurs.
+- **Application** par le moteur de sécurité, sans droits admin : aperçu, accord, valeurs gardées au journal, vérification, annulation. Une valeur modifiée depuis l'affichage est refusée.
+- **Retour aux réglages d'origine**, depuis le même écran, même si un autre programme a changé une valeur entre-temps.
+- **Dérive** : une valeur changée depuis est signalée, jamais remise seule.
+- **Avant et après** : chaleur, consommation et ventilateurs, au repos et pendant les sessions. Trois verdicts : mieux, moins bien, non concluant.
+- **Carte NVIDIA** : AxoLot demande d'abord à Windows si la carte dort, et ne la lit pas dans ce cas. L'audit signale maintenant une carte restée éveillée sans raison.
+
+**Choix :**
+- Aucune valeur inventée. Les modes et les valeurs d'origine viennent de Windows, pour ce PC. Silence coupe aussi le turbo.
+- Sous Windows 11, le mode passe par la fonction documentée par Microsoft. Elle n'existe pas sous Windows 10 : AxoLot y ouvre les Paramètres et ne règle que le plan.
+- Un réglage que le mode choisi remplace n'est pas proposé : il serait sans effet. Un plan qui ne suit pas les modes, comme celui d'AtlasOS, reçoit les valeurs que Windows donne à ce mode.
+- Les quatre variantes du turbo se valent sur un processeur récent, d'après Microsoft. AxoLot le coupe ou le rend, sans passer de l'une à l'autre.
+- En « Sur mesure », la vitesse maximale ne descend pas sous 30 % : plus bas, le PC deviendrait pénible à utiliser, y compris pour revenir en arrière. Choix d'AxoLot.
+- Comparaison : même source d'énergie, charge à 5 points près, écart d'au moins 3 °C ou 10 %. Choix d'AxoLot, écrits au bas de l'écran. La vitesse du PC n'est pas mesurée, et l'écran le dit.
+
+**Résultats :**
+- 337 tests sous Windows et 54 tests d'écrans
+- VM Windows 11 et Windows 10, sans droits admin : chaque réglage est appliqué, comparé à `powercfg` ou au registre, puis annulé, sur secteur et sur batterie. Aucun écart, et `powercfg` donne le même résultat avant et après. Le mode simulation n'écrit rien. Les valeurs hors bornes ou hors liste sont refusées
+- Dérive jouée en VM : 35 posé par AxoLot, 34 mis par `powercfg`. Elle est vue, l'annulation simple refuse, et le retour rend la valeur d'origine
+- AxoPulse réel piloté à l'écran dans la VM Windows 11 : objectif Silence, accord, application, retour à l'origine. Fenêtre réduite, relevés limités : 0,01 % du processeur sur 60 s
+- Carte NVIDIA de ce PC : endormie 60 fois sur 60 pendant les relevés, contre 33 sur 60 avant. Les relevés reprennent en 2 à 4 s quand un programme l'utilise, et cessent quand elle se rendort
+- Deux mesures au repos à la suite sur ce PC, sans rien changer : « non concluant », comme attendu
+- Trouvé par les tests et corrigé : la fin d'une mesure au repos fermait l'application
+
+**Non testé :**
+- l'effet réel d'un objectif sur la chaleur, le bruit et la consommation d'un vrai PC : aucun réglage de ce PC n'a été modifié
+- la comparaison avant et après avec les relevés complets, donc avec une vraie température
+- un processeur AMD, une carte AMD, un PC fixe
+- un plan d'alimentation supprimé, ou qui ne suit pas les modes, ailleurs qu'en test
+- l'écran Alimentation dans la fenêtre réelle sous Windows 10 : seuls ses réglages y ont été essayés, et l'affichage en test
+
+## Lot 32 : réglages demandant les droits admin (demandé le 27 décembre 2026)
+
+Statut : validé le 27 décembre 2026. Termine PULSE-13. La puissance de la carte NVIDIA (PULSE-14) n'est pas construite : aucun matériel disponible ne permet de l'essayer. Windows seulement.
+
+**Contenu :**
+- **Carte « Tout le PC »** dans l'écran Alimentation : ralentir, ou non, les programmes en arrière-plan. Ce réglage vaut pour tous les comptes et toutes les sources d'énergie.
+- **Objectifs** : Silence, Équilibre et Autonomie proposent de rétablir ce ralentissement s'il est coupé. Performance soutenue n'y touche pas : d'après Microsoft, son mode ne ralentit déjà rien.
+- **Un seul accord** pour tous les changements. La partie admin passe en premier : si elle est refusée, rien d'autre ne change.
+- **Moteur admin limité** : le processus admin d'AxoPulse n'accepte que ce réglage. Les autres actions d'AxoCare, la lecture des rapports de plantage et l'analyse du disque y sont refusées, même si l'interface les demande.
+
+**Choix :**
+- Le programme lancé fixe la limite, pas l'interface. L'option qui réduisait le processus admin d'AxoPulse à la lecture des capteurs est supprimée, y compris dans le lanceur.
+- Rendre la valeur d'origine, c'est aussi retirer la valeur et la clé quand elles n'existaient pas.
+- Une valeur que Microsoft ne décrit pas est affichée « Non disponible » et n'est pas modifiée.
+- Microsoft ne dit pas s'il faut redémarrer. L'écran le dit et conseille de le faire.
+
+**Puissance de la carte NVIDIA, non construite :**
+- Le pilote de ce PC (597.34, RTX 3500 Ada pour portable) répond « non pris en charge », à la lecture du réglage comme à celle de son activation. Les VM n'ont pas de carte NVIDIA.
+- Un réglage n'entre dans AxoLot qu'avec un retour testé. Ici, ni l'écriture ni le retour ne peuvent l'être.
+- À reprendre avec un PC dont la carte l'accepte, le plus souvent un PC fixe.
+
+**Résultats :**
+- 340 tests sous Windows et 55 tests d'écrans, compilation sans avertissement
+- VM Windows 11 et Windows 10, interface sans droits admin : aucun écart. L'écriture directe est refusée par Windows ; par le processus admin, le réglage est appliqué puis annulé, et la clé absente au départ l'est de nouveau
+- Processus admin d'AxoPulse : valeur hors bornes, autre réglage d'alimentation, service, outil, fichier, registre et rapports de plantage sont refusés. Les relevés des capteurs passent toujours
+- AxoPulse réel piloté à l'écran dans les deux VM, ralentissement coupé au départ : objectif Équilibre, accord, application, retour à la valeur de départ. Sous Windows 11, l'objectif Silence change en une fois le mode, le turbo et ce réglage, puis les trois reviennent
+- Mode simulation dans les deux VM : rien n'est écrit
+- Fenêtre réduite, relevés limités : de 0,01 à 0,33 % du processeur sur 60 s, selon l'essai
+- Trouvé pendant ces essais et corrigé : une source d'énergie sans rien à changer annonçait « la cause est ailleurs », alors qu'un changement était proposé pour tout le PC
+
+**Non testé :**
+- l'effet du réglage sur la chaleur et la consommation, et le besoin ou non de redémarrer
+- les relevés complets avec un vrai capteur de température, dans AxoPulse et son nouveau processus admin : les VM n'en ont pas
+- un PC dont une stratégie d'entreprise impose ce réglage
+- une carte NVIDIA qui accepte une limite de puissance
+
+## Lot 33 : étude de risque des ventilateurs (demandée le 27 décembre 2026)
+
+Statut : terminé. Option A retenue le 27 décembre 2026 : les ventilateurs restent en lecture seule. Couvre PULSE-15. Aucun code, aucun ventilateur touché. Détail : [Commander les ventilateurs](ETUDE-VENTILATEURS.md).
+
+**Constats :**
+- Ce PC ne donne accès à aucun ventilateur : ni Windows, ni le pilote NVIDIA, ni LibreHardwareMonitor n'en voient
+- Sur une carte mère, le retour au mode automatique peut échouer sans message, d'après le code de la bibliothèque
+- Si le processus admin est tué, aucun code de retour ne s'exécute. Si Windows se fige, aucune parade logicielle n'existe
+
+**Options :**
+- **A, recommandée** : lecture seule, comme aujourd'hui
+- **B** : carte NVIDIA d'un PC fixe seulement, avec un second processus de surveillance, une exception écrite à la règle 5 et un PC fixe pour les essais
+- **C, déconseillée** : ventilateurs de la carte mère
+
+**Non testé :** rien n'a été essayé sur un vrai ventilateur. Le comportement de NVIDIA quand le programme qui commande disparaît n'est pas documenté.
+
+Hors périmètre : overclocking, baisse de tension, limites PL1 et PL2, écriture directe dans le contrôleur du PC ou le processeur, interfaces de fabricant non documentées, arrêt d'un service thermique.
+
 ## Définition de « terminé »
+
 1. Le code compile sans avertissement.
 2. Les tests passent.
 3. Toute modification passe par le moteur de sécurité.
