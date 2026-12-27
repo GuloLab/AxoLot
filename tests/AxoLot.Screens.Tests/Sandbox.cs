@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using AxoLot.Care;
@@ -80,7 +81,8 @@ public sealed class Sandbox : IDisposable
         string Folder(CleaningRule r) => At(r.Id) + (r.Whole ? @"\*\*" : "");
         var quarantine = Path.Combine(Data, "quarantine");
         var now = DateTimeOffset.Now;
-        SafetyEngine Admin() => new(At("admin"), [new QuarantineHandler([At("temp-admin")], At(@"admin\quarantine")), new FakeTool(Tools)]);
+        SafetyEngine Admin() => new(At("admin"), [new QuarantineHandler([At("temp-admin")], At(@"admin\quarantine")), new FakeTool(Tools), Handler(admin: true)]);
+        PowerHandler Handler(bool admin) => new(t => Power.GetValueOrDefault(t.ToString()), (t, v) => Power[t.ToString()] = v, admin);
 
         CareModule.Platform = WindowsSafety.Platform with
         {
@@ -105,7 +107,9 @@ public sealed class Sandbox : IDisposable
         {
             UserData = Data, Facts = () => new("PC d'essai", "Processeur d'essai", 8, 16L << 30, "Windows 11", "1.0"), Read = Sensors,
             Full = new(_ => throw new NotSupportedException(), () => false, () => throw new NotSupportedException()),
-            Programs = new(() => [new("Programme d'essai", "essai", 1, 12, 500 << 20, 3)], "Taskmgr.exe"),
+            Programs = new(() => [new("Programme d'essai", "essai", 1, 12, 500 << 20, 3)], "Taskmgr.exe"), 
+            Power = new(() => PowerChoices().State, PowerChoices, t => Power.GetValueOrDefault(t), () => new(Data, [Handler(admin: false)]),
+                r => Admin().Preview(r), (plan, _) => Task.FromResult(Admin().Execute(plan.Confirm())), () => Admin().Journal),
         };
         HomeModule.Platform = WindowsHome.Platform with
         {
@@ -117,6 +121,31 @@ public sealed class Sandbox : IDisposable
             Programs = () => [], AdminReports = () => Task.FromResult<IReadOnlyList<PcEvent>>([]), Driver = name => new(name, null, null, null),
             Ssds = () => [new("SSD d'essai", "1", 0, 3, 100, 10, 12.5, 2000, 0)], Batteries = () => [new("Batterie d'essai", 60_000, 55_000, 120, [])],
         };
+    }
+
+    private static readonly Guid Plan = new("381b4222-f694-41f0-9685-ff5bb260df2e");
+
+    private static readonly Dictionary<PowerSetting, int[]> Usual = new() { [PowerSetting.Preference] = [33, 33], [PowerSetting.Minimum] = [5, 5], [PowerSetting.Maximum] = [100, 100], [PowerSetting.Boost] = [2] };
+
+    /// <summary>Réglages d'alimentation factices, sous la forme du journal. Bien réglés sur secteur, oubliés sur batterie.</summary>
+    public ConcurrentDictionary<string, string> Power { get; } = new(new[] { false, true }.SelectMany(b => Usual.Select(u => KeyValuePair.Create(new PowerTarget(u.Key, b, Plan).ToString(), PowerTarget.Text(u.Value)))
+        .Append(new(new PowerTarget(PowerSetting.Mode, b, null).ToString(), b ? "BestPerformance" : "Balanced"))).Append(new(PowerTarget.Throttling.ToString(), PowerTarget.NotSet)));
+
+    /// <summary>Faux : comme sous Windows 10, ou avec un mode que Windows ne saurait pas remettre.</summary>
+    public bool ModeCanBeSet { get; set; } = true;
+
+    private PowerChoices PowerChoices()
+    {
+        Dictionary<(PowerMode Mode, PowerSetting), int[]> byMode = new() { [(PowerMode.Efficiency, PowerSetting.Preference)] = [60, 60], [(PowerMode.BestPerformance, PowerSetting.Preference)] = [25, 25] };
+        int[] Read(PowerSetting setting, bool battery) => PowerTarget.Numbers(Power[new PowerTarget(setting, battery, Plan).ToString()])!;
+        PowerSide Side(bool battery)
+        {
+            var mode = Enum.Parse<PowerMode>(Power[new PowerTarget(PowerSetting.Mode, battery, null).ToString()]);
+            var preference = byMode.TryGetValue((mode, PowerSetting.Preference), out var set) ? new PowerValue(set, true) : new(Read(PowerSetting.Preference, battery));
+            return new(mode, preference, new(Read(PowerSetting.Minimum, battery)), new(Read(PowerSetting.Maximum, battery)), new(Read(PowerSetting.Boost, battery)));
+        }
+        PowerOptions Options(bool battery) => new(Usual.Keys.ToDictionary(s => s, s => Read(s, battery)), Usual, byMode, ModeCanBeSet);
+        return new(Plan, new("Utilisation normale", ModeApplies: true, OnBattery: false, Side(false), Side(true), Power[PowerTarget.Throttling.ToString()] == PowerTarget.TurnedOff), Options(false), Options(true));
     }
 
     private static async IAsyncEnumerable<SensorFrame> Sensors([EnumeratorCancellation] CancellationToken cancel)

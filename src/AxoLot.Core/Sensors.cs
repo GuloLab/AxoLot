@@ -53,7 +53,7 @@ public sealed record Reading(string Id, string Hardware, HardwareKind Kind, stri
         || Name.StartsWith("D3D ", StringComparison.Ordinal);
 }
 
-/// <param name="GpuPaused">Carte graphique dédiée laissée en veille, car le PC est sur batterie.</param>
+/// <param name="GpuPaused">Carte graphique dédiée non lue, car elle dort ou car le PC est sur batterie.</param>
 public sealed record SensorFrame(DateTimeOffset Time, Reading[] Readings, bool GpuPaused);
 
 public sealed class SensorStats

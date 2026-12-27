@@ -60,6 +60,8 @@
   <data name="ProtectedPlace" xml:space="preserve"><value>Emplacement protégé : {0}</value></data>
   <data name="AlreadyDone" xml:space="preserve"><value>Déjà dans l’état demandé.</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>La valeur a été modifiée depuis. Elle est laissée telle quelle.</value></data>
+  <data name="PowerOutOfRange" xml:space="preserve"><value>Valeur hors des bornes admises pour ce réglage.</value></data>
+  <data name="PowerUnreadable" xml:space="preserve"><value>Windows ne donne pas ce réglage, ou ne permettrait pas de le remettre ensuite. Il est laissé tel quel.</value></data>
   <data name="ValueInvalid" xml:space="preserve"><value>Valeur de registre invalide.</value></data>
   <data name="KeyForbidden" xml:space="preserve"><value>Clé de registre non autorisée : {0}</value></data>
   <data name="ValueType" xml:space="preserve"><value>Type de valeur de registre non pris en charge.</value></data>

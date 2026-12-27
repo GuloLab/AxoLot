@@ -14,13 +14,15 @@ public sealed record SessionValue([property: JsonConverter(typeof(JsonStringEnum
     [property: JsonConverter(typeof(JsonStringEnumConverter<SensorUnit>))] SensorUnit Unit, float Min, float Average, float Max);
 
 /// <summary>Un jeu ou un rendu, du clic de départ au clic d'arrêt.</summary>
-public sealed record Session(DateTimeOffset Start, DateTimeOffset End, SessionValue[] Values, string[] Alerts)
+/// <param name="OnBattery">null si la source d'énergie a changé en route, ou n'est pas connue.</param>
+public sealed record Session(DateTimeOffset Start, DateTimeOffset End, SessionValue[] Values, string[] Alerts, bool? OnBattery = null)
 {
     public const int Kept = 20;
 }
 
 /// <summary>Minimum, moyenne et maximum de chaque mesure utile. Continue fenêtre réduite, comme les relevés.</summary>
-internal sealed class SessionRecorder(DateTimeOffset start)
+/// <param name="onBattery">Source d'énergie au départ.</param>
+internal sealed class SessionRecorder(DateTimeOffset start, bool? onBattery = null)
 {
     private readonly Dictionary<string, (Reading Reading, SensorStats Stats)> _stats = [];
     private readonly List<string> _alerts = [];
@@ -31,7 +33,8 @@ internal sealed class SessionRecorder(DateTimeOffset start)
     {
         // Les cartes choisissent déjà l'essentiel. Ni capacité ni usure : elles ne bougent pas en une session.
         var useful = Cards.Build(sensors).SelectMany(c => c.Metrics).Where(s => s.Reading.Unit is SensorUnit.Temperature or SensorUnit.Power or SensorUnit.Clock
-            || s.Reading.Unit == SensorUnit.Load && s.Reading.Kind != HardwareKind.Storage).Concat(Cards.Fans(sensors));
+            || s.Reading.Unit == SensorUnit.Load && s.Reading.Kind != HardwareKind.Storage).Concat(Cards.Fans(sensors))
+            .Concat(sensors.Where(s => s.Reading.Unit == SensorUnit.Flag && s.Reading.Name == Cards.SlowedByHeat));
         foreach (var sensor in useful)
         {
             if (!_stats.TryGetValue(sensor.Reading.Id, out var entry)) _stats[sensor.Reading.Id] = entry = (sensor.Reading, new());
@@ -41,8 +44,9 @@ internal sealed class SessionRecorder(DateTimeOffset start)
 
     public void Add(PulseAlert alert) => _alerts.Add(SensorText.Alert(alert));
 
-    public Session Stop(DateTimeOffset end) => new(start, end, [.. _stats.Values.Where(s => s.Stats.Average is not null).OrderBy(s => s.Reading.Kind).ThenBy(s => s.Reading.Hardware)
-        .Select(s => new SessionValue(s.Reading.Kind, s.Reading.Hardware, s.Reading.Name, s.Reading.Unit, s.Stats.Min!.Value, s.Stats.Average!.Value, s.Stats.Max!.Value))], [.. _alerts]);
+    /// <param name="stillOnBattery">Source d'énergie à l'arrêt.</param>
+    public Session Stop(DateTimeOffset end, bool? stillOnBattery = null) => new(start, end, [.. _stats.Values.Where(s => s.Stats.Average is not null).OrderBy(s => s.Reading.Kind).ThenBy(s => s.Reading.Hardware)
+        .Select(s => new SessionValue(s.Reading.Kind, s.Reading.Hardware, s.Reading.Name, s.Reading.Unit, s.Stats.Min!.Value, s.Stats.Average!.Value, s.Stats.Max!.Value))], [.. _alerts], onBattery == stillOnBattery ? onBattery : null);
 }
 
 /// <summary>Sessions enregistrées, la plus récente d'abord. Absente tant qu'il n'y en a aucune.</summary>
@@ -60,29 +64,31 @@ internal sealed class SessionsCard : Border
         Show();
     }
 
+    public Button Record() => Record(_monitor, session =>
+    {
+        _open = session;
+        Show();
+        Dispatcher.UIThread.Post(() => this.BringIntoView(), DispatcherPriority.Background);
+    });
+
     /// <summary>Bouton de départ et d'arrêt, avec la durée écoulée.</summary>
-    public Button Record()
+    internal static Button Record(PulseMonitor monitor, Action<Session> stopped)
     {
         var button = AxoTheme.Button(Strings.SessionStart, Icons.Counter);
         button.Click += (_, _) =>
         {
-            if (_monitor.Recording is null) _monitor.StartSession();
-            else if (_monitor.StopSession() is { } session)
-            {
-                _open = session;
-                Show();
-                Dispatcher.UIThread.Post(() => this.BringIntoView(), DispatcherPriority.Background);
-            }
+            if (monitor.Recording is null) monitor.StartSession();
+            else if (monitor.StopSession() is { } session) stopped(session);
             Update();
         };
-        _monitor.Updated += Update;
+        monitor.Updated += Update;
         Update();
         return button;
 
         void Update()
         {
-            var text = _monitor.Recording is { } running ? SensorText.Format(Strings.SessionStop, Duration(DateTimeOffset.Now - running.Start)) : Strings.SessionStart;
-            if (AutomationProperties.GetName(button) != text) AxoTheme.SetContent(button, text, _monitor.Recording is null ? Icons.Counter : Icons.Close);
+            var text = monitor.Recording is { } running ? SensorText.Format(Strings.SessionStop, Duration(DateTimeOffset.Now - running.Start)) : Strings.SessionStart;
+            if (AutomationProperties.GetName(button) != text) AxoTheme.SetContent(button, text, monitor.Recording is null ? Icons.Counter : Icons.Close);
         }
     }
 
@@ -124,7 +130,7 @@ internal sealed class SessionsCard : Border
         }
         Line(0, true, "", Strings.PulseColMin, Strings.PulseColAvg, Strings.PulseColMax);
         var row = 1;
-        foreach (var v in session.Values)
+        foreach (var v in session.Values.Where(v => v.Unit != SensorUnit.Flag)) // un oui ou non n'a pas de moyenne lisible : l'audit l'explique
             Line(row++, false, $"{(v.Kind == HardwareKind.Battery ? SensorText.Kind(v.Kind) : SensorText.Name(v.Hardware))} · {SensorText.Short(new("", v.Hardware, v.Kind, v.Name, v.Unit, null))}",
                 SensorText.Value(v.Unit, v.Min), SensorText.Value(v.Unit, v.Average), SensorText.Value(v.Unit, v.Max));
         var content = new StackPanel { Spacing = 8, Margin = new Thickness(0, 4, 0, 12), Children = { table } };

@@ -85,7 +85,7 @@ Windows will ask for administrator permission. You can uninstall it from AxoLot�
   <data name="PulseExported" xml:space="preserve"><value>{0} readings exported.</value></data>
   <data name="PulseNothingToExport" xml:space="preserve"><value>There is no history to export from this window.</value></data>
   <data name="PulseHistoryElsewhere" xml:space="preserve"><value>Another AxoLot window is already recording the history. Only the last 10 minutes are visible here.</value></data>
-  <data name="PulseGpuPaused" xml:space="preserve"><value>On battery: the dedicated graphics card is not queried, so it can stay asleep.</value></data>
+  <data name="PulseGpuPaused" xml:space="preserve"><value>The dedicated graphics card is asleep, or the PC is on battery: AxoLot does not read it, so as not to wake it.</value></data>
   <data name="PulseNoFan" xml:space="preserve"><value>This PC does not report its fan speeds.</value></data>
   <data name="PulseNeedsFull" xml:space="preserve"><value>Needs full readings</value></data>
   <data name="PulseAlerts" xml:space="preserve"><value>Alerts</value></data>
@@ -333,6 +333,143 @@ Source: {2}</value></data>
   <data name="SessionDetails" xml:space="preserve"><value>Details</value></data>
   <data name="SessionHide" xml:space="preserve"><value>Hide</value></data>
   <data name="SessionForget" xml:space="preserve"><value>Remove</value></data>
+  <data name="AuditTab" xml:space="preserve"><value>Audit</value></data>
+  <data name="AuditMotto" xml:space="preserve"><value>Why your PC runs hot, loud or slow</value></data>
+  <data name="AuditStart" xml:space="preserve"><value>Measure at rest (2 min)</value></data>
+  <data name="AuditStop" xml:space="preserve"><value>Stop measuring ({0})</value></data>
+  <data name="AuditRunning" xml:space="preserve"><value>Measuring. Leave the PC alone. Switching screens in AxoLot stops nothing, closing the window does.</value></data>
+  <data name="AuditHint" xml:space="preserve"><value>Power settings are already checked. For heat and programs, run the measurement at rest. For a game or a render, record a session.</value></data>
+  <data name="AuditDone" xml:space="preserve"><value>Measurement at rest finished at {0:t}.</value></data>
+  <data name="AuditInterrupted" xml:space="preserve"><value>Measurement interrupted: the PC went to sleep or the readings stopped. Nothing is concluded, start again.</value></data>
+  <data name="AuditChanged" xml:space="preserve"><value>The PC changed power source during the measurement. Nothing is concluded, start again.</value></data>
+  <data name="AuditNote" xml:space="preserve"><value>Read only: this screen changes no setting. The thresholds are chosen by AxoLot: minimum processor speed from {0}%, energy preference up to {1}%, PC at rest below {2}% load, processor warm at rest from {3} °C.</value></data>
+  <data name="AuditFound" xml:space="preserve"><value>Worth a look</value></data>
+  <data name="AuditSession" xml:space="preserve"><value>During your session of {0:g}</value></data>
+  <data name="AuditSource" xml:space="preserve"><value>Source</value></data>
+  <data name="AuditSettings" xml:space="preserve"><value>Current power settings</value></data>
+  <data name="AuditSettingsOk" xml:space="preserve"><value>No power setting makes the PC run hot or slow</value></data>
+  <data name="AuditSettingsOkProof" xml:space="preserve"><value>The values read are in the “Current power settings” table.</value></data>
+  <data name="AuditSettingsMissing" xml:space="preserve"><value>Some power settings could not be read</value></data>
+  <data name="AuditMains" xml:space="preserve"><value>Plugged in</value></data>
+  <data name="AuditBattery" xml:space="preserve"><value>On battery</value></data>
+  <data name="AuditPlan" xml:space="preserve"><value>Power plan</value></data>
+  <data name="AuditMode" xml:space="preserve"><value>Power mode</value></data>
+  <data name="AuditPreference" xml:space="preserve"><value>Energy preference (0%: speed, 100%: savings)</value></data>
+  <data name="AuditMinimum" xml:space="preserve"><value>Minimum processor speed</value></data>
+  <data name="AuditMaximum" xml:space="preserve"><value>Maximum processor speed</value></data>
+  <data name="AuditBoost" xml:space="preserve"><value>Processor boost</value></data>
+  <data name="AuditSaving" xml:space="preserve"><value>Background savings (EcoQoS)</value></data>
+  <data name="AuditOn" xml:space="preserve"><value>On</value></data>
+  <data name="AuditOff" xml:space="preserve"><value>Off</value></data>
+  <data name="AuditFromMode" xml:space="preserve"><value> (set by the mode)</value></data>
+  <data name="AuditNoEffect" xml:space="preserve"><value> (no effect with this plan)</value></data>
+  <data name="AuditModeEfficiency" xml:space="preserve"><value>Best power efficiency</value></data>
+  <data name="AuditModeBalanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="AuditModeBetterPerformance" xml:space="preserve"><value>Better performance</value></data>
+  <data name="AuditModeBestPerformance" xml:space="preserve"><value>Best performance</value></data>
+  <data name="AuditHighMinimum" xml:space="preserve"><value>The processor stays fast even with nothing to do</value></data>
+  <data name="AuditHighMinimumWhy" xml:space="preserve"><value>Its minimum speed is too high: it almost never slows down, so it uses more power and runs hotter.</value></data>
+  <data name="AuditLowPreference" xml:space="preserve"><value>The processor always favors speed</value></data>
+  <data name="AuditLowPreferenceWhy" xml:space="preserve"><value>Its energy preference is close to 0%: it speeds up for the smallest task, at the cost of heat and noise.</value></data>
+  <data name="AuditBestMode" xml:space="preserve"><value>“Best performance” mode is on</value></data>
+  <data name="AuditBestModeWhy" xml:space="preserve"><value>Windows favors speed over power use and no longer slows background programs down. Some makers, such as Lenovo on ThinkPads, then allow more heat and faster fans.</value></data>
+  <data name="AuditModeIdle" xml:space="preserve"><value>Windows only offers this mode with a “Balanced” type of plan. With the current plan it should change nothing, but it will apply if you go back to such a plan.</value></data>
+  <data name="AuditThrottling" xml:space="preserve"><value>Background programs are no longer slowed down</value></data>
+  <data name="AuditThrottlingWhy" xml:space="preserve"><value>A system setting turns off this Windows saving. Programs you are not looking at can therefore use more power.</value></data>
+  <data name="AuditLowMaximum" xml:space="preserve"><value>The processor speed is capped</value></data>
+  <data name="AuditLowMaximumWhy" xml:space="preserve"><value>The PC runs cooler, but it cannot reach full speed. This may be on purpose.</value></data>
+  <data name="AuditNoBoost" xml:space="preserve"><value>Processor boost is off</value></data>
+  <data name="AuditNoBoostWhy" xml:space="preserve"><value>The PC runs cooler, but it loses its bursts of speed. This may be on purpose.</value></data>
+  <data name="AuditSlowMode" xml:space="preserve"><value>Power saving mode is on while plugged in</value></data>
+  <data name="AuditSlowModeWhy" xml:space="preserve"><value>Windows favors savings. If the PC feels slow while plugged in, start here.</value></data>
+  <data name="AuditLoad" xml:space="preserve"><value>Processor load at rest</value></data>
+  <data name="AuditLoadProof" xml:space="preserve"><value>Processor {0:0.0}% busy on average. Most active programs: {1}</value></data>
+  <data name="AuditCalm" xml:space="preserve"><value>The processor was at rest</value></data>
+  <data name="AuditBusy" xml:space="preserve"><value>The PC was working while you left it alone</value></data>
+  <data name="AuditBusyWhy" xml:space="preserve"><value>Background work heats the PC up. Let it finish if it is an update or a scan, then measure again.</value></data>
+  <data name="AuditHeatProof" xml:space="preserve"><value>{0}: {1} on average, {2} at most.</value></data>
+  <data name="AuditWatts" xml:space="preserve"><value> Average processor power: {0}.</value></data>
+  <data name="AuditLimit" xml:space="preserve"><value> Threshold used: {0}.</value></data>
+  <data name="AuditHeatUnclear" xml:space="preserve"><value>Temperature at rest: inconclusive</value></data>
+  <data name="AuditHeatUnclearWhy" xml:space="preserve"><value>The processor was not at rest, or its load could not be read. This temperature therefore says nothing about rest.</value></data>
+  <data name="AuditWarm" xml:space="preserve"><value>The processor is warm at rest</value></data>
+  <data name="AuditWarmSettings" xml:space="preserve"><value>Start with the power settings reported in this list, then measure again.</value></data>
+  <data name="AuditWarmElsewhere" xml:space="preserve"><value>No power setting explains it. Check in this order: clear and dust-free air vents, the maker’s own tool, a BIOS update.</value></data>
+  <data name="AuditCool" xml:space="preserve"><value>The temperature at rest is fine</value></data>
+  <data name="AuditGpuBusy" xml:space="preserve"><value>The graphics card is working at rest</value></data>
+  <data name="AuditGpuBusyWhy" xml:space="preserve"><value>A program is using it in the background. Task Manager shows which one, in the GPU column.</value></data>
+  <data name="AuditGpuAwake" xml:space="preserve"><value>The graphics card does not sleep at rest</value></data>
+  <data name="AuditGpuAwakeProof" xml:space="preserve"><value>{0}: awake {3:0}% of the time, {1} on average for {2} load.</value></data>
+  <data name="AuditGpuAwakeWhy" xml:space="preserve"><value>A program, or a display connected to it, keeps it from sleeping. Task Manager shows the programs that use it.</value></data>
+  <data name="AuditHot" xml:space="preserve"><value>{0}: temperature close to its limit</value></data>
+  <data name="AuditHotOk" xml:space="preserve"><value>{0}: temperature below the threshold</value></data>
+  <data name="AuditHotWhy" xml:space="preserve"><value>At this level, a component may slow down to protect itself. Clear the air vents, then compare with a new session.</value></data>
+  <data name="AuditSlowed" xml:space="preserve"><value>{0}: slowed down by heat</value></data>
+  <data name="AuditSlowedProof" xml:space="preserve"><value>The driver reported it during {0:0}% of the session.</value></data>
+  <data name="AuditSlowedWhy" xml:space="preserve"><value>The card lowered its speed to avoid overheating.</value></data>
+  <data name="AuditMemory" xml:space="preserve"><value>Memory is almost full</value></data>
+  <data name="AuditNotRecorded" xml:space="preserve"><value>This session does not contain this reading.</value></data>
+  <data name="AuditMemoryWhy" xml:space="preserve"><value>Windows then uses the drive, which is much slower. The Performance screen shows which programs take the most.</value></data>
+  <data name="PowerTab" xml:space="preserve"><value>Power</value></data>
+  <data name="PowerMotto" xml:space="preserve"><value>Quiet, fast or long-lasting: you choose</value></data>
+  <data name="PowerIntro" xml:space="preserve"><value>Choose a goal. AxoLot shows every setting before applying it, and nothing changes without your approval.</value></data>
+  <data name="PowerOpen" xml:space="preserve"><value>Change these settings</value></data>
+  <data name="PowerChoose" xml:space="preserve"><value>Choose a goal</value></data>
+  <data name="PowerGoalSilence" xml:space="preserve"><value>Silence</value></data>
+  <data name="PowerGoalBalance" xml:space="preserve"><value>Balance</value></data>
+  <data name="PowerGoalPerformance" xml:space="preserve"><value>Sustained performance</value></data>
+  <data name="PowerGoalEndurance" xml:space="preserve"><value>Battery life</value></data>
+  <data name="PowerGoalCustom" xml:space="preserve"><value>Custom</value></data>
+  <data name="PowerPreference" xml:space="preserve"><value>Energy preference</value></data>
+  <data name="PowerApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="PowerConfirm" xml:space="preserve"><value>AxoLot will change these Windows settings. The original values are kept, and you can go back to them from this screen.
+</value></data>
+  <data name="PowerDone" xml:space="preserve"><value>{0} setting(s) applied and checked.</value></data>
+  <data name="PowerNothing" xml:space="preserve"><value>Nothing to change: your settings already match this goal. If the PC stays hot, noisy or slow, the cause lies elsewhere: a demanding program, dust, the BIOS or the manufacturer’s tool.</value></data>
+  <data name="PowerNothingHere" xml:space="preserve"><value>Nothing to change here: these settings already match this goal. The planned change is below, in “Whole PC”.</value></data>
+  <data name="PowerUnreadable" xml:space="preserve"><value>Windows does not provide its power settings. Nothing can be suggested.</value></data>
+  <data name="PowerNoMode" xml:space="preserve"><value>The “{0}” plan does not follow Windows power modes. AxoLot therefore suggests changing the values of the plan itself.</value></data>
+  <data name="PowerModeManual" xml:space="preserve"><value>AxoLot cannot change the power mode here: it needs Windows 11 and a mode it can put back. You can choose it in Settings.</value></data>
+  <data name="PowerOpenSettings" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="PowerCustomNote" xml:space="preserve"><value>A greyed-out value is set by the chosen mode. With two kinds of cores, the new value applies to both. The minimum speed never goes above the maximum.</value></data>
+  <data name="PowerToEfficiency" xml:space="preserve"><value>Less heat, noise and power use. In exchange, the PC responds more slowly.</value></data>
+  <data name="PowerToBalanced" xml:space="preserve"><value>Windows adapts the speed to what is needed. This is its original choice.</value></data>
+  <data name="PowerToBestPerformance" xml:space="preserve"><value>Speed comes first. In exchange, more heat, noise and power use.</value></data>
+  <data name="PowerUpPreference" xml:space="preserve"><value>Towards savings: less heat, but softer bursts of speed.</value></data>
+  <data name="PowerDownPreference" xml:space="preserve"><value>Towards speed: sharper bursts of speed, but more heat.</value></data>
+  <data name="PowerUpMinimum" xml:space="preserve"><value>The processor slows down less at rest: more heat, for a gain that is rarely visible.</value></data>
+  <data name="PowerDownMinimum" xml:space="preserve"><value>The processor can slow down at rest: less heat. Its full speed stays available.</value></data>
+  <data name="PowerUpMaximum" xml:space="preserve"><value>The processor gets more speed back, and runs hotter when it works.</value></data>
+  <data name="PowerDownMaximum" xml:space="preserve"><value>Speed is capped: less heat, but heavy work takes longer.</value></data>
+  <data name="PowerUpBoost" xml:space="preserve"><value>Bursts of speed are back. In exchange, more heat and noise at times.</value></data>
+  <data name="PowerDownBoost" xml:space="preserve"><value>No more bursts of speed: less heat and noise, but a clearly slower PC under load.</value></data>
+  <data name="PowerMarks" xml:space="preserve"><value>Settings changed by AxoLot</value></data>
+  <data name="PowerOrigin" xml:space="preserve"><value>Original value: {0}</value></data>
+  <data name="PowerDrift" xml:space="preserve"><value>Changed since: AxoLot had set {0}. It does not put it back by itself. Original value: {1}</value></data>
+  <data name="PowerRestore" xml:space="preserve"><value>Go back to the original settings</value></data>
+  <data name="PowerOutcome" xml:space="preserve"><value>Before and after</value></data>
+  <data name="PowerOutcomeHint" xml:space="preserve"><value>Measure the PC at rest before applying, then after. AxoLot will compare heat, power use and fans.</value></data>
+  <data name="PowerChangedAt" xml:space="preserve"><value>Last change: {0:g}</value></data>
+  <data name="PowerAtRest" xml:space="preserve"><value>At rest</value></data>
+  <data name="PowerInUse" xml:space="preserve"><value>During your sessions</value></data>
+  <data name="PowerNoBefore" xml:space="preserve"><value>No measurement at rest before this change: no comparison is possible this time.</value></data>
+  <data name="PowerNoAfter" xml:space="preserve"><value>Measure the PC at rest again to compare.</value></data>
+  <data name="PowerVerdictBetter" xml:space="preserve"><value>better</value></data>
+  <data name="PowerVerdictWorse" xml:space="preserve"><value>worse</value></data>
+  <data name="PowerVerdictUnclear" xml:space="preserve"><value>inconclusive</value></data>
+  <data name="PowerVsLower" xml:space="preserve"><value>Less heat, power use or fan speed, at comparable load.</value></data>
+  <data name="PowerVsHigher" xml:space="preserve"><value>More heat, power use or fan speed, at comparable load.</value></data>
+  <data name="PowerVsSource" xml:space="preserve"><value>The power source was not the same, or is not known.</value></data>
+  <data name="PowerVsLoad" xml:space="preserve"><value>The PC was not working as hard during both measurements.</value></data>
+  <data name="PowerVsNothing" xml:space="preserve"><value>No heat, power use or fan measured in both cases. Turn on full readings, then start again.</value></data>
+  <data name="PowerVsMixed" xml:space="preserve"><value>Some readings go down, others go up.</value></data>
+  <data name="PowerVsSame" xml:space="preserve"><value>The difference is too small to conclude.</value></data>
+  <data name="PowerNote" xml:space="preserve"><value>Suggested values are those of Windows for this PC. The comparison is chosen by AxoLot: load within {0} points, difference counted from {1} °C or {2}%. The speed of the PC is not measured.</value></data>
+  <data name="PowerWholePc" xml:space="preserve"><value>Whole PC</value></data>
+  <data name="PowerThrottling" xml:space="preserve"><value>Slow down background programs</value></data>
+  <data name="PowerThrottlingNote" xml:space="preserve"><value>This is how Windows slows down programs you are not using, except in “Best performance”. This setting applies to all accounts. Microsoft does not say whether a restart is needed: restart to be sure it applies.</value></data>
+  <data name="PowerUpThrottling" xml:space="preserve"><value>Less heat and power use. In exchange, background programs work more slowly.</value></data>
+  <data name="PowerDownThrottling" xml:space="preserve"><value>Background programs keep their full speed. In exchange, more heat and less battery life.</value></data>
   <data name="Proc_System" xml:space="preserve"><value>Windows kernel</value></data>
   <data name="Proc_svchost" xml:space="preserve"><value>Windows services</value></data>
   <data name="Proc_MsMpEng" xml:space="preserve"><value>Microsoft Defender antivirus</value></data>
@@ -357,6 +494,8 @@ PrivacyTab|data telemetry advertising microsoft
 HardenTab|security usb extensions llmnr
 FirewallTab|connections network ports
 PerformanceTab|slow lag process programs busy processor memory ram cpu gpu task manager session game record render
+AuditTab|fan noise loud heat hot temperature battery life slow quiet power energy plan mode boost diagnosis
+PowerTab|speed quiet silence battery life saving boost goal tune fan noise best performance mode
 SensorsTab|temperature fan voltage clock watt heat overheating
 UpdatesTab|winget upgrade software programs
 VersionTab|25h2 26h2 upgrade

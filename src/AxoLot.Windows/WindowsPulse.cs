@@ -12,5 +12,7 @@ public static class WindowsPulse
         {
             var engine = WindowsSafety.CreateUserEngine();
             return engine.Execute(engine.Preview([new(ActionKind.InstallPackage, SensorReader.PawnIoPackage, null, description, Risk.Medium, source)]).Confirm())[0];
-        }), new(ProgramMeter.Read, Path.Combine(Environment.SystemDirectory, "Taskmgr.exe")));
+        }), new(ProgramMeter.Read, Path.Combine(Environment.SystemDirectory, "Taskmgr.exe")),
+        new(PowerReader.Read, PowerReader.Choices, target => PowerTarget.Parse(target) is { } power ? PowerReader.Current(power) : null, () => WindowsSafety.CreateUserEngine(),
+            WindowsSafety.PreviewAdmin, ElevatedClient.ExecuteAsync, WindowsSafety.OpenAdminJournal));
 }

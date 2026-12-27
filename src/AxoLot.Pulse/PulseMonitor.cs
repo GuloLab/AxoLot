@@ -144,9 +144,12 @@ public sealed class PulseMonitor : IDisposable
         select (card.Kind == HardwareKind.Gpu ? card.Hardware.Split(' ', '(')[0] : SensorText.Kind(card.Kind),
             SensorText.Short(metric.Reading), SensorText.Value(metric.Reading.Unit, metric.Reading.Value));
 
+    /// <returns>null si le système ne le dit pas.</returns>
+    internal bool? OnBattery() => Platform.Power?.Read()?.OnBattery;
+
     public void StartSession()
     {
-        Recording = new(DateTimeOffset.Now);
+        Recording = new(DateTimeOffset.Now, OnBattery());
         Updated?.Invoke();
     }
 
@@ -155,7 +158,7 @@ public sealed class PulseMonitor : IDisposable
     {
         if (Recording is not { } recording) return null;
         Recording = null;
-        var session = recording.Stop(DateTimeOffset.Now);
+        var session = recording.Stop(DateTimeOffset.Now, OnBattery());
         if (session.Values.Length == 0) return null;
         Change(s =>
         {

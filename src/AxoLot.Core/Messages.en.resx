@@ -60,6 +60,8 @@
   <data name="ProtectedPlace" xml:space="preserve"><value>Protected location: {0}</value></data>
   <data name="AlreadyDone" xml:space="preserve"><value>Already in the requested state.</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>The value has been changed since then. It is left as it is.</value></data>
+  <data name="PowerOutOfRange" xml:space="preserve"><value>Value outside the allowed range for this setting.</value></data>
+  <data name="PowerUnreadable" xml:space="preserve"><value>Windows does not provide this setting, or would not allow putting it back afterwards. It is left as is.</value></data>
   <data name="ValueInvalid" xml:space="preserve"><value>Invalid registry value.</value></data>
   <data name="KeyForbidden" xml:space="preserve"><value>Registry key not allowed: {0}</value></data>
   <data name="ValueType" xml:space="preserve"><value>Unsupported registry value type.</value></data>

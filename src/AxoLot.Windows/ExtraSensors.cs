@@ -45,7 +45,7 @@ internal sealed class ExtraSensors : IDisposable
     private IEnumerable<Reading> Disks(Func<HardwareKind, string, int, string?> deviceOf, Func<string, string, bool> has)
     {
         // Un disque branché en cours de route est trouvé au plus tard 30 s après.
-        if (_reads++ % 15 == 0) _disks = Interfaces();
+        if (_reads++ % 15 == 0) _disks = Interfaces(new("53f56307-b6bf-11d0-94f2-00a0c91efb8b")); // GUID_DEVINTERFACE_DISK
         var seen = new Dictionary<string, int>();
         foreach (var path in _disks)
         {
@@ -112,22 +112,44 @@ internal sealed class ExtraSensors : IDisposable
         return new(model, path, L(0), L(8), L(16), L(24), L(32), BitConverter.ToUInt32(perf, 40), BitConverter.ToUInt32(perf, 44), L(56));
     }
 
-    private static List<string> Interfaces()
+    private static List<string> Interfaces(Guid type)
     {
-        var disks = new Guid("53f56307-b6bf-11d0-94f2-00a0c91efb8b"); // GUID_DEVINTERFACE_DISK
-        if (CM_Get_Device_Interface_List_SizeW(out var size, ref disks, null, 0) != 0) return [];
+        if (CM_Get_Device_Interface_List_SizeW(out var size, ref type, null, 0) != 0) return [];
         var list = new char[size];
-        return CM_Get_Device_Interface_ListW(ref disks, null, list, size, 0) != 0 ? [] : [.. new string(list).Split('\0', StringSplitOptions.RemoveEmptyEntries)];
+        return CM_Get_Device_Interface_ListW(ref type, null, list, size, 0) != 0 ? [] : [.. new string(list).Split('\0', StringSplitOptions.RemoveEmptyEntries)];
+    }
+
+    private static uint? Node(string path)
+    {
+        var instance = new Key(new("78c34fc8-104a-4aca-9ea4-524d52996e57"), 256); // DEVPKEY_Device_InstanceId
+        var name = new byte[800];
+        var size = name.Length;
+        return CM_Get_Device_Interface_PropertyW(path, ref instance, out _, name, ref size, 0) == 0
+            && CM_Locate_DevNodeW(out var node, Encoding.Unicode.GetString(name, 0, size).TrimEnd('\0'), 0) == 0 ? node : null;
+    }
+
+    /// <summary>
+    /// Carte graphique endormie d'après Windows, sans la réveiller : https://learn.microsoft.com/windows-hardware/drivers/install/devpkey-device-powerdata
+    /// État inconnu : faux, la carte est alors lue comme avant.
+    /// </summary>
+    /// <param name="vendor">Fabricant PCI : « 10DE » pour NVIDIA, « 1002 » pour AMD.</param>
+    internal static bool IsGpuAsleep(string vendor)
+    {
+        var cards = Interfaces(new("5b45201d-f2f2-4f3b-85bb-30ff1f953599")).FindAll(p => p.Contains("VEN_" + vendor, StringComparison.OrdinalIgnoreCase)); // GUID_DEVINTERFACE_DISPLAY_ADAPTER
+        return cards.Count > 0 && cards.TrueForAll(path =>
+        {
+            var power = new Key(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 32); // DEVPKEY_Device_PowerData
+            var data = new byte[256];
+            var size = data.Length;
+            // CM_POWER_DATA : taille, puis état le plus récent. 4 : PowerDeviceD3.
+            return Node(path) is { } node && CM_Get_DevNode_PropertyW(node, ref power, out _, data, ref size, 0) == 0 && BitConverter.ToInt32(data, 4) == 4;
+        });
     }
 
     /// <summary>Lien actuel du contrôleur NVMe. null pour un disque SATA, USB ou virtuel.</summary>
     private static (double Speed, uint Width)? Link(string path)
     {
-        var instance = new Key(new("78c34fc8-104a-4aca-9ea4-524d52996e57"), 256); // DEVPKEY_Device_InstanceId
-        var name = new byte[800];
-        var size = name.Length;
-        if (CM_Get_Device_Interface_PropertyW(path, ref instance, out _, name, ref size, 0) != 0) return null;
-        if (CM_Locate_DevNodeW(out var node, Encoding.Unicode.GetString(name, 0, size).TrimEnd('\0'), 0) != 0 || CM_Get_Parent(out var parent, node, 0) != 0) return null;
+        if (Node(path) is not { } node || CM_Get_Parent(out var parent, node, 0) != 0) return null;
         return Number(parent, 9) is { } generation && Speed(generation) is { } speed && Number(parent, 10) is { } width ? (speed, width) : null;
 
         // DEVPKEY_PciDevice_CurrentLinkSpeed et CurrentLinkWidth

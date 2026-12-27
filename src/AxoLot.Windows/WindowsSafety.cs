@@ -52,6 +52,7 @@ public static class WindowsSafety
             new ShredHandler(),
             new RecycleBinHandler(),
             new SelfUpdateHandler(UserData, SelfUpdate.Version),
+            new PowerHandler(),
         ]) { Simulated = () => Simulation };
     }
 
@@ -70,10 +71,25 @@ public static class WindowsSafety
         new DriverHandler(AdminData),
         new WindowsUpgradeHandler(AdminData),
         new RegistryEntryHandler(admin: true),
+        new PowerHandler(admin: true),
     ];
 
     /// <summary>Actions admin. Liste fermée, à n'utiliser que dans le processus élevé.</summary>
-    internal static SafetyEngine CreateAdminEngine()
+    internal static SafetyEngine CreateAdminEngine() => CreateAdminEngine(() =>
+    [
+        new QuarantineHandler(
+            [WindowsSpace.Temp],
+            Path.Combine(AdminData, "quarantine")),
+        ShortcutHandler(Shortcuts.AdminZones, AdminData),
+        .. AdminHandlers(),
+    ]);
+
+    /// <summary>Processus élevé d'AxoPulse : le freinage en arrière-plan, et aucune des actions d'AxoCare.</summary>
+    internal static SafetyEngine CreatePowerEngine() => CreateAdminEngine(PowerHandlers);
+
+    internal static IActionHandler[] PowerHandlers() => [new PowerHandler(admin: true)];
+
+    private static SafetyEngine CreateAdminEngine(Func<IActionHandler[]> handlers)
     {
         UseWindowsSqlite();
         SecureAdminData(AdminData);
@@ -83,14 +99,7 @@ public static class WindowsSafety
         Directory.CreateDirectory(temp);
         Environment.SetEnvironmentVariable("TEMP", temp);
         Environment.SetEnvironmentVariable("TMP", temp);
-        return new(AdminData,
-        [
-            new QuarantineHandler(
-                [WindowsSpace.Temp],
-                Path.Combine(AdminData, "quarantine")),
-            ShortcutHandler(Shortcuts.AdminZones, AdminData),
-            .. AdminHandlers(),
-        ]);
+        return new(AdminData, handlers());
     }
 
     internal static QuarantineHandler ShortcutHandler(string[] zones, string data) => new(zones, Path.Combine(data, "quarantine"), kind: ActionKind.QuarantineShortcut)

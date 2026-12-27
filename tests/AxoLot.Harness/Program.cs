@@ -8,12 +8,16 @@
 //   suite <annuler|purger> <id> : annule ou purge plus tard, par exemple après un redémarrage
 //   place [composants|distribution|temp] : mesure la place tenue par Windows, puis la rend. Réservé à une VM dès qu'une partie est nommée
 //   paquets <nuget-packages|cargo> <faux profil> [retirer|remettre|purger] : liste les paquets d'un faux profil, ou agit dessus. Ne touche jamais au vrai
+//   alimentation : change, compare à powercfg, puis annule chaque réglage d'alimentation. Réservé à une VM
+//   freinage : change puis rétablit le freinage en arrière-plan par le processus admin, puis lui demande ce qu'il doit refuser. Réservé à une VM
 //   confidentialite : allume puis annule chaque réglage. Réservé à une VM
 using System.Diagnostics;
 using AxoLot.Core;
 using AxoLot.Windows;
 
-if (ElevatedServer.TryRun(args, actions: true, sensors: true, out var code)) return code;
+// Copié sous le nom AxoPulse.exe, cet outil a le même processus admin limité que lui.
+var scope = Path.GetFileNameWithoutExtension(Environment.ProcessPath) == "AxoPulse" ? AdminScope.Power : AdminScope.All;
+if (ElevatedServer.TryRun(args, scope, sensors: true, out var code)) return code;
 
 if (args is ["crash", var root, var operation, var step])
 {
@@ -147,6 +151,117 @@ if (args is ["paquets", var rule, var fake, ..])
     }
     Console.WriteLine($"durée : {watch.Elapsed.TotalSeconds:N1} s");
     return 0;
+}
+if (args is ["alimentation"])
+{
+    if (PowerReader.Choices() is not { } choices) return 2;
+    Console.WriteLine($"plan : {choices.State.Plan} ; modes suivis : {choices.State.ModeApplies} ; mode modifiable : {choices.Mains.CanSetMode} ; droits admin : {Environment.IsPrivilegedProcess}");
+    foreach (var (setting, values) in choices.Mains.Default) Console.WriteLine($"  {setting} : plan {PowerTarget.Text(choices.Mains.Plan[setting])}, origine de Windows {PowerTarget.Text(values)}");
+    foreach (var (key, values) in choices.Mains.ByMode) Console.WriteLine($"  {key.Mode} fixe {key.Setting} : {PowerTarget.Text(values)}");
+    WindowsSafety.UseWindowsSqlite();
+    var folder = Directory.CreateTempSubdirectory("axolot-alimentation").FullName;
+    var simulated = false;
+    SafetyEngine power = new(folder, [new PowerHandler()]) { Simulated = () => simulated };
+    var bad = 0;
+    void Expect(bool fine, string what) { Console.WriteLine($"{(fine ? "ok   " : "ÉCHEC")} {what}"); if (!fine) bad++; }
+    ActionRequest Wanted(PowerTarget target, string value) => new(ActionKind.SetPowerSetting, target.ToString(), value, "Essai", Risk.Low, "Test AxoLot");
+    JournalEntry Set(PowerTarget target, string value) => power.Execute(power.Preview([Wanted(target, value)]).Confirm()).Single();
+    // Alias officiels : powercfg /aliases. Le mode n'a pas d'option : relu dans le registre.
+    string Tool(params string[] arguments)
+    {
+        using var tool = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "powercfg.exe"), arguments) { RedirectStandardOutput = true, CreateNoWindow = true })!;
+        var text = tool.StandardOutput.ReadToEnd();
+        tool.WaitForExit();
+        return text;
+    }
+    string Seen(PowerTarget target)
+    {
+        if (target.Setting == PowerSetting.Mode)
+            return Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes", target.Battery ? "ActiveOverlayDcPowerScheme" : "ActiveOverlayAcPowerScheme", null) as string ?? Guid.Empty.ToString(); // absent : mode jamais changé
+        var alias = target.Setting switch { PowerSetting.Preference => "PERFEPP", PowerSetting.Minimum => "PROCTHROTTLEMIN", PowerSetting.Maximum => "PROCTHROTTLEMAX", _ => "PERFBOOSTMODE" };
+        var numbers = System.Text.RegularExpressions.Regex.Matches(Tool("/qh", "SCHEME_CURRENT", "SUB_PROCESSOR", alias), "0x([0-9a-f]{8})").Select(m => Convert.ToInt32(m.Groups[1].Value, 16)).ToArray();
+        return (target.Battery ? numbers[^1] : numbers[^2]).ToString();
+    }
+
+    foreach (var battery in new[] { false, true })
+        foreach (var (setting, value) in new[] { (PowerSetting.Mode, "Efficiency"), (PowerSetting.Mode, "BestPerformance"), (PowerSetting.Preference, "61"), (PowerSetting.Minimum, "37"), (PowerSetting.Maximum, "83"), (PowerSetting.Boost, "0") })
+        {
+            PowerTarget item = new(setting, battery, setting == PowerSetting.Mode ? null : choices.Plan);
+            if (PowerReader.Current(item) is not { } before) { Expect(setting == PowerSetting.Mode && !choices.Mains.CanSetMode, $"{item} : non disponible"); continue; }
+            var wanted = setting == PowerSetting.Mode ? value : string.Join('/', before.Split('/').Select(_ => value));
+            var seen = Seen(item);
+            simulated = true;
+            try { Set(item, wanted); Expect(false, $"{item} : la simulation a laissé passer"); }
+            catch (SafetyException) { Expect(PowerReader.Current(item) == before, $"{item} : simulation sans écriture"); }
+            simulated = false;
+            var done = Set(item, wanted);
+            var (after, tool) = (PowerReader.Current(item), Seen(item));
+            Expect(done.State == ActionState.Verified && after == wanted && (setting == PowerSetting.Mode ? tool != seen : tool == value), $"{item} : {before} > {after}, vu par Windows {seen} > {tool} {done.Error}");
+            var undone = power.Undo([done.Id]).Single();
+            Expect(undone.State == ActionState.Undone && PowerReader.Current(item) == before && Seen(item) == seen, $"{item} : annulé, {PowerReader.Current(item)}, vu par Windows {Seen(item)} {undone.Error}");
+        }
+
+    // Dérive : une autre commande passe derrière AxoLot.
+    PowerTarget drifting = new(PowerSetting.Preference, false, choices.Plan);
+    var origin = PowerReader.Current(drifting)!;
+    var set = Set(drifting, string.Join('/', origin.Split('/').Select(_ => "35")));
+    Tool("/setacvalueindex", "SCHEME_CURRENT", "SUB_PROCESSOR", "PERFEPP", "34");
+    var mark = PowerMark.Read(power.Journal.OfKind(ActionKind.SetPowerSetting), t => PowerReader.Current(PowerTarget.Parse(t)!)).Single();
+    Expect(mark.Drifted && mark.Origin == origin, $"dérive vue : posé {mark.Set}, trouvé {mark.Current}, origine {mark.Origin}");
+    Expect(power.Undo([set.Id]).Single().State != ActionState.Undone, "l'annulation refuse la valeur changée");
+    Expect(Set(drifting, mark.Origin).State == ActionState.Verified && PowerReader.Current(drifting) == origin, $"retour à l'origine : {PowerReader.Current(drifting)}");
+
+    foreach (var (item, value) in new[] { (drifting.ToString(), "101"), (drifting.ToString(), "-1"), ("Mains|Mode", "BetterPerformance"), ($"Mains|Cooling|{choices.Plan}", "1"), ($"Mains|Preference|{Guid.NewGuid()}", "50") })
+        Expect(power.Preview([new(ActionKind.SetPowerSetting, item, value, "Essai", Risk.Low, "Test AxoLot")]).Items.Single().Refusal is { } refusal, $"refusé : {item} = {value}");
+    Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+    Directory.Delete(folder, true);
+    Console.WriteLine($"écarts : {bad}");
+    return bad;
+}
+if (args is ["freinage"])
+{
+    var bad = 0;
+    void Expect(bool fine, string what) { Console.WriteLine($"{(fine ? "ok   " : "ÉCHEC")} {what}"); if (!fine) bad++; }
+    string Seen()
+    {
+        using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Power\PowerThrottling");
+        return key is null ? "clé absente" : $"PowerThrottlingOff={key.GetValue("PowerThrottlingOff") ?? "absent"}";
+    }
+    // Aperçu forgé : rien n'est contrôlé de ce côté, seul le processus admin peut refuser.
+    async Task<JournalEntry> Force(ActionKind kind, string item, string? value, string before) =>
+        (await ElevatedClient.ExecuteAsync(new Plan([new(new(kind, item, value, "Essai", Risk.Low, "Test AxoLot"), Reversibility.Full, new(before, 0), null)]))).Single();
+
+    var (item, was) = (PowerTarget.Throttling.ToString(), PowerReader.Current(PowerTarget.Throttling)!);
+    var seen = Seen();
+    Console.WriteLine($"processus admin : {scope} ; départ : {was}, {seen} ; interface admin : {Environment.IsPrivilegedProcess}");
+    try { new PowerHandler(admin: true).Execute(new("x", "x", DateTimeOffset.Now, new(ActionKind.SetPowerSetting, item, "1", "", Risk.Low, ""), Reversibility.Full, was, null, 0, ActionState.Prepared, null)); Expect(Environment.IsPrivilegedProcess, "écriture directe sans droits admin"); }
+    catch (Exception e) when (e is UnauthorizedAccessException or System.Security.SecurityException) { Expect(true, $"écriture directe refusée par Windows, {Seen()}"); }
+
+    var on = await Force(ActionKind.SetPowerSetting, item, was == "1" ? "NotSet" : "1", was);
+    Expect(on.State == ActionState.Verified && PowerReader.Current(PowerTarget.Throttling) != was, $"appliqué : {Seen()} {on.Error}");
+    var undone = (await ElevatedClient.UndoAsync([on.Id])).Single();
+    Expect(undone.State == ActionState.Undone && Seen() == seen, $"annulé : {Seen()} {undone.Error}");
+
+    foreach (var (action, aim, value) in new (ActionKind, string, string?)[]
+    {
+        (ActionKind.SetPowerSetting, item, "2"), (ActionKind.SetPowerSetting, "Mains|Mode", "Efficiency"), (ActionKind.SetPowerSetting, item + "|x", "1"),
+        (ActionKind.SetServiceStartMode, "Spooler", "Disabled"), (ActionKind.RunTool, "ComponentCleanup", null), (ActionKind.QuarantineFile, @"C:\Windows\Temp\x", null),
+        (ActionKind.SetRegistryValue, @"HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling|PowerThrottlingOff", """{"Kind":4,"Data":["1"]}"""),
+    })
+    {
+        // Le moteur complet connaît les autres actions : ici, seuls les réglages d'alimentation y sont jugés.
+        if (scope == AdminScope.All && action != ActionKind.SetPowerSetting) continue;
+        var refused = await Force(action, aim, value, "x");
+        Expect(refused.State == ActionState.Abandoned, $"refusé : {action} {aim} = {value} : {refused.Error}");
+    }
+    if (scope == AdminScope.Power)
+    {
+        try { await ElevatedClient.ReadReportsAsync(); Expect(false, "les rapports de panne ont été lus"); }
+        catch (SafetyException e) { Expect(true, $"rapports de panne refusés : {e.Message}"); }
+    }
+    Expect(Seen() == seen, $"arrivée : {Seen()}");
+    Console.WriteLine($"écarts : {bad}");
+    return bad;
 }
 if (args is ["confidentialite"])
 {

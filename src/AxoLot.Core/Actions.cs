@@ -30,6 +30,8 @@ public enum ActionKind
     UpdateAxoLot,
     /// <summary>Dossier entier d'un outil de développement, mis en quarantaine en un seul morceau.</summary>
     QuarantineFolder,
+    /// <summary>Réglage d'alimentation, dans une liste fermée. Cible : <see cref="PowerTarget"/>. Argument : la valeur, dans ses bornes.</summary>
+    SetPowerSetting,
 }
 
 public enum ActionPhase { Preparing, Downloading, Installing }

@@ -253,7 +253,7 @@ public sealed class HomeView : DockPanel
                 SetDock(open, Dock.Right);
                 row.Children.Add(open);
             }
-            var (icon, color, state) = Look(check.State);
+            var (icon, color, state) = AxoTheme.Look(check.State);
             var tile = AxoTheme.IconTile(icon, color, 36);
             (tile.Margin, tile.VerticalAlignment) = (new Thickness(0, 0, 14, 0), VerticalAlignment.Top);
             row.Children.Add(tile);
@@ -264,15 +264,6 @@ public sealed class HomeView : DockPanel
         }
         return rows;
     }
-
-    private static (string Icon, string Color, string? State) Look(CheckState state) => state switch
-    {
-        CheckState.Important => (Icons.Warning, "AxoStatusIrreversible", Strings.HomeImportant),
-        CheckState.Warning => (Icons.Warning, "AxoStatusPartial", Strings.HomeWarning),
-        CheckState.Advice => (Icons.Info, "AxoPulseCyan", Strings.HomeAdvice),
-        CheckState.Unavailable => (Icons.Unknown, "AxoTextSecondary", null),
-        _ => (Icons.Ok, "AxoStatusReversible", null),
-    };
 
     private static string Label(Destination open) => open switch
     {

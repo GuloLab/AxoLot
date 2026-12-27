@@ -6,6 +6,8 @@ using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
 using AxoLot.Care;
+using AxoLot.Core;
+using AxoLot.Pulse;
 using AxoLot.UI;
 using Xunit;
 using Xunit.Sdk;
@@ -21,7 +23,7 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
     public static TheoryData<string> Names => [.. Pages.Select(p => p.Name)];
 
     [Fact]
-    public void There_are_35_screens() => Assert.Equal(35, Names.Count);
+    public void There_are_37_screens() => Assert.Equal(37, Names.Count);
 
     [Theory, MemberData(nameof(Names))]
     public Task The_screen_opens(string page) => app.Run(() => Inspect(page));
@@ -284,6 +286,149 @@ public sealed class ScreenTests(TestApp app) : IClassFixture<TestApp>
         await app.Answer(Strings.QuarRestore);
         await app.Ready(view);
         Assert.Equal((3, 0), (files.Count("temp-admin"), files.KeptByAdmin));
+    });
+
+    [Fact]
+    public Task The_audit_measures_at_rest_and_survives_a_change_of_screen() => app.Run(async () =>
+    {
+        (RestAudit.Settle, RestAudit.Length) = (TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(3));
+        var view = await app.Open(Strings.AuditTab);
+        bool Shows(string text) => All<TextBlock>(view).Any(t => t.Text?.Contains(text, StringComparison.Ordinal) == true);
+        Assert.True(Shows(Strings.AuditBestMode)); // les réglages se jugent sans mesure
+        Assert.False(Shows(Strings.AuditBusy));
+
+        await app.Click(Find<Button>(view, Strings.AuditStart));
+        await app.Click(Find<Button>(view, Strings.AuditStop.Split('(')[0]));
+        Assert.True(Shows(Strings.AuditHint));
+
+        await app.Click(Find<Button>(view, Strings.AuditStart));
+        await app.Open(Strings.PerformanceTab);
+        await Task.Delay(TimeSpan.FromSeconds(5));
+        view = await app.Open(Strings.AuditTab);
+        await app.Until(() => Shows(Strings.AuditBusy), "la mesure ne finit pas");
+        Assert.True(Shows("Programme d'essai"));
+        Assert.True(Shows(Strings.AuditHeatUnclear)); // 12 % de charge : la chaleur ne prouve rien
+        await Capture("Audit mesuré");
+        await Usable(view);
+    });
+
+    /// <summary>Objectif choisi, accord, application, dérive, puis retour à l'origine : tout à la souris, sur des réglages factices.</summary>
+    [Fact]
+    public Task Power_settings_are_applied_then_given_back() => app.Run(async () =>
+    {
+        var origin = app.Files.Power.OrderBy(p => p.Key).ToArray();
+        var view = await app.Open(Strings.PowerTab);
+        bool Shows(string text) => All<TextBlock>(view).Any(t => t.Text?.Contains(text, StringComparison.Ordinal) == true);
+        ComboBox Goal(string side) => Find<ComboBox>(view, $"{Strings.PowerChoose}{Strings.Colon}{side}");
+        Assert.False(Find<Button>(view, Strings.PowerApply).IsEnabled); // rien n'est choisi d'avance
+
+        Goal(Strings.AuditMains).SelectedIndex = (int)PowerGoal.Balance;
+        await app.Until(() => Shows(Strings.PowerNothing), "un PC déjà réglé n'est pas reconnu");
+        Goal(Strings.AuditBattery).SelectedIndex = (int)PowerGoal.Silence;
+        await app.Until(() => All<CheckBox>(view).Length == 2, "le mode et le turbo ne sont pas proposés");
+        await Capture("Alimentation proposée");
+        await Usable(view);
+        await app.Click(Find<CheckBox>(view, $"{Strings.AuditBattery} · {Strings.AuditBoost}"));
+        await app.Click(Find<Button>(view, Strings.PowerApply));
+        var shown = await app.Answer(Strings.PowerApply);
+        Assert.Contains(Strings.AuditModeEfficiency, shown);
+        Assert.Contains("https://learn.microsoft.com/", shown);
+        Assert.DoesNotContain(Strings.AuditBoost, shown); // ligne décochée
+        await app.Ready(view);
+        Assert.Equal("Efficiency", app.Files.Power["Battery|Mode"]);
+        Assert.True(Find<Button>(view, Strings.PowerRestore).IsEnabled);
+        await Capture("Alimentation appliquée");
+
+        app.Files.Power["Battery|Mode"] = "Balanced"; // un autre programme passe derrière
+        await app.Open(Strings.AuditTab);
+        view = await app.Open(Strings.PowerTab);
+        await app.Until(() => Shows(Strings.PowerDrift.Split('{')[0]), "la dérive n'est pas signalée");
+        Assert.Equal("Balanced", app.Files.Power["Battery|Mode"]); // signalée, jamais corrigée seule
+        await app.Click(Find<Button>(view, Strings.PowerRestore));
+        await app.Answer(Strings.PowerApply);
+        await app.Ready(view);
+        Assert.Equal(origin, app.Files.Power.OrderBy(p => p.Key));
+        Assert.DoesNotContain(All<Button>(view), b => Name(b) == Strings.PowerRestore);
+    });
+
+    /// <summary>Un seul réglage pour tout le PC, par le processus admin, dans le même accord que les autres.</summary>
+    [Fact]
+    public Task Background_slowdown_is_proposed_applied_and_given_back() => app.Run(async () =>
+    {
+        app.Files.Power["Pc|Throttling"] = "1"; // comme sur le PC du 17 décembre
+        await app.Open(Strings.AuditTab);
+        var view = await app.Open(Strings.PowerTab);
+        ToggleSwitch Slowdown() => Find<ToggleSwitch>(view, Strings.PowerThrottling);
+        ComboBox Goal(string side) => Find<ComboBox>(view, $"{Strings.PowerChoose}{Strings.Colon}{side}");
+        Goal(Strings.AuditMains).SelectedIndex = Goal(Strings.AuditBattery).SelectedIndex = (int)PowerGoal.Performance;
+        await app.Until(() => true, "");
+        Assert.False(Slowdown().IsChecked); // cet objectif ne le propose pas
+        Goal(Strings.AuditMains).SelectedIndex = (int)PowerGoal.Balance;
+        await app.Until(() => Slowdown().IsChecked == true, "l'économie n'est pas proposée");
+        Goal(Strings.AuditBattery).SelectedIndex = -1;
+        await app.Until(() => All<CheckBox>(view).Length == 0, "des réglages restent proposés");
+        bool Shown(string text) => All<TextBlock>(view).Any(t => t.Text == text);
+        Assert.True(Shown(Strings.PowerNothingHere) && !Shown(Strings.PowerNothing), "l'écran dit que la cause est ailleurs");
+        await Capture("Alimentation arrière-plan");
+        await Usable(view);
+
+        await app.Click(Find<Button>(view, Strings.PowerApply));
+        var shown = await app.Answer(Strings.PowerApply);
+        Assert.Contains($"{Strings.PowerWholePc} · {Strings.PowerThrottling}", shown);
+        Assert.Contains("policy-csp-admx-power", shown);
+        await app.Ready(view);
+        Assert.Equal("NotSet", app.Files.Power["Pc|Throttling"]);
+        Assert.True(Shown(Strings.PowerNothing) && !Shown(Strings.PowerNothingHere), "plus rien n'est prévu");
+
+        await app.Click(Find<Button>(view, Strings.PowerRestore));
+        await app.Answer(Strings.PowerApply);
+        await app.Ready(view);
+        Assert.Equal("1", app.Files.Power["Pc|Throttling"]);
+        app.Files.Power["Pc|Throttling"] = "NotSet";
+        Goal(Strings.AuditMains).SelectedIndex = -1;
+        await app.Open(Strings.AuditTab);
+        await app.Open(Strings.PowerTab);
+    });
+
+    [Fact]
+    public Task Without_the_Windows_11_function_the_mode_is_left_to_Windows() => app.Run(async () =>
+    {
+        app.Files.ModeCanBeSet = false;
+        try
+        {
+            await app.Open(Strings.AuditTab);
+            var view = await app.Open(Strings.PowerTab);
+            Find<ComboBox>(view, $"{Strings.PowerChoose}{Strings.Colon}{Strings.AuditBattery}").SelectedIndex = (int)PowerGoal.Silence;
+            await app.Until(() => All<CheckBox>(view).Length == 1, "seul le turbo devait être proposé");
+            Assert.StartsWith($"{Strings.AuditBattery} · {Strings.AuditBoost}", Name(All<CheckBox>(view)[0]));
+            Assert.Equal(2, All<TextBlock>(view).Count(t => t.Text == Strings.PowerModeManual));
+            Assert.Equal(2, All<Button>(view).Count(b => Name(b).StartsWith(Strings.PowerOpenSettings, StringComparison.Ordinal)));
+            await Capture("Alimentation Windows 10");
+            await Usable(view);
+        }
+        finally { app.Files.ModeCanBeSet = true; }
+    });
+
+    [Fact]
+    public Task Custom_power_values_stay_in_their_bounds() => app.Run(async () =>
+    {
+        var view = await app.Open(Strings.PowerTab);
+        var goal = Find<ComboBox>(view, $"{Strings.PowerChoose}{Strings.Colon}{Strings.AuditMains}");
+        var card = goal.GetVisualAncestors().OfType<PowerSideCard>().Single();
+        goal.SelectedIndex = (int)PowerGoal.Custom;
+        await app.Until(() => All<NumericUpDown>(card).Length == 3, "les valeurs ne sont pas réglables");
+        await Usable(view);
+        var (minimum, maximum) = (Find<NumericUpDown>(card, Strings.AuditMinimum), Find<NumericUpDown>(card, Strings.AuditMaximum));
+        maximum.Value = 40;
+        minimum.Value = 90; // au-dessus du maximum
+        await app.Until(() => All<CheckBox>(card).Length == 2, "les deux changements ne sont pas proposés");
+        Assert.All(All<CheckBox>(card), c => Assert.EndsWith(Audit.Show(new PowerValue([40])), Name(c)));
+        Assert.Equal(Goals.LowestMaximum, maximum.Minimum);
+        await Capture("Alimentation sur mesure");
+
+        Find<ComboBox>(card, Strings.AuditMode).SelectedIndex = 2; // ce mode fixe lui-même la préférence
+        await app.Until(() => !Find<NumericUpDown>(card, Strings.PowerPreference).IsEnabled, "une valeur sans effet reste modifiable");
+        goal.SelectedIndex = -1;
     });
 }
 

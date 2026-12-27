@@ -12,19 +12,22 @@ using AxoLot.Core;
 
 namespace AxoLot.Windows;
 
+/// <summary>Ce que le processus admin d'une application accepte de modifier.</summary>
+/// <remarks><c>Power</c> : AxoPulse, limité au freinage des programmes en arrière-plan.</remarks>
+public enum AdminScope { Power, All }
+
 /// <summary>Côté admin : sert un seul processus, une connexion à la fois par canal, jusqu'à la fermeture de ce processus.</summary>
 public static class ElevatedServer
 {
-    internal const string ActionsFlag = "--elevated", SensorsFlag = "--sensors";
+    internal const string Flag = "--elevated";
 
     /// <summary>À appeler en tout premier dans Main. Renvoie false pour un lancement normal.</summary>
-    /// <param name="actions">Autorise les modifications. Faux pour AxoPulse, qui ne fait que lire.</param>
+    /// <param name="scope">Choisi par le programme lui-même, jamais par ses arguments.</param>
     /// <param name="sensors">Autorise la lecture des capteurs.</param>
-    public static bool TryRun(string[] args, bool actions, bool sensors, out int exitCode)
+    public static bool TryRun(string[] args, AdminScope scope, bool sensors, out int exitCode)
     {
         exitCode = 1;
-        if (args.Length == 0 || args[0] is not (ActionsFlag or SensorsFlag)) return false;
-        if (!(args[0] == ActionsFlag ? actions : sensors)) return true;
+        if (args.Length == 0 || args[0] != Flag) return false;
         try
         {
             if (args is not [_, _, _, _, "fr" or "en"] || !Guid.TryParseExact(args[1], "N", out _) || !int.TryParse(args[2], out var pid)) return true;
@@ -42,10 +45,8 @@ public static class ElevatedServer
             using var stop = new CancellationTokenSource();
             _ = client.WaitForExitAsync(stop.Token).ContinueWith(_ => stop.Cancel(), TaskScheduler.Default);
             ClosingWindow.Start();
-            var serve = args[0] == ActionsFlag
-                ? ServeSessionAsync(args[1], pid, user, WindowsSafety.CreateAdminEngine, sensors, stop.Token)
-                : ServeSensorSessionAsync(args[1], pid, user, stop.Token);
-            serve.GetAwaiter().GetResult();
+            var all = scope == AdminScope.All;
+            ServeSessionAsync(args[1], pid, user, all ? WindowsSafety.CreateAdminEngine : WindowsSafety.CreatePowerEngine, sensors, stop.Token, reads: all).GetAwaiter().GetResult();
             exitCode = 0;
         }
         catch (Exception e) when (e is not OutOfMemoryException)
@@ -75,26 +76,27 @@ public static class ElevatedServer
     [DllImport("kernel32", SetLastError = true)]
     private static extern bool SetProcessMitigationPolicy(int policy, in uint flags, nint size);
 
-    internal static string[] Arguments(string flag, string pipe) =>
-        [flag, pipe, Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+    internal static string[] Arguments(string pipe) =>
+        [Flag, pipe, Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture),
             WindowsIdentity.GetCurrent().User!.Value, Language.Current];
 
     internal static string SensorPipe(string pipe) => pipe + "-capteurs";
 
     /// <summary>Actions, et relevés en parallèle. Seules les actions sont attendues : une action commencée se termine toujours.</summary>
+    /// <param name="reads">Accepte aussi les commandes de lecture d'AxoLot et d'AxoCare : rapports de panne et place tenue par Windows.</param>
     internal static async Task ServeSessionAsync(string pipe, int clientPid, SecurityIdentifier user,
-        Func<SafetyEngine> createEngine, bool sensors, CancellationToken cancel)
+        Func<SafetyEngine> createEngine, bool sensors, CancellationToken cancel, bool reads = true)
     {
         // ponytail: un seul processus pour les deux ; une bibliothèque de capteurs qui planterait en natif couperait aussi une action (le journal la reprend). Deux processus si cela arrive.
         if (sensors) _ = Task.Run(() => ServeSensorSessionAsync(pipe, clientPid, user, cancel), cancel);
         while (true)
         {
-            try { if (!await ServeAsync(pipe, clientPid, user, createEngine, cancel)) return; }
+            try { if (!await ServeAsync(pipe, clientPid, user, createEngine, cancel, reads)) return; }
             catch (IOException) { await Task.Delay(200, cancel); } // client parti avant sa réponse
         }
     }
 
-    internal static async Task ServeSensorSessionAsync(string pipe, int clientPid, SecurityIdentifier user, CancellationToken cancel)
+    private static async Task ServeSensorSessionAsync(string pipe, int clientPid, SecurityIdentifier user, CancellationToken cancel)
     {
         while (true)
         {
@@ -138,15 +140,15 @@ public static class ElevatedServer
 
     /// <returns>Faux si le client est sorti du protocole : la session s'arrête.</returns>
     internal static async Task<bool> ServeAsync(string pipe, int clientPid, SecurityIdentifier user,
-        Func<SafetyEngine> createEngine, CancellationToken cancel)
+        Func<SafetyEngine> createEngine, CancellationToken cancel, bool reads = true)
     {
         using var server = await ListenAsync(pipe, clientPid, user, cancel);
         if (server is null) return true;
 
         return await ElevatedLoop.RunAsync(server, server, createEngine, command => command switch
         {
-            ReportsCommand => new(null, null, [.. CrashDumps.Read(), .. EventCollector.Boots()]),
-            SpaceCommand space => new(null, null, Space: WindowsSpace.Read(createEngine(), space.Part)),
+            ReportsCommand when reads => new(null, null, [.. CrashDumps.Read(), .. EventCollector.Boots()]),
+            SpaceCommand space when reads => new(null, null, Space: WindowsSpace.Read(createEngine(), space.Part)),
             _ => null,
         }, ClosingWindow.Busy, cancel);
     }
@@ -160,15 +162,9 @@ public static class ElevatedClient
 {
     private static readonly SemaphoreSlim Opening = new(1), Sending = new(1);
     private static (string Pipe, int Pid)? _session;
-    private static string _flag = ElevatedServer.ActionsFlag;
 
     /// <summary>À appeler avant d'ouvrir la fenêtre. Lève SafetyException si l'autorisation est refusée.</summary>
-    /// <param name="actions">Faux pour AxoPulse : son processus admin ne sait que lire les capteurs.</param>
-    public static void Authorize(bool actions)
-    {
-        _flag = actions ? ElevatedServer.ActionsFlag : ElevatedServer.SensorsFlag;
-        OpenAsync().GetAwaiter().GetResult();
-    }
+    public static void Authorize() => OpenAsync().GetAwaiter().GetResult();
 
     /// <summary>Session en cours. Si son processus s'est arrêté, Windows redemande l'autorisation.</summary>
     private static async Task<(string Pipe, int Pid)> OpenAsync()
@@ -178,7 +174,7 @@ public static class ElevatedClient
         {
             if (_session is { } current && IsAlive(current.Pid)) return current;
             var pipe = Guid.NewGuid().ToString("N");
-            using var process = await LaunchAsync(_flag, pipe);
+            using var process = await LaunchAsync(pipe);
             var opened = (pipe, process.Id);
             _session = opened;
             return opened;
@@ -231,13 +227,13 @@ public static class ElevatedClient
     /// d'environnement (CORECLR_PROFILER, DOTNET_GCPath) avant la première ligne d'AxoLot. Le lanceur repart d'un
     /// environnement neuf, lance le processus admin, puis rend son numéro comme code de sortie.
     /// </summary>
-    private static async Task<Process> LaunchAsync(string flag, string pipe)
+    private static async Task<Process> LaunchAsync(string pipe)
     {
         var launcher = Path.Combine(AppContext.BaseDirectory, "AxoLotAdmin.exe");
         if (!File.Exists(launcher)) throw new SafetyException(Messages.AdminLauncherMissing);
         var start = new ProcessStartInfo(launcher) { UseShellExecute = true, Verb = "runas" };
         start.ArgumentList.Add(Path.GetFileNameWithoutExtension(Environment.ProcessPath!));
-        foreach (var argument in ElevatedServer.Arguments(flag, pipe)) start.ArgumentList.Add(argument);
+        foreach (var argument in ElevatedServer.Arguments(pipe)) start.ArgumentList.Add(argument);
 
         int pid;
         try

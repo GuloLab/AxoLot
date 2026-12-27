@@ -184,11 +184,11 @@ public sealed class SensorTests : IDisposable
     }
 
     [Fact]
-    public void AxoPulse_refuse_le_processus_de_modification()
+    public void Un_lancement_admin_incomplet_est_refuse()
     {
-        Assert.True(ElevatedServer.TryRun(["--elevated"], actions: false, sensors: true, out var code));
+        Assert.True(ElevatedServer.TryRun(["--elevated"], AdminScope.Power, sensors: true, out var code));
         Assert.Equal(1, code);
-        Assert.False(ElevatedServer.TryRun([], actions: true, sensors: true, out _));
+        Assert.False(ElevatedServer.TryRun([], AdminScope.All, sensors: true, out _));
     }
 
     [Fact]

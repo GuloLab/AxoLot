@@ -6,7 +6,7 @@
  * un environnement neuf, dont chaque valeur vient de Windows, puis lance le processus admin d'AxoLot.
  * Rien de l'environnement de l'utilisateur n'est transmis.
  *
- * Appel : AxoLotAdmin.exe <AxoLot|AxoCare|AxoPulse> <--elevated|--sensors> <canal> <pid> <sid> <fr|en>
+ * Appel : AxoLotAdmin.exe <AxoLot|AxoCare|AxoPulse> --elevated <canal> <pid> <sid> <fr|en>
  * Code de sortie : numéro du processus lancé, ou une valeur négative en cas de refus.
  */
 #define WIN32_LEAN_AND_MEAN
@@ -56,7 +56,7 @@ int wmain(int argc, wchar_t **argv)
     int app = -1;
     for (int i = 0; i < 3; i++)
         if (wcscmp(argv[1], Apps[i]) == 0) app = i;
-    if (app < 0 || (wcscmp(argv[2], L"--elevated") != 0 && wcscmp(argv[2], L"--sensors") != 0)
+    if (app < 0 || wcscmp(argv[2], L"--elevated") != 0
         || !Plain(argv[3], 32) || !Plain(argv[4], 10) || !Plain(argv[5], 184)
         || (wcscmp(argv[6], L"fr") != 0 && wcscmp(argv[6], L"en") != 0))
         return REFUSED;
