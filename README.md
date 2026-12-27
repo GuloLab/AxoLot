@@ -36,7 +36,7 @@
     <td align="center" valign="top" width="33%">
       <img src="docs/brand/logos/axopulse-mark-256.png" alt="" width="112"><br>
       <strong>AxoPulse</strong><br>
-      Les mesures seules : températures, charge, usure des disques et de la batterie
+      Les mesures : températures, charge, usure des disques et de la batterie. Sous Windows, aussi l'audit et l'alimentation
     </td>
   </tr>
 </table>
@@ -51,7 +51,7 @@
 
 | Système | Fichier | État |
 |---|---|---|
-| Windows 10 et 11 | [Installateur 1.12.0](https://github.com/GuloLab/AxoLot/releases/download/windows-1.12.0/AxoLot-1.12.0-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.12.0/AxoLot-1.12.0-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
+| Windows 10 et 11 | [Installateur 1.13.0](https://github.com/GuloLab/AxoLot/releases/download/windows-1.13.0/AxoLot-1.13.0-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.13.0/AxoLot-1.13.0-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
 | Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.7/axolot_2.0.0-beta.7_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
 | Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.7/axolot-2.0.0-beta.7-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
 | Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.7/AxoLot-2.0.0-beta.7-linux-x64.tar.gz) | Bêta, sans installation |

@@ -1294,6 +1294,28 @@ Statut : terminé. Option A retenue le 27 décembre 2026 : les ventilateurs rest
 
 Hors périmètre : overclocking, baisse de tension, limites PL1 et PL2, écriture directe dans le contrôleur du PC ou le processeur, interfaces de fabricant non documentées, arrêt d'un service thermique.
 
+## Version Windows 1.13.0
+
+Statut : préparée le 27 décembre 2026, pas encore publiée. Apporte les lots 30 à 32. Le lot 33 n'ajoute aucun code.
+
+**Résultats en VM Windows 10 22H2 (en anglais) et Windows 11 26H2 (en français), identiques sauf mention :**
+- Mise à jour de la 1.12.0 publiée vers la 1.13.0 avec AxoLot ouvert : fermé, remplacé, rouvert sans droits admin
+- 37 écrans dans AxoLot, 26 dans AxoCare, 6 dans AxoPulse, sans défaut. Blocage des jonctions actif dans le processus admin des trois
+- Réglages d'alimentation depuis AxoLot installé : objectif Silence appliqué, puis valeurs d'origine revenues à l'identique. Windows 11 : mode, turbo et ralentissement en arrière-plan. Windows 10 : turbo et ralentissement, le mode n'y étant pas modifiable
+- Quarantaine et remise en place : un fichier personnel factice de 300 Mo, puis `Windows\Temp` avec droits admin. Les 20 fichiers factices sont revenus avec leurs dates, et la quarantaine est vide ensuite
+- Installation neuve, puis désinstallation : programme et raccourcis retirés, données gardées
+- Version portable : les trois programmes s'ouvrent, et leur fenêtre tient sur un écran 1024 × 768
+
+340 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
+
+**Non testé :**
+- la mise à jour par le bouton de l'application : possible seulement après publication
+- l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
+- un vrai PC : ces essais ont eu lieu en machines virtuelles
+- le retour à la 1.12.0. D'après son code, elle lit l'historique mais ne sait pas annuler un réglage d'alimentation : les notes de version conseillent de le faire avant
+
+**Pour publier :** suivre l'ordre de la [1.12.0](#version-windows-1120). L'installateur se construit dans la VM Windows 11, la seule à avoir Inno Setup.
+
 ## Définition de « terminé »
 
 1. Le code compile sans avertissement.
