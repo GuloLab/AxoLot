@@ -24,6 +24,9 @@ public sealed class PulseSettings
     /// <summary>Les plus récentes d'abord.</summary>
     public List<Session> Sessions { get; set; } = [];
 
+    /// <summary>Mesures au repos de l'audit, les plus récentes d'abord : elles servent à comparer avant et après un réglage.</summary>
+    public List<Session> RestSessions { get; set; } = [];
+
     public static PulseSettings Load(string path)
     {
         try

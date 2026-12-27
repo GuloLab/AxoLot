@@ -2,6 +2,7 @@ using System.Xml.Linq;
 using AxoLot.Core;
 using AxoLot.Home;
 using AxoLot.Windows;
+using AxoLot.UI;
 using Xunit;
 
 namespace AxoLot.Tests;

@@ -42,10 +42,11 @@ public static partial class SensorReader
         var readings = new List<Reading>();
         var seen = new HashSet<string>();
         var types = computer.Hardware.Select(h => h.HardwareType).ToHashSet();
-        // Interroger une carte graphique dédiée la réveille : sur batterie, un portable perdrait de l'autonomie.
+        // Interroger une carte graphique dédiée la réveille : elle est laissée tranquille sur batterie, et dès qu'elle dort.
+        // ponytail: une carte qui met plus de 2 s à s'endormir resterait éveillée par nos relevés ; à espacer si un tel PC se présente.
         HardwareType? dedicated = types.Contains(HardwareType.GpuNvidia) ? HardwareType.GpuNvidia : HardwareType.GpuAmd;
         var hasIntegrated = types.Contains(HardwareType.GpuIntel) || (dedicated == HardwareType.GpuNvidia && types.Contains(HardwareType.GpuAmd));
-        if (!hasIntegrated || !types.Contains(dedicated.Value) || !OnBattery()) dedicated = null;
+        if (!hasIntegrated || !types.Contains(dedicated.Value) || !(OnBattery() || ExtraSensors.IsGpuAsleep(dedicated == HardwareType.GpuNvidia ? "10DE" : "1002"))) dedicated = null;
 
         var networks = ActiveNetworks();
         foreach (var hardware in computer.Hardware)
@@ -178,12 +179,12 @@ public static partial class SensorReader
     private static bool OnBattery() => GetSystemPowerStatus(out var status) && status.AcLine == 0;
 
     [StructLayout(LayoutKind.Sequential)]
-    private struct PowerStatus
+    internal struct PowerStatus
     {
         public byte AcLine, BatteryFlag, BatteryPercent, SystemFlag;
         public int BatteryLife, BatteryFullLife;
     }
 
     [DllImport("kernel32")]
-    private static extern bool GetSystemPowerStatus(out PowerStatus status);
+    internal static extern bool GetSystemPowerStatus(out PowerStatus status);
 }

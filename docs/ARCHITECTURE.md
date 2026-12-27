@@ -71,7 +71,7 @@ installer/           construction, version portable et Inno Setup ; linux/ : deb
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, relevés complets s'ils existent). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation, et s'ils existent fichiers personnels anciens et ancienne version du système), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, et s'ils existent relevés complets et réglages d'alimentation : sans ces derniers, les écrans Audit et Alimentation n'apparaissent pas). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation, et s'ils existent fichiers personnels anciens et ancienne version du système), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
 
 **Capteurs macOS :** compteurs Mach, `sysctl` et registre IOKit, en lecture seule, sans outil lancé. `SensorCollector` (Core) calcule les débits pour Linux et macOS.
 
@@ -173,6 +173,14 @@ Un point de restauration Windows est un filet supplémentaire : il peut être d�
 
 Les outils de réparation forment une liste fermée : l'interface envoie un nom, jamais une ligne de commande. Chaque lancement écrit son rapport dans `ProgramData\AxoLot\reports`, ouvert depuis l'historique. Les pilotes sauvegardés vont dans `ProgramData\AxoLot\drivers`. Un outil coupé ou en erreur est marqué « À vérifier », sauf s'il ne modifie rien.
 
+### Réglages d'alimentation
+
+`ActionKind.SetPowerSetting` appartient surtout au moteur **utilisateur** : Windows accepte ces écritures sans droits admin.
+- **Une exception** : le ralentissement des programmes en arrière-plan s'écrit dans `HKLM`, donc par le moteur admin. Chaque moteur refuse les réglages de l'autre.
+- **Liste fermée** : mode, préférence énergétique, vitesses minimale et maximale, turbo, ralentissement en arrière-plan. `PowerHandler` revérifie la cible, les bornes et le nombre de sortes de cœurs, même si l'interface le demande.
+- **Sauvegarde** : les valeurs elles-mêmes sont au journal, jamais « l'ancien plan ». Une valeur illisible, ou que Windows ne laisserait pas remettre, n'est pas modifiée.
+- **Retour à l'origine** : un nouveau plan d'actions vers la première valeur trouvée, et non l'annulation du journal, qui refuse à raison une valeur changée depuis.
+
 ### Simulation et analyse planifiée
 
 Le mode simulation est un fichier vide, `AppData\Local\AxoLot\simulation`, relu à chaque action. Le moteur refuse alors d'exécuter, d'annuler et de purger, et l'interface n'envoie aucune action au processus élevé. L'analyse planifiée lance `AxoLot.exe --analyse` sans droits admin : elle lit, affiche un avis s'il y a lieu, et ne modifie rien.
@@ -194,7 +202,7 @@ L'autorisation administrateur est obligatoire (1.5) : elle est demandée une foi
 - **Outils système** lancés par chemin absolu, sans interpréteur de commandes.
 - **Bibliothèques natives** : livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
 - **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe avant la demande UAC. La version installée dans `Program Files` réduit ce risque.
-- **Lanceur natif (1.4)** : .NET charge une bibliothèque nommée par `CORECLR_PROFILER`, `DOTNET_GCPath` et d'autres variables avant la première ligne de code. L'UAC ne vise donc jamais l'exe .NET mais `AxoLotAdmin.exe`, un petit programme C sans dépendance hors de Windows ([native/AxoLotAdmin.c](../native/AxoLotAdmin.c)). Il n'accepte que `<AxoLot|AxoCare|AxoPulse> <--elevated|--sensors> <canal> <pid> <sid> <fr|en>`, lance l'exe voisin avec un environnement reconstruit de zéro (dossiers Windows calculés par l'API, aucune valeur héritée) et rend le numéro du processus lancé, que l'interface vérifie ensuite comme avant. Compilé par les Build Tools Microsoft avec ASLR, DEP, CFG et CET.
+- **Lanceur natif (1.4)** : .NET charge une bibliothèque nommée par `CORECLR_PROFILER`, `DOTNET_GCPath` et d'autres variables avant la première ligne de code. L'UAC ne vise donc jamais l'exe .NET mais `AxoLotAdmin.exe`, un petit programme C sans dépendance hors de Windows ([native/AxoLotAdmin.c](../native/AxoLotAdmin.c)). Il n'accepte que `<AxoLot|AxoCare|AxoPulse> --elevated <canal> <pid> <sid> <fr|en>`, lance l'exe voisin avec un environnement reconstruit de zéro (dossiers Windows calculés par l'API, aucune valeur héritée) et rend le numéro du processus lancé, que l'interface vérifie ensuite comme avant. Compilé par les Build Tools Microsoft avec ASLR, DEP, CFG et CET.
 - **Durée de vie** : celle de l'interface, même fermée brutalement ; une action commencée se termine. Si le processus admin s'arrête avant, la demande suivante rouvre l'UAC.
 - **Fermeture demandée par Windows ou l'installateur (1.5.1)** : une fenêtre jamais affichée reçoit la demande. Le processus admin accepte, sauf pendant une action.
 - **Contrepartie de l'autorisation unique (1.5)** : un programme malveillant qui prendrait le contrôle de l'interface pourrait envoyer des commandes de la liste fermée sans nouvelle demande UAC, tant qu'AxoLot est ouvert. La confirmation d'AxoLot n'y change rien ; la liste fermée, la revalidation et les sauvegardes limitent les dégâts.
@@ -221,10 +229,10 @@ La lecture complète exige des droits élevés. Deux modes :
 
 - **Processus de lecture** : il envoie un relevé toutes les 2 s et n'accepte aucune commande. Il s'arrête avec l'interface.
 - **Valeurs impossibles** : écartées à la lecture et affichées « Non disponible ». Exemple réel : le pilote NVIDIA annonce 593 W au réveil d'une puce limitée à 130 W. Le plafond retenu est le double de la limite donnée par le pilote.
-- **Sur batterie** : la carte graphique dédiée n'est pas interrogée si le PC en a une intégrée, car chaque lecture la réveillerait.
+- **Carte graphique dédiée** : si le PC en a une intégrée, elle n'est pas interrogée sur batterie, ni quand Windows dit qu'elle dort, car chaque lecture la réveillerait.
 - **PawnIO** : installé par `winget` au travers du moteur de sécurité, limité à ce seul paquet, et désinstallable depuis l'historique.
 
-Dans AxoLot, un même processus élevé sert deux canaux : les actions, et les relevés, qui n'acceptent aucune commande. Celui d'AxoPulse n'a que le canal des relevés : il ne peut rien modifier.
+Un même processus élevé sert deux canaux : les actions, et les relevés, qui n'acceptent aucune commande. Celui d'AxoPulse n'accepte qu'une action, le ralentissement des programmes en arrière-plan (`CreatePowerEngine`), et refuse les commandes `reports` et `space`. La limite est fixée par le programme lancé, jamais par une demande de l'interface.
 
 ## 6. Données
 
@@ -316,7 +324,7 @@ Français et anglais. Les textes sont dans `Strings.resx` (interface) et `Messag
 |---|---|
 | Unitaires | Chemins piégés, jonctions, règles, agrégats, alertes |
 | Intégration | Quarantaine et annulation sur dossiers factices, registre dans une clé de test |
-| Écrans | Les 35 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage, Quarantaine, Place de Windows, Espace disque et Doublons joués à la souris et au clavier sur un dossier jetable |
+| Écrans | Les 37 écrans ouverts sans affichage : erreur, lecture ratée, bouton sans nom ou coupé à 720 points de large. Nettoyage, Quarantaine, Place de Windows, Espace disque et Doublons joués à la souris et au clavier sur un dossier jetable, Alimentation sur des réglages factices |
 | Coupure | Processus tué à chaque étape d'une action, puis reprise |
 | Processus élevé | Commandes inconnues, paramètres invalides, client non autorisé |
 | VM Windows 10 et 11 | Réparation, services, installateur, désinstallation |

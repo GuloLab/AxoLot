@@ -30,7 +30,11 @@ public sealed class TestApp : IDisposable
 
     /// <summary>Avant la recherche des tests : leurs noms sont ceux des écrans.</summary>
     [ModuleInitializer]
-    internal static void French() => Language.Use("fr");
+    internal static void Choose()
+    {
+        Language.Use("fr");
+        PulseModule.Platform = WindowsPulse.Platform("", ""); // l'écran Audit n'existe que là où le système donne ses réglages ; Sandbox la remplace avant tout affichage
+    }
 
     /// <summary>Même liste que le programme AxoLot pour Windows.</summary>
     public static Page[] Pages =>

@@ -182,6 +182,16 @@ public sealed class SystemTests : IDisposable
         await server.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
     }
 
+    /// <summary>Celui d'AxoPulse ne lit pas non plus les rapports de panne ni la place de Windows : la demande ferme la session.</summary>
+    [Fact]
+    public async Task Processus_admin_limite_refuse_les_lectures_d_AxoCare()
+    {
+        var pipe = Guid.NewGuid().ToString("N");
+        var server = ElevatedServer.ServeSessionAsync(pipe, Environment.ProcessId, WindowsIdentity.GetCurrent().User!, Engine, sensors: false, TestContext.Current.CancellationToken, reads: false);
+        await Assert.ThrowsAsync<SafetyException>(() => ElevatedClient.ReplyAsync(pipe, Environment.ProcessId, new ReportsCommand(), TestContext.Current.CancellationToken));
+        await server.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+    }
+
     /// <summary>L'installateur peut fermer le processus admin, mais pas au milieu d'une action.</summary>
     [Fact]
     public void Processus_admin_refuse_la_fermeture_pendant_une_action()

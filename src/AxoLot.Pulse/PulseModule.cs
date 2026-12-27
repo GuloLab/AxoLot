@@ -21,6 +21,11 @@ public static class PulseModule
     public static Page[] Pages =>
     [
         new(Strings.PerformanceTab, Icons.Pulse, Menus.Pulse, () => new PerformanceView(Host)),
+        .. Platform?.Power is null ? Array.Empty<Page>() : 
+        [
+            new(Strings.AuditTab, Icons.Gauge, Menus.Pulse, () => new AuditView(Host)),
+            new(Strings.PowerTab, Icons.Power, Menus.Pulse, () => new PowerView(Host)),
+        ],
         new(Strings.SensorsTab, Icons.Temperature, Menus.Pulse, () => new SensorsView(Host)),
     ];
 

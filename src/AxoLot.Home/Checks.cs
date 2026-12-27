@@ -5,9 +5,6 @@ using AxoLot.UI;
 
 namespace AxoLot.Home;
 
-/// <summary>Du plus grave au plus rassurant : cet ordre est celui de l'accueil.</summary>
-public enum CheckState { Important, Warning, Advice, Unavailable, Ok }
-
 public enum Destination { None, Cleaning, Startup, Disk, History, Pulse, WindowsUpdate, Security, Crashes, Wear, Quarantine }
 
 /// <param name="Proof">Mesure et seuil qui justifient l'état : jamais de note globale.</param>

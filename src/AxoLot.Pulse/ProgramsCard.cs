@@ -90,9 +90,14 @@ internal sealed class ProgramsCard : Border
     /// <summary>« Google Chrome · chrome, 23 processus ». Un nom du système est expliqué d'après ce seul nom, et le texte le dit.</summary>
     private static string Title(ProgramLoad program)
     {
-        var known = Strings.ResourceManager.GetString("Proc_" + program.Process.Replace(' ', '_'));
-        var name = program.Name == program.Process && known is not null ? $"{program.Process} ({known})" : program.Name;
+        var name = Explained(program);
         return program.Count > 1 ? SensorText.Format(Strings.SlowCount, name, program.Count) : name;
+    }
+
+    internal static string Explained(ProgramLoad program)
+    {
+        var known = Strings.ResourceManager.GetString("Proc_" + program.Process.Replace(' ', '_'));
+        return program.Name == program.Process && known is not null ? $"{program.Process} ({known})" : program.Name;
     }
 
     private static string Size(long bytes) => bytes < 1L << 30 ? SensorText.Value(SensorUnit.SmallData, bytes / 1048576f) : SensorText.Value(SensorUnit.Data, bytes / 1073741824f);

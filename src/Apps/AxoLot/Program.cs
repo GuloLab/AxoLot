@@ -12,7 +12,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        if (ElevatedServer.TryRun(args, actions: true, sensors: true, out var exitCode)) return exitCode;
+        if (ElevatedServer.TryRun(args, AdminScope.All, sensors: true, out var exitCode)) return exitCode;
         Language.Use();
         HomeModule.Platform = WindowsHome.Platform;
         PulseModule.Platform = WindowsPulse.Platform(Strings.PulseInstallDescription, Strings.PulseInstallSource);
@@ -21,7 +21,7 @@ internal static class Program
         CareSettings.ShowNotice();
         SelfUpdate.CleanUp();
         if (SelfUpdate.IsInstalled) AboutView.InstallUpdate = version => new InstallUpdateView(version, Strings.UpdateInstallText, Strings.UpdateConfirm, admin: false);
-        return AxoApp.Run(args, "AxoLot", () => ElevatedClient.Authorize(actions: true),
+        return AxoApp.Run(args, "AxoLot", ElevatedClient.Authorize,
             [HomeModule.Page, .. CareWindows.Pages(() => new StorageView(part: true)), .. PulseModule.Pages, .. HomeModule.Understand, .. PulseModule.Settings(ScheduleSettings.Schedule, CareSettings.Simulation, AboutView.Language)]);
     }
 }

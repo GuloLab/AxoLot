@@ -20,6 +20,7 @@ public sealed class PulseHost
     public PulseHost(PulsePlatform platform)
     {
         Monitor = new(platform);
+        Rest = new(Monitor);
         Monitor.Updated += UpdateTray;
         Monitor.AlertRaised += alert => new NoticeWindow("AxoPulse", Strings.PulseAlertTitle, SensorText.Alert(alert), TimeSpan.FromSeconds(20)).Show();
     }
@@ -28,6 +29,8 @@ public sealed class PulseHost
     internal static bool HasTray => OperatingSystem.IsWindows();
 
     public PulseMonitor Monitor { get; }
+
+    internal RestAudit Rest { get; }
 
     /// <summary>Capteur choisi depuis un autre écran, montré à l'ouverture de la page Capteurs.</summary>
     internal SensorState? Selected { get; set; }

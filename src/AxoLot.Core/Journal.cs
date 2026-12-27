@@ -96,6 +96,9 @@ public sealed class Journal
         Query($"WHERE state IN ({string.Join(',', states.Select((_, i) => "$" + i))}) ORDER BY seq",
             [.. states.Select(s => (object)s.ToString())]);
 
+    /// <summary>De la plus ancienne à la plus récente.</summary>
+    public IReadOnlyList<JournalEntry> OfKind(ActionKind kind) => Query("WHERE kind=$0 ORDER BY seq", kind.ToString());
+
     /// <summary>Actions les plus récentes d'abord.</summary>
     public IReadOnlyList<JournalEntry> Recent(int limit) => Query("ORDER BY seq DESC LIMIT $0", limit);
 

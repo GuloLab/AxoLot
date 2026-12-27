@@ -8,6 +8,9 @@ internal sealed record Card(HardwareKind Kind, string Hardware, List<SensorState
 
 internal static class Cards
 {
+    /// <summary>Capteur oui ou non : la carte graphique se freine parce qu'elle est trop chaude.</summary>
+    internal const string SlowedByHeat = "Limited By Temperature";
+
     /// <summary>Par composant, les noms utiles. « a|b » : le premier qui existe.</summary>
     private static readonly Dictionary<HardwareKind, (SensorUnit Unit, string Names)[]> Wanted = new()
     {

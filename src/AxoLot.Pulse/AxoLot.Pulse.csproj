@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <InternalsVisibleTo Include="AxoLot.Tests" />
+    <InternalsVisibleTo Include="AxoLot.Screens.Tests" />
     <ProjectReference Include="../AxoLot.UI/AxoLot.UI.csproj" />
     <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />
   </ItemGroup>

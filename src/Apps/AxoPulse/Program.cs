@@ -10,9 +10,9 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        if (ElevatedServer.TryRun(args, actions: false, sensors: true, out var exitCode)) return exitCode;
+        if (ElevatedServer.TryRun(args, AdminScope.Power, sensors: true, out var exitCode)) return exitCode;
         Language.Use();
         PulseModule.Platform = WindowsPulse.Platform(Strings.PulseInstallDescription, Strings.PulseInstallSource);
-        return AxoApp.Run(args, "AxoPulse", () => ElevatedClient.Authorize(actions: false), [.. PulseModule.Pages, .. PulseModule.Settings(AboutView.Language)]);
+        return AxoApp.Run(args, "AxoPulse", ElevatedClient.Authorize, [.. PulseModule.Pages, .. PulseModule.Settings(AboutView.Language)]);
     }
 }

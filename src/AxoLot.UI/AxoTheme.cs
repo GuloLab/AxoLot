@@ -10,6 +10,9 @@ using Path = Avalonia.Controls.Shapes.Path;
 
 namespace AxoLot.UI;
 
+/// <summary>Du plus grave au plus rassurant : cet ordre est celui de l'accueil et de l'audit.</summary>
+public enum CheckState { Important, Warning, Advice, Unavailable, Ok }
+
 /// <summary>Accès aux jetons de la charte (docs/brand/AxoBrandTokens.axaml) et composants communs à tous les écrans.</summary>
 public static class AxoTheme
 {
@@ -93,6 +96,16 @@ public static class AxoTheme
     {
         Background = Soft(color), CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 3), VerticalAlignment = VerticalAlignment.Center,
         Child = new TextBlock { Text = text, FontSize = 12, Foreground = Brush(color), FontFeatures = TabularDigits },
+    };
+
+    /// <summary>Icône, couleur et mot d'un constat. Sans mot, l'icône suffit : rien à faire.</summary>
+    public static (string Icon, string Color, string? State) Look(CheckState state) => state switch
+    {
+        CheckState.Important => (Icons.Warning, "AxoStatusIrreversible", Strings.HomeImportant),
+        CheckState.Warning => (Icons.Warning, "AxoStatusPartial", Strings.HomeWarning),
+        CheckState.Advice => (Icons.Info, "AxoPulseCyan", Strings.HomeAdvice),
+        CheckState.Unavailable => (Icons.Unknown, "AxoTextSecondary", null),
+        _ => (Icons.Ok, "AxoStatusReversible", null),
     };
 
     public static Button Button(string text, string? icon = null, bool accent = false)
