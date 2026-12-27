@@ -1174,7 +1174,7 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.12.
 
 ## Lot 30 : audit en lecture seule (demandé le 27 décembre 2026)
 
-Statut : validé le 27 décembre 2026. Couvre PULSE-12. Windows seulement : l'écran n'apparaît pas sous Linux ni macOS.
+Statut : validé le 27 décembre 2026, publié dans la 1.13.0. Couvre PULSE-12. Windows seulement : l'écran n'apparaît pas sous Linux ni macOS.
 
 **Contenu :** un écran « Audit » dans Monitoring, qui ne modifie rien.
 - **Réglages d'alimentation** en cours, sur secteur et sur batterie : plan, mode, préférence énergétique, vitesses minimale et maximale, turbo, économies en arrière-plan. Vérifiés dès l'ouverture, relus à chaque relevé.
@@ -1205,7 +1205,7 @@ Statut : validé le 27 décembre 2026. Couvre PULSE-12. Windows seulement : l'é
 
 ## Lot 31 : réglages d'alimentation (demandé le 27 décembre 2026)
 
-Statut : validé le 27 décembre 2026. Couvre PULSE-13, sauf les économies en arrière-plan, qui demandent les droits admin (lot 32). Windows seulement.
+Statut : validé le 27 décembre 2026, publié dans la 1.13.0. Couvre PULSE-13, sauf les économies en arrière-plan, qui demandent les droits admin (lot 32). Windows seulement.
 
 **Contenu :**
 - **Écran « Alimentation »**, dans Monitoring. Un objectif pour le secteur, un autre pour la batterie : Silence, Équilibre, Performance soutenue, Autonomie ou Sur mesure.
@@ -1242,7 +1242,7 @@ Statut : validé le 27 décembre 2026. Couvre PULSE-13, sauf les économies en a
 
 ## Lot 32 : réglages demandant les droits admin (demandé le 27 décembre 2026)
 
-Statut : validé le 27 décembre 2026. Termine PULSE-13. La puissance de la carte NVIDIA (PULSE-14) n'est pas construite : aucun matériel disponible ne permet de l'essayer. Windows seulement.
+Statut : validé le 27 décembre 2026, publié dans la 1.13.0. Termine PULSE-13. La puissance de la carte NVIDIA (PULSE-14) n'est pas construite : aucun matériel disponible ne permet de l'essayer. Windows seulement.
 
 **Contenu :**
 - **Carte « Tout le PC »** dans l'écran Alimentation : ralentir, ou non, les programmes en arrière-plan. Ce réglage vaut pour tous les comptes et toutes les sources d'énergie.
@@ -1296,7 +1296,7 @@ Hors périmètre : overclocking, baisse de tension, limites PL1 et PL2, écritur
 
 ## Version Windows 1.13.0
 
-Statut : préparée le 27 décembre 2026, pas encore publiée. Apporte les lots 30 à 32. Le lot 33 n'ajoute aucun code.
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.13.0) le 27 décembre 2026. Apporte les lots 30 à 32. Le lot 33 n'ajoute aucun code.
 
 **Résultats en VM Windows 10 22H2 (en anglais) et Windows 11 26H2 (en français), identiques sauf mention :**
 - Mise à jour de la 1.12.0 publiée vers la 1.13.0 avec AxoLot ouvert : fermé, remplacé, rouvert sans droits admin
@@ -1306,15 +1306,17 @@ Statut : préparée le 27 décembre 2026, pas encore publiée. Apporte les lots 
 - Installation neuve, puis désinstallation : programme et raccourcis retirés, données gardées
 - Version portable : les trois programmes s'ouvrent, et leur fenêtre tient sur un écran 1024 × 768
 
+**Mise à jour par le bouton, après publication :** dans les deux VM, une 1.12.0 installée a trouvé la 1.13.0, l'a téléchargée depuis GitHub, l'a installée et s'est rouverte sans droits admin, en 8 à 16 secondes. Essayé depuis AxoLot et depuis AxoCare. L'installateur téléchargé est supprimé ensuite.
+
 340 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
 
 **Non testé :**
-- la mise à jour par le bouton de l'application : possible seulement après publication
+- la recherche d'une nouvelle version depuis AxoPulse, qui ne l'installe pas lui-même
 - l'assistant d'installation à la main (les essais étaient silencieux) et l'avertissement de Windows sur un installateur téléchargé
 - un vrai PC : ces essais ont eu lieu en machines virtuelles
 - le retour à la 1.12.0. D'après son code, elle lit l'historique mais ne sait pas annuler un réglage d'alimentation : les notes de version conseillent de le faire avant
 
-**Pour publier :** suivre l'ordre de la [1.12.0](#version-windows-1120). L'installateur se construit dans la VM Windows 11, la seule à avoir Inno Setup.
+**Publication :** faite dans l'ordre de la [1.12.0](#version-windows-1120). L'installateur se construit dans la VM Windows 11, la seule à avoir Inno Setup.
 
 ## Définition de « terminé »
 
