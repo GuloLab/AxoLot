@@ -1,0 +1,49 @@
+# Contrôle des PR : compile et teste, ne publie rien. Les paquets et les essais en distribution restent dans linux.yml.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      # Seul le SDK de global.json : un correctif plus récent préinstallé ferait échouer la restauration verrouillée.
+      DOTNET_INSTALL_DIR: ${{ github.workspace }}/../dotnet
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      # Toute la solution, cibles Linux et macOS comprises.
+      - run: dotnet restore AxoLot.slnx --locked-mode
+      - run: dotnet build AxoLot.slnx -c Release --no-restore
+      - run: dotnet test --project tests/AxoLot.Tests -c Release --no-build
+      - run: dotnet test --project tests/AxoLot.Screens.Tests -c Release --no-build
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DOTNET_INSTALL_DIR: ${{ github.workspace }}/../dotnet
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      # Comme linux.yml : publication des trois programmes et des tests Linux (lancés seulement là-bas, dans les distributions).
+      # Pas de mode verrouillé pour les programmes : PublishSingleFile=false change les références ; le job windows vérifie les verrous.
+      - run: for app in AxoLot AxoCare AxoPulse; do dotnet publish src/AppsLinux/$app -c Release -o artifacts/linux/paquet -p:PublishSingleFile=false; done
+      - run: dotnet publish tests/AxoLot.Linux.Tests -c Release -o artifacts/linux/tests -p:RestoreLockedMode=true

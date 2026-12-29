@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>GuloLab/GuloLab//renovate/default"],
+  "packageRules": [
+    {
+      "matchFileNames": ["docs/brand/**"],
+      "enabled": false
+    },
+    {
+      "description": "Ces workflows ne tournent pas sur les PR",
+      "matchFileNames": [".github/workflows/linux.yml", ".github/workflows/macos.yml"],
+      "automerge": false
+    },
+    {
+      "description": "Capteurs matériels, SDK et ILLink : non testés par la CI ou liés aux fichiers de verrouillage",
+      "matchPackageNames": ["LibreHardwareMonitorLib", "dotnet-sdk", "Microsoft.NET.ILLink.Tasks"],
+      "automerge": false
+    },
+    {
+      "description": "Le rendu visuel n'est pas contrôlé par la CI",
+      "matchPackageNames": ["Avalonia*"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
+    },
+    {
+      "groupName": "SQLitePCLRaw",
+      "matchPackageNames": ["SQLitePCLRaw*"]
+    }
+  ]
+}
