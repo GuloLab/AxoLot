@@ -26,6 +26,9 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
+      # Un essai vérifie l'export CSV à la française (« ; » et virgule décimale) ; le runner est en anglais.
+      - run: Set-Culture fr-FR
+        shell: powershell
       # Toute la solution, cibles Linux et macOS comprises.
       - run: dotnet restore AxoLot.slnx --locked-mode
       - run: dotnet build AxoLot.slnx -c Release --no-restore
