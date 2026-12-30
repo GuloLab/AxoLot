@@ -61,7 +61,7 @@ public class UpdateTests
         Assert.Equal((state, Messages.ResourceManager.GetString(message)), (entry.State, entry.Error));
     }
 
-    private sealed class FakeHandler(ActualState result = ActualState.After) : IActionHandler
+    private sealed class FakeHandler(ActualState result = ActualState.After, Steps? steps = null) : IActionHandler
     {
         public ActionKind Kind => ActionKind.UpdateDriver;
         public Reversibility Reversibility => Reversibility.None;
@@ -72,8 +72,12 @@ public class UpdateTests
         {
             for (var i = 0; i <= 100; i += 50)
             {
-                report(ActionPhase.Downloading, i);
-                Thread.Sleep(30); // laisse l'interface lire : un message non lu est sauté, jamais attendu
+                // Un message non lu est sauté, jamais attendu : on le réémet jusqu'à ce que l'interface l'ait lu.
+                SpinWait.SpinUntil(() =>
+                {
+                    report(ActionPhase.Downloading, i);
+                    return steps?.Has(entry.Request.Description, i) ?? true;
+                }, TimeSpan.FromSeconds(10));
             }
         }
         public void Undo(JournalEntry entry) { }
@@ -83,7 +87,8 @@ public class UpdateTests
 
     private sealed class Steps : List<ActionProgress>, IProgress<ActionProgress>
     {
-        public void Report(ActionProgress value) => Add(value);
+        public void Report(ActionProgress value) { lock (this) Add(value); }
+        public bool Has(string description, int percent) { lock (this) return Exists(s => s.Description == description && s.Percent == percent); }
     }
 
     /// <summary>Du processus admin à l'interface : avancement numéroté sans compter les refus, puis la réponse.</summary>
@@ -94,7 +99,7 @@ public class UpdateTests
         var (pipe, cancel, steps) = (Guid.NewGuid().ToString("N"), TestContext.Current.CancellationToken, new Steps());
         ElevatedAction Action(string target) => new(new(ActionKind.UpdateDriver, target, null, target, Risk.High, ""), "1");
         WindowsSafety.UseWindowsSqlite();
-        var server = ElevatedServer.ServeAsync(pipe, Environment.ProcessId, System.Security.Principal.WindowsIdentity.GetCurrent().User!, () => new(folder, [new FakeHandler()]), cancel);
+        var server = ElevatedServer.ServeAsync(pipe, Environment.ProcessId, System.Security.Principal.WindowsIdentity.GetCurrent().User!, () => new(folder, [new FakeHandler(steps: steps)]), cancel);
         var reply = await ElevatedClient.ReplyAsync(pipe, Environment.ProcessId, new ExecuteCommand([Action("a"), Action("absent"), Action("b")]), cancel, steps);
         await server.WaitAsync(TimeSpan.FromSeconds(5), cancel);
         Assert.Equal(3, reply.Entries!.Length);
