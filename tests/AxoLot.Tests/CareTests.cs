@@ -114,6 +114,34 @@ public sealed class CareTests : IDisposable
         Assert.All(found, f => Assert.True(f.NewestUtc < DateTime.UtcNow.AddDays(-7)));
     }
 
+    /// <summary>Un programme efface ses dossiers temporaires pendant l'analyse : elle continue sans eux.</summary>
+    [Fact]
+    public void Analyse_continue_quand_un_dossier_disparait()
+    {
+        Create(@"t\P\Cache\reste.tmp");
+        using var stop = new CancellationTokenSource();
+        var busy = new Thread(() =>
+        {
+            while (!stop.IsCancellationRequested)
+            {
+                foreach (var i in Enumerable.Range(0, 20)) Directory.CreateDirectory(Path.Combine(_root, "t", $"x{i}", "Cache"));
+                foreach (var i in Enumerable.Range(0, 20)) Directory.Delete(Path.Combine(_root, "t", $"x{i}"), recursive: true);
+            }
+        });
+        busy.Start();
+        try
+        {
+            for (var i = 0; i < 300; i++)
+            {
+                Assert.Equal([@"t\P\Cache\reste.tmp"], Scan(Rule(), "t"));
+                Assert.Equal([@"t\P\Cache\reste.tmp"], Scan(Rule(), @"t\*\Cache"));
+                Assert.Equal([@"t\P\Cache"], Scan(Rule() with { Whole = true }, @"t\*\Cache"));
+            }
+        }
+        finally { stop.Cancel(); busy.Join(); }
+        Assert.Throws<DirectoryNotFoundException>(() => CleaningScanner.Files(Path.Combine(_root, "absent"))); // la quarantaine, elle, doit le savoir
+    }
+
     [Fact]
     public void Analyse_respecte_le_motif_et_ne_suit_aucun_lien()
     {

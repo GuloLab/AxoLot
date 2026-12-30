@@ -77,16 +77,16 @@ public static class CleaningScanner
             {
                 cancel.ThrowIfCancellationRequested();
                 if (rule.Marker is { } marker && !File.Exists(Path.Combine(folder, marker))) continue;
-                if (Files(folder) is { Count: > 0 } files) result.Add(new(folder, files.Sum(f => f.Size), files.Max(f => f.NewestUtc)));
+                if (Files(folder, mayVanish: true) is { Count: > 0 } files) result.Add(new(folder, files.Sum(f => f.Size), files.Max(f => f.NewestUtc)));
             }
             return result;
         }
         foreach (var root in paths.SelectMany(Roots))
         {
-            foreach (var item in List(root, recurse: false, cancel))
+            foreach (var item in List(root, recurse: false, mayVanish: true, cancel))
             {
                 if (rule.Exclude.Contains(Path.GetFileName(item.Path), StringComparer.OrdinalIgnoreCase)) continue;
-                var files = item.IsDirectory ? List(item.Path, recurse: true, cancel).Where(f => !f.IsDirectory).ToList() : [item];
+                var files = item.IsDirectory ? List(item.Path, recurse: true, mayVanish: true, cancel).Where(f => !f.IsDirectory).ToList() : [item];
                 // Un seul fichier récent protège tout le dossier : il appartient sans doute à un programme en cours.
                 if (rule.MinAgeDays > 0 && files.Any(f => f.NewestUtc > limit)) result.Recent += files.Sum(f => f.Size);
                 else result.AddRange(files.Select(f => new FoundFile(f.Path, f.Size, f.NewestUtc)));
@@ -99,19 +99,25 @@ public static class CleaningScanner
     public static DateTime Newest(ref FileSystemEntry e) => (e.CreationTimeUtc > e.LastWriteTimeUtc ? e.CreationTimeUtc : e.LastWriteTimeUtc).UtcDateTime;
 
     /// <summary>Tous les fichiers d'un dossier, sans suivre les liens.</summary>
-    public static List<FoundFile> Files(string folder) =>
-        [.. List(folder, recurse: true, default).Where(i => !i.IsDirectory).Select(i => new FoundFile(i.Path, i.Size, i.NewestUtc))];
+    /// <param name="mayVanish">Pour une analyse : un dossier effacé entre-temps est vide. Sinon, c'est une erreur.</param>
+    public static List<FoundFile> Files(string folder, bool mayVanish = false) =>
+        [.. List(folder, recurse: true, mayVanish, default).Where(i => !i.IsDirectory).Select(i => new FoundFile(i.Path, i.Size, i.NewestUtc))];
 
     private sealed record Item(string Path, bool IsDirectory, long Size, DateTime NewestUtc);
 
     /// <summary>Les liens et les fichiers en ligne ne sont ni listés ni suivis.</summary>
-    private static IEnumerable<Item> List(string folder, bool recurse, CancellationToken cancel)
+    private static IEnumerable<Item> List(string folder, bool recurse, bool mayVanish, CancellationToken cancel)
     {
         var options = new EnumerationOptions { RecurseSubdirectories = recurse, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
-        IEnumerable<Item> items = new FileSystemEnumerable<Item>(folder, (ref FileSystemEntry e) =>
+        IEnumerable<Item> items;
+        try
         {
-            return new(e.ToFullPath(), e.IsDirectory, e.IsDirectory ? 0 : e.Length, Newest(ref e));
-        }, options);
+            items = new FileSystemEnumerable<Item>(folder, (ref FileSystemEntry e) =>
+            {
+                return new(e.ToFullPath(), e.IsDirectory, e.IsDirectory ? 0 : e.Length, Newest(ref e));
+            }, options);
+        }
+        catch (DirectoryNotFoundException) when (mayVanish) { yield break; }
         foreach (var item in items)
         {
             cancel.ThrowIfCancellationRequested();
@@ -125,8 +131,7 @@ public static class CleaningScanner
         if (star < 0) return IsPlainFolder(pattern) ? [pattern] : [];
         var parent = pattern[..star];
         return IsPlainFolder(parent)
-            ? Directory.EnumerateDirectories(parent, "*", new EnumerationOptions { IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint })
-                .SelectMany(d => Roots(d + pattern[(star + 2)..]))
+            ? List(parent, recurse: false, mayVanish: true, default).Where(i => i.IsDirectory).SelectMany(i => Roots(i.Path + pattern[(star + 2)..]))
             : [];
     }
 
