@@ -27,7 +27,7 @@ public static class OldDownloads
         var found = new List<OldItem>();
         foreach (var item in new DirectoryInfo(folder).EnumerateFileSystemInfos("*", new EnumerationOptions { AttributesToSkip = Duplicates.Skipped, IgnoreInaccessible = true }))
         {
-            List<FoundFile> files = item is FileInfo single ? [new(single.FullName, single.Length)] : CleaningScanner.Files(item.FullName);
+            List<FoundFile> files = item is FileInfo single ? [new(single.FullName, single.Length)] : CleaningScanner.Files(item.FullName, mayVanish: true);
             if (files.Count == 0) continue; // dossier vide : un autre écran s'en charge
             var date = files.Select(f => new FileInfo(f.Path)).Max(f => f.CreationTimeUtc > f.LastWriteTimeUtc ? f.CreationTimeUtc : f.LastWriteTimeUtc);
             if (date < limitUtc) found.Add(new(item.FullName, item is DirectoryInfo, files, date.ToLocalTime()));

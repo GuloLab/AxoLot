@@ -160,7 +160,7 @@ public static class Leftovers
         return [.. bases.SelectMany(b => Directory.EnumerateDirectories(b, "*", options))
             .SelectMany(d => Matches(d) ? [d] : IsPublisher(d) ? Directory.EnumerateDirectories(d, "*", options).Where(Matches) : [])
             .Where(d => IsAllowed(d, bases))
-            .Select(d => new LeftoverFolder(d, CleaningScanner.Files(d)))];
+            .Select(d => new LeftoverFolder(d, CleaningScanner.Files(d, mayVanish: true)))];
     }
 
     internal static bool IsAllowed(string folder) => IsAllowed(folder, Bases);
