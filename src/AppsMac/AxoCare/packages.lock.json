@@ -166,7 +166,7 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.6.0, )"
+          "AxoLot.UI": "[1.13.1, )"
         }
       },
       "axolot.core": {
@@ -178,8 +178,8 @@
       "axolot.mac": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.6.0, )",
-          "SQLitePCLRaw.provider.sqlite3": "[2.1.11, )"
+          "AxoLot.Core": "[1.13.1, )",
+          "SQLitePCLRaw.provider.sqlite3": "[2.1.14, )"
         }
       },
       "axolot.ui": {
@@ -189,7 +189,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.6.0, )"
+          "AxoLot.Core": "[1.13.1, )"
         }
       },
       "Avalonia": {
@@ -246,11 +246,11 @@
       },
       "SQLitePCLRaw.provider.sqlite3": {
         "type": "CentralTransitive",
-        "requested": "[2.1.11, )",
-        "resolved": "2.1.11",
-        "contentHash": "tsTSoMsBaFXdL3EOU8TsUQ+hrGTKhFREQ9kcrutL6Ex8+hlJLlxYHHatMGrbiy9ToboiQB/yHz0lHnFcVrvJBA==",
+        "requested": "[2.1.14, )",
+        "resolved": "2.1.14",
+        "contentHash": "Mb6k25IM2BpGDP+4+Yapn/sB4nVX4hk38QRzh2u/++uTFurQDHdr4ND6AjUbsGSdyo2+SRjlf4NvdYcSKr0sxA==",
         "dependencies": {
-          "SQLitePCLRaw.core": "2.1.11"
+          "SQLitePCLRaw.core": "2.1.14"
         }
       }
     },

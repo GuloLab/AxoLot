@@ -343,8 +343,8 @@
       },
       "System.CodeDom": {
         "type": "Transitive",
-        "resolved": "10.0.2",
-        "contentHash": "eih1MnL4tnSjHUhzae0dmpu50Sm0s54faHZc8yhzYfmubAubkBIIulYYN28fasD1m41mhl6Cenhs9/F0aLv3FA=="
+        "resolved": "10.0.16",
+        "contentHash": "h9R3zkggJXXxK5O4tR1Ile66oqBcGrK30HOF4dku4AflxJTU+suDFUIhBNAl39/w1z0868eRs5OOKZlQaIuZ/A=="
       },
       "System.IO.FileSystem.AccessControl": {
         "type": "Transitive",
@@ -440,14 +440,14 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.6.0, )"
+          "AxoLot.UI": "[1.13.1, )"
         }
       },
       "axolot.care.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care": "[1.6.0, )",
-          "AxoLot.Windows": "[1.6.0, )"
+          "AxoLot.Care": "[1.13.1, )",
+          "AxoLot.Windows": "[1.13.1, )"
         }
       },
       "axolot.core": {
@@ -459,35 +459,35 @@
       "axolot.harness": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Windows": "[1.6.0, )"
+          "AxoLot.Windows": "[1.13.1, )"
         }
       },
       "axolot.home": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care": "[1.6.0, )",
-          "AxoLot.Pulse": "[1.6.0, )"
+          "AxoLot.Care": "[1.13.1, )",
+          "AxoLot.Pulse": "[1.13.1, )"
         }
       },
       "axolot.home.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care.Windows": "[1.6.0, )",
-          "AxoLot.Home": "[1.6.0, )"
+          "AxoLot.Care.Windows": "[1.13.1, )",
+          "AxoLot.Home": "[1.13.1, )"
         }
       },
       "axolot.linux": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.6.0, )",
-          "SQLitePCLRaw.provider.sqlite3": "[2.1.11, )"
+          "AxoLot.Core": "[1.13.1, )",
+          "SQLitePCLRaw.provider.sqlite3": "[2.1.14, )"
         }
       },
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.6.0, )",
-          "AxoLot.UI": "[1.6.0, )"
+          "AxoLot.Core": "[1.13.1, )",
+          "AxoLot.UI": "[1.13.1, )"
         }
       },
       "axolot.ui": {
@@ -497,17 +497,17 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.6.0, )"
+          "AxoLot.Core": "[1.13.1, )"
         }
       },
       "axolot.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.6.0, )",
+          "AxoLot.Core": "[1.13.1, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
           "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )",
-          "System.Diagnostics.EventLog": "[10.0.2, )",
-          "System.Management": "[10.0.2, )"
+          "System.Diagnostics.EventLog": "[10.0.16, )",
+          "System.Management": "[10.0.16, )"
         }
       },
       "Avalonia": {
@@ -579,11 +579,11 @@
       },
       "SQLitePCLRaw.provider.sqlite3": {
         "type": "CentralTransitive",
-        "requested": "[2.1.11, )",
-        "resolved": "2.1.11",
-        "contentHash": "tsTSoMsBaFXdL3EOU8TsUQ+hrGTKhFREQ9kcrutL6Ex8+hlJLlxYHHatMGrbiy9ToboiQB/yHz0lHnFcVrvJBA==",
+        "requested": "[2.1.14, )",
+        "resolved": "2.1.14",
+        "contentHash": "Mb6k25IM2BpGDP+4+Yapn/sB4nVX4hk38QRzh2u/++uTFurQDHdr4ND6AjUbsGSdyo2+SRjlf4NvdYcSKr0sxA==",
         "dependencies": {
-          "SQLitePCLRaw.core": "2.1.11"
+          "SQLitePCLRaw.core": "2.1.14"
         }
       },
       "SQLitePCLRaw.provider.winsqlite3": {
@@ -597,17 +597,17 @@
       },
       "System.Diagnostics.EventLog": {
         "type": "CentralTransitive",
-        "requested": "[10.0.2, )",
-        "resolved": "10.0.2",
-        "contentHash": "TJPpTLF5MFPobq09c9BQ5X8QuviQfsKvH0Jbm7MkGylGvfIdRqJQLZDPC5sMRFkk9aZhmgir1NJKekip2NxfaA=="
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "GXiV+e8OfUV0IKyZc103jnnL4UR3t8c1iTopRLO5/vrtI7SvtsdLhLwz94GU7fDT1Z+t9slpfqmj8PDunjUTeA=="
       },
       "System.Management": {
         "type": "CentralTransitive",
-        "requested": "[10.0.2, )",
-        "resolved": "10.0.2",
-        "contentHash": "eFftuy3i844lVKCb4lJvvjKfcvPVcW8KrAdSaIOcRL42/Fisj46hwUs8Bky+4avzMe5Snm5t7aSayOI1mybYXg==",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "x6pnKN/1OSWUGo5PHHvu6ataKhHfUmAEZMfjrlvyF7y7bOIdOXhEXDDHOo47LfzS2QMO+sjdghMwr7hjlUTy4Q==",
         "dependencies": {
-          "System.CodeDom": "10.0.2"
+          "System.CodeDom": "10.0.16"
         }
       }
     }
