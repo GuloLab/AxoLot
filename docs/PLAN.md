@@ -1320,13 +1320,16 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.13.
 
 ## Version Windows 1.13.1
 
-Statut : préparée le 30 décembre 2026, pas encore publiée. Une seule correction : l'analyse du nettoyage continue quand un programme efface un dossier pendant qu'elle tourne. Elle s'arrêtait sur une erreur, comme la recherche des vieux téléchargements et des restes de programmes. La quarantaine, elle, signale toujours un dossier absent.
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.13.1) le 30 décembre 2026. Une seule correction : l'analyse du nettoyage continue quand un programme efface un dossier pendant qu'elle tourne. Elle s'arrêtait sur une erreur, comme la recherche des vieux téléchargements et des restes de programmes. La quarantaine, elle, signale toujours un dossier absent.
 
 341 tests sous Windows et 55 tests d'écrans.
 
 **Non testé :**
 - la mise à jour depuis la 1.13.0, l'installation et la version portable en machine virtuelle
+- la mise à jour par le bouton, après publication
 - la même correction sous Linux et macOS : le code est commun, mais elle n'est dans aucune bêta ni alpha publiée
+
+**Publication :** faite dans l'ordre de la [1.12.0](#version-windows-1120). L'installateur a été construit avec Inno Setup 7.1.1 en version portable, hors de la VM habituelle.
 
 ## Définition de « terminé »
 
