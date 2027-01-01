@@ -14,6 +14,8 @@
   <Target Name="RemovePdbFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
     <ItemGroup>
       <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+      <!-- Rendu par la carte graphique, qu'AxoLot n'utilise pas (AxoApp.cs) : 5 Mo -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'av_libglesv2'" />
       <!-- Dépendance de LibreHardwareMonitor sous Linux seulement -->
       <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$([System.String]::new('%(Filename)').EndsWith('MonoPosixHelper'))" />
     </ItemGroup>

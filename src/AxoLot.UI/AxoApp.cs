@@ -6,7 +6,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
-using Avalonia.Markup.Xaml.Styling;
+using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
@@ -70,14 +70,14 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
     public override void Initialize()
     {
         Name = title; // menu de macOS
-        Resources.MergedDictionaries.Add(new ResourceInclude((Uri?)null) { Source = new("avares://AxoLot.UI/AxoBrandTokens.axaml") });
+        Resources.MergedDictionaries.Add(new AxoBrandTokens());
         var accent = (Color)this.FindResource(title switch { "AxoCare" => "AxoCareMintColor", "AxoPulse" => "AxoPulseCyanColor", _ => "AxoBrandCoralColor" })!;
         Resources["AxoAccent"] = new SolidColorBrush(accent);
         Resources["AxoAccentSoft"] = new SolidColorBrush(accent, 0.11);
         var fluent = new FluentTheme();
         fluent.Palettes[ThemeVariant.Dark] = new ColorPaletteResources { Accent = accent, RegionColor = Color.Parse("#090C12"), ChromeMediumLow = (Color)this.FindResource("AxoBgElevatedColor")! }; // fond des menus et listes déroulantes
         Styles.Add(fluent);
-        Styles.Add(new StyleInclude((Uri?)null) { Source = new("avares://AxoLot.UI/AxoStyles.axaml") });
+        Styles.Add(new AxoStyles());
         RequestedThemeVariant = ThemeVariant.Dark;
     }
 
@@ -372,4 +372,15 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             return _entries[page.Name] = entry;
         }
     }
+}
+
+/// <summary>Couleurs de la charte. Chargées par leur classe : Native AOT retire ce qui n'est demandé que par une adresse.</summary>
+public sealed partial class AxoBrandTokens : ResourceDictionary
+{
+    public AxoBrandTokens() => AvaloniaXamlLoader.Load(this);
+}
+
+public sealed partial class AxoStyles : Styles
+{
+    public AxoStyles() => AvaloniaXamlLoader.Load(this);
 }

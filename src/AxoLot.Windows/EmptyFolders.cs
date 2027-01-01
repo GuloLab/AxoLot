@@ -60,7 +60,7 @@ internal sealed class EmptyFolderHandler(string[] zones) : IActionHandler
     public Snapshot Capture(ActionRequest request)
     {
         CheckZone(request.Target);
-        return new(JsonSerializer.Serialize(Read(request.Target)), 0);
+        return new(JsonSerializer.Serialize(Read(request.Target), WindowsJson.Default.ListString), 0);
     }
 
     public string? Prepare(string id, ActionRequest request) => null; // la liste des dossiers est dans le journal
@@ -70,7 +70,7 @@ internal sealed class EmptyFolderHandler(string[] zones) : IActionHandler
         var target = entry.Request.Target;
         CheckZone(target);
         using var parent = NativeFile.Open(Path.GetDirectoryName(target)!, directory: true); // ne peut plus être remplacé par un lien
-        if (JsonSerializer.Serialize(Read(target)) != entry.Before) throw new SafetyException(Messages.FolderNotEmpty);
+        if (JsonSerializer.Serialize(Read(target), WindowsJson.Default.ListString) != entry.Before) throw new SafetyException(Messages.FolderNotEmpty);
         foreach (var folder in Folders(entry).Reverse()) Directory.Delete(folder, recursive: false);
     }
 
@@ -86,13 +86,13 @@ internal sealed class EmptyFolderHandler(string[] zones) : IActionHandler
     public ActualState Inspect(JournalEntry entry)
     {
         if (!Path.Exists(entry.Request.Target)) return ActualState.After;
-        try { return JsonSerializer.Serialize(Read(entry.Request.Target)) == entry.Before ? ActualState.Before : ActualState.Unknown; }
+        try { return JsonSerializer.Serialize(Read(entry.Request.Target), WindowsJson.Default.ListString) == entry.Before ? ActualState.Before : ActualState.Unknown; }
         catch (SafetyException) { return ActualState.Unknown; }
     }
 
     /// <summary>Du plus haut au plus profond.</summary>
     private static IEnumerable<string> Folders(JournalEntry entry) =>
-        JsonSerializer.Deserialize<string[]>(entry.Before)!.Select(f => entry.Request.Target + f);
+        JsonSerializer.Deserialize(entry.Before, WindowsJson.Default.ListString)!.Select(f => entry.Request.Target + f);
 
     private void CheckZone(string path)
     {

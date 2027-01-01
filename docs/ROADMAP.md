@@ -40,6 +40,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.13** | Audit et alimentation | Pourquoi le PC chauffe, souffle ou ralentit, avec preuves. Un objectif par source d'énergie, des réglages annulables, une comparaison avant et après | 30 à 32 |
 | - | Ventilateurs | [Étude de risque](ETUDE-VENTILATEURS.md), sans code. Lecture seule conservée | 33 |
 | **1.14** | Allègement | Une seule copie de .NET pour les trois programmes, moitié moins de place. [Étude d'un passage à Rust](AUDIT-RUST.md), non retenu | 34 |
+| **1.15** | Programmes natifs | Ouverture environ cinq fois plus rapide, un quart de mémoire en moins, 8 fichiers au lieu de 256 | 35 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 
@@ -66,7 +67,7 @@ Lancée le 18 décembre 2026, sans Mac disponible : les essais passent par les M
 
 | Sujet | Déclencheur |
 |---|---|
-| Signature des programmes, vérification juridique du nom | Avant de faire connaître AxoLot |
+| Signature des programmes, vérification juridique du nom | Avant de faire connaître AxoLot. Plus pressant depuis les programmes natifs : sous Windows 11, Defender a bloqué l'installateur de la 1.15.0 pendant ses dix premières minutes |
 | Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
 | Puissance de la carte NVIDIA | Un PC dont la carte accepte ce réglage, pour l'essayer. Le portable actuel le refuse |
 | Contrôle des ventilateurs | Lecture seule, décidé le 27 décembre 2026. À reprendre seulement avec un PC fixe à carte NVIDIA pour les essais ([étude](ETUDE-VENTILATEURS.md)) |

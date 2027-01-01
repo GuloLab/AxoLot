@@ -20,7 +20,7 @@ public static partial class StartupPrograms
         data[0] = (byte)(program.Enabled ? 3 : 2);
         if (program.Enabled) BitConverter.TryWriteBytes(data.AsSpan(4), DateTime.UtcNow.ToFileTimeUtc());
         return new(ActionKind.SetRegistryValue, program.StateTarget,
-            JsonSerializer.Serialize(new RegistryData(RegistryValueKind.Binary, [Convert.ToHexString(data)])), description, Risk.Low, source);
+            new RegistryData(RegistryValueKind.Binary, [Convert.ToHexString(data)]).ToJson(), description, Risk.Low, source);
     }
 
     public static List<StartupProgram> Read()
@@ -103,20 +103,13 @@ public static partial class StartupPrograms
 
     private static string? ShortcutTarget(string shortcut)
     {
-        object? shell = null, link = null;
         try
         {
-            shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", throwOnError: true)!);
-            link = ((dynamic)shell!).CreateShortcut(shortcut); // ouvre le raccourci ; rien n'est écrit sans appel à Save
-            string target = ((dynamic)link!).TargetPath;
-            return target.Length > 0 ? target : null;
+            using var shell = ComObject.Create("WScript.Shell");
+            // Ouvre le raccourci ; rien n'est écrit sans appel à Save.
+            return shell.Child("CreateShortcut", shortcut)["TargetPath"] is string { Length: > 0 } target ? target : null;
         }
-        catch (Exception e) when (e is COMException or TypeLoadException or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException) { return null; }
-        finally
-        {
-            if (link is not null) Marshal.FinalReleaseComObject(link);
-            if (shell is not null) Marshal.FinalReleaseComObject(shell);
-        }
+        catch (COMException) { return null; }
     }
 }
 

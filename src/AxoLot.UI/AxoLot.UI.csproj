@@ -6,7 +6,6 @@
     <PackageReference Include="Avalonia.Fonts.Inter" />
     <!-- Source unique : la charte graphique -->
     <AvaloniaXaml Include="../../docs/brand/AxoBrandTokens.axaml" Link="AxoBrandTokens.axaml" />
-    <AvaloniaXaml Include="AxoStyles.axaml" />
     <AvaloniaResource Include="Icons/*.ico" />
     <AvaloniaResource Include="Fonts/*.ttf" />
     <ProjectReference Include="../AxoLot.Core/AxoLot.Core.csproj" />

@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
-using System.Management;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -209,19 +208,22 @@ internal sealed class ToolHandler(string data) : IActionHandler
     /// <summary>Le disque système ne peut pas être réparé pendant qu'il sert : Windows le fait au démarrage suivant.</summary>
     private static uint ScheduleDisk(string drive)
     {
-        using var volumes = new ManagementObjectSearcher($"SELECT * FROM Win32_Volume WHERE DriveLetter = '{drive}'");
-        using var volume = volumes.Get().Cast<ManagementObject>().SingleOrDefault() ?? throw new SafetyException(Messages.DriveMissing);
-        return Manage(() => (uint)volume.InvokeMethod("Chkdsk", [true, true, false, false, false, true]));
+        return Manage(() =>
+        {
+            using var wmi = ComObject.Wmi();
+            var volume = wmi.Query($"SELECT * FROM Win32_Volume WHERE DriveLetter = '{drive}'").SingleOrDefault() ?? throw new SafetyException(Messages.DriveMissing);
+            return (uint)(int)volume.Call("Chkdsk", true, true, false, false, false, true)!;
+        });
     }
 
     internal static string? RestorePoint(TextWriter report, uint type)
     {
-        using var restore = new ManagementClass(@"root\default:SystemRestore");
-        uint Last() => restore.GetInstances().Cast<ManagementBaseObject>().Select(p => (uint)p["SequenceNumber"]).DefaultIfEmpty().Max();
+        using var wmi = Manage(() => ComObject.Wmi(@"root\default"));
+        int Last() => wmi.Child("InstancesOf", "SystemRestore").Items().Select(p => (int)p["SequenceNumber"]!).DefaultIfEmpty().Max();
         var before = Manage(Last);
         var code = Manage(() =>
         {
-            try { return Convert.ToUInt32(restore.InvokeMethod("CreateRestorePoint", ["AxoLot", type, 100u]), CultureInfo.InvariantCulture); }
+            try { return (uint)(int)wmi.Child("Get", "SystemRestore").Call("CreateRestorePoint", "AxoLot", (int)type, 100)!; }
             catch (COMException e) when ((uint)e.HResult == 0x80070422) { return 1058u; } // même refus, sous une autre forme
         });
         if (code == 1058) return Messages.RestoreOff;
@@ -242,7 +244,6 @@ internal sealed class ToolHandler(string data) : IActionHandler
     internal static T Manage<T>(Func<T> action)
     {
         try { return action(); }
-        catch (ManagementException e) { throw new SafetyException(string.Format(Messages.WindowsRefused, e.Message.Trim())); }
         catch (COMException e) { throw new SafetyException(string.Format(Messages.WindowsRefusedCode, e.HResult, e.Message).Trim()); }
     }
 }
@@ -313,34 +314,29 @@ internal sealed class UpdateCacheHandler : IActionHandler
     /// <summary>Arrête les services qui utilisent le cache, puis relance ceux qui tournaient, même après un échec.</summary>
     private static void WithoutServices(Action action)
     {
-        var stopped = new List<ManagementObject>();
+        using var wmi = ToolHandler.Manage(() => ComObject.Wmi());
+        ComObject Service(string name) => wmi.Child("Get", $"Win32_Service.Name='{name}'");
+        var stopped = new List<string>();
         try
         {
             foreach (var name in new[] { "wuauserv", "bits", "UsoSvc", "DoSvc" })
             {
-                var service = new ManagementObject($"Win32_Service.Name='{name}'");
-                if ((string)ToolHandler.Manage(() => service["State"]) == "Stopped") { service.Dispose(); continue; }
-                stopped.Add(service);
-                ToolHandler.Manage(() => service.InvokeMethod("StopService", null));
-                for (var i = 0; i < 60 && State(service) != "Stopped"; i++) Thread.Sleep(500);
+                bool Stopped() => ToolHandler.Manage(() => Service(name)["State"] is "Stopped");
+                if (Stopped()) continue;
+                stopped.Add(name);
+                ToolHandler.Manage(() => Service(name).Call("StopService"));
+                for (var i = 0; i < 60 && !Stopped(); i++) Thread.Sleep(500);
             }
             action();
         }
         finally
         {
-            foreach (var service in stopped)
+            foreach (var name in stopped)
             {
-                try { ToolHandler.Manage(() => service.InvokeMethod("StartService", null)); }
+                try { ToolHandler.Manage(() => Service(name).Call("StartService")); }
                 catch (SafetyException) { } // à démarrage manuel : Windows les relance au besoin
-                service.Dispose();
             }
         }
-    }
-
-    private static string State(ManagementObject service)
-    {
-        ToolHandler.Manage(() => { service.Get(); return 0; });
-        return (string)service["State"];
     }
 }
 

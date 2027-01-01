@@ -1,5 +1,5 @@
-﻿# Construit artifacts\AxoLot (les trois programmes et leur .NET commun), la version portable et, si Inno Setup est installé, l'installateur.
-# Exige le SDK .NET 10 et les Build Tools Microsoft (outils C++ x64) pour AxoLotAdmin.exe.
+﻿# Construit artifacts\AxoLot (les trois programmes, natifs), la version portable et, si Inno Setup est installé, l'installateur.
+# Exige le SDK .NET 10 et les Build Tools Microsoft (outils C++ x64) pour les programmes et AxoLotAdmin.exe.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $out = "$root\artifacts\AxoLot"
@@ -7,6 +7,7 @@ $out = "$root\artifacts\AxoLot"
 $version = "$($props.Project.PropertyGroup.Version)".Trim()
 
 if (Test-Path $out) { Remove-Item $out -Recurse }
+$env:PATH += ";${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer" # .NET y cherche vswhere.exe pour trouver les outils C++
 foreach ($app in 'AxoLot', 'AxoCare', 'AxoPulse') {
     dotnet publish "$root\src\Apps\$app\$app.csproj" -c Release -o $out -v quiet --nologo
     if ($LASTEXITCODE) { throw "Publication de $app impossible" }

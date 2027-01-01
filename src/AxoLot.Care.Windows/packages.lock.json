@@ -2,6 +2,12 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "Q9Ipt6b/cL2Kf6bxu432xjUUccvzBcsUq/4Ki8a+ZcDvs2Vz4U4jmVzt/iOKfFooEXmiLS4NQPgp/GmOny8y/Q=="
+      },
       "Avalonia.Angle.Windows.Natives": {
         "type": "Transitive",
         "resolved": "2.1.27548.20260419",
@@ -313,7 +319,7 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.14.0, )"
+          "AxoLot.UI": "[1.15.0, )"
         }
       },
       "axolot.core": {
@@ -329,13 +335,13 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.14.0, )"
+          "AxoLot.Core": "[1.15.0, )"
         }
       },
       "axolot.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.14.0, )",
+          "AxoLot.Core": "[1.15.0, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
           "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )",
           "System.Diagnostics.EventLog": "[10.0.16, )",

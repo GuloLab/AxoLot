@@ -241,11 +241,12 @@ public sealed class SensorsView : Grid
     private static Grid SensorRow()
     {
         var grid = new Grid { ColumnDefinitions = new(Columns) };
-        string[] properties = [nameof(Row.Name), nameof(Row.Current), nameof(Row.Min), nameof(Row.Average), nameof(Row.Max)];
+        CompiledBinding[] properties = [CompiledBinding.Create((Row r) => r.Name), CompiledBinding.Create((Row r) => r.Current), CompiledBinding.Create((Row r) => r.Min),
+            CompiledBinding.Create((Row r) => r.Average), CompiledBinding.Create((Row r) => r.Max)];
         for (var i = 0; i < properties.Length; i++)
         {
             var text = AxoTheme.Text("", 13, secondary: i > 1, weight: i == 1 ? FontWeight.SemiBold : FontWeight.Normal).OneLine();
-            text.Bind(TextBlock.TextProperty, new Binding(properties[i]));
+            text.Bind(TextBlock.TextProperty, properties[i]);
             if (i == 0) text.Margin = new Thickness(30, 0, 8, 0);
             else text.HorizontalAlignment = HorizontalAlignment.Right;
             SetColumn(text, i);

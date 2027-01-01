@@ -163,7 +163,7 @@ internal sealed class RegistryEntryHandler(bool admin, string software = "Softwa
 {
     private const int MaxKeys = 200; // une entrée normale en a moins de dix
 
-    private sealed record Node(Dictionary<string, RegistryData> Values, Dictionary<string, Node> Keys);
+    internal sealed record Node(Dictionary<string, RegistryData> Values, Dictionary<string, Node> Keys);
 
     public ActionKind Kind => ActionKind.RemoveRegistryEntry;
     public Reversibility Reversibility => Reversibility.Full;
@@ -198,10 +198,10 @@ internal sealed class RegistryEntryHandler(bool admin, string software = "Softwa
         using var key = root.CreateSubKey(path);
         if (!place.Values)
         {
-            Write(key, name, JsonSerializer.Deserialize<Node>(entry.Before)!);
+            Write(key, name, JsonSerializer.Deserialize(entry.Before, WindowsJson.Default.Node)!);
             return;
         }
-        var value = JsonSerializer.Deserialize<RegistryData>(entry.Before)!;
+        var value = JsonSerializer.Deserialize(entry.Before, WindowsJson.Default.RegistryData)!;
         key.SetValue(name, RegistryHandler.ToRaw(value), value.Kind);
     }
 
@@ -224,10 +224,10 @@ internal sealed class RegistryEntryHandler(bool admin, string software = "Softwa
         var (place, path, name) = RegistryOrphans.Parse(target, software);
         using var root = RegistryOrphans.Root(place.Hive);
         using var key = root.OpenSubKey(path);
-        if (place.Values) return key is not null && Value(key, name) is { } value ? JsonSerializer.Serialize(value) : null;
+        if (place.Values) return key is not null && Value(key, name) is { } value ? value.ToJson() : null;
         using var entry = key?.OpenSubKey(name);
         var count = 0;
-        return entry is null ? null : JsonSerializer.Serialize(Read(entry, ref count));
+        return entry is null ? null : JsonSerializer.Serialize(Read(entry, ref count), WindowsJson.Default.Node);
     }
 
     private static RegistryData? Value(RegistryKey key, string name) =>

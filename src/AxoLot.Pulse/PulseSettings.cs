@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using AxoLot.Core;
 using AxoLot.UI;
 
@@ -31,7 +32,7 @@ public sealed class PulseSettings
     {
         try
         {
-            return File.Exists(path) ? JsonSerializer.Deserialize<PulseSettings>(File.ReadAllText(path), JsonSerializerOptions.Web) ?? new() : new();
+            return File.Exists(path) ? JsonSerializer.Deserialize(File.ReadAllText(path), SettingsJson.Default.PulseSettings) ?? new() : new();
         }
         catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -53,10 +54,14 @@ public sealed class PulseSettings
         {
             var settings = Load(path);
             change(settings);
-            File.WriteAllText(path + ".new", JsonSerializer.Serialize(settings, JsonSerializerOptions.Web));
+            File.WriteAllText(path + ".new", JsonSerializer.Serialize(settings, SettingsJson.Default.PulseSettings));
             File.Move(path + ".new", path, overwrite: true); // jamais de fichier à moitié écrit
             return settings;
         }
         finally { mutex.ReleaseMutex(); }
     }
 }
+
+[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
+[JsonSerializable(typeof(PulseSettings))]
+internal sealed partial class SettingsJson : JsonSerializerContext;

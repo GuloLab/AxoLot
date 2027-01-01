@@ -2,6 +2,18 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
+      "Microsoft.DotNet.ILCompiler": {
+        "type": "Direct",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "O8+/xiJoOgR94cpaIfSdEITpP8l2p2etdFdU1i86FEOTN5/ra1wpjRShV5ZTSLfOeDKlWxGUw7SZ+oCXYDZ/aA=="
+      },
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "Q9Ipt6b/cL2Kf6bxu432xjUUccvzBcsUq/4Ki8a+ZcDvs2Vz4U4jmVzt/iOKfFooEXmiLS4NQPgp/GmOny8y/Q=="
+      },
       "Avalonia.Angle.Windows.Natives": {
         "type": "Transitive",
         "resolved": "2.1.27548.20260419",
@@ -313,14 +325,14 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.14.0, )"
+          "AxoLot.UI": "[1.15.0, )"
         }
       },
       "axolot.care.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care": "[1.14.0, )",
-          "AxoLot.Windows": "[1.14.0, )"
+          "AxoLot.Care": "[1.15.0, )",
+          "AxoLot.Windows": "[1.15.0, )"
         }
       },
       "axolot.core": {
@@ -332,22 +344,22 @@
       "axolot.home": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care": "[1.14.0, )",
-          "AxoLot.Pulse": "[1.14.0, )"
+          "AxoLot.Care": "[1.15.0, )",
+          "AxoLot.Pulse": "[1.15.0, )"
         }
       },
       "axolot.home.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care.Windows": "[1.14.0, )",
-          "AxoLot.Home": "[1.14.0, )"
+          "AxoLot.Care.Windows": "[1.15.0, )",
+          "AxoLot.Home": "[1.15.0, )"
         }
       },
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.14.0, )",
-          "AxoLot.UI": "[1.14.0, )"
+          "AxoLot.Core": "[1.15.0, )",
+          "AxoLot.UI": "[1.15.0, )"
         }
       },
       "axolot.ui": {
@@ -357,13 +369,13 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.14.0, )"
+          "AxoLot.Core": "[1.15.0, )"
         }
       },
       "axolot.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.14.0, )",
+          "AxoLot.Core": "[1.15.0, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
           "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )",
           "System.Diagnostics.EventLog": "[10.0.16, )",
@@ -463,6 +475,15 @@
       }
     },
     "net10.0/win-x64": {
+      "Microsoft.DotNet.ILCompiler": {
+        "type": "Direct",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "O8+/xiJoOgR94cpaIfSdEITpP8l2p2etdFdU1i86FEOTN5/ra1wpjRShV5ZTSLfOeDKlWxGUw7SZ+oCXYDZ/aA==",
+        "dependencies": {
+          "runtime.win-x64.Microsoft.DotNet.ILCompiler": "10.0.16"
+        }
+      },
       "Avalonia.Angle.Windows.Natives": {
         "type": "Transitive",
         "resolved": "2.1.27548.20260419",
@@ -575,6 +596,11 @@
         "type": "Transitive",
         "resolved": "10.0.3",
         "contentHash": "L1gcOL5kcfeeujKQbqJmpeTLsT0c6DeaJ9w6PY9oZ+/WESyya+Zj7StKguXR5j93o3o86FjcN05yufpoCz7R2g=="
+      },
+      "runtime.win-x64.Microsoft.DotNet.ILCompiler": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "QxKbuKGMVnnpvq+jnuCTAaXqS49D1cLi4trdrYeeYKrjOOIy4Dzk2BSYpFfXo3gp6wz82nTkE7BjFQ3KBszqUA=="
       },
       "SkiaSharp.NativeAssets.Linux": {
         "type": "Transitive",

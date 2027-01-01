@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="../Directory.Build.props" />
+  <PropertyGroup>
+    <!-- Refuse dès la compilation ce que Native AOT ne sait pas faire (« dynamic », JSON par réflexion) : à l'exécution, la lecture échouerait sans bruit. -->
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+</Project>

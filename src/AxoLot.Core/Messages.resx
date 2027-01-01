@@ -98,7 +98,6 @@ Pour la réinstaller, en administrateur : pnputil /add-driver "{1}\*.inf" /subdi
   <data name="RestoreFailed" xml:space="preserve"><value>Windows n’a pas créé de point de restauration (code {0}).</value></data>
   <data name="RestoreDone" xml:space="preserve"><value>Point de restauration créé.</value></data>
   <data name="RestoreRecent" xml:space="preserve"><value>Windows n’a pas créé de nouveau point : il en garde déjà un de moins de 24 heures.</value></data>
-  <data name="WindowsRefused" xml:space="preserve"><value>Windows a refusé la demande : {0}</value></data>
   <data name="WindowsRefusedCode" xml:space="preserve"><value>Windows a refusé la demande (0x{0:X8}). {1}</value></data>
   <data name="TargetForbidden" xml:space="preserve"><value>Cible non autorisée.</value></data>
   <data name="UpdateCacheMissing" xml:space="preserve"><value>Le cache de Windows Update est introuvable.</value></data>

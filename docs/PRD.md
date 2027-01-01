@@ -15,7 +15,7 @@ Le nom joue sur deux mots : l'**axolotl**, qui régénère ses membres, et le **
 | `AxoCare.exe` | Maintenance seule |
 | `AxoPulse.exe` | Monitoring seul |
 
-Chaque exe fonctionne sans les deux autres. En version portable, les trois sont livrés dans un même dossier, avec une copie commune de .NET et de leurs bibliothèques.
+Chaque exe fonctionne sans les deux autres. En version portable, les trois sont livrés dans un même dossier, avec une copie commune de leurs bibliothèques.
 
 ## 3. Cible et périmètre
 
@@ -190,5 +190,5 @@ Signature ou empreinte vérifiée avant l'exécution de tout fichier télécharg
 | Windows 10 22H2 n'est plus dans la [liste officielle de .NET 10](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md), hors éditions longue durée | Compatibilité testée mais sans garantie de Microsoft. Avertissement affiché |
 | Capteurs variables selon la carte mère | « Non disponible », correction manuelle, export d'un diagnostic |
 | PawnIO absent ou bloqué | Mode limité |
-| Exe non signé bloqué par SmartScreen | Acceptable pour un usage personnel. Certificat nécessaire avant diffusion publique |
+| Exe non signé bloqué par SmartScreen, ou pris à tort pour un virus (vu au [lot 35](PLAN.md)) | Acceptable pour un usage personnel. Certificat nécessaire avant diffusion publique |
 | Nom déjà utilisé | Aucun utilitaire PC nommé AxoLot trouvé lors d'une recherche rapide, mais le nom est proche du mot « axolotl » et « Axolot » sert déjà ailleurs : Axolot Data (tableurs), Axolot (comptabilité en Suisse). Vérifier marques et domaines avant publication |

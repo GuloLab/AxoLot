@@ -166,14 +166,14 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.14.0, )"
+          "AxoLot.UI": "[1.15.0, )"
         }
       },
       "axolot.care.linux": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care": "[1.14.0, )",
-          "AxoLot.Linux": "[1.14.0, )"
+          "AxoLot.Care": "[1.15.0, )",
+          "AxoLot.Linux": "[1.15.0, )"
         }
       },
       "axolot.core": {
@@ -185,29 +185,29 @@
       "axolot.home": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care": "[1.14.0, )",
-          "AxoLot.Pulse": "[1.14.0, )"
+          "AxoLot.Care": "[1.15.0, )",
+          "AxoLot.Pulse": "[1.15.0, )"
         }
       },
       "axolot.home.linux": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Care.Linux": "[1.14.0, )",
-          "AxoLot.Home": "[1.14.0, )"
+          "AxoLot.Care.Linux": "[1.15.0, )",
+          "AxoLot.Home": "[1.15.0, )"
         }
       },
       "axolot.linux": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.14.0, )",
+          "AxoLot.Core": "[1.15.0, )",
           "SQLitePCLRaw.provider.sqlite3": "[2.1.14, )"
         }
       },
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.14.0, )",
-          "AxoLot.UI": "[1.14.0, )"
+          "AxoLot.Core": "[1.15.0, )",
+          "AxoLot.UI": "[1.15.0, )"
         }
       },
       "axolot.ui": {
@@ -217,7 +217,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.14.0, )"
+          "AxoLot.Core": "[1.15.0, )"
         }
       },
       "Avalonia": {

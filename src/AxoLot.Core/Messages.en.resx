@@ -98,7 +98,6 @@ To reinstall them, as administrator: pnputil /add-driver "{1}\*.inf" /subdirs /i
   <data name="RestoreFailed" xml:space="preserve"><value>Windows did not create a restore point (code {0}).</value></data>
   <data name="RestoreDone" xml:space="preserve"><value>Restore point created.</value></data>
   <data name="RestoreRecent" xml:space="preserve"><value>Windows did not create a new point: it already keeps one less than 24 hours old.</value></data>
-  <data name="WindowsRefused" xml:space="preserve"><value>Windows refused the request: {0}</value></data>
   <data name="WindowsRefusedCode" xml:space="preserve"><value>Windows refused the request (0x{0:X8}). {1}</value></data>
   <data name="TargetForbidden" xml:space="preserve"><value>Target not allowed.</value></data>
   <data name="UpdateCacheMissing" xml:space="preserve"><value>The Windows Update cache cannot be found.</value></data>

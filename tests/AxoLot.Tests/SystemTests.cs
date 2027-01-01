@@ -32,6 +32,54 @@ public sealed class SystemTests : IDisposable
         engine.Execute(engine.Preview([request]).Confirm()).Single();
 
     [Fact]
+    public void Le_processus_admin_refuse_un_nombre_a_la_place_d_un_nom()
+    {
+        var enums = typeof(ProtocolJson).GetProperties().Select(p => p.PropertyType).Where(p => p.IsGenericType).Select(p => p.GenericTypeArguments[0]).Where(t => t.IsEnum).ToList();
+        Assert.Contains(typeof(ActionKind), enums);
+        var options = ElevatedProtocol.Info<ElevatedCommand>().Options;
+        Assert.All(enums, e => Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("0", options.GetTypeInfo(e))));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("""{"op":"undo","Ids":["a"],"Autre":1}""", ElevatedProtocol.Info<ElevatedCommand>()));
+        Assert.ThrowsAny<Exception>(() => JsonSerializer.Deserialize("""{"op":"autre"}""", ElevatedProtocol.Info<ElevatedCommand>()));
+        Assert.IsType<UndoCommand>(JsonSerializer.Deserialize("""{"op":"undo","Ids":["a"]}""", ElevatedProtocol.Info<ElevatedCommand>()));
+    }
+
+    [Fact]
+    public void Le_journal_des_versions_precedentes_reste_lisible()
+    {
+        // L'annulation compare des textes écrits par une version plus ancienne : la forme ne doit pas changer d'un caractère.
+        var data = new RegistryData(RegistryValueKind.String, ["é < \"x\" + \\"]);
+        Assert.Equal(JsonSerializer.Serialize(data), data.ToJson());
+        var state = new RegistryHandler.State(true, data);
+        Assert.Equal(JsonSerializer.Serialize(state), JsonSerializer.Serialize(state, WindowsJson.Default.State));
+        var node = new RegistryEntryHandler.Node(new() { ["é"] = data }, new() { ["sous"] = new([], []) });
+        Assert.Equal(JsonSerializer.Serialize(node), JsonSerializer.Serialize(node, WindowsJson.Default.Node));
+        var e = new PcEvent(DateTimeOffset.Now, EventKind.Driver, "clé", "titre", "détail", "preuve");
+        Assert.Equal(JsonSerializer.Serialize(e), JsonSerializer.Serialize(e, EventJson.Default.PcEvent));
+    }
+
+    [Fact]
+    public void Un_composant_de_Windows_s_appelle_par_son_nom()
+    {
+        using (var list = ComObject.Create("Scripting.Dictionary"))
+        {
+            list.Call("Add", "un", 1);
+            list.Call("Add", "deux", null);
+            Assert.Equal(2, list["Count"]);
+            Assert.Equal(1, list.Call("Item", "un"));
+            Assert.Null(list.Call("Item", "deux"));
+            Assert.Throws<System.Runtime.InteropServices.COMException>(() => list["Inconnu"]);
+            Assert.Throws<System.Runtime.InteropServices.COMException>(() => list.Call("Add", "un", 2)); // déjà présent
+            list.Dispose();
+            Assert.Throws<ObjectDisposedException>(() => list["Count"]);
+        }
+        Assert.Throws<System.Runtime.InteropServices.COMException>(() => ComObject.Create("AxoLot.Inconnu"));
+        Assert.Throws<FileNotFoundException>(() => ScheduledTasks.With(s => s.Child("GetFolder", @"\").Child("GetTask", "AxoLot inconnu")));
+        using var wmi = ComObject.Wmi();
+        Assert.Equal(Environment.MachineName, wmi.Query("SELECT Name FROM Win32_ComputerSystem").Single()["Name"]);
+        Assert.Throws<SafetyException>(() => Inventory.Query("SELECT Name FROM AxoLot_Inconnu", o => o["Name"]));
+    }
+
+    [Fact]
     public void Registre_restaure_chaque_type_a_l_identique()
     {
         (RegistryValueKind Kind, object Value)[] originals =

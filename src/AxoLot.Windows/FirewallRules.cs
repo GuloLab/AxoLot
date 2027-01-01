@@ -18,20 +18,20 @@ public static class FirewallRules
 
     public static List<FirewallRule> Read() => ToolHandler.Manage(() =>
     {
-        dynamic policy = Activator.CreateInstance(Type.GetTypeFromProgID("HNetCfg.FwPolicy2", throwOnError: true)!)!;
+        using var policy = ComObject.Create("HNetCfg.FwPolicy2");
         var found = new List<FirewallRule>();
-        foreach (var rule in policy.Rules)
+        foreach (var rule in policy.Child("Rules").Items())
         {
-            if (!(bool)rule.Enabled || (int)rule.Direction != Inbound || (int)rule.Action != Allow) continue;
+            if (rule["Enabled"] is not true || rule["Direction"] is not Inbound || rule["Action"] is not Allow) continue;
             // Le groupe des règles livrées avec Windows ou le Store est une référence à un fichier.
-            string? group = rule.Grouping, service = rule.serviceName, file = rule.ApplicationName;
+            string? group = rule["Grouping"] as string, service = rule["serviceName"] as string, file = rule["ApplicationName"] as string;
             if (group?.StartsWith('@') == true || !string.IsNullOrEmpty(service) || string.Equals(file, "System", StringComparison.OrdinalIgnoreCase)) continue;
             // Sans programme mais avec un propriétaire : limitée par Windows à une application du Store, déjà isolée.
-            if (string.IsNullOrEmpty(file) && !string.IsNullOrEmpty((string?)rule.LocalUserOwner)) continue;
+            if (string.IsNullOrEmpty(file) && !string.IsNullOrEmpty(rule["LocalUserOwner"] as string)) continue;
             var program = string.IsNullOrEmpty(file) ? null : Environment.ExpandEnvironmentVariables(file);
             if (program?.StartsWith(Windows, StringComparison.OrdinalIgnoreCase) == true) continue;
-            string ports = (int)rule.Protocol is Tcp or Udp ? (string?)rule.LocalPorts ?? "*" : "*", remote = (string?)rule.RemoteAddresses ?? "*";
-            found.Add(new((string)rule.Name, program, ports == "*" ? "" : ports, ((int)rule.Profiles & PublicNetwork) != 0, Judge(program, ports, remote)));
+            string ports = rule["Protocol"] is Tcp or Udp ? rule["LocalPorts"] as string ?? "*" : "*", remote = rule["RemoteAddresses"] as string ?? "*";
+            found.Add(new((string)rule["Name"]!, program, ports == "*" ? "" : ports, ((int)rule["Profiles"]! & PublicNetwork) != 0, Judge(program, ports, remote)));
         }
         // TCP et UDP font deux règles de même nom, et certains programmes en laissent une par ancienne version : une seule ligne suffit.
         return found.GroupBy(r => (r.Name, r.Issue == FirewallIssue.Missing ? null : r.Program, r.Public, r.Issue))

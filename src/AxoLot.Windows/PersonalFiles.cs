@@ -47,14 +47,14 @@ public static class CustomFolders
     public static List<CustomFolder> Read()
     {
         if (!File.Exists(Store)) return [];
-        try { return [.. (JsonSerializer.Deserialize<List<CustomFolder>>(File.ReadAllText(Store)) ?? []).Where(f => f is { Path: not null, Days: >= 0 } && Refusal(f.Path) is null)]; }
+        try { return [.. (JsonSerializer.Deserialize(File.ReadAllText(Store), WindowsJson.Default.ListCustomFolder) ?? []).Where(f => f is { Path: not null, Days: >= 0 } && Refusal(f.Path) is null)]; }
         catch (JsonException) { return []; }
     }
 
     public static void Save(IEnumerable<CustomFolder> folders)
     {
         Directory.CreateDirectory(WindowsSafety.UserData);
-        File.WriteAllText(Store, JsonSerializer.Serialize(folders));
+        File.WriteAllText(Store, JsonSerializer.Serialize([.. folders], WindowsJson.Default.ListCustomFolder));
     }
 
     public static FoundFiles Scan(CustomFolder folder) =>
