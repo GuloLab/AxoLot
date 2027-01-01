@@ -1426,7 +1426,7 @@ Ouverture : médiane de 10 essais, sans demande UAC, sur un PC chargé par un au
 - Windows 10 ancien : VM neuve en 22H2 d'origine (19045.2006, sans les mises à jour suivantes). Installation, 69 écrans, processus admin, 15 lectures, désinstallation et version portable sans défaut. Un témoin .NET avec CET y refuse de démarrer, le défaut du lot 5 ; un témoin natif avec CET y démarre
 - Linux, pour le code commun : 29 tests sur 29 dans Ubuntu 24.04, Debian 13 et Fedora 44. Mise à jour, ouverture des trois programmes et retrait sans défaut
 
-**Defender a bloqué l'installateur une fois.** Dans la VM Windows 11, le premier lancement a été refusé : `Trojan:Win32/Bearfoos.A!ml`, une détection statistique, donc un faux positif. Le même fichier est ensuite passé 6 fois sur 6 dans les deux VM, avec des définitions plus récentes, et son analyse à la demande ne trouve rien. La version finale n'a pas été bloquée. La cause n'est pas prouvée. Un programme natif, récent et non signé, y est plus exposé. La réponse durable est une [signature](ROADMAP.md).
+**Defender bloque parfois un installateur tout neuf.** Vu deux fois sous Windows 11, sur un fichier d'essai puis sur celui de la [1.15.0](#version-windows-1150) : `Trojan:Win32/Bearfoos.A!ml`, une détection statistique, donc une fausse alerte. La réponse durable est une [signature](ROADMAP.md).
 
 **Défaut trouvé, déjà présent dans la 1.14 :** annuler la remise à zéro du cache de Windows Update juste après l'avoir faite échoue (« accès refusé »), 3 fois sur 3 avec l'ancien code comme avec le nouveau. Rien n'est perdu : l'annulation passe 20 secondes plus tard.
 
@@ -1434,13 +1434,29 @@ Ouverture : médiane de 10 essais, sans demande UAC, sur un PC chargé par un au
 
 **Non testé :**
 - l'installation sur un vrai PC, et l'assistant d'installation à la main
-- l'avertissement de Windows sur un fichier téléchargé, et le bouton de mise à jour vers cette version : il faut qu'elle soit publiée
+- l'avertissement de Windows sur un fichier téléchargé
 - un pilote réellement installé par Windows Update, un PC avec processeur ou carte graphique AMD, un PC fixe
-- macOS : le code commun compile, mais GitHub n'avait aucun Mac disponible pour les essais
+- macOS : le code commun compile, mais GitHub n'a fourni aucun Mac en quatre demandes, le 1er janvier 2027. À lancer avant la prochaine version macOS
 
 ## Version Windows 1.15.0
 
-Statut : en préparation. Apporte le [lot 35](#lot-35--programmes-natifs-demandé-le-1er-janvier-2027), sans nouvelle fonction.
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.0) le 2 janvier 2027. Apporte le [lot 35](#lot-35--programmes-natifs-demandé-le-1er-janvier-2027), sans nouvelle fonction.
+
+**Essais en VM :** mise à jour depuis la 1.14.0, écrans, processus admin, 15 lectures, désinstallation et version portable refaits avec les fichiers publiés. Mêmes résultats sous Windows 10 et Windows 11.
+
+**Blocage par Defender :** sous Windows 11, l'installateur publié a été refusé 3 fois sur 3 pendant les dix minutes suivant sa première apparition. Le même fichier est ensuite accepté à chaque essai, même en revenant aux définitions qui le bloquaient : c'est le verdict de Microsoft sur ce fichier qui a changé. Windows 10 ne l'a jamais bloqué.
+
+À faire la prochaine fois :
+- essayer les fichiers exacts à publier, puis ne plus les reconstruire : un nouveau fichier repart de zéro
+- attendre que Defender les accepte plusieurs fois de suite avant de publier
+
+**Mise à jour par le bouton, après publication :** dans les deux VM, une 1.14.0 installée a trouvé la 1.15.0, l'a téléchargée depuis GitHub, l'a installée et s'est rouverte sans droits admin, en 8 secondes. Essayé depuis AxoLot sous Windows 11 et AxoCare sous Windows 10, sans alerte de Defender. L'installateur téléchargé est maintenant effacé à l'ouverture suivante, et non plus à la première : le programme s'ouvre avant que l'installateur ne se ferme.
+
+344 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
+
+**Non testé :** la liste du lot 35.
+
+**Publication :** faite dans l'ordre de la [1.12.0](#version-windows-1120). L'installateur a été construit avec Inno Setup 7.1.1 en version portable.
 
 ## Définition de « terminé »
 
