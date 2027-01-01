@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="AxoLot.UI.AxoStyles">
   <!-- Composants communs. Les couleurs viennent de la charte ; AxoAccent est celle de l'application ouverte. -->
   <Styles.Resources>
     <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>

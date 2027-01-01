@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Management;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text;
 using System.Text.RegularExpressions;
 using AxoLot.Core;
@@ -21,7 +22,7 @@ public sealed record DriverUpdate(string Id, string HardwareId, string Title, st
 public sealed record InstalledDriver(string Device, string Version, DateTime? Date, string Inf, uint Problem = 0);
 
 /// <summary>Pilotes proposés par Windows Update pour ce PC. Aucune autre source.</summary>
-public static class DriverUpdates
+public static partial class DriverUpdates
 {
     public const string Source = "https://learn.microsoft.com/windows/win32/wua_sdk/portal-client";
 
@@ -38,7 +39,11 @@ public static class DriverUpdates
         }
     }
 
-    public static bool RestartNeeded => Guard(() => (bool)Create("Microsoft.Update.SystemInfo").RebootRequired);
+    public static bool RestartNeeded => Guard(() =>
+    {
+        using var info = ComObject.Create("Microsoft.Update.SystemInfo");
+        return (bool)info["RebootRequired"]!;
+    });
 
     /// <summary>Accès réseau : à n'appeler que sur demande de l'utilisateur. Dure souvent une demi-minute.</summary>
     /// <param name="firmware">Nombre de microprogrammes (BIOS…) écartés : une erreur y serait impossible à annuler.</param>
@@ -49,12 +54,13 @@ public static class DriverUpdates
         var list = Guard(() =>
         {
             var found = new List<DriverUpdate>();
-            foreach (var update in Find((object)Create("Microsoft.Update.Session"), "IsInstalled=0 and IsHidden=0 and Type='Driver'", online: true))
+            using var session = ComObject.Create("Microsoft.Update.Session");
+            foreach (var update in Find(session, "IsInstalled=0 and IsHidden=0 and Type='Driver'", online: true))
             {
-                string hardware = update.DriverHardwareID ?? "";
-                if (IsFirmware(hardware, (string?)update.DriverClass)) { skipped++; continue; }
-                found.Add(new((string)update.Identity.UpdateID, hardware, (string)update.Title, (string?)update.DriverProvider,
-                    (DateTime)update.DriverVerDate, (long)(decimal)update.MaxDownloadSize, Match(devices, hardware)));
+                var hardware = update["DriverHardwareID"] as string ?? "";
+                if (IsFirmware(hardware, update["DriverClass"] as string)) { skipped++; continue; }
+                found.Add(new((string)update.Child("Identity")["UpdateID"]!, hardware, (string)update["Title"]!, update["DriverProvider"] as string,
+                    (DateTime)update["DriverVerDate"]!, (long)(decimal)update["MaxDownloadSize"]!, Match(devices, hardware)));
             }
             return found;
         });
@@ -63,10 +69,11 @@ public static class DriverUpdates
     }
 
     /// <summary>Accès réseau. Garde ce que « read » reconnaît.</summary>
-    internal static List<T> SearchSoftware<T>(Func<dynamic, T?> read) where T : class => Guard(() =>
+    internal static List<T> SearchSoftware<T>(Func<ComObject, T?> read) where T : class => Guard(() =>
     {
         var found = new List<T>();
-        foreach (var update in Find((object)Create("Microsoft.Update.Session"), "IsInstalled=0 and IsHidden=0 and Type='Software'", online: true))
+        using var session = ComObject.Create("Microsoft.Update.Session");
+        foreach (var update in Find(session, "IsInstalled=0 and IsHidden=0 and Type='Software'", online: true))
             if (read(update) is T item) found.Add(item);
         return found;
     });
@@ -87,13 +94,15 @@ public static class DriverUpdates
         using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
         return Inventory.Query("SELECT DeviceID, Name, HardwareID, CompatibleID, ConfigManagerErrorCode FROM Win32_PnPEntity", o =>
         {
-            var id = (string)o["DeviceID"];
+            var id = (string)o["DeviceID"]!;
             using var device = machine.OpenSubKey(@"SYSTEM\CurrentControlSet\Enum\" + id);
             using var driver = device?.GetValue("Driver") is string key ? machine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Class\" + key) : null;
             DateTime? date = DateTime.TryParseExact(driver?.GetValue("DriverDate") as string, "M-d-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) ? day : null;
-            return new Device(o["HardwareID"] as string[] ?? [], o["CompatibleID"] as string[] ?? [],
-                new(o["Name"] as string ?? id, driver?.GetValue("DriverVersion") as string ?? "", date, driver?.GetValue("InfPath") as string ?? "", o["ConfigManagerErrorCode"] as uint? ?? 0));
+            return new Device(Texts(o["HardwareID"]), Texts(o["CompatibleID"]),
+                new(o["Name"] as string ?? id, driver?.GetValue("DriverVersion") as string ?? "", date, driver?.GetValue("InfPath") as string ?? "", (uint)(o["ConfigManagerErrorCode"] as int? ?? 0)));
         });
+
+        static string[] Texts(object? value) => value is object[] list ? [.. list.OfType<string>()] : [];
     }
 
     /// <summary>Télécharge puis installe une seule mise à jour. Windows contrôle lui-même la signature.</summary>
@@ -101,49 +110,46 @@ public static class DriverUpdates
     /// <param name="accept">Contrôle de la mise à jour trouvée, avant tout téléchargement.</param>
     /// <param name="starting">Appelé juste avant la première modification.</param>
     /// <returns>Vrai si un redémarrage est nécessaire.</returns>
-    internal static bool Install(Guid id, string type, Action<dynamic> accept, Action starting, Action<ActionPhase, int?> report) => Guard(() =>
+    internal static bool Install(Guid id, string type, Action<ComObject> accept, Action starting, Action<ActionPhase, int?> report) => Guard(() =>
     {
-        var session = Create("Microsoft.Update.Session");
+        using var session = ComObject.Create("Microsoft.Update.Session");
         var query = $"IsInstalled=0 and Type='{type}' and UpdateID='{id:D}'";
         // La recherche faite pour l'utilisateur est encore en mémoire chez Windows : la refaire en ligne prendrait une demi-minute par pilote.
-        var update = Find((object)session, query, online: false).FirstOrDefault() ?? Find((object)session, query, online: true).FirstOrDefault()
+        var update = Find(session, query, online: false).FirstOrDefault() ?? Find(session, query, online: true).FirstOrDefault()
             ?? throw new SafetyException(Messages.DriverGone);
         accept(update);
-        if (!(bool)update.EulaAccepted) throw new SafetyException(Messages.DriverLicence);
+        if (update["EulaAccepted"] is not true) throw new SafetyException(Messages.DriverLicence);
 
-        var updates = Create("Microsoft.Update.UpdateColl");
-        updates.Add(update);
-        var callback = new Callback();
-        if (!(bool)update.IsDownloaded)
+        using var updates = ComObject.Create("Microsoft.Update.UpdateColl");
+        updates.Call("Add", update);
+        if (update["IsDownloaded"] is not true)
         {
-            var downloader = session.CreateUpdateDownloader();
-            downloader.Updates = updates;
-            var download = downloader.BeginDownload(callback, callback, null);
+            var downloader = session.Child("CreateUpdateDownloader");
+            downloader["Updates"] = updates;
+            var download = downloader.Child("BeginDownload", NoCallback, NoCallback, null);
             Wait(download, ActionPhase.Downloading, report);
-            var downloaded = downloader.EndDownload(download);
-            if ((int)downloaded.ResultCode != Succeeded) throw new SafetyException(string.Format(Messages.DriverNotDownloaded, Hex((int)downloaded.GetUpdateResult(0).HResult)));
+            var downloaded = downloader.Child("EndDownload", download);
+            if (downloaded["ResultCode"] is not Succeeded) throw new SafetyException(string.Format(Messages.DriverNotDownloaded, Hex((int)downloaded.Child("GetUpdateResult", 0)["HResult"]!)));
         }
 
-        var installer = session.CreateUpdateInstaller();
-        if ((bool)installer.IsBusy) throw new SafetyException(Messages.DriverBusy);
-        installer.Updates = updates;
-        installer.AllowSourcePrompts = false;
-        installer.ForceQuiet = true; // aucune fenêtre : personne ne la verrait depuis ce processus
+        var installer = session.Child("CreateUpdateInstaller");
+        if (installer["IsBusy"] is true) throw new SafetyException(Messages.DriverBusy);
+        installer["Updates"] = updates;
+        installer["AllowSourcePrompts"] = false;
+        installer["ForceQuiet"] = true; // aucune fenêtre : personne ne la verrait depuis ce processus
         starting();
-        var job = installer.BeginInstall(callback, callback, null);
+        var job = installer.Child("BeginInstall", NoCallback, NoCallback, null);
         Wait(job, ActionPhase.Installing, report);
-        var installed = installer.EndInstall(job);
-        var result = installed.GetUpdateResult(0);
-        return (int)result.ResultCode == Succeeded ? (bool)result.RebootRequired
-            : throw new SafetyException(string.Format(Messages.DriverNotInstalled, Hex((int)result.HResult)));
+        var result = installer.Child("EndInstall", job).Child("GetUpdateResult", 0);
+        return result["ResultCode"] is Succeeded ? (bool)result["RebootRequired"]!
+            : throw new SafetyException(string.Format(Messages.DriverNotInstalled, Hex((int)result["HResult"]!)));
     });
 
     /// <summary>.NET traduit certains codes de Windows Update en exceptions variées : toutes deviennent un refus expliqué.</summary>
     private static T Guard<T>(Func<T> action)
     {
         try { return ToolHandler.Manage(action); }
-        catch (Exception e) when (e is ArgumentException or InvalidCastException or InvalidOperationException or UnauthorizedAccessException or NotImplementedException
-            or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
+        catch (Exception e) when (e is ArgumentException or InvalidCastException or InvalidOperationException or UnauthorizedAccessException or NotImplementedException or NullReferenceException)
         {
             throw new SafetyException(string.Format(Messages.WindowsRefusedCode, e.HResult, e.Message));
         }
@@ -151,53 +157,49 @@ public static class DriverUpdates
 
     private static string Hex(int code) => "0x" + code.ToString("X8", CultureInfo.InvariantCulture);
 
-    private static void Wait(dynamic job, ActionPhase phase, Action<ActionPhase, int?> report)
+    private static void Wait(ComObject job, ActionPhase phase, Action<ActionPhase, int?> report)
     {
         report(phase, null);
-        for (var last = 0; !(bool)job.IsCompleted; Thread.Sleep(300))
+        for (var last = 0; job["IsCompleted"] is not true; Thread.Sleep(300))
         {
-            var percent = (int)job.GetProgress().PercentComplete;
+            var percent = (int)job.Child("GetProgress")["PercentComplete"]!;
             if (percent > last) report(phase, last = percent);
         }
-        job.CleanUp();
+        job.Call("CleanUp");
     }
 
-    private static List<dynamic> Find(object service, string query, bool online)
+    private static List<ComObject> Find(ComObject session, string query, bool online)
     {
-        dynamic session = service;
-        session.ClientApplicationID = "AxoLot";
-        var searcher = session.CreateUpdateSearcher();
-        searcher.Online = online;
-        var result = searcher.Search(query);
-        if ((int)result.ResultCode != Succeeded) throw new SafetyException(Messages.DriverSearchFailed);
-        var found = new List<dynamic>();
-        foreach (var update in result.Updates) found.Add(update);
-        return found;
+        session["ClientApplicationID"] = "AxoLot";
+        var searcher = session.Child("CreateUpdateSearcher");
+        searcher["Online"] = online;
+        var result = searcher.Child("Search", query);
+        return result["ResultCode"] is Succeeded ? result.Child("Updates").Items() : throw new SafetyException(Messages.DriverSearchFailed);
     }
 
-    private static dynamic Create(string name) => Activator.CreateInstance(Type.GetTypeFromProgID(name, throwOnError: true)!)!;
+    private static readonly nint NoCallback = new StrategyBasedComWrappers().GetOrCreateComInterfaceForObject(new Callback(), CreateComInterfaceFlags.None);
 
     /// <summary>Windows exige ces objets, même quand l'avancement est lu autrement.</summary>
-    [ComVisible(true)]
-    private sealed class Callback : IDownloadProgress, IDownloadCompleted, IInstallProgress, IInstallCompleted
+    [GeneratedComClass]
+    internal sealed partial class Callback : IDownloadProgress, IDownloadCompleted, IInstallProgress, IInstallCompleted
     {
-        void IDownloadProgress.Invoke(object job, object arguments) { }
-        void IDownloadCompleted.Invoke(object job, object arguments) { }
-        void IInstallProgress.Invoke(object job, object arguments) { }
-        void IInstallCompleted.Invoke(object job, object arguments) { }
+        void IDownloadProgress.Invoke(nint job, nint arguments) { }
+        void IDownloadCompleted.Invoke(nint job, nint arguments) { }
+        void IInstallProgress.Invoke(nint job, nint arguments) { }
+        void IInstallCompleted.Invoke(nint job, nint arguments) { }
     }
 
-    [ComImport, Guid("8C3F1CDD-6173-4591-AEBD-A56A53CA77C1"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IDownloadProgress { void Invoke([MarshalAs(UnmanagedType.IUnknown)] object job, [MarshalAs(UnmanagedType.IUnknown)] object arguments); }
+    [GeneratedComInterface, Guid("8C3F1CDD-6173-4591-AEBD-A56A53CA77C1")]
+    internal partial interface IDownloadProgress { void Invoke(nint job, nint arguments); }
 
-    [ComImport, Guid("77254866-9F5B-4C8E-B9E2-C77A8530D64B"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IDownloadCompleted { void Invoke([MarshalAs(UnmanagedType.IUnknown)] object job, [MarshalAs(UnmanagedType.IUnknown)] object arguments); }
+    [GeneratedComInterface, Guid("77254866-9F5B-4C8E-B9E2-C77A8530D64B")]
+    internal partial interface IDownloadCompleted { void Invoke(nint job, nint arguments); }
 
-    [ComImport, Guid("E01402D5-F8DA-43BA-A012-38894BD048F1"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IInstallProgress { void Invoke([MarshalAs(UnmanagedType.IUnknown)] object job, [MarshalAs(UnmanagedType.IUnknown)] object arguments); }
+    [GeneratedComInterface, Guid("E01402D5-F8DA-43BA-A012-38894BD048F1")]
+    internal partial interface IInstallProgress { void Invoke(nint job, nint arguments); }
 
-    [ComImport, Guid("45F4F6F3-D602-4F98-9A8A-3EFA152AD2D3"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IInstallCompleted { void Invoke([MarshalAs(UnmanagedType.IUnknown)] object job, [MarshalAs(UnmanagedType.IUnknown)] object arguments); }
+    [GeneratedComInterface, Guid("45F4F6F3-D602-4F98-9A8A-3EFA152AD2D3")]
+    internal partial interface IInstallCompleted { void Invoke(nint job, nint arguments); }
 }
 
 /// <summary>
@@ -257,8 +259,8 @@ internal sealed partial class DriverHandler(string data) : IActionHandler
             var restart = DriverUpdates.Install(Guid.ParseExact(entry.Request.Target, "D"), "Driver", update =>
             {
                 // Le matériel montré à l'utilisateur et celui de la mise à jour doivent être les mêmes.
-                if (!string.Equals((string?)update.DriverHardwareID, entry.Request.Argument, StringComparison.OrdinalIgnoreCase)
-                    || DriverUpdates.IsFirmware(entry.Request.Argument!, (string?)update.DriverClass)) throw new SafetyException(Messages.TargetChanged);
+                if (!string.Equals(update["DriverHardwareID"] as string, entry.Request.Argument, StringComparison.OrdinalIgnoreCase)
+                    || DriverUpdates.IsFirmware(entry.Request.Argument!, update["DriverClass"] as string)) throw new SafetyException(Messages.TargetChanged);
             }, () => report.WriteLine(Started), progress);
             if (DriverUpdates.Match(DriverUpdates.Devices(), entry.Request.Argument!) is { } now)
             {
@@ -303,9 +305,8 @@ internal sealed partial class DriverHandler(string data) : IActionHandler
     /// <summary>Windows ne crée pas plus d'un point par jour : celui de moins de 24 heures sert alors de sauvegarde.</summary>
     private static DateTime? RecentPoint() => ToolHandler.Manage(() =>
     {
-        using var restore = new ManagementClass(@"root\default:SystemRestore");
-        using var points = restore.GetInstances();
-        var last = points.Cast<ManagementBaseObject>().Select(p => ManagementDateTimeConverter.ToDateTime((string)p["CreationTime"])).DefaultIfEmpty().Max();
+        using var wmi = ComObject.Wmi(@"root\default");
+        var last = wmi.Child("InstancesOf", "SystemRestore").Items().Select(p => ManagementDateTimeConverter.ToDateTime((string)p["CreationTime"]!)).DefaultIfEmpty().Max();
         return last > DateTime.Now.AddHours(-24) ? last : (DateTime?)null;
     });
 

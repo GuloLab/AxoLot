@@ -3,6 +3,8 @@
 //   jonction <dossier> : active la protection du processus admin, puis tente de passer par cette jonction
 //   uac : essai réel du processus administrateur sur un fichier factice de Windows\Temp
 //   capteurs <limites|complets> <relevés> : affiche les mesures, sans rien modifier
+//   lectures : lit le système par chaque interface de Windows et affiche le détail, sans rien modifier. À comparer entre deux publications
+//   misesajour [identifiant] : liste les mises à jour de Windows, ou en installe une par le même chemin que les pilotes. Installer est réservé à une VM
 //   service <nom> : change puis rétablit le démarrage d'un service. Réservé à une VM
 //   action <type> <cible> <valeur|-> [annuler] : joue une action réelle par le moteur. Réservé à une VM
 //   suite <annuler|purger> <id> : annule ou purge plus tard, par exemple après un redémarrage
@@ -275,6 +277,50 @@ if (args is ["confidentialite"])
     }
     return bad;
 }
+if (args is ["lectures"])
+{
+    WindowsSafety.UseWindowsSqlite();
+    var failed = 0;
+    void Read(string name, Func<IEnumerable<object?>> read)
+    {
+        try
+        {
+            var lines = read().Select(l => l is ScheduledTask task ? task with { NextRun = null } : l).ToList(); // l'heure suivante change d'une lecture à l'autre
+            Console.WriteLine($"# {name} : {lines.Count}");
+            foreach (var line in lines) Console.WriteLine($"{name}\t{line}");
+        }
+        catch (Exception e) { failed++; Console.WriteLine($"# {name} : ÉCHEC {e.GetType().Name} {e.Message}"); }
+    }
+    Read("services", Inventory.Services);
+    Read("pilotes", Inventory.Drivers);
+    Read("périphériques en erreur", Inventory.Problems);
+    Read("matériel", () => DriverUpdates.Devices().Select(d => $"{d.Driver} {string.Join(' ', d.HardwareIds)} | {string.Join(' ', d.CompatibleIds)}"));
+    Read("sécurité", SecurityStatus.Read);
+    Read("pare-feu", FirewallRules.Read);
+    Read("tâches", ScheduledTasks.Read);
+    Read("démarrage", StartupPrograms.Read);
+    Read("raccourcis", Shortcuts.Find);
+    Read("règles de nettoyage", () => CleaningRules.All);
+    Read("SSD", WearReader.Ssds);
+    Read("batteries", WearReader.Batteries);
+    Read("programmes", InstalledPrograms.Read);
+    Read("PC", () => [SystemInfo.Read()]);
+    Read("redémarrage attendu", () => [DriverUpdates.RestartNeeded]);
+    return failed;
+}
+
+if (args is ["misesajour"])
+{
+    foreach (var line in DriverUpdates.SearchSoftware(u => $"{u.Child("Identity")["UpdateID"]} {(decimal)u["MaxDownloadSize"]! / 1048576:n0} Mo {u["Title"]}")) Console.WriteLine(line);
+    return 0;
+}
+if (args is ["misesajour", var update])
+{
+    var restart = DriverUpdates.Install(Guid.Parse(update), "Software", u => Console.WriteLine(u["Title"]), () => Console.WriteLine("installation"), (phase, percent) => Console.WriteLine($"{phase} {percent}"));
+    Console.WriteLine($"installée, redémarrage : {restart}");
+    return 0;
+}
+
 if (args is ["capteurs", var mode, var count])
 {
     var frames = mode == "complets" ? ElevatedClient.ReadSensorsAsync(default) : SensorReader.ReadLocalAsync(default);

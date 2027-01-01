@@ -18,45 +18,42 @@ public static class ScheduledTasks
     public static List<ScheduledTask> Read() => With(service =>
     {
         var list = new List<ScheduledTask>();
-        Visit(service.GetFolder(@"\"));
+        Visit(service.Child("GetFolder", @"\"));
         return list.OrderBy(t => t.Title ?? t.Path.TrimStart('\\'), StringComparer.CurrentCultureIgnoreCase).ToList();
 
-        void Visit(dynamic folder)
+        void Visit(ComObject folder)
         {
-            foreach (var task in folder.GetTasks(1)) // tâches masquées comprises
+            foreach (var task in folder.Child("GetTasks", 1).Items()) // tâches masquées comprises
             {
                 string? command = null, title = null;
-                foreach (var action in task.Definition.Actions)
+                var definition = task.Child("Definition");
+                foreach (var action in definition.Child("Actions").Items())
                 {
-                    if ((int)action.Type != 0 || command is not null) continue;
-                    command = $"{action.Path} {action.Arguments}".Trim();
-                    title = ProgramTitle.Of(Environment.ExpandEnvironmentVariables((string)action.Path).Trim('"'));
+                    if (action["Type"] is not 0 || command is not null) continue;
+                    var file = action["Path"] as string ?? "";
+                    command = $"{file} {action["Arguments"]}".Trim();
+                    title = ProgramTitle.Of(Environment.ExpandEnvironmentVariables(file).Trim('"'));
                 }
-                DateTime next = task.NextRunTime;
-                list.Add(new((string)task.Path, (bool)task.Enabled, (string?)task.Definition.RegistrationInfo.Author, command, next.Year > 2000 ? next : null, title));
+                var next = (DateTime)task["NextRunTime"]!;
+                list.Add(new((string)task["Path"]!, task["Enabled"] is true, definition.Child("RegistrationInfo")["Author"] as string, command, next.Year > 2000 ? next : null, title));
             }
-            foreach (var child in folder.GetFolders(0))
-                if (!IsWindows((string)child.Path + @"\")) Visit(child);
+            foreach (var child in folder.Child("GetFolders", 0).Items())
+                if (!IsWindows((string)child["Path"]! + @"\")) Visit(child);
         }
     });
 
     internal static bool IsWindows(string path) => path.StartsWith(@"\Microsoft\", StringComparison.OrdinalIgnoreCase);
 
-    internal static T With<T>(Func<dynamic, T> action)
+    internal static T With<T>(Func<ComObject, T> action)
     {
-        object? service = null;
         try
         {
-            service = Activator.CreateInstance(Type.GetTypeFromCLSID(new("0F87369F-A4E5-4CFC-BD3E-73E6154572DD"), throwOnError: true)!);
-            ((dynamic)service!).Connect();
-            return action((dynamic)service);
+            using var service = ComObject.Create(new Guid("0F87369F-A4E5-4CFC-BD3E-73E6154572DD"));
+            service.Call("Connect");
+            return action(service);
         }
         // Un fichier absent ou un accès refusé arrive sous sa forme .NET habituelle, déjà prise en charge par le moteur.
         catch (COMException e) { throw new SafetyException(string.Format(Messages.SchedulerRefused, e.Message.Trim())); }
-        finally
-        {
-            if (service is not null) Marshal.FinalReleaseComObject(service);
-        }
     }
 }
 
@@ -86,19 +83,19 @@ internal sealed class TaskHandler : IActionHandler
     private static bool Wanted(ActionRequest request) =>
         bool.TryParse(request.Argument, out var enabled) ? enabled : throw new SafetyException(Messages.StateInvalid);
 
-    private static bool Read(string path) => WithTask(path, task => (bool)task.Enabled);
+    private static bool Read(string path) => WithTask(path, task => task["Enabled"] is true);
 
     private static void Write(string path, bool enabled) => WithTask(path, task =>
     {
-        task.Enabled = enabled;
+        task["Enabled"] = enabled;
         return true;
     });
 
-    private static T WithTask<T>(string path, Func<dynamic, T> action)
+    private static T WithTask<T>(string path, Func<ComObject, T> action)
     {
         if (!path.StartsWith('\\') || path.Contains("..") || path.Contains('/') || ScheduledTasks.IsWindows(path))
             throw new SafetyException(string.Format(Messages.TaskOfWindows, path));
-        return ScheduledTasks.With(service => action(service.GetFolder(@"\").GetTask(path)));
+        return ScheduledTasks.With(service => action(service.Child("GetFolder", @"\").Child("GetTask", path)));
     }
 }
 
@@ -143,16 +140,16 @@ public sealed class ScanScheduleHandler : IActionHandler
 
     private static string Xml() => ScheduledTasks.With(service =>
     {
-        foreach (var task in service.GetFolder(@"\").GetTasks(1))
-            if ((string)task.Path == Target) return (string)task.Xml;
+        foreach (var task in service.Child("GetFolder", @"\").Child("GetTasks", 1).Items())
+            if (task["Path"] is Target) return (string)task["Xml"]!;
         return "";
     });
 
     private static void Write(string xml) => ScheduledTasks.With(service =>
     {
-        var folder = service.GetFolder(@"\");
-        if (xml.Length == 0) folder.DeleteTask(Target[1..], 0);
-        else folder.RegisterTask(Target[1..], xml, 6, null, null, 3); // créer ou remplacer, session de l'utilisateur
+        var folder = service.Child("GetFolder", @"\");
+        if (xml.Length == 0) folder.Call("DeleteTask", Target[1..], 0);
+        else folder.Call("RegisterTask", Target[1..], xml, 6, null, null, 3); // créer ou remplacer, session de l'utilisateur
         return true;
     });
 

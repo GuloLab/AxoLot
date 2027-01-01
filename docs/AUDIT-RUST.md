@@ -2,7 +2,7 @@
 
 Fait le 1er janvier 2027 sur AxoLot 1.13.1 pour Windows. Aucun code du dépôt n'a été modifié.
 
-**Suite :** le lot A est devenu le [lot 34](PLAN.md), fait le même jour. Il complète cet audit sur un point : après un redémarrage du PC, le premier programme ouvert est à peine plus rapide.
+**Suite :** le lot A est devenu le [lot 34](PLAN.md), fait le même jour. Il complète cet audit sur un point : après un redémarrage du PC, le premier programme ouvert est à peine plus rapide. Le lot B est devenu le [lot 35](PLAN.md) : les programmes sont natifs et aucun capteur n'est perdu. Les améliorations 2 à 4 de la partie 7 y sont faites.
 
 **Marques.** [mesuré] : essai du jour. [code] : vu dans le dépôt. [source] : page officielle ou dépôt public. [hypothèse] : non prouvé.
 
@@ -137,11 +137,11 @@ Aucun lot Rust n'est proposé.
 **Le meilleur argument contre cette décision :** le support de .NET 10 s'arrête en novembre 2028 ([architecture](ARCHITECTURE.md)) et ne couvre déjà plus Windows 10 22H2, le PC qui a le plus besoin d'AxoLot. Rust lèverait ces deux limites. **La décision tient** : AxoLot a été essayé sur Windows 10 en VM et y fonctionne, passer à un .NET plus récent coûte bien moins qu'une réécriture, et perdre des capteurs toucherait tous les utilisateurs.
 
 **Non vérifié**
-- **Relevés complets en AOT :** ils exigent l'autorisation de Windows et PawnIO. C'est le principal risque du lot B.
+- **Relevés complets en AOT :** non essayés pendant l'audit. Faits au lot 35 : 233 capteurs sur 233.
 - **Rust :** non installé, donc aucune mesure. Ses gains sont des hypothèses, bornées par l'AOT.
 - **Mémoire du processus admin réel :** chiffres du PLAN, lot 22.
 - **Ouverture à froid,** juste après le démarrage du PC : non mesurée ici. Voir le lot 34.
-- **CET en AOT** sur un Windows 10 sans mises à jour : non essayé.
+- **CET en AOT** sur un Windows 10 sans mises à jour : non essayé pendant l'audit. Essayé au lot 35 sur la 19045.2006 : un programme natif y démarre, avec ou sans CET.
 - **Linux et macOS :** aucune mesure. AOT est annoncé pour les deux [[source](https://learn.microsoft.com/dotnet/core/deploying/native-aot/)].
 - **Matériel :** un seul portable, Intel et NVIDIA. Ni AMD, ni PC fixe.
 - **Lecteurs d'écran** avec Slint et egui : non essayés.

@@ -39,13 +39,14 @@ en.ConfirmUninstall=Uninstall %1?%n%nSettings, history and quarantined files sta
 Name: "desktop"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 
 [Files]
-; Sous-dossier « en » compris : les textes anglais.
-Source: "AxoLot\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+Source: "AxoLot\*"; DestDir: "{app}"; Flags: ignoreversion
 
 [InstallDelete]
-; Livrées jusqu'à la 0.6, inutiles sous Windows.
-Type: files; Name: "{app}\MonoPosixHelper.dll"
-Type: files; Name: "{app}\libMonoPosixHelper.dll"
+; .NET et ses bibliothèques, livrés à côté des programmes jusqu'à la 1.14. Le dossier est imposé : rien d'autre ne s'y trouve.
+Type: files; Name: "{app}\*.dll"
+Type: files; Name: "{app}\*.json"
+Type: files; Name: "{app}\createdump.exe"
+Type: filesandordirs; Name: "{app}\en"
 
 [Icons]
 Name: "{autoprograms}\AxoLot"; Filename: "{app}\AxoLot.exe"

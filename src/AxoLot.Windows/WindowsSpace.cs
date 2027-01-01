@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Management;
 using System.Text.RegularExpressions;
 using AxoLot.Core;
 
@@ -81,8 +80,9 @@ public static partial class WindowsSpace
     /// <summary>Classe lue par Get-DeliveryOptimizationPerfSnap. Null si Windows ne donne rien.</summary>
     internal static long? DeliverySize() => ToolHandler.Manage(() =>
     {
-        using var status = new ManagementObjectSearcher(Delivery, "SELECT CacheSizeBytes FROM MSFT_DOCurrentStatus");
-        return status.Get().Cast<ManagementBaseObject>().Select(s => s["CacheSizeBytes"]).OfType<ulong>().Select(s => (long?)s).FirstOrDefault();
+        using var wmi = ComObject.Wmi(Delivery);
+        return wmi.Query("SELECT CacheSizeBytes FROM MSFT_DOCurrentStatus").Select(s => s["CacheSizeBytes"]).OfType<string>()
+            .Select(s => (long?)long.Parse(s, CultureInfo.InvariantCulture)).FirstOrDefault();
     });
 
     /// <summary>

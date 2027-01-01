@@ -14,7 +14,7 @@ namespace AxoLot.Windows;
 public sealed record ContextEntry(string Title, string File, string[] Places, string[] Targets, bool Hidden, bool Admin)
 {
     public IEnumerable<ActionRequest> Set(bool hidden, string description) => Targets.Where(t => ContextMenus.IsHidden(t) != hidden).Select(t => new ActionRequest(
-        ActionKind.SetRegistryValue, t, hidden ? JsonSerializer.Serialize(new RegistryData(RegistryValueKind.String, [""])) : null, description, Risk.Low,
+        ActionKind.SetRegistryValue, t, hidden ? new RegistryData(RegistryValueKind.String, [""]).ToJson() : null, description, Risk.Low,
         t.StartsWith(ContextMenus.Blocked, StringComparison.Ordinal) ? ContextMenus.HandlerSource : ContextMenus.VerbSource));
 }
 

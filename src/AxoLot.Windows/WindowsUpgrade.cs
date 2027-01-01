@@ -36,8 +36,8 @@ public static partial class WindowsUpgrade
     public static List<WindowsVersion> Search() => DriverUpdates.SearchSoftware(update =>
     {
         var categories = new List<string>();
-        foreach (var category in update.Categories) categories.Add((string)category.CategoryID);
-        return Read((string)update.Title, categories) is { } version && IsNewer(version, Current) ? new WindowsVersion((string)update.Identity.UpdateID, (string)update.Title, version) : null;
+        foreach (var category in update.Child("Categories").Items()) categories.Add((string)category["CategoryID"]!);
+        return Read((string)update["Title"]!, categories) is { } version && IsNewer(version, Current) ? new WindowsVersion((string)update.Child("Identity")["UpdateID"]!, (string)update["Title"]!, version) : null;
     });
 
     /// <returns>Version annoncée, ou null si ce n'est pas un passage de version : un correctif mensuel cite aussi la version, avec un numéro de KB.</returns>
@@ -111,9 +111,9 @@ internal sealed class WindowsUpgradeHandler(string data) : IActionHandler
             var restart = DriverUpdates.Install(Guid.ParseExact(entry.Request.Target, "D"), "Software", update =>
             {
                 var categories = new List<string>();
-                foreach (var category in update.Categories) categories.Add((string)category.CategoryID);
+                foreach (var category in update.Child("Categories").Items()) categories.Add((string)category["CategoryID"]!);
                 // Ce que l'utilisateur a accepté et ce que Windows Update va installer doivent être la même version.
-                if (WindowsUpgrade.Read((string)update.Title, categories) != entry.Request.Argument) throw new SafetyException(Messages.TargetChanged);
+                if (WindowsUpgrade.Read((string)update["Title"]!, categories) != entry.Request.Argument) throw new SafetyException(Messages.TargetChanged);
             }, () => report.WriteLine(DriverHandler.Started), progress);
             if (restart) report.WriteLine(Messages.RestartToFinish);
             report.WriteLine(DriverHandler.Done);

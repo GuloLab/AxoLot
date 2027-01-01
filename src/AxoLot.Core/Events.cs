@@ -88,7 +88,7 @@ public sealed class EventStore : IDisposable
         using var cmd = Command("SELECT json FROM events WHERE time >= $0 ORDER BY time DESC", from.ToUnixTimeMilliseconds());
         using var reader = cmd.ExecuteReader();
         var events = new List<PcEvent>();
-        while (reader.Read()) events.Add(JsonSerializer.Deserialize<PcEvent>(reader.GetString(0))!);
+        while (reader.Read()) events.Add(JsonSerializer.Deserialize(reader.GetString(0), EventJson.Default.PcEvent)!);
         return events;
     }
 
@@ -127,7 +127,7 @@ public sealed class EventStore : IDisposable
             // Un pilote garde sa première date : rebrancher l'appareil n'est pas une installation.
             // Une panne garde la plus tardive : c'est la dernière trace connue avant l'arrêt, et les relevés bruts s'effacent en 24 h.
             var keep = e.Kind switch { EventKind.Driver => "excluded.time < events.time", EventKind.Crash => "excluded.time >= events.time", _ => "true" };
-            Run($"INSERT INTO events VALUES ($0,$1,$2,$3) ON CONFLICT(kind, key) DO UPDATE SET time=excluded.time, json=excluded.json WHERE {keep}", e.Kind.ToString(), e.Key, e.Time.ToUnixTimeMilliseconds(), JsonSerializer.Serialize(e));
+            Run($"INSERT INTO events VALUES ($0,$1,$2,$3) ON CONFLICT(kind, key) DO UPDATE SET time=excluded.time, json=excluded.json WHERE {keep}", e.Kind.ToString(), e.Key, e.Time.ToUnixTimeMilliseconds(), JsonSerializer.Serialize(e, EventJson.Default.PcEvent));
         }
     }
 
@@ -142,3 +142,6 @@ public sealed class EventStore : IDisposable
     private object? Scalar(string sql) { using var cmd = Command(sql); return cmd.ExecuteScalar(); }
     private void Run(string sql, params object[] args) { using var cmd = Command(sql, args); cmd.ExecuteNonQuery(); }
 }
+
+[System.Text.Json.Serialization.JsonSerializable(typeof(PcEvent))]
+internal sealed partial class EventJson : System.Text.Json.Serialization.JsonSerializerContext;

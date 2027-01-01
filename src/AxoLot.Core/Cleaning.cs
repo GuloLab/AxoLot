@@ -24,13 +24,7 @@ public sealed record CleaningRule(string Id, string Category, string[] Paths, st
     /// <param name="bases">Seuls débuts de chemin admis.</param>
     internal static CleaningRule[] Parse(Stream json, IEnumerable<string> bases)
     {
-        var rules = JsonSerializer.Deserialize<CleaningRule[]>(json, new JsonSerializerOptions(JsonSerializerDefaults.Web)
-        {
-            RespectRequiredConstructorParameters = true,
-            RespectNullableAnnotations = true,
-            UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-            Converters = { new JsonStringEnumConverter() },
-        }) ?? throw new InvalidDataException("Aucune règle.");
+        var rules = JsonSerializer.Deserialize(json, RulesJson.Default.CleaningRuleArray) ?? throw new InvalidDataException("Aucune règle.");
         foreach (var rule in rules)
         {
             if (rule.Id.Length == 0 || rule.Category.Length == 0 || rule.License.Length == 0 || rule.MinAgeDays < 0 || rule.Paths.Length == 0
@@ -52,6 +46,12 @@ public sealed record CleaningRule(string Id, string Category, string[] Paths, st
         return rules;
     }
 }
+
+/// <summary>Lecture écrite à la compilation : sans elle, Native AOT ne lit pas le JSON.</summary>
+[JsonSourceGenerationOptions(JsonSerializerDefaults.Web, RespectRequiredConstructorParameters = true, RespectNullableAnnotations = true,
+    UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, UseStringEnumConverter = true)]
+[JsonSerializable(typeof(CleaningRule[]))]
+internal sealed partial class RulesJson : JsonSerializerContext;
 
 /// <param name="Path">Un fichier, ou un dossier entier selon la règle.</param>
 /// <param name="NewestUtc">Création ou modification la plus récente, si l'analyse l'a lue.</param>

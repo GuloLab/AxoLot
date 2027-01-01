@@ -1,6 +1,5 @@
 using System.Management;
 using System.Runtime.InteropServices;
-using System.Text.Json;
 using AxoLot.Core;
 using Microsoft.Win32;
 
@@ -26,7 +25,7 @@ public static class SecurityStatus
         Safe("Uac", () => Health(0x40)),
         Safe("Support", () => Support(WindowsSupport.Current(), DateOnly.FromDateTime(DateTime.Now))),
         Safe("Updates", Updates),
-        Safe("Restart", () => Com("Microsoft.Update.SystemInfo", info => (bool)info.RebootRequired) ? (SecurityState.Bad, null) : (SecurityState.Good, null)),
+        Safe("Restart", () => Com("Microsoft.Update.SystemInfo", info => (bool)info["RebootRequired"]!) ? (SecurityState.Bad, null) : (SecurityState.Good, null)),
         Safe("Encryption", Encryption),
         Safe("SecureBoot", () =>
         {
@@ -53,8 +52,8 @@ public static class SecurityStatus
     /// <summary>Âge des définitions de Microsoft Defender. Sans objet si un autre antivirus protège le PC.</summary>
     private static (SecurityState, string?) Definitions()
     {
-        using var search = new ManagementObjectSearcher(@"root\Microsoft\Windows\Defender", "SELECT AMRunningMode, AntivirusSignatureLastUpdated FROM MSFT_MpComputerStatus");
-        using var status = search.Get().Cast<ManagementObject>().FirstOrDefault();
+        using var wmi = ComObject.Wmi(@"root\Microsoft\Windows\Defender");
+        var status = wmi.Query("SELECT AMRunningMode, AntivirusSignatureLastUpdated FROM MSFT_MpComputerStatus").FirstOrDefault();
         if (status?["AMRunningMode"] as string != "Normal" || status["AntivirusSignatureLastUpdated"] is not string text) return (SecurityState.Unknown, null);
         return Dated(ManagementDateTimeConverter.ToDateTime(text), 7);
     }
@@ -62,8 +61,8 @@ public static class SecurityStatus
     /// <summary>Faux si un autre antivirus protège le PC.</summary>
     internal static bool IsDefenderActive() => ToolHandler.Manage(() =>
     {
-        using var search = new ManagementObjectSearcher(@"root\Microsoft\Windows\Defender", "SELECT AMRunningMode FROM MSFT_MpComputerStatus");
-        using var status = search.Get().Cast<ManagementObject>().FirstOrDefault();
+        using var wmi = ComObject.Wmi(@"root\Microsoft\Windows\Defender");
+        var status = wmi.Query("SELECT AMRunningMode FROM MSFT_MpComputerStatus").FirstOrDefault();
         return status?["AMRunningMode"] as string == "Normal";
     });
 
@@ -71,7 +70,7 @@ public static class SecurityStatus
         ? (SecurityState.Unknown, null)
         : (today <= end ? SecurityState.Good : SecurityState.Bad, string.Format(Messages.WindowsUntil, windows.Name, Long(end.ToDateTime(default))));
 
-    private static (SecurityState, string?) Updates() => Com("Microsoft.Update.AutoUpdate", auto => auto.Results.LastInstallationSuccessDate is DateTime date
+    private static (SecurityState, string?) Updates() => Com("Microsoft.Update.AutoUpdate", auto => auto.Child("Results")["LastInstallationSuccessDate"] is DateTime date
         ? Dated(DateTime.SpecifyKind(date, DateTimeKind.Utc).ToLocalTime(), 45) // au moins une mise à jour mensuelle
         : (SecurityState.Unknown, null));
 
@@ -84,16 +83,15 @@ public static class SecurityStatus
     private static (SecurityState, string?) Encryption() => Com("Shell.Application", shell =>
     {
         var drive = Path.GetPathRoot(Environment.SystemDirectory)!;
-        return shell.NameSpace(drive).Self.ExtendedProperty("System.Volume.BitLockerProtection") is int state
+        return shell.Child("NameSpace", drive).Child("Self").Call("ExtendedProperty", "System.Volume.BitLockerProtection") is int state
             ? (state is 1 or 3 or 5 ? SecurityState.Good : SecurityState.Bad, (string?)drive[..2])
             : (SecurityState.Unknown, null);
     });
 
-    private static T Com<T>(string name, Func<dynamic, T> read)
+    private static T Com<T>(string name, Func<ComObject, T> read)
     {
-        var instance = Activator.CreateInstance(Type.GetTypeFromProgID(name, throwOnError: true)!)!;
-        try { return read((dynamic)instance); }
-        finally { Marshal.FinalReleaseComObject(instance); }
+        using var instance = ComObject.Create(name);
+        return read(instance);
     }
 
     [DllImport("wscapi"), DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -157,7 +155,7 @@ public sealed record PrivacySetting(string Id, string Source, params PrivacyValu
     public IEnumerable<ActionRequest> Set(bool isPrivate, string description) => Values
         .Where(v => isPrivate ? !v.IsPrivate(Read(v.Target)) : Read(v.Target) != v.Normal)
         .Select(v => new ActionRequest(ActionKind.SetRegistryValue, v.Target,
-            (isPrivate ? v.Private : v.Normal) is { } value ? JsonSerializer.Serialize(new RegistryData(RegistryValueKind.DWord, [value.ToString(System.Globalization.CultureInfo.InvariantCulture)])) : null,
+            (isPrivate ? v.Private : v.Normal) is { } value ? new RegistryData(RegistryValueKind.DWord, [value.ToString(System.Globalization.CultureInfo.InvariantCulture)]).ToJson() : null,
             description, Risk.Low, Source));
 
     private static int? Read(string target)

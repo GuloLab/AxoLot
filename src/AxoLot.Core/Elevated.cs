@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace AxoLot.Core;
 
@@ -73,6 +74,10 @@ internal sealed class ProgressSender(Stream stream, CancellationToken cancel) : 
     public Task Completion => _sending;
 }
 
+/// <summary>Conversions écrites à la compilation. Les règles strictes sont dans <see cref="ElevatedProtocol"/>.</summary>
+[JsonSerializable(typeof(ElevatedCommand)), JsonSerializable(typeof(ElevatedReply)), JsonSerializable(typeof(SensorFrame))]
+internal sealed partial class ProtocolJson : JsonSerializerContext;
+
 /// <summary>Messages JSON précédés de leur longueur.</summary>
 internal static class ElevatedProtocol
 {
@@ -83,12 +88,19 @@ internal static class ElevatedProtocol
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         RespectNullableAnnotations = true,
         RespectRequiredConstructorParameters = true,
-        Converters = { new JsonStringEnumConverter(null, allowIntegerValues: false) },
+        // Chaque énumération échangée, par son nom et jamais par un nombre. Un essai vérifie qu'il n'en manque pas.
+        Converters = { Named<ActionKind>(), Named<Risk>(), Named<ActionState>(), Named<Reversibility>(), Named<ActionPhase>(), Named<SpacePart>(), Named<EventKind>(),
+            Named<HardwareKind>(), Named<SensorUnit>() },
+        TypeInfoResolver = ProtocolJson.Default,
     };
+
+    private static JsonStringEnumConverter<T> Named<T>() where T : struct, Enum => new(null, allowIntegerValues: false);
+
+    internal static JsonTypeInfo<T> Info<T>() => (JsonTypeInfo<T>)Options.GetTypeInfo(typeof(T));
 
     public static async Task WriteAsync<T>(Stream stream, T message, CancellationToken cancel)
     {
-        var body = JsonSerializer.SerializeToUtf8Bytes(message, Options);
+        var body = JsonSerializer.SerializeToUtf8Bytes(message, Info<T>());
         if (body.Length > MaxMessage) throw new SafetyException(Messages.TooManyActions);
         var header = new byte[4];
         BinaryPrimitives.WriteInt32LittleEndian(header, body.Length);
@@ -105,7 +117,7 @@ internal static class ElevatedProtocol
         if (length is <= 0 or > MaxMessage) throw new InvalidDataException("Message invalide.");
         var body = new byte[length];
         await stream.ReadExactlyAsync(body, cancel);
-        return JsonSerializer.Deserialize<T>(body, Options) ?? throw new InvalidDataException("Message vide.");
+        return JsonSerializer.Deserialize(body, Info<T>()) ?? throw new InvalidDataException("Message vide.");
     }
 }
 

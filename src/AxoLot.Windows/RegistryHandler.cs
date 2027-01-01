@@ -1,12 +1,22 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using AxoLot.Core;
 using Microsoft.Win32;
 
 namespace AxoLot.Windows;
 
 /// <summary>Contenu typé d'une valeur de registre. Les octets sont en hexadécimal.</summary>
-public sealed record RegistryData(RegistryValueKind Kind, string[] Data);
+public sealed record RegistryData(RegistryValueKind Kind, string[] Data)
+{
+    /// <summary>Forme écrite dans l'argument d'une action et dans le journal.</summary>
+    internal string ToJson() => JsonSerializer.Serialize(this, WindowsJson.Default.RegistryData);
+}
+
+/// <summary>Conversions écrites à la compilation : sans elles, Native AOT ne lit ni n'écrit de JSON.</summary>
+[JsonSerializable(typeof(RegistryData)), JsonSerializable(typeof(RegistryHandler.State)), JsonSerializable(typeof(RegistryEntryHandler.Node))]
+[JsonSerializable(typeof(List<string>)), JsonSerializable(typeof(List<CustomFolder>))]
+internal sealed partial class WindowsJson : JsonSerializerContext;
 
 /// <summary>
 /// Modifie une valeur dans une liste fermée : une clé entière, ou « clé|valeur » pour cette seule valeur.
@@ -17,7 +27,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
     /// <summary>Autres cibles admises, reconnues par leur forme.</summary>
     public Func<string, bool> Also { get; init; } = _ => false;
 
-    private sealed record State(bool KeyExists, RegistryData? Value);
+    internal sealed record State(bool KeyExists, RegistryData? Value);
 
     /// <summary>Interrupteurs de démarrage de Windows, ceux qu'utilise le Gestionnaire des tâches.</summary>
     public static string[] StartupKeys(string hive) =>
@@ -31,7 +41,7 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
     {
         var state = Read(request.Target);
         if (Same(state.Value, Wanted(request))) throw new SafetyException(Messages.AlreadyDone);
-        return new(JsonSerializer.Serialize(state), 0);
+        return new(JsonSerializer.Serialize(state, WindowsJson.Default.State), 0);
     }
 
     public string? Prepare(string id, ActionRequest request) => null; // l'état exact est dans le journal
@@ -63,14 +73,14 @@ internal sealed class RegistryHandler(params string[] allowedKeys) : IActionHand
             : ActualState.Unknown;
     }
 
-    private static State Before(JournalEntry entry) => JsonSerializer.Deserialize<State>(entry.Before)!;
+    private static State Before(JournalEntry entry) => JsonSerializer.Deserialize(entry.Before, WindowsJson.Default.State)!;
 
     private static RegistryData? Wanted(ActionRequest request)
     {
         if (request.Argument is null) return null;
         try
         {
-            var data = JsonSerializer.Deserialize<RegistryData>(request.Argument)!;
+            var data = JsonSerializer.Deserialize(request.Argument, WindowsJson.Default.RegistryData)!;
             ToRaw(data);
             return data;
         }

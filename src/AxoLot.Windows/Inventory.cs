@@ -39,7 +39,7 @@ public static class Inventory
         var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows) + '\\';
         return [.. Query("SELECT Name, DisplayName, Description, State, StartMode, DelayedAutoStart, PathName FROM Win32_Service", o =>
         {
-            var name = (string)o["Name"];
+            var name = (string)o["Name"]!;
             var start = (o["StartMode"] as string) switch
             {
                 "Auto" => o["DelayedAutoStart"] is true ? ServiceStart.AutomaticDelayed : ServiceStart.Automatic,
@@ -61,15 +61,11 @@ public static class Inventory
     /// <summary>Le code 22 veut dire « désactivé par l'utilisateur » et le 45 « débranché » : ce ne sont pas des pannes.</summary>
     public static List<DeviceProblem> Problems() =>
         [.. Query("SELECT Name, DeviceID, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE ConfigManagerErrorCode <> 0", o =>
-            new DeviceProblem(o["Name"] as string ?? (string)o["DeviceID"], (uint)o["ConfigManagerErrorCode"])).Where(p => p.Code is not (22 or 45))];
+            new DeviceProblem(o["Name"] as string ?? (string)o["DeviceID"]!, (uint)(int)o["ConfigManagerErrorCode"]!)).Where(p => p.Code is not (22 or 45))];
 
-    internal static List<T> Query<T>(string query, Func<ManagementBaseObject, T> read) => ToolHandler.Manage(() =>
+    internal static List<T> Query<T>(string query, Func<ComObject, T> read) => ToolHandler.Manage(() =>
     {
-        using var search = new ManagementObjectSearcher(query);
-        using var found = search.Get();
-        var list = new List<T>();
-        foreach (var item in found)
-            using (item) list.Add(read(item));
-        return list;
+        using var wmi = ComObject.Wmi();
+        return wmi.Query(query).ConvertAll(o => read(o));
     });
 }

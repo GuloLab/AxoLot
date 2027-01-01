@@ -1386,6 +1386,57 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.14.
 
 **Publication :** faite dans l'ordre de la [1.12.0](#version-windows-1120). L'installateur a été construit avec Inno Setup 7.1.1 en version portable.
 
+## Lot 35 : programmes natifs (demandé le 1er janvier 2027)
+
+Statut : réalisé, à valider. Lot B de l'[audit sur Rust](AUDIT-RUST.md) : l'essai devait s'arrêter au premier capteur perdu. Aucun ne l'est.
+
+**Contenu :**
+- AxoLot, AxoCare et AxoPulse sont compilés en programmes natifs (Native AOT). .NET n'est plus livré à côté d'eux
+- Services de Windows (pare-feu, tâches, Windows Update, points de restauration, disques) appelés par une classe unique, `ComObject`, à la place de `dynamic` et de System.Management
+- Lecture et écriture du JSON préparées à la compilation. Le processus admin refuse toujours un champ inconnu, absent ou mal typé
+- Protection CFG de Windows activée : .NET natif ne l'active pas de lui-même, et la 1.14 l'avait
+- `av_libglesv2.dll` n'est plus livrée : AxoLot ne dessine pas avec la carte graphique
+- Outil d'essai : `lectures` compare 15 lectures du système d'une version à l'autre, `misesajour` installe une mise à jour de Windows en VM
+- Installateur : les anciens fichiers de .NET sont retirés à la mise à jour
+
+**Mesures :**
+
+| | 1.14.0 | Lot 35 |
+|---|---|---|
+| Ouverture d'AxoPulse sur ce PC, déjà en cache | 0,48 s | 0,09 s |
+| Ouverture d'AxoLot sur ce PC, déjà en cache | 0,75 s | 0,16 s |
+| Mémoire d'AxoPulse, partage compris | 186 Mo | 140 Mo |
+| Place installée | 141 Mo, 256 fichiers | 116 Mo, 8 fichiers |
+| Version portable (zip) | 62 Mo | 53 Mo |
+| Installateur | 45,6 Mo | 26,4 Mo |
+
+Ouverture : médiane de 10 essais, sans demande UAC, sur un PC chargé par un autre travail. Mémoire : médiane de 3, mesurée avant l'ajout de CFG. Les 15 lectures du système prennent ensemble 10,7 s contre 8,3 : écart dû aux nouveaux appels, non expliqué.
+
+**Essais :**
+- 344 tests sous Windows et 55 tests d'écrans. Aucun avertissement de compilation native dans le code d'AxoLot
+- relevés complets sur ce PC, avec PawnIO : 233 capteurs sur 233, mêmes noms et mêmes valeurs vides que la version normale. Relevés limités : 181 sur 181
+- 15 lectures du système identiques ligne à ligne. Seuls les compteurs d'écriture des SSD avancent
+- accueils d'AxoLot, d'AxoCare et d'AxoPulse identiques à la 1.14, hors valeurs en direct
+- en VM Windows 11 (français) et Windows 10 (anglais), avec une version d'essai numérotée 1.14.9 :
+  - mise à jour depuis la 1.14.0 publiée, AxoLot ouvert : fermé, remplacé, rouvert sans droits admin. Les 8 fichiers attendus, aucun ancien fichier laissé
+  - tous les écrans ouverts sans défaut : 37 pour AxoLot, 26 pour AxoCare, 6 pour AxoPulse
+  - actions du processus admin : quarantaine puis remise en place, service et tâche changés puis remis, tâche de Windows refusée, point de restauration créé, cache de livraison vidé, réparation du disque prévue au démarrage, analyse planifiée créée puis retirée
+  - une vraie mise à jour (définitions de Defender) téléchargée et installée par Windows Update, par le même chemin que les pilotes
+  - désinstallation : dossier retiré, données gardées. Version portable : les trois programmes s'ouvrent et la fenêtre tient à l'écran
+- Windows 10 ancien : VM neuve en 22H2 d'origine (19045.2006, sans les mises à jour suivantes). Installation, 69 écrans, processus admin, 15 lectures, désinstallation et version portable sans défaut. Un témoin .NET avec CET y refuse de démarrer, le défaut du lot 5 ; un témoin natif avec CET y démarre
+
+**Defender a bloqué l'installateur une fois.** Dans la VM Windows 11, le premier lancement a été refusé : `Trojan:Win32/Bearfoos.A!ml`, une détection statistique, donc un faux positif. Le même fichier est ensuite passé 6 fois sur 6 dans les deux VM, avec des définitions plus récentes, et son analyse à la demande ne trouve rien. La version finale n'a pas été bloquée. La cause n'est pas prouvée. Un programme natif, récent et non signé, y est plus exposé. La réponse durable est une [signature](ROADMAP.md).
+
+**Défaut trouvé, déjà présent dans la 1.14 :** annuler la remise à zéro du cache de Windows Update juste après l'avoir faite échoue (« accès refusé »), 3 fois sur 3 avec l'ancien code comme avec le nouveau. Rien n'est perdu : l'annulation passe 20 secondes plus tard.
+
+**À décider :** réactiver CET. Les programmes natifs n'ont plus besoin qu'il soit désactivé pour démarrer sur un Windows 10 ancien. Il faudrait refaire les relevés complets et les essais avec.
+
+**Non testé :**
+- l'installation sur un vrai PC, et l'assistant d'installation à la main
+- l'avertissement de Windows sur un fichier téléchargé, et le bouton de mise à jour vers cette version : il faut qu'elle soit publiée
+- un pilote réellement installé par Windows Update, un PC avec processeur ou carte graphique AMD, un PC fixe
+- Linux et macOS : leur code commun compile, leurs essais tournent sur GitHub
+
 ## Définition de « terminé »
 
 1. Le code compile sans avertissement.
