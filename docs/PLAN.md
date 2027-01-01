@@ -1346,7 +1346,7 @@ Statut : réalisé, validé le 1er janvier 2027, livré dans la [1.14.0](#versio
 | | 1.13.1 | Lot 34 |
 |---|---|---|
 | Place installée | 296 Mo, 9 fichiers | 141 Mo, 256 fichiers |
-| Version portable (zip) | 127 Mo | 59 Mo |
+| Version portable (zip) | 127 Mo | 62 Mo |
 | Installateur | 37,1 Mo | 45,6 Mo |
 | Ouverture d'AxoPulse sur ce PC, déjà en cache | 0,92 s | 0,48 s |
 | Ouverture d'AxoPulse, premier programme après un redémarrage (VM) | 1,91 s | 1,83 s |
@@ -1369,15 +1369,22 @@ Sur ce PC : médiane de 10 essais, sans demande UAC. En VM Windows 11 : médiane
 
 **Non testé :**
 - l'installation sur un vrai PC, et l'assistant d'installation à la main
-- la mise à jour par le bouton de la 1.13.1 vers ce format : elle demande une version publiée
 - l'avertissement de Windows sur un fichier téléchargé
 - les relevés qui passent par PawnIO, et un PC avec processeur ou carte graphique AMD
 
 ## Version Windows 1.14.0
 
-Statut : en préparation. Apporte le lot 34, sans nouvelle fonction.
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.14.0) le 1er janvier 2027. Apporte le [lot 34](#lot-34--un-seul-dossier-pour-les-trois-programmes-demandé-le-1er-janvier-2027), sans nouvelle fonction.
+
+**Essais en VM :** ceux du lot 34, refaits avec les fichiers publiés. Mêmes résultats sous Windows 10 et Windows 11.
+
+**Mise à jour par le bouton, après publication :** dans les deux VM, une 1.13.1 installée a trouvé la 1.14.0, l'a téléchargée depuis GitHub, l'a installée et s'est rouverte sans droits admin. 11 secondes depuis AxoLot sous Windows 11, 9 secondes depuis AxoCare sous Windows 10. Aucun ancien fichier ne reste et l'installateur téléchargé est effacé.
 
 341 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
+
+**Non testé :** la liste du lot 34.
+
+**Publication :** faite dans l'ordre de la [1.12.0](#version-windows-1120). L'installateur a été construit avec Inno Setup 7.1.1 en version portable.
 
 ## Définition de « terminé »
 
