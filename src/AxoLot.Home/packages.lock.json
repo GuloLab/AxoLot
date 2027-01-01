@@ -166,7 +166,7 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.14.0, )"
+          "AxoLot.UI": "[1.15.0, )"
         }
       },
       "axolot.core": {
@@ -178,8 +178,8 @@
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.14.0, )",
-          "AxoLot.UI": "[1.14.0, )"
+          "AxoLot.Core": "[1.15.0, )",
+          "AxoLot.UI": "[1.15.0, )"
         }
       },
       "axolot.ui": {
@@ -189,7 +189,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.14.0, )"
+          "AxoLot.Core": "[1.15.0, )"
         }
       },
       "Avalonia": {

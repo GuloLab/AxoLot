@@ -40,6 +40,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.13** | Audit et alimentation | Pourquoi le PC chauffe, souffle ou ralentit, avec preuves. Un objectif par source d'énergie, des réglages annulables, une comparaison avant et après | 30 à 32 |
 | - | Ventilateurs | [Étude de risque](ETUDE-VENTILATEURS.md), sans code. Lecture seule conservée | 33 |
 | **1.14** | Allègement | Une seule copie de .NET pour les trois programmes, moitié moins de place. [Étude d'un passage à Rust](AUDIT-RUST.md), non retenu | 34 |
+| **1.15** | Programmes natifs | Ouverture environ cinq fois plus rapide, un quart de mémoire en moins, 8 fichiers au lieu de 256 | 35 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 

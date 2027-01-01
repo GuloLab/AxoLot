@@ -1388,7 +1388,7 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.14.
 
 ## Lot 35 : programmes natifs (demandé le 1er janvier 2027)
 
-Statut : réalisé, à valider. Lot B de l'[audit sur Rust](AUDIT-RUST.md) : l'essai devait s'arrêter au premier capteur perdu. Aucun ne l'est.
+Statut : réalisé, validé le 1er janvier 2027, livré dans la [1.15.0](#version-windows-1150). Lot B de l'[audit sur Rust](AUDIT-RUST.md) : l'essai devait s'arrêter au premier capteur perdu. Aucun ne l'est.
 
 **Contenu :**
 - AxoLot, AxoCare et AxoPulse sont compilés en programmes natifs (Native AOT). .NET n'est plus livré à côté d'eux
@@ -1424,6 +1424,7 @@ Ouverture : médiane de 10 essais, sans demande UAC, sur un PC chargé par un au
   - une vraie mise à jour (définitions de Defender) téléchargée et installée par Windows Update, par le même chemin que les pilotes
   - désinstallation : dossier retiré, données gardées. Version portable : les trois programmes s'ouvrent et la fenêtre tient à l'écran
 - Windows 10 ancien : VM neuve en 22H2 d'origine (19045.2006, sans les mises à jour suivantes). Installation, 69 écrans, processus admin, 15 lectures, désinstallation et version portable sans défaut. Un témoin .NET avec CET y refuse de démarrer, le défaut du lot 5 ; un témoin natif avec CET y démarre
+- Linux, pour le code commun : 29 tests sur 29 dans Ubuntu 24.04, Debian 13 et Fedora 44. Mise à jour, ouverture des trois programmes et retrait sans défaut
 
 **Defender a bloqué l'installateur une fois.** Dans la VM Windows 11, le premier lancement a été refusé : `Trojan:Win32/Bearfoos.A!ml`, une détection statistique, donc un faux positif. Le même fichier est ensuite passé 6 fois sur 6 dans les deux VM, avec des définitions plus récentes, et son analyse à la demande ne trouve rien. La version finale n'a pas été bloquée. La cause n'est pas prouvée. Un programme natif, récent et non signé, y est plus exposé. La réponse durable est une [signature](ROADMAP.md).
 
@@ -1435,7 +1436,11 @@ Ouverture : médiane de 10 essais, sans demande UAC, sur un PC chargé par un au
 - l'installation sur un vrai PC, et l'assistant d'installation à la main
 - l'avertissement de Windows sur un fichier téléchargé, et le bouton de mise à jour vers cette version : il faut qu'elle soit publiée
 - un pilote réellement installé par Windows Update, un PC avec processeur ou carte graphique AMD, un PC fixe
-- Linux et macOS : leur code commun compile, leurs essais tournent sur GitHub
+- macOS : le code commun compile, mais GitHub n'avait aucun Mac disponible pour les essais
+
+## Version Windows 1.15.0
+
+Statut : en préparation. Apporte le [lot 35](#lot-35--programmes-natifs-demandé-le-1er-janvier-2027), sans nouvelle fonction.
 
 ## Définition de « terminé »
 
