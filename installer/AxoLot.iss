@@ -19,10 +19,9 @@ OutputDir=.
 OutputBaseFilename=AxoLot-{#Version}-installation
 SetupIconFile=..\src\AxoLot.UI\Icons\AxoLot.ico
 UninstallDisplayIcon={app}\AxoLot.exe
-; Les trois exe contiennent le même .NET : un dictionnaire plus grand qu'un exe ne le stocke qu'une fois.
 SolidCompression=yes
 Compression=lzma2/max
-LZMADictionarySize=131072
+LZMADictionarySize=65536
 LZMAUseSeparateProcess=yes
 WizardStyle=modern dark
 CloseApplications=yes
@@ -40,7 +39,8 @@ en.ConfirmUninstall=Uninstall %1?%n%nSettings, history and quarantined files sta
 Name: "desktop"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 
 [Files]
-Source: "AxoLot\*"; DestDir: "{app}"; Flags: ignoreversion
+; Sous-dossier « en » compris : les textes anglais.
+Source: "AxoLot\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
 [InstallDelete]
 ; Livrées jusqu'à la 0.6, inutiles sous Windows.

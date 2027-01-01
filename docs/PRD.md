@@ -15,7 +15,7 @@ Le nom joue sur deux mots : l'**axolotl**, qui régénère ses membres, et le **
 | `AxoCare.exe` | Maintenance seule |
 | `AxoPulse.exe` | Monitoring seul |
 
-Chaque exe fonctionne sans les deux autres. En version portable, les trois sont livrés dans un même dossier, avec leurs bibliothèques natives.
+Chaque exe fonctionne sans les deux autres. En version portable, les trois sont livrés dans un même dossier, avec une copie commune de .NET et de leurs bibliothèques.
 
 ## 3. Cible et périmètre
 

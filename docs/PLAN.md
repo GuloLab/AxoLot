@@ -1331,6 +1331,61 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.13.
 
 **Publication :** faite dans l'ordre de la [1.12.0](#version-windows-1120). L'installateur a été construit avec Inno Setup 7.1.1 en version portable, hors de la VM habituelle.
 
+## Lot 34 : un seul dossier pour les trois programmes (demandé le 1er janvier 2027)
+
+Statut : réalisé, validé le 1er janvier 2027, livré dans la [1.14.0](#version-windows-1140). Vient de l'[audit sur Rust](AUDIT-RUST.md), qui conclut de rester en .NET.
+
+**Contenu :**
+- AxoLot, AxoCare et AxoPulse partagent une seule copie de .NET, comme sous Linux. Chacun garde son exe, son raccourci et son fonctionnement propre
+- Code compilé d'avance (ReadyToRun)
+- Installateur : sous-dossier des textes anglais, dictionnaire de compression ramené de 128 à 64 Mo, devenu inutile avec une seule copie de .NET
+- La mise à jour intégrée n'a pas eu besoin de changer
+
+**Mesures :**
+
+| | 1.13.1 | Lot 34 |
+|---|---|---|
+| Place installée | 296 Mo, 9 fichiers | 141 Mo, 256 fichiers |
+| Version portable (zip) | 127 Mo | 62 Mo |
+| Installateur | 37,1 Mo | 45,6 Mo |
+| Ouverture d'AxoPulse sur ce PC, déjà en cache | 0,92 s | 0,48 s |
+| Ouverture d'AxoPulse, premier programme après un redémarrage (VM) | 1,91 s | 1,83 s |
+| Ouverture d'AxoLot juste après, .NET déjà lu (VM) | 1,25 s | 0,68 s |
+| Mémoire d'AxoPulse, partage compris | 184 Mo | 185 Mo |
+
+Sur ce PC : médiane de 10 essais, sans demande UAC. En VM Windows 11 : médiane de 3 redémarrages, autorisation de Windows comprise. Tout premier lancement après décompression, un seul essai : 6,2 s contre 5,3 pour AxoPulse, puis 2,2 s contre 4,2 pour AxoLot.
+
+**Contrepartie :** en version portable, un programme malveillant peut remplacer une bibliothèque du dossier. Il pouvait déjà remplacer l'exe. La version installée reste protégée : seuls Windows et les administrateurs peuvent y écrire.
+
+**Essais :** 341 tests sous Windows et 55 tests d'écrans. Puis, en VM Windows 11 (français) et Windows 10 (anglais), avec une version d'essai numérotée 1.13.9 :
+- mise à jour depuis la 1.13.1 publiée, AxoLot ouvert : fermé, remplacé, rouvert sans droits admin. Les 256 fichiers attendus, aucun ancien fichier laissé
+- tous les écrans ouverts sans défaut : 37 pour AxoLot, 26 pour AxoCare, 6 pour AxoPulse
+- mise en quarantaine dans `Windows\Temp` avec les droits admin, puis remise en place. Le processus admin refuse toujours de suivre les jonctions
+- bouton de mise à jour : une fausse 1.12.9 au nouveau format a installé la 1.13.1 depuis GitHub
+- désinstallation : dossier retiré, données gardées
+- version portable : les trois programmes s'ouvrent, la fenêtre tient sur un écran 1024 × 768
+
+**Retour à la 1.13.1 :** possible en la réinstallant par-dessus. Les bibliothèques du nouveau format restent alors dans le dossier, sans effet.
+
+**Non testé :**
+- l'installation sur un vrai PC, et l'assistant d'installation à la main
+- l'avertissement de Windows sur un fichier téléchargé
+- les relevés qui passent par PawnIO, et un PC avec processeur ou carte graphique AMD
+
+## Version Windows 1.14.0
+
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.14.0) le 1er janvier 2027. Apporte le [lot 34](#lot-34--un-seul-dossier-pour-les-trois-programmes-demandé-le-1er-janvier-2027), sans nouvelle fonction.
+
+**Essais en VM :** ceux du lot 34, refaits avec les fichiers publiés. Mêmes résultats sous Windows 10 et Windows 11.
+
+**Mise à jour par le bouton, après publication :** dans les deux VM, une 1.13.1 installée a trouvé la 1.14.0, l'a téléchargée depuis GitHub, l'a installée et s'est rouverte sans droits admin. 11 secondes depuis AxoLot sous Windows 11, 9 secondes depuis AxoCare sous Windows 10. Aucun ancien fichier ne reste et l'installateur téléchargé est effacé.
+
+341 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
+
+**Non testé :** la liste du lot 34.
+
+**Publication :** faite dans l'ordre de la [1.12.0](#version-windows-1120). L'installateur a été construit avec Inno Setup 7.1.1 en version portable.
+
 ## Définition de « terminé »
 
 1. Le code compile sans avertissement.
