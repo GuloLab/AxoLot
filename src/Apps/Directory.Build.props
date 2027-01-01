@@ -6,15 +6,15 @@
     <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
-    <PublishSingleFile>true</PublishSingleFile>
-    <!-- Les bibliothèques natives restent à côté de l'exe : jamais extraites dans un dossier temporaire modifiable. -->
-    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <!-- Un seul dossier, une seule copie de .NET pour les trois programmes. Rien n'est extrait dans un dossier temporaire modifiable. -->
+    <PublishSingleFile>false</PublishSingleFile>
+    <!-- Code compilé d'avance : ouverture deux fois plus rapide quand .NET est déjà en mémoire (mesures au lot 34). -->
+    <PublishReadyToRun>true</PublishReadyToRun>
     <!-- Ferme une des variables d'environnement qui injectent du code. Les autres sont refusées avant l'UAC (Elevation.cs). -->
     <StartupHookSupport>false</StartupHookSupport>
     <!-- Moins de mémoire pour une application qui reste ouverte et calcule peu. -->
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <TieredPGO>false</TieredPGO>
     <WindowsOnly>true</WindowsOnly>
-    <!-- Pas de compression : elle ajoute environ 43 Mo de RAM par processus (mesuré au lot 0) -->
   </PropertyGroup>
 </Project>

@@ -85,6 +85,8 @@ Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne conti
 
 **Chronologie Linux :** `/var/log/apt/history.log` ou `dnf5 history`, puis le journal de systemd par `journalctl`. Les faits sont reconnus par leur identifiant de message, jamais par une phrase traduite. Un démarrage qui s'achève sans trace d'arrêt est un arrêt brutal. Un compte sans accès au journal passe par le processus élevé, en lecture seule ; s'il est occupé, la collecte suivante reprend à la même date.
 
+**Programmes Windows (lot 34) :** un seul dossier pour les trois programmes et une seule copie de .NET, avec le code compilé d'avance (ReadyToRun). Chaque programme s'ouvre sans les deux autres, mais pas hors de son dossier.
+
 **Paquets Linux :** un seul dossier `/usr/lib/axolot` pour les trois programmes et une seule copie de .NET. Le fichier polkit change la phrase de la demande, pas les droits. Remplacer ou retirer AxoLot est refusé tant qu'il est ouvert. Les données restent après le retrait.
 
 ## 4. Moteur de sécurité
@@ -200,8 +202,8 @@ L'autorisation administrateur est obligatoire (1.5) : elle est demandée une foi
 - **Recréation d'un dossier** à l'annulation : un niveau à la fois, le niveau supérieur tenu ouvert, pour qu'il ne soit ni déplacé ni supprimé. Vide, il peut encore devenir une jonction : l'étape suivante est alors refusée et aucun fichier n'y passe.
 - **Jonctions** : le processus admin active [RedirectionGuard](https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-process-mitigation-redirection-trust-policy) avant de servir. Ni lui ni les outils qu'il lance ne suivent une jonction créée sans droits admin. C'est un second verrou : si Windows ne connaît pas cette protection, le contrôle de chaque chemin reste seul.
 - **Outils système** lancés par chemin absolu, sans interpréteur de commandes.
-- **Bibliothèques natives** : livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
-- **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe avant la demande UAC. La version installée dans `Program Files` réduit ce risque.
+- **Bibliothèques** : celles de .NET et les natives sont livrées à côté de l'exe, jamais extraites dans un dossier temporaire modifiable. SQLite est celui de Windows (`winsqlite3`).
+- **Limite connue** : un programme malveillant déjà actif dans la session peut viser l'interface ou, en version portable, remplacer l'exe ou une de ses bibliothèques avant la demande UAC. La version installée dans `Program Files` réduit ce risque.
 - **Lanceur natif (1.4)** : .NET charge une bibliothèque nommée par `CORECLR_PROFILER`, `DOTNET_GCPath` et d'autres variables avant la première ligne de code. L'UAC ne vise donc jamais l'exe .NET mais `AxoLotAdmin.exe`, un petit programme C sans dépendance hors de Windows ([native/AxoLotAdmin.c](../native/AxoLotAdmin.c)). Il n'accepte que `<AxoLot|AxoCare|AxoPulse> --elevated <canal> <pid> <sid> <fr|en>`, lance l'exe voisin avec un environnement reconstruit de zéro (dossiers Windows calculés par l'API, aucune valeur héritée) et rend le numéro du processus lancé, que l'interface vérifie ensuite comme avant. Compilé par les Build Tools Microsoft avec ASLR, DEP, CFG et CET.
 - **Durée de vie** : celle de l'interface, même fermée brutalement ; une action commencée se termine. Si le processus admin s'arrête avant, la demande suivante rouvre l'UAC.
 - **Fermeture demandée par Windows ou l'installateur (1.5.1)** : une fenêtre jamais affichée reçoit la demande. Le processus admin accepte, sauf pendant une action.
