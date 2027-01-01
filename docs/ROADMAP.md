@@ -39,7 +39,7 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | **1.12** | Place | Cases à cocher, libération directe, écran Quarantaine, caches et paquets de développement, place tenue par Windows, gros fichiers personnels et doublons | 25 à 29 |
 | **1.13** | Audit et alimentation | Pourquoi le PC chauffe, souffle ou ralentit, avec preuves. Un objectif par source d'énergie, des réglages annulables, une comparaison avant et après | 30 à 32 |
 | - | Ventilateurs | [Étude de risque](ETUDE-VENTILATEURS.md), sans code. Lecture seule conservée | 33 |
-| À publier | Allègement | Une seule copie de .NET pour les trois programmes, moitié moins de place. [Étude d'un passage à Rust](AUDIT-RUST.md), non retenu | 34 |
+| **1.14** | Allègement | Une seule copie de .NET pour les trois programmes, moitié moins de place. [Étude d'un passage à Rust](AUDIT-RUST.md), non retenu | 34 |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
 

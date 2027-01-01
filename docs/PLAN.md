@@ -1333,7 +1333,7 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.13.
 
 ## Lot 34 : un seul dossier pour les trois programmes (demandé le 1er janvier 2027)
 
-Statut : réalisé et essayé en VM, à valider. Non publié. Vient de l'[audit sur Rust](AUDIT-RUST.md), qui conclut de rester en .NET.
+Statut : réalisé, validé le 1er janvier 2027, livré dans la [1.14.0](#version-windows-1140). Vient de l'[audit sur Rust](AUDIT-RUST.md), qui conclut de rester en .NET.
 
 **Contenu :**
 - AxoLot, AxoCare et AxoPulse partagent une seule copie de .NET, comme sous Linux. Chacun garde son exe, son raccourci et son fonctionnement propre
@@ -1372,6 +1372,12 @@ Sur ce PC : médiane de 10 essais, sans demande UAC. En VM Windows 11 : médiane
 - la mise à jour par le bouton de la 1.13.1 vers ce format : elle demande une version publiée
 - l'avertissement de Windows sur un fichier téléchargé
 - les relevés qui passent par PawnIO, et un PC avec processeur ou carte graphique AMD
+
+## Version Windows 1.14.0
+
+Statut : en préparation. Apporte le lot 34, sans nouvelle fonction.
+
+341 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
 
 ## Définition de « terminé »
 
