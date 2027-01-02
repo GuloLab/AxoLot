@@ -10,7 +10,7 @@
     <Product>AxoLot</Product>
     <Company>GuloLab</Company>
     <Copyright>GuloLab, GNU GPL v3</Copyright>
-    <Version>1.15.1</Version>
+    <Version>1.15.2</Version>
     <!-- Avec CET, .NET refuse de démarrer sur un Windows 10 sans mises à jour récentes : le PC qui a le plus besoin d'AxoLot.
          https://learn.microsoft.com/dotnet/core/compatibility/interop/9.0/cet-support -->
     <CETCompat>false</CETCompat>

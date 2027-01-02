@@ -1428,7 +1428,7 @@ Ouverture : médiane de 10 essais, sans demande UAC, sur un PC chargé par un au
 
 **Defender bloque parfois un installateur tout neuf.** Vu deux fois sous Windows 11, sur un fichier d'essai puis sur celui de la [1.15.0](#version-windows-1150) : `Trojan:Win32/Bearfoos.A!ml`, une détection statistique, donc une fausse alerte. La réponse durable est une [signature](ROADMAP.md).
 
-**Défaut trouvé, déjà présent dans la 1.14 :** annuler la remise à zéro du cache de Windows Update juste après l'avoir faite échoue (« accès refusé »), 3 fois sur 3 avec l'ancien code comme avec le nouveau. Rien n'est perdu : l'annulation passe 20 secondes plus tard.
+**Défaut trouvé, déjà présent dans la 1.14 :** annuler la remise à zéro du cache de Windows Update juste après l'avoir faite échoue (« accès refusé »), 3 fois sur 3 avec l'ancien code comme avec le nouveau. Rien n'est perdu : l'annulation passe 20 secondes plus tard. Corrigé depuis : voir [1.15.2](#version-windows-1152).
 
 **À décider :** réactiver CET. Les programmes natifs n'ont plus besoin qu'il soit désactivé pour démarrer sur un Windows 10 ancien. Il faudrait refaire les relevés complets et les essais avec.
 
@@ -1509,6 +1509,16 @@ Statut : publiée le 2 janvier 2027 comme version d'essai. Remet une version Lin
 - **Mise à jour réelle** : la bêta 7 installée trouve la bêta 8 sur GitHub et l'installe avec le bouton, dans les trois distributions. Durée : 3 à 4 s. AxoLot se rouvre en bêta 8.
 
 **Non testé :** un vrai PC Linux, un vrai bureau GNOME ou KDE, Linux Mint, les lecteurs d'écran.
+
+## Version Windows 1.15.2
+
+Statut : en préparation. Une seule correction : annuler la remise à zéro du cache de Windows Update juste après l'avoir faite.
+
+- **Cause** : la remise à zéro relance le service Windows Update. L'annulation immédiate lui demande de s'arrêter pendant qu'il démarre encore. Windows refuse sans erreur, AxoLot ne redemandait pas, et le service gardait ses fichiers ouverts.
+- **Correction** : l'arrêt est redemandé toutes les demi-secondes, jusqu'à 30 s, dans [ToolHandler.cs](../src/AxoLot.Windows/ToolHandler.cs).
+- **Essai en VM Windows 10 et 11**, service en marche au départ : ancien code refusé après 50 s, nouveau code 5 annulations sur 5 dans chaque VM, en 5 à 7 s. Le cache d'origine revient, rien ne reste à côté, les services repartent et Windows Update répond.
+
+**Pour refaire l'essai en VM :** `Start-Service wuauserv`, puis `AxoLot.Harness action ResetUpdateCache "Windows Update" - annuler`. Code 0 : l'annulation est passée.
 
 ## Définition de « terminé »
 

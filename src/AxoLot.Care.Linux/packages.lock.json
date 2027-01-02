@@ -166,7 +166,7 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.15.1, )"
+          "AxoLot.UI": "[1.15.2, )"
         }
       },
       "axolot.core": {
@@ -178,7 +178,7 @@
       "axolot.linux": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.15.1, )",
+          "AxoLot.Core": "[1.15.2, )",
           "SQLitePCLRaw.provider.sqlite3": "[2.1.14, )"
         }
       },
@@ -189,7 +189,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.15.1, )"
+          "AxoLot.Core": "[1.15.2, )"
         }
       },
       "Avalonia": {

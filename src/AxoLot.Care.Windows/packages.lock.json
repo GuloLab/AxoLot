@@ -319,7 +319,7 @@
       "axolot.care": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.UI": "[1.15.1, )"
+          "AxoLot.UI": "[1.15.2, )"
         }
       },
       "axolot.core": {
@@ -335,13 +335,13 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.15.1, )"
+          "AxoLot.Core": "[1.15.2, )"
         }
       },
       "axolot.windows": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.15.1, )",
+          "AxoLot.Core": "[1.15.2, )",
           "LibreHardwareMonitorLib": "[0.9.6, )",
           "SQLitePCLRaw.provider.winsqlite3": "[2.1.11, )",
           "System.Diagnostics.EventLog": "[10.0.16, )",

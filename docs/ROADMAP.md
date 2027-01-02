@@ -41,7 +41,8 @@ Aucune date n'est fixée : chaque version sort quand ses critères sont remplis.
 | - | Ventilateurs | [Étude de risque](ETUDE-VENTILATEURS.md), sans code. Lecture seule conservée | 33 |
 | **1.14** | Allègement | Une seule copie de .NET pour les trois programmes, moitié moins de place. [Étude d'un passage à Rust](AUDIT-RUST.md), non retenu | 34 |
 | **1.15** | Programmes natifs | Ouverture environ cinq fois plus rapide, un quart de mémoire en moins, 8 fichiers au lieu de 256 | 35 |
-| **1.15.1** | Licence | AxoLot sous GNU GPL v3. Seule version Windows proposée au téléchargement | - |
+| **1.15.1** | Licence | AxoLot sous GNU GPL v3 | - |
+| **1.15.2** | Correction | Annuler la remise à zéro du cache de Windows Update passe tout de suite | - |
 | **2.0 bêta 8** | Rattrapage Linux | Nettoyage à cocher fichier par fichier, libération directe et écran Quarantaine sous Linux. GNU GPL v3 | - |
 
 Numéros alignés au lot 7 sur les versions réellement construites.
