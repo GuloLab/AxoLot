@@ -55,7 +55,8 @@ jobs:
         run: |
           tar -xf tests/tests.tar -C tests; mkdir -p avant captures
           avant=$(gh release list -R "$GITHUB_REPOSITORY" --json tagName --jq '[.[].tagName|select(startswith("linux-"))][0]')
-          gh release download "$avant" -R "$GITHUB_REPOSITORY" -D avant -p '*.deb' -p '*.rpm'
+          # Aucune version Linux publiée : les paquets du jour servent aussi de version d'avant.
+          if [ -n "$avant" ]; then gh release download "$avant" -R "$GITHUB_REPOSITORY" -D avant -p '*.deb' -p '*.rpm'; else cp linux/*.deb linux/*.rpm avant/; fi
           echo "nom=${IMAGE%%:*}" >> "$GITHUB_ENV"
           essai=/depot/tests/AxoLot.Linux.Tests/essai.sh
           docker run --name prepare -v "$PWD:/depot:ro" "$IMAGE" bash $essai preparer

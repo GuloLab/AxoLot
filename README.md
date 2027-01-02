@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>Entretien et surveillance du PC, sans compte ni télémétrie.</strong><br>
-  Pour Windows, Linux et macOS, en français et en anglais.
+  Pour Windows 10 et 11, en français et en anglais.
 </p>
 
 <p align="center">
@@ -51,18 +51,13 @@
 
 | Système | Fichier | État |
 |---|---|---|
-| Windows 10 et 11 | [Installateur 1.15.0](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.0/AxoLot-1.15.0-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.0/AxoLot-1.15.0-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
-| Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.7/axolot_2.0.0-beta.7_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
-| Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.7/axolot-2.0.0-beta.7-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
-| Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.7/AxoLot-2.0.0-beta.7-linux-x64.tar.gz) | Bêta, sans installation |
-| Mac à puce Apple | [AxoLot](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.7/AxoLot-3.0.0-alpha.7-macos-arm64.dmg) · [AxoCare](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.7/AxoCare-3.0.0-alpha.7-macos-arm64.dmg) · [AxoPulse](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.7/AxoPulse-3.0.0-alpha.7-macos-arm64.dmg) | Alpha, essayée seulement sur un Mac virtuel |
-| Mac Intel | [AxoLot](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.7/AxoLot-3.0.0-alpha.7-macos-x64.dmg) · [AxoCare](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.7/AxoCare-3.0.0-alpha.7-macos-x64.dmg) · [AxoPulse](https://github.com/GuloLab/AxoLot/releases/download/macos-3.0.0-alpha.7/AxoPulse-3.0.0-alpha.7-macos-x64.dmg) | Alpha, essayée seulement sur un Mac virtuel |
+| Windows 10 et 11 | [Installateur 1.15.1](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
 
-Sur Mac, il faut macOS 15 ou plus récent. AxoLot seul suffit : il contient les deux autres. Sous Windows et Linux, les trois programmes sont installés ensemble.
+Les trois programmes sont installés ensemble. Linux et macOS n'ont pas de version à télécharger pour le moment : leur code, encore à l'essai, est dans ce dépôt.
 
-[Toutes les versions et leurs nouveautés](https://github.com/GuloLab/AxoLot/releases)
+[Nouveautés de la version](https://github.com/GuloLab/AxoLot/releases/latest)
 
-Les programmes ne sont pas signés : Windows et macOS affichent un avertissement. Comparez d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, présent dans chaque version. Les guides expliquent comment faire : [Windows](docs/guide.html), [Linux](docs/guide-linux.html), [macOS](docs/guide-mac.html).
+Les programmes ne sont pas signés : Windows affiche un avertissement. Comparez d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, publié avec lui. Le [guide](docs/guide.html) explique comment faire.
 
 ## Construire
 Il faut le SDK .NET 10 et les Build Tools C++ de Microsoft, puis `installer/build.ps1`. L'installateur demande aussi Inno Setup 7.
@@ -76,4 +71,4 @@ Tests : `dotnet test --project tests/AxoLot.Tests`, et `dotnet test --project te
 Une question, un problème ? Écrivez à [axolot@gulolab.fr](mailto:axolot@gulolab.fr).
 
 ## Licence
-[GNU GPL v3](LICENSE) © 2026 GuloLab ([gulolab@gulolab.fr](mailto:gulolab@gulolab.fr)). AxoLot est un logiciel libre, fourni sans aucune garantie. Une version modifiée que vous distribuez doit rester sous la même licence, avec son code source. Les versions publiées jusqu'à Windows 1.15.0, Linux 2.0.0 bêta 7 et macOS 3.0.0 alpha 7 restent sous licence MIT. Les composants livrés gardent la leur : [liste](docs/LICENCES.txt).
+[GNU GPL v3](LICENSE) © 2026 GuloLab ([gulolab@gulolab.fr](mailto:gulolab@gulolab.fr)). AxoLot est un logiciel libre, fourni sans aucune garantie. Une version modifiée que vous distribuez doit rester sous la même licence, avec son code source. Les versions antérieures à la 1.15.1 étaient sous licence MIT, et le restent pour qui les possède. Les composants livrés gardent la leur : [liste](docs/LICENCES.txt).

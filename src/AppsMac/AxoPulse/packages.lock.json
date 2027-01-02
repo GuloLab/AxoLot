@@ -172,15 +172,15 @@
       "axolot.mac": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.15.0, )",
+          "AxoLot.Core": "[1.15.1, )",
           "SQLitePCLRaw.provider.sqlite3": "[2.1.14, )"
         }
       },
       "axolot.pulse": {
         "type": "Project",
         "dependencies": {
-          "AxoLot.Core": "[1.15.0, )",
-          "AxoLot.UI": "[1.15.0, )"
+          "AxoLot.Core": "[1.15.1, )",
+          "AxoLot.UI": "[1.15.1, )"
         }
       },
       "axolot.ui": {
@@ -190,7 +190,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.15.0, )"
+          "AxoLot.Core": "[1.15.1, )"
         }
       },
       "Avalonia": {
