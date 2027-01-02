@@ -302,7 +302,7 @@ Source : {2}</value></data>
   <data name="OpenFailed" xml:space="preserve"><value>Aucune application pour ouvrir {0}</value></data>
   <data name="SettingsAbout" xml:space="preserve"><value>À propos, version {0}</value></data>
   <data name="SettingsPrivacy" xml:space="preserve"><value>Tout reste sur ce PC : aucun compte, aucune télémétrie.</value></data>
-  <data name="SettingsCredits" xml:space="preserve"><value>LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), polices Inter et Outfit (SIL OFL), icônes Lucide (ISC). Règles de nettoyage en partie issues de KUDU (MIT).</value></data>
+  <data name="SettingsCredits" xml:space="preserve"><value>AxoLot © 2026 GuloLab : logiciel libre sous licence GNU GPL v3, sans aucune garantie. Éléments livrés avec lui : LibreHardwareMonitor (MPL-2.0), Avalonia (MIT), SQLitePCLRaw (Apache-2.0), polices Inter et Outfit (SIL OFL), icônes Lucide (ISC). Règles de nettoyage en partie issues de KUDU (MIT).</value></data>
   <data name="TaglineKit" xml:space="preserve"><value>Maintenance et monitoring</value></data>
   <data name="TaglineCare" xml:space="preserve"><value>Maintenance du PC</value></data>
   <data name="TaglinePulse" xml:space="preserve"><value>Monitoring du PC</value></data>

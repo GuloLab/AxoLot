@@ -9,7 +9,7 @@ Name:           axolot
 Version:        @VERSION@
 Release:        1
 Summary:        PC maintenance and monitoring, undoable and local
-License:        MIT AND MPL-2.0 AND Apache-2.0
+License:        GPL-3.0-only AND MIT AND MPL-2.0 AND Apache-2.0
 AutoReqProv:    no
 Requires:       glibc >= 2.31, libgcc, libstdc++, openssl-libs, libicu, sqlite-libs, libX11, libICE, libSM, fontconfig, polkit
 Recommends:     gtk3

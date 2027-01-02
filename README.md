@@ -76,4 +76,4 @@ Tests : `dotnet test --project tests/AxoLot.Tests`, et `dotnet test --project te
 Une question, un problème ? Écrivez à [axolot@gulolab.fr](mailto:axolot@gulolab.fr).
 
 ## Licence
-[MIT](LICENSE) © 2026 GuloLab ([gulolab@gulolab.fr](mailto:gulolab@gulolab.fr)). Les composants livrés gardent la leur : [liste](docs/LICENCES.txt).
+[GNU GPL v3](LICENSE) © 2026 GuloLab ([gulolab@gulolab.fr](mailto:gulolab@gulolab.fr)). AxoLot est un logiciel libre, fourni sans aucune garantie. Une version modifiée que vous distribuez doit rester sous la même licence, avec son code source. Les versions publiées jusqu'à Windows 1.15.0, Linux 2.0.0 bêta 7 et macOS 3.0.0 alpha 7 restent sous licence MIT. Les composants livrés gardent la leur : [liste](docs/LICENCES.txt).
