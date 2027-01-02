@@ -4,6 +4,9 @@ AppId={{BFAD5602-66B0-4612-B76B-C0E37A814C9F}
 AppName=AxoLot
 UninstallDisplayName=AxoLot
 AppVersion={#Version}
+AppPublisher=GuloLab
+AppPublisherURL=https://github.com/GuloLab/AxoLot
+AppCopyright=GuloLab, GNU GPL v3
 VersionInfoVersion={#Version}
 DefaultDirName={autopf}\AxoLot
 ; Dossier imposé : Program Files n'est modifiable que par un administrateur, ce qui protège l'exe lancé avec l'UAC.
