@@ -1469,13 +1469,13 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.
 
 **Seule version proposée au téléchargement.** Les 15 autres (8 pour Windows, 4 pour Linux, 3 pour macOS) sont retirées de GitHub à la demande du propriétaire. Leurs fichiers sont sauvegardés hors du dépôt, et leurs étiquettes restent : le code de chaque version est toujours consultable.
 
-**Blocage par Defender, cause trouvée :** le premier installateur construit a été refusé pendant une heure trois quarts, sous Windows 10 comme sous Windows 11 (`Bearfoos.A!ml` ou `.B!ml`). Comparaison au même moment, dans les mêmes VM :
+**Blocage par Defender, cause trouvée :** le premier installateur construit a été refusé pendant au moins une heure trois quarts, sous Windows 10 comme sous Windows 11 (`Bearfoos.A!ml` ou `.B!ml`), à une installation près. Comparaison en cinq minutes, dans les mêmes VM :
 
 | Fichier | Acceptés |
 |---|---|
 | Installateur refusé | 0 sur 4 |
 | Même contenu, seul le numéro change | 8 sur 8 |
-| Quatre variantes : sans programme, éditeur indiqué, autre compression, sans `AxoLotAdmin.exe` | 20 sur 20 |
+| Quatre variantes : sans programme, éditeur indiqué, autre compression, sans `AxoLotAdmin.exe` | 24 sur 24 |
 
 Le verdict porte donc sur l'empreinte exacte d'un fichier, dans le service en ligne de Microsoft. Il ne vient ni du contenu d'AxoLot ni de l'installateur.
 
