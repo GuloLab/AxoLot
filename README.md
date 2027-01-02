@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>Entretien et surveillance du PC, sans compte ni télémétrie.</strong><br>
-  Pour Windows 10 et 11, en français et en anglais.
+  Pour Windows 10 et 11, et Linux en bêta, en français et en anglais.
 </p>
 
 <p align="center">
@@ -52,12 +52,15 @@
 | Système | Fichier | État |
 |---|---|---|
 | Windows 10 et 11 | [Installateur 1.15.1](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
+| Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.8/axolot_2.0.0-beta.8_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
+| Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.8/axolot-2.0.0-beta.8-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
+| Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.8/AxoLot-2.0.0-beta.8-linux-x64.tar.gz) | Bêta, sans installation |
 
-Les trois programmes sont installés ensemble. Linux n'a pas de version à télécharger pour le moment : son code, encore à l'essai, est dans ce dépôt.
+Les trois programmes sont installés ensemble.
 
-[Nouveautés de la version](https://github.com/GuloLab/AxoLot/releases/latest)
+[Toutes les versions et leurs nouveautés](https://github.com/GuloLab/AxoLot/releases)
 
-Les programmes ne sont pas signés : Windows affiche un avertissement. Comparez d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, publié avec lui. Le [guide](docs/guide.html) explique comment faire.
+Les programmes ne sont pas signés : Windows affiche un avertissement. Comparez d'abord l'empreinte du fichier avec `SHA256SUMS.txt`, publié avec lui. Les guides expliquent comment faire : [Windows](docs/guide.html), [Linux](docs/guide-linux.html).
 
 ## Construire
 Il faut le SDK .NET 10 et les Build Tools C++ de Microsoft, puis `installer/build.ps1`. L'installateur demande aussi Inno Setup 7.

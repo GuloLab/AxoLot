@@ -1497,9 +1497,18 @@ Marche à suivre pour la prochaine version :
 - [x] Les lots 16 à 18 restent dans ce plan, comme historique. Le dernier code publié est à l'étiquette [`macos-3.0.0-alpha.7`](https://github.com/GuloLab/AxoLot/tree/macos-3.0.0-alpha.7)
 - [x] Essais Linux relancés : 29 tests, ouverture des trois programmes, archive et retrait sans défaut dans Ubuntu 24.04, Debian 13 et Fedora 44
 
-**Limite des essais Linux :** aucune version Linux n'est publiée, donc la mise à jour est essayée depuis la même version. Ce contrôle ne prouve plus le passage d'une version à la suivante.
+**Limite des essais Linux :** aucune version Linux n'était publiée ce jour-là avant la bêta 8, donc la mise à jour a été essayée depuis la même version. Le passage réel d'une version à la suivante est vérifié plus bas, avec la bêta 8.
 
 **Tests :** 341 sous Windows (3 de moins, propres à macOS) et 55 tests d'écrans.
+
+## Linux 2.0.0-beta.8 (demandé le 2 janvier 2027)
+
+Statut : publiée le 2 janvier 2027 comme version d'essai. Remet une version Linux au téléchargement, après le retrait des bêtas 4 à 7. Première version Linux sous GNU GPL v3. Apporte à Linux la partie commune des lots 25 et 29, et la correction de l'analyse du nettoyage.
+
+- **Contrôle des paquets** : 29 tests réussis sur 29, installation, trois programmes ouverts, archive et retrait, dans Ubuntu 24.04, Debian 13 et Fedora 44. Fichiers publiés identiques à ceux qui ont été contrôlés.
+- **Mise à jour réelle** : la bêta 7 installée trouve la bêta 8 sur GitHub et l'installe avec le bouton, dans les trois distributions. Durée : 3 à 4 s. AxoLot se rouvre en bêta 8.
+
+**Non testé :** un vrai PC Linux, un vrai bureau GNOME ou KDE, Linux Mint, les lecteurs d'écran.
 
 ## Définition de « terminé »
 
