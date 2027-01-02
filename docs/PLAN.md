@@ -1446,9 +1446,7 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.
 
 **Blocage par Defender :** sous Windows 11, l'installateur publié a été refusé 3 fois sur 3 pendant les dix minutes suivant sa première apparition. Le même fichier est ensuite accepté à chaque essai, même en revenant aux définitions qui le bloquaient : c'est le verdict de Microsoft sur ce fichier qui a changé. Windows 10 ne l'a jamais bloqué.
 
-À faire la prochaine fois :
-- essayer les fichiers exacts à publier, puis ne plus les reconstruire : un nouveau fichier repart de zéro
-- attendre que Defender les accepte plusieurs fois de suite avant de publier
+La marche à suivre a été corrigée avec la [1.15.1](#version-windows-1151).
 
 **Mise à jour par le bouton, après publication :** dans les deux VM, une 1.14.0 installée a trouvé la 1.15.0, l'a téléchargée depuis GitHub, l'a installée et s'est rouverte sans droits admin, en 8 secondes. Essayé depuis AxoLot sous Windows 11 et AxoCare sous Windows 10, sans alerte de Defender. L'installateur téléchargé est maintenant effacé à l'ouverture suivante, et non plus à la première : le programme s'ouvre avant que l'installateur ne se ferme.
 
@@ -1467,7 +1465,30 @@ AxoLot passe de MIT à la GNU GPL v3 seule. Une version modifiée et distribuée
 
 ## Version Windows 1.15.1
 
-Statut : en préparation. Première version sous GNU GPL v3, sans nouvelle fonction.
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.1) le 2 janvier 2027. Première version sous GNU GPL v3, sans nouvelle fonction. L'installateur et `AxoLotAdmin.exe` indiquent maintenant leur éditeur ; le second n'avait ni nom ni version.
+
+**Seule version proposée au téléchargement.** Les 15 autres (8 pour Windows, 4 pour Linux, 3 pour macOS) sont retirées de GitHub à la demande du propriétaire. Leurs fichiers sont sauvegardés hors du dépôt, et leurs étiquettes restent : le code de chaque version est toujours consultable.
+
+**Blocage par Defender, cause trouvée :** le premier installateur construit a été refusé pendant une heure trois quarts, sous Windows 10 comme sous Windows 11 (`Bearfoos.A!ml` ou `.B!ml`). Comparaison au même moment, dans les mêmes VM :
+
+| Fichier | Acceptés |
+|---|---|
+| Installateur refusé | 0 sur 4 |
+| Même contenu, seul le numéro change | 8 sur 8 |
+| Quatre variantes : sans programme, éditeur indiqué, autre compression, sans `AxoLotAdmin.exe` | 20 sur 20 |
+
+Le verdict porte donc sur l'empreinte exacte d'un fichier, dans le service en ligne de Microsoft. Il ne vient ni du contenu d'AxoLot ni de l'installateur.
+
+Marche à suivre pour la prochaine version :
+- essayer les fichiers exacts à publier, dans les deux VM
+- si l'installateur est refusé, comparer une fois avec une copie dont seul le numéro change. Copie acceptée : fausse alerte sur ce fichier, le reconstruire et refaire tous les essais. Copie refusée : chercher la cause, ne pas publier
+- signaler la fausse alerte à [Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission). La réponse durable reste la [signature](ROADMAP.md)
+
+**Essais en VM avec les fichiers publiés :** mise à jour depuis la 1.14.0 (Windows 10) et la 1.15.0 (Windows 11), 69 écrans, processus admin, mise en quarantaine puis remise en place, désinstallation et version portable, sans défaut. Installateur accepté par Defender 8 fois sur 8. Après publication, mise à jour par le bouton en 7 et 8 secondes.
+
+344 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
+
+**Non testé :** un vrai PC, et les essais Linux sans version précédente publiée.
 
 ## Définition de « terminé »
 

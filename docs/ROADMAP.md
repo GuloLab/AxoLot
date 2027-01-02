@@ -68,7 +68,7 @@ Lancée le 18 décembre 2026, sans Mac disponible : les essais passent par les M
 
 | Sujet | Déclencheur |
 |---|---|
-| Signature des programmes, vérification juridique du nom | Avant de faire connaître AxoLot. Plus pressant depuis les programmes natifs : sous Windows 11, Defender a bloqué l'installateur de la 1.15.0 pendant ses dix premières minutes |
+| Signature des programmes, vérification juridique du nom | Avant de faire connaître AxoLot. Plus pressant depuis les programmes natifs : Defender a bloqué l'installateur de la 1.15.0 pendant dix minutes, et le premier de la 1.15.1 jusqu'à sa reconstruction |
 | Tableau de bord de plusieurs PC | Besoin réel après usage sur plusieurs machines |
 | Puissance de la carte NVIDIA | Un PC dont la carte accepte ce réglage, pour l'essayer. Le portable actuel le refuse |
 | Contrôle des ventilateurs | Lecture seule, décidé le 27 décembre 2026. À reprendre seulement avec un PC fixe à carte NVIDIA pour les essais ([étude](ETUDE-VENTILATEURS.md)) |
