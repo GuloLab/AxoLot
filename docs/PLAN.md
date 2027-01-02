@@ -1512,15 +1512,21 @@ Statut : publiée le 2 janvier 2027 comme version d'essai. Remet une version Lin
 
 ## Version Windows 1.15.2
 
-Statut : en préparation. Une seule correction : annuler la remise à zéro du cache de Windows Update juste après l'avoir faite.
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.2) le 2 janvier 2027. Une seule correction : annuler la remise à zéro du cache de Windows Update juste après l'avoir faite.
 
 - **Cause** : la remise à zéro relance le service Windows Update. L'annulation immédiate lui demande de s'arrêter pendant qu'il démarre encore. Windows refuse sans erreur, AxoLot ne redemandait pas, et le service gardait ses fichiers ouverts.
 - **Correction** : l'arrêt est redemandé toutes les demi-secondes, jusqu'à 30 s, dans [ToolHandler.cs](../src/AxoLot.Windows/ToolHandler.cs).
 - **Essai en VM Windows 10 et 11**, service en marche au départ : ancien code refusé après 50 s, nouveau code 5 annulations sur 5 dans chaque VM, en 5 à 7 s. Le cache d'origine revient, rien ne reste à côté, les services repartent et Windows Update répond.
 
-**Blocage par Defender :** un premier installateur, accepté 7 fois sur 7, a été refusé sous Windows 11 treize minutes après sa première apparition (`Bearfoos.B!ml`). Comparaison sous Windows 11 : vrai fichier 0 sur 2, même contenu avec un autre numéro 2 sur 2. Fausse alerte sur ce fichier, donc reconstruit, comme prévu par la [1.15.1](#version-windows-1151).
+**Blocage par Defender :** un premier installateur, accepté 9 fois sur 9, a été refusé sous Windows 11 treize minutes après sa première apparition (`Bearfoos.B!ml`). Comparaison sous Windows 11 : vrai fichier 0 sur 2, même contenu avec un autre numéro 2 sur 2. Fausse alerte sur ce fichier, donc reconstruit, comme prévu par la [1.15.1](#version-windows-1151). Le fichier publié a été accepté 8 fois sur 8 dans chaque VM, dont 3 fois 22 minutes après sa première apparition.
+
+**Essais en VM avec les fichiers publiés :** mise à jour depuis la 1.14.0 (Windows 10) et la 1.15.1 (Windows 11), 69 écrans, processus admin, remise à zéro du cache puis annulation immédiate par les boutons (2 fois par VM, 5 à 6 s), désinstallation et version portable, sans défaut. Après publication, mise à jour depuis la 1.15.1 par le bouton en 6 et 7 secondes.
+
+341 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
 
 **Pour refaire l'essai en VM :** `Start-Service wuauserv`, puis `AxoLot.Harness action ResetUpdateCache "Windows Update" - annuler`. Code 0 : l'annulation est passée.
+
+**Non testé :** un vrai PC.
 
 ## Définition de « terminé »
 
