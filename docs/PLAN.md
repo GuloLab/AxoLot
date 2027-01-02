@@ -1463,7 +1463,11 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.
 AxoLot passe de MIT à la GNU GPL v3 seule. Une version modifiée et distribuée doit rester libre, avec son code source. Aucun programme ne change de fonctionnement.
 - Le texte complet est dans `LICENSE` et dans `LICENCES.txt`, livré avec les programmes. « À propos » l'indique, en français et en anglais
 - Tous les composants livrés sont compatibles : MIT, MPL-2.0, Apache-2.0, BSD, ISC et OFL. PawnIO n'est pas livré
-- Les versions déjà publiées, dont la 1.15.0, restent sous MIT : ce droit ne peut pas être retiré. La GPL s'applique à partir de la prochaine version
+- Les versions déjà publiées, dont la 1.15.0, restent sous MIT : ce droit ne peut pas être retiré. La GPL s'applique à partir de la [1.15.1](#version-windows-1151)
+
+## Version Windows 1.15.1
+
+Statut : en préparation. Première version sous GNU GPL v3, sans nouvelle fonction.
 
 ## Définition de « terminé »
 
