@@ -1480,7 +1480,7 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.
 Le verdict porte donc sur l'empreinte exacte d'un fichier, dans le service en ligne de Microsoft. Il ne vient ni du contenu d'AxoLot ni de l'installateur.
 
 Marche à suivre pour la prochaine version :
-- essayer les fichiers exacts à publier, dans les deux VM
+- essayer les fichiers exacts à publier, dans les deux VM, puis réessayer l'installateur au moins 20 minutes après sa première apparition : le refus peut arriver après coup
 - si l'installateur est refusé, comparer une fois avec une copie dont seul le numéro change. Copie acceptée : fausse alerte sur ce fichier, le reconstruire et refaire tous les essais. Copie refusée : chercher la cause, ne pas publier
 - signaler la fausse alerte à [Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission). La réponse durable reste la [signature](ROADMAP.md)
 
@@ -1517,6 +1517,8 @@ Statut : en préparation. Une seule correction : annuler la remise à zéro du c
 - **Cause** : la remise à zéro relance le service Windows Update. L'annulation immédiate lui demande de s'arrêter pendant qu'il démarre encore. Windows refuse sans erreur, AxoLot ne redemandait pas, et le service gardait ses fichiers ouverts.
 - **Correction** : l'arrêt est redemandé toutes les demi-secondes, jusqu'à 30 s, dans [ToolHandler.cs](../src/AxoLot.Windows/ToolHandler.cs).
 - **Essai en VM Windows 10 et 11**, service en marche au départ : ancien code refusé après 50 s, nouveau code 5 annulations sur 5 dans chaque VM, en 5 à 7 s. Le cache d'origine revient, rien ne reste à côté, les services repartent et Windows Update répond.
+
+**Blocage par Defender :** un premier installateur, accepté 7 fois sur 7, a été refusé sous Windows 11 treize minutes après sa première apparition (`Bearfoos.B!ml`). Comparaison sous Windows 11 : vrai fichier 0 sur 2, même contenu avec un autre numéro 2 sur 2. Fausse alerte sur ce fichier, donc reconstruit, comme prévu par la [1.15.1](#version-windows-1151).
 
 **Pour refaire l'essai en VM :** `Start-Service wuauserv`, puis `AxoLot.Harness action ResetUpdateCache "Windows Update" - annuler`. Code 0 : l'annulation est passée.
 
