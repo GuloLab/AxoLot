@@ -1501,6 +1501,10 @@ Marche à suivre pour la prochaine version :
 
 **Tests :** 341 sous Windows (3 de moins, propres à macOS) et 55 tests d'écrans.
 
+## Linux 2.0.0-beta.8 (demandé le 2 janvier 2027)
+
+Statut : en préparation. Remet une version Linux au téléchargement, après le retrait des bêtas 4 à 7. Première version Linux sous GNU GPL v3. Apporte à Linux la partie commune des lots 25 et 29, et la correction de l'analyse du nettoyage.
+
 ## Définition de « terminé »
 
 1. Le code compile sans avertissement.
