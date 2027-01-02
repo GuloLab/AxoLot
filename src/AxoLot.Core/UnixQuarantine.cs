@@ -7,7 +7,7 @@ namespace AxoLot.Core;
 /// <param name="Id">Numéro et date de création du fichier : conservés par un déplacement. Le numéro du volume change parfois au redémarrage, il n'y est pas.</param>
 internal sealed record UnixFileInfo(string Id, string Volume, long Size, DateTime LastWriteUtc, uint Owner, bool IsFile);
 
-/// <summary>Fichiers ouverts sans jamais traverser de lien, puis déplacés par leur dossier ouvert. Linux et macOS ont chacun leurs appels.</summary>
+/// <summary>Fichiers ouverts sans jamais traverser de lien, puis déplacés par leur dossier ouvert.</summary>
 internal interface IUnixFile
 {
     static abstract SafeFileHandle OpenFolder(string path);

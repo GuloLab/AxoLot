@@ -58,11 +58,8 @@ Lancée le 18 décembre 2026, en trois lots : AxoPulse (13), AxoCare (14), AxoLo
 - Capteurs par les interfaces du noyau (`hwmon`)
 - Paquets, journaux et services adaptés au système
 
-### 3.0 : macOS
-Lancée le 18 décembre 2026, sans Mac disponible : les essais passent par les Mac de GitHub. Les trois applications existent. La suite dépend d'un essai sur un vrai Mac.
-- Monitoring d'abord, avec des capteurs dépendant du modèle de Mac
-- Maintenance limitée à ce que macOS autorise
-- Signature et notarisation Apple à prévoir pour une diffusion
+### 3.0 : macOS, arrêtée
+Retirée du projet le 2 janvier 2027, sans avoir pu être essayée sur un vrai Mac. Le code reste consultable à l'étiquette [`macos-3.0.0-alpha.7`](https://github.com/GuloLab/AxoLot/tree/macos-3.0.0-alpha.7).
 
 ## À décider plus tard
 

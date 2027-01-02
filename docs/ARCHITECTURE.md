@@ -7,7 +7,7 @@ Version 1.0 · 17 décembre 2026 · Statut : à valider
 | Besoin | Choix | Raison |
 |---|---|---|
 | Langage | C# / .NET 10 LTS | Accès natif à Windows, capteurs disponibles en .NET, support jusqu'en novembre 2028 |
-| Interface | Avalonia 12 (MIT) | Windows, Linux et macOS avec le même code. Remplace WPF, limité à Windows |
+| Interface | Avalonia 12 (MIT) | Windows et Linux avec le même code. Remplace WPF, limité à Windows |
 | Capteurs Windows | LibreHardwareMonitorLib 0.9.6 ou plus (MPL-2.0) | Bibliothèque ouverte, pilote PawnIO à la place de WinRing0 |
 | Données | SQLite | Un fichier local, transactions, aucun serveur |
 | Graphiques | Un contrôle maison d'environ 200 lignes | Une seule courbe par écran : une bibliothèque complète aurait ajouté du poids pour rien |
@@ -57,29 +57,20 @@ src/
   AxoLot.Care.Windows/  AxoLot.Care.Linux/    écrans propres à chaque système
   AxoLot.Pulse/      écrans et logique de monitoring, réglages communs
   AxoLot.Home/       accueil du lanceur, chronologie, pannes, usure et carnet
-  AxoLot.Home.Windows/  AxoLot.Home.Linux/  AxoLot.Home.Mac/    contrôles et sources propres à chaque système
+  AxoLot.Home.Windows/  AxoLot.Home.Linux/    contrôles et sources propres à chaque système
   Apps/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée minimes
   AppsLinux/
     AxoLot/  AxoCare/  AxoPulse/    points d'entrée Linux
-  AxoLot.Mac/  AppsMac/   capteurs, maintenance et points d'entrée macOS
 rules/windows/  rules/linux/        règles de nettoyage en JSON
 tests/AxoLot.Tests/  tests/AxoLot.Screens.Tests/ (vraie fenêtre, sans affichage)
-tests/AxoLot.Linux.Tests/ (à lancer sous Linux)  tests/AxoLot.Mac.Tests/ (à lancer sous macOS)
-installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive ; mac/ : application et image disque
+tests/AxoLot.Linux.Tests/ (à lancer sous Linux)
+installer/           construction, version portable et Inno Setup ; linux/ : deb, rpm et archive
 ```
 
 Les trois exe partagent les mêmes bibliothèques. Les points d'entrée ne contiennent que le démarrage et le choix des modules.
 
-**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, et s'ils existent relevés complets et réglages d'alimentation : sans ces derniers, les écrans Audit et Alimentation n'apparaissent pas). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation, et s'ils existent fichiers personnels anciens et ancienne version du système), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les trois systèmes ont les trois applications.
-
-**Capteurs macOS :** compteurs Mach, `sysctl` et registre IOKit, en lecture seule, sans outil lancé. `SensorCollector` (Core) calcule les débits pour Linux et macOS.
-
-**Maintenance macOS :** sans processus admin. `UnixQuarantine` (Core) sert à Linux et macOS ; `MacFile` ouvre sans suivre de lien et déplace sans écraser (`renameatx_np`). Les baux du noyau étant réservés à Apple, les fichiers ouverts sont relevés avec libproc, comme `lsof`. Le démarrage passe par `launchctl enable` et `disable`.
-
-**Accueil macOS :** lecture seule, sans mot de passe. Coupures : `getutxent_wtmp`, comme `last`. Plantages : rapports JSON de `DiagnosticReports`. Installations : `InstallHistory.plist` et inventaire des applications. Les constats lancent des outils d'Apple par leur chemin complet (`softwareupdate --no-scan`, `diskutil`, `tmutil`, `csrutil`, `spctl`, `fdesetup`), avec une limite de 60 s.
-
-**Essais macOS :** `.github/workflows/macos.yml` teste, construit, ouvre et photographie les trois applications sur un Mac de GitHub, seulement sur la branche `macos`, car chaque minute compte dans le crédit du compte.
+**Portage :** chaque système a son projet. `AxoLot.Pulse` ne connaît ni Windows ni Linux : le point d'entrée lui donne un `PulsePlatform` (dossier de données, SQLite, identité du PC, lecture des capteurs, et s'ils existent relevés complets et réglages d'alimentation : sans ces derniers, les écrans Audit et Alimentation n'apparaissent pas). `AxoLot.Care` fait de même avec un `CarePlatform` (règles, démarrage, moteur de sécurité, simulation, et s'ils existent fichiers personnels anciens et ancienne version du système), et `AxoLot.Home` avec un `HomePlatform` (journaux, disques, batterie, contrôles). Les deux systèmes ont les trois applications.
 
 **Capteurs Linux :** lecture de `/proc` et `/sys`, et de la bibliothèque NVML du pilote NVIDIA si elle est présente. Aucun outil lancé, aucune écriture. Une sonde en défaut ou débranchée donne « non disponible ».
 

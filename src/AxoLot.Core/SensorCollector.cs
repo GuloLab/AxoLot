@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace AxoLot.Core;
 
-/// <summary>Base des lecteurs de capteurs de Linux et de macOS : liste des relevés et écarts entre deux lectures.</summary>
+/// <summary>Base des lecteurs de capteurs de Linux : liste des relevés et écarts entre deux lectures.</summary>
 /// <param name="clock">Secondes écoulées, remplacées dans les tests.</param>
 internal abstract class SensorCollector(Func<double>? clock)
 {

@@ -4,7 +4,7 @@ using Xunit;
 
 namespace AxoLot.Unix.Tests;
 
-/// <summary>Quarantaine de Linux et de macOS, sur des dossiers factices du compte. NativeFile et NativePulse désignent ceux du système essayé.</summary>
+/// <summary>Quarantaine de Linux, sur des dossiers factices du compte.</summary>
 public sealed class UnixQuarantineTests : IDisposable
 {
     // Pas /tmp : souvent un autre volume, que la quarantaine refuse à raison.
@@ -41,7 +41,7 @@ public sealed class UnixQuarantineTests : IDisposable
     {
         for (var i = 0; i < 500; i++) Create($"n/P{i % 3}/Cache/d{i % 20}/{i}.bin", "n" + i);
         File.SetUnixFileMode(Create("n/P1/Cache/Mixte", "x"), UnixFileMode.UserRead);
-        Create(OperatingSystem.IsMacOS() ? "n/P1/Cache/autre" : "n/P1/Cache/mixte", "casse différente"); // macOS confond les deux
+        Create("n/P1/Cache/mixte", "casse différente");
         Create("n/P1/Cookies");
         var before = Tree();
         var rule = new CleaningRule("essai", "Linux", [], [], 0, [], Risk.Low, true, "https://exemple.test", "Test");

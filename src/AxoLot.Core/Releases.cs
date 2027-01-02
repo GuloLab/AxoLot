@@ -14,8 +14,8 @@ public static partial class Releases
     private const string List = "https://api.github.com/repos/GuloLab/AxoLot/releases?per_page=100";
     private const int MaxSize = 4 << 20, MaxInstaller = 500 << 20;
 
-    /// <summary>Windows, Linux et macOS avancent chacun à leur rythme : « windows-1.9.0 », « linux-2.0.0-beta.4 ».</summary>
-    private static string System => OperatingSystem.IsWindows() ? "windows" : OperatingSystem.IsMacOS() ? "macos" : "linux";
+    /// <summary>Windows et Linux avancent chacun à leur rythme : « windows-1.9.0 », « linux-2.0.0-beta.4 ».</summary>
+    private static string System => OperatingSystem.IsWindows() ? "windows" : "linux";
 
     public static string PageOf(string version) => $"{Page}/tag/{System}-{version}";
 
