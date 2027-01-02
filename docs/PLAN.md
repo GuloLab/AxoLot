@@ -1428,7 +1428,7 @@ Ouverture : médiane de 10 essais, sans demande UAC, sur un PC chargé par un au
 
 **Defender bloque parfois un installateur tout neuf.** Vu deux fois sous Windows 11, sur un fichier d'essai puis sur celui de la [1.15.0](#version-windows-1150) : `Trojan:Win32/Bearfoos.A!ml`, une détection statistique, donc une fausse alerte. La réponse durable est une [signature](ROADMAP.md).
 
-**Défaut trouvé, déjà présent dans la 1.14 :** annuler la remise à zéro du cache de Windows Update juste après l'avoir faite échoue (« accès refusé »), 3 fois sur 3 avec l'ancien code comme avec le nouveau. Rien n'est perdu : l'annulation passe 20 secondes plus tard.
+**Défaut trouvé, déjà présent dans la 1.14 :** annuler la remise à zéro du cache de Windows Update juste après l'avoir faite échoue (« accès refusé »), 3 fois sur 3 avec l'ancien code comme avec le nouveau. Rien n'est perdu : l'annulation passe 20 secondes plus tard. Corrigé depuis : voir [1.15.2](#version-windows-1152).
 
 **À décider :** réactiver CET. Les programmes natifs n'ont plus besoin qu'il soit désactivé pour démarrer sur un Windows 10 ancien. Il faudrait refaire les relevés complets et les essais avec.
 
@@ -1480,7 +1480,7 @@ Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.
 Le verdict porte donc sur l'empreinte exacte d'un fichier, dans le service en ligne de Microsoft. Il ne vient ni du contenu d'AxoLot ni de l'installateur.
 
 Marche à suivre pour la prochaine version :
-- essayer les fichiers exacts à publier, dans les deux VM
+- essayer les fichiers exacts à publier, dans les deux VM, puis réessayer l'installateur au moins 20 minutes après sa première apparition : le refus peut arriver après coup
 - si l'installateur est refusé, comparer une fois avec une copie dont seul le numéro change. Copie acceptée : fausse alerte sur ce fichier, le reconstruire et refaire tous les essais. Copie refusée : chercher la cause, ne pas publier
 - signaler la fausse alerte à [Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission). La réponse durable reste la [signature](ROADMAP.md)
 
@@ -1509,6 +1509,24 @@ Statut : publiée le 2 janvier 2027 comme version d'essai. Remet une version Lin
 - **Mise à jour réelle** : la bêta 7 installée trouve la bêta 8 sur GitHub et l'installe avec le bouton, dans les trois distributions. Durée : 3 à 4 s. AxoLot se rouvre en bêta 8.
 
 **Non testé :** un vrai PC Linux, un vrai bureau GNOME ou KDE, Linux Mint, les lecteurs d'écran.
+
+## Version Windows 1.15.2
+
+Statut : [publiée](https://github.com/GuloLab/AxoLot/releases/tag/windows-1.15.2) le 2 janvier 2027. Une seule correction : annuler la remise à zéro du cache de Windows Update juste après l'avoir faite.
+
+- **Cause** : la remise à zéro relance le service Windows Update. L'annulation immédiate lui demande de s'arrêter pendant qu'il démarre encore. Windows refuse sans erreur, AxoLot ne redemandait pas, et le service gardait ses fichiers ouverts.
+- **Correction** : l'arrêt est redemandé toutes les demi-secondes, jusqu'à 30 s, dans [ToolHandler.cs](../src/AxoLot.Windows/ToolHandler.cs).
+- **Essai en VM Windows 10 et 11**, service en marche au départ : ancien code refusé après 50 s, nouveau code 5 annulations sur 5 dans chaque VM, en 5 à 7 s. Le cache d'origine revient, rien ne reste à côté, les services repartent et Windows Update répond.
+
+**Blocage par Defender :** un premier installateur, accepté 9 fois sur 9, a été refusé sous Windows 11 treize minutes après sa première apparition (`Bearfoos.B!ml`). Comparaison sous Windows 11 : vrai fichier 0 sur 2, même contenu avec un autre numéro 2 sur 2. Fausse alerte sur ce fichier, donc reconstruit, comme prévu par la [1.15.1](#version-windows-1151). Le fichier publié a été accepté 8 fois sur 8 dans chaque VM, dont 3 fois 22 minutes après sa première apparition.
+
+**Essais en VM avec les fichiers publiés :** mise à jour depuis la 1.14.0 (Windows 10) et la 1.15.1 (Windows 11), 69 écrans, processus admin, remise à zéro du cache puis annulation immédiate par les boutons (2 fois par VM, 5 à 6 s), désinstallation et version portable, sans défaut. Après publication, mise à jour depuis la 1.15.1 par le bouton en 6 et 7 secondes.
+
+341 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
+
+**Pour refaire l'essai en VM :** `Start-Service wuauserv`, puis `AxoLot.Harness action ResetUpdateCache "Windows Update" - annuler`. Code 0 : l'annulation est passée.
+
+**Non testé :** un vrai PC.
 
 ## Définition de « terminé »
 

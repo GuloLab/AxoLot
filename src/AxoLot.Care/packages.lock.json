@@ -176,7 +176,7 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "AxoLot.Core": "[1.15.1, )"
+          "AxoLot.Core": "[1.15.2, )"
         }
       },
       "Avalonia": {

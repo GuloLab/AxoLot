@@ -51,7 +51,7 @@
 
 | Système | Fichier | État |
 |---|---|---|
-| Windows 10 et 11 | [Installateur 1.15.1](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
+| Windows 10 et 11 | [Installateur 1.15.2](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.2/AxoLot-1.15.2-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.2/AxoLot-1.15.2-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
 | Ubuntu, Debian | [Paquet deb](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.8/axolot_2.0.0-beta.8_amd64.deb) | Bêta, jamais essayée sur un vrai PC |
 | Fedora | [Paquet rpm](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.8/axolot-2.0.0-beta.8-1.x86_64.rpm) | Bêta, jamais essayée sur un vrai PC |
 | Autre Linux 64 bits | [Archive tar.gz](https://github.com/GuloLab/AxoLot/releases/download/linux-2.0.0-beta.8/AxoLot-2.0.0-beta.8-linux-x64.tar.gz) | Bêta, sans installation |

@@ -324,8 +324,12 @@ internal sealed class UpdateCacheHandler : IActionHandler
                 bool Stopped() => ToolHandler.Manage(() => Service(name)["State"] is "Stopped");
                 if (Stopped()) continue;
                 stopped.Add(name);
-                ToolHandler.Manage(() => Service(name).Call("StopService"));
-                for (var i = 0; i < 60 && !Stopped(); i++) Thread.Sleep(500);
+                // Demandé à chaque tour : Windows refuse, sans erreur, d'arrêter un service encore en train de démarrer.
+                for (var i = 0; i < 60 && !Stopped(); i++)
+                {
+                    ToolHandler.Manage(() => Service(name).Call("StopService"));
+                    Thread.Sleep(500);
+                }
             }
             action();
         }
