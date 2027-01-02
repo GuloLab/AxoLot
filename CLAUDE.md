@@ -1,6 +1,6 @@
 # AxoLot
 
-Suite de maintenance et de monitoring pour PC. Windows d'abord, Linux puis macOS ensuite.
+Suite de maintenance et de monitoring pour PC. Windows d'abord, Linux ensuite.
 
 - **AxoLot** : lanceur réunissant les deux modules
 - **AxoCare** : maintenance, exe indépendant

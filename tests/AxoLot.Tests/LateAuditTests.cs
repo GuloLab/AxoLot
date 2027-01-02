@@ -103,11 +103,10 @@ public sealed class LateAuditTests : IDisposable
     [InlineData("linux", "2.0.0-beta.3", "2.0.0-beta.10")]
     [InlineData("linux", "2.0.0-alpha.11", "2.0.0-beta.10")]
     [InlineData("linux", "2.0.0", null)]
-    [InlineData("macos", "3.0.0-alpha.5", null)]
     public void The_newest_published_version_of_this_system_is_found(string system, string current, string? expected)
     {
         const string json = """
-            [{"tag_name":"windows-1.9.0"},{"tag_name":"windows-1.10.0"},{"tag_name":"linux-2.0.0-beta.4"},{"tag_name":"linux-2.0.0-beta.10"},{"tag_name":"macos-3.0.0-alpha.5"},
+            [{"tag_name":"windows-1.9.0"},{"tag_name":"windows-1.10.0"},{"tag_name":"linux-2.0.0-beta.4"},{"tag_name":"linux-2.0.0-beta.10"},
              {"tag_name":"windows-9.0.0/../../autre"},{"tag_name":"windows-9.9"},{"tag_name":"9.0.0"},{"tag_name":null}]
             """;
         Assert.Equal(expected, Releases.Newer(json, system, current));

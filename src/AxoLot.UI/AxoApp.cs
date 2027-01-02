@@ -63,13 +63,12 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             // Le rendu logiciel suffit à ces écrans : près de 70 Mo de RAM en moins, et la carte graphique reste en veille.
             .With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software] })
             .With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] })
-            .With(new AvaloniaNativePlatformOptions { RenderingMode = [AvaloniaNativeRenderingMode.Software] })
             .WithInterFont()
             .StartWithClassicDesktopLifetime(args);
 
     public override void Initialize()
     {
-        Name = title; // menu de macOS
+        Name = title;
         Resources.MergedDictionaries.Add(new AxoBrandTokens());
         var accent = (Color)this.FindResource(title switch { "AxoCare" => "AxoCareMintColor", "AxoPulse" => "AxoPulseCyanColor", _ => "AxoBrandCoralColor" })!;
         Resources["AxoAccent"] = new SolidColorBrush(accent);
@@ -183,7 +182,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             search.Click += (_, _) => PageSearch.Show(search, pages, Open);
             AttachedToVisualTree += (_, _) => TopLevel.GetTopLevel(this)!.AddHandler(KeyDownEvent, (_, e) =>
             {
-                if (e.Key != Key.K || e.KeyModifiers != (OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control)) return;
+                if (e.Key != Key.K || e.KeyModifiers != KeyModifiers.Control) return;
                 e.Handled = true;
                 PageSearch.Show(search, pages, Open);
             });
@@ -254,7 +253,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
         private Button SearchButton()
         {
             var label = AxoTheme.Text(Strings.SystemSearch, 14, secondary: true);
-            var keys = AxoTheme.Badge(OperatingSystem.IsMacOS() ? "⌘K" : "Ctrl+K");
+            var keys = AxoTheme.Badge("Ctrl+K");
             _labels.AddRange([label, keys]);
             DockPanel.SetDock(keys, Dock.Right);
             var button = new Button
@@ -296,7 +295,7 @@ public sealed class AxoApp(string title, IReadOnlyList<Page> pages, Func<Window>
             }
         }
 
-        /// <summary>Barre large, le nom est déjà écrit : l'infobulle ne ferait que couvrir l'entrée suivante, et sous macOS elle prend son clic.</summary>
+        /// <summary>Barre large, le nom est déjà écrit : l'infobulle ne ferait que couvrir l'entrée suivante.</summary>
         private void Tip(Control control, string name)
         {
             ToolTip.SetTip(control, name);

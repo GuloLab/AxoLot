@@ -29,7 +29,7 @@ jobs:
       # Un essai vérifie l'export CSV à la française (« ; » et virgule décimale) ; le runner est en anglais.
       - run: Set-Culture fr-FR
         shell: powershell
-      # Toute la solution, cibles Linux et macOS comprises.
+      # Toute la solution, cible Linux comprise.
       - run: dotnet restore AxoLot.slnx --locked-mode
       - run: dotnet build AxoLot.slnx -c Release --no-restore
       - run: dotnet test --project tests/AxoLot.Tests -c Release --no-build

@@ -106,7 +106,7 @@ public static class FactText
 {
     public static string Title(PcEvent e) => e.Kind switch
     {
-        EventKind.Crash => e.Crash is { Code: not 0 } crash ? CareText.Format(Strings.CrashBlue, Meaning(crash.Code)) : e.Crash!.PowerButton ? Strings.CrashButton : e.Crash.Dump is not null ? Strings.CrashPanic : Strings.CrashPower,
+        EventKind.Crash => e.Crash is { Code: not 0 } crash ? CareText.Format(Strings.CrashBlue, Meaning(crash.Code)) : e.Crash!.PowerButton ? Strings.CrashButton : Strings.CrashPower,
         EventKind.Heat => string.Join(" · ", e.Title.Split('|').Select(SensorText.Name)),
         EventKind.Action => e.Value > 1 ? $"{e.Title} ({e.Value:0})" : e.Title,
         _ => e.Title.Length > 0 ? e.Title : Strings.FactNoName,
@@ -172,7 +172,6 @@ public static class FactText
         if (Change(story) is { } change) lines.Add(CareText.Format(Strings.ProofDriverChanged, When(change), Title(change)));
         if (crash.Code != 0)
             lines.Add(CareText.Format(Strings.ProofCode, $"0x{crash.Code:X8}", Name(crash.Code), string.Join(", ", crash.Parameters.Select(p => $"0x{p:X}"))));
-        else if (story.Family == CrashFamily.Panic) lines.Add(CareText.Format(Strings.ProofPanic, crash.Dump!, story.Crash.Detail));
         else lines.Add(crash.PowerButton ? Strings.ProofButton : CareText.Os("ProofNoCode"));
         if (crash.Asleep) lines.Add(Strings.CrashAsleep);
         lines.AddRange(story.Evidence.Select(e => $"{When(e)} · {Kind(e.Kind)} · {Title(e)} · {Detail(e)}"));

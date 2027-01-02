@@ -7,8 +7,8 @@
       "enabled": false
     },
     {
-      "description": "Ces workflows ne tournent pas sur les PR",
-      "matchFileNames": [".github/workflows/linux.yml", ".github/workflows/macos.yml"],
+      "description": "Ce workflow ne tourne pas sur les PR",
+      "matchFileNames": [".github/workflows/linux.yml"],
       "automerge": false
     },
     {

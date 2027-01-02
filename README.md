@@ -53,7 +53,7 @@
 |---|---|---|
 | Windows 10 et 11 | [Installateur 1.15.1](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-installation.exe) · [Version portable](https://github.com/GuloLab/AxoLot/releases/download/windows-1.15.1/AxoLot-1.15.1-portable.zip) | Version stable, essayée sous Windows 10 et 11 |
 
-Les trois programmes sont installés ensemble. Linux et macOS n'ont pas de version à télécharger pour le moment : leur code, encore à l'essai, est dans ce dépôt.
+Les trois programmes sont installés ensemble. Linux n'a pas de version à télécharger pour le moment : son code, encore à l'essai, est dans ce dépôt.
 
 [Nouveautés de la version](https://github.com/GuloLab/AxoLot/releases/latest)
 

@@ -85,7 +85,7 @@ internal static partial class HealthReport
             new(Strings.ReportPc, "",
             [
                 (Strings.ReportModel, system.Model ?? Strings.Unavailable), (Strings.KindCpu, system.Processor ?? Strings.Unavailable), (Strings.KindMemory, CareText.Size(system.Memory)),
-                (Strings.ReportSystem, system.System), .. OperatingSystem.IsMacOS() ? [] : new[] { ("BIOS", system.Bios ?? Strings.Unavailable) }, .. drives, .. boots,
+                (Strings.ReportSystem, system.System), ("BIOS", system.Bios ?? Strings.Unavailable), .. drives, .. boots,
             ]),
             new(Strings.ReportChecks, Strings.ReportChecksText, [.. checks.OrderBy(c => c.State).Select(c => (c.Title, $"{CareText.Get("Report" + c.State)} · {c.Proof}"))]),
             new(Strings.ReportSensors, access, sensors),
@@ -142,7 +142,7 @@ public sealed class HealthReportView : ActionView
         var sensors = monitor.Sensors.Where(s => !s.Reading.IsDetail && s.Reading.Unit is SensorUnit.Temperature or SensorUnit.Fan or SensorUnit.Level && s.Stats.Max is not null)
             .Select(s => ($"{SensorText.Name(s.Reading.Hardware)} · {SensorText.Name(s.Reading.Name)}", CareText.Format(Strings.ReportRange,
                 SensorText.Value(s.Reading.Unit, s.Reading.Value), SensorText.Value(s.Reading.Unit, s.Stats.Min), SensorText.Value(s.Reading.Unit, s.Stats.Max)))).ToList();
-        var access = monitor.Platform.Full is null ? PulseModule.Kernel : monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited;
+        var access = monitor.Platform.Full is null ? Strings.PulseKernel : monitor.IsFull ? Strings.PulseFull : Strings.PulseLimited;
         var html = await Task.Run(() => HealthReport.Build(HealthReport.Gather([.. live, .. Checks.RunAll()], sensors, access), DateTimeOffset.Now, mask));
         await using (var stream = await file.OpenWriteAsync())
         {

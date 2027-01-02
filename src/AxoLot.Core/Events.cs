@@ -40,7 +40,7 @@ public sealed record InstalledItem(string Key, string Name, string ShortName, st
 public sealed class EventStore : IDisposable
 {
     private static readonly TimeSpan Age = TimeSpan.FromDays(730);
-    private static readonly string Inventory = OperatingSystem.IsMacOS() ? "/Applications" : "Registre, Uninstall";
+    private const string Inventory = "Registre, Uninstall";
     private readonly SqliteConnection _db;
 
     public EventStore(string path)

@@ -87,7 +87,7 @@ public sealed class HomeView : DockPanel
             Children =
             {
                 AxoTheme.Text(Strings.WelcomeTitle, 18, weight: FontWeight.SemiBold), AxoTheme.Text(Strings.WelcomeDoes), AxoTheme.Text(Strings.WelcomeNever),
-                AxoTheme.Text(CareText.Format(Strings.WelcomeStart, OperatingSystem.IsMacOS() ? "⌘K" : "Ctrl+K")), done,
+                AxoTheme.Text(CareText.Format(Strings.WelcomeStart, "Ctrl+K")), done,
             },
         });
         card.IsVisible = !_pulse.Monitor.Settings.Welcomed;
@@ -111,7 +111,7 @@ public sealed class HomeView : DockPanel
             Content = new StackPanel { Spacing = 8, Children = { mark, label } },
         };
         AutomationProperties.SetName(button, page);
-        button.Click += (_, _) => { if (OperatingSystem.IsMacOS() && page == Strings.UpdatesTab) HomeModule.Platform.OpenUpdates(); else AxoApp.Open(page); };
+        button.Click += (_, _) => AxoApp.Open(page);
         return button;
     }
 
@@ -286,7 +286,7 @@ public sealed class HomeView : DockPanel
         {
             Destination.Cleaning => Strings.CleanTab,
             Destination.Startup => Strings.StartupTab,
-            Destination.Disk => OperatingSystem.IsWindows() ? Strings.DiskTab : OperatingSystem.IsMacOS() ? Strings.CleanTab : Strings.SpaceTab,
+            Destination.Disk => OperatingSystem.IsWindows() ? Strings.DiskTab : Strings.SpaceTab,
             Destination.History => Strings.History,
             Destination.Quarantine => Strings.QuarTab,
             Destination.Security => Strings.SecurityTab,

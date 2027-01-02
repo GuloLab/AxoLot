@@ -680,7 +680,7 @@ Objectif : des écrans organisés comme KUDU, pour la maintenance comme pour le 
 **Non testé :** Debian avec un vrai bureau GNOME ou KDE, sa vraie fenêtre de mot de passe et de vrais capteurs.
 
 ## Lots suivants pour macOS
-Aucun n'est prévu. Pour sortir de l'alpha, il faut un essai sur un vrai Mac et, pour éviter l'avertissement de macOS, un compte développeur Apple payant.
+Aucun : macOS est [retiré du projet](#retrait-de-macos-demandé-le-2-janvier-2027).
 
 ## Menus déroulants, version 1.7 (demandé le 19 décembre 2026)
 - [x] Barre latérale rangée comme KUDU : Accueil, Nettoyer, Protection, Monitoring, puis « Gérer » avec Logiciels, Stockage, Activité et pannes
@@ -1488,7 +1488,18 @@ Marche à suivre pour la prochaine version :
 
 344 tests sous Windows et 55 tests d'écrans. Aucun paquet vulnérable n'est signalé.
 
-**Non testé :** un vrai PC, et les essais Linux sans version précédente publiée.
+**Non testé :** un vrai PC.
+
+## Retrait de macOS (demandé le 2 janvier 2027)
+
+- [x] Code retiré : `AxoLot.Mac`, `AxoLot.Home.Mac`, les trois programmes `AppsMac`, leurs tests, les règles de nettoyage, le guide, la construction et le workflow
+- [x] Code commun simplifié : plus aucun cas particulier pour macOS, 53 textes retirés dans chaque langue
+- [x] Les lots 16 à 18 restent dans ce plan, comme historique. Le dernier code publié est à l'étiquette [`macos-3.0.0-alpha.7`](https://github.com/GuloLab/AxoLot/tree/macos-3.0.0-alpha.7)
+- [x] Essais Linux relancés : 29 tests, ouverture des trois programmes, archive et retrait sans défaut dans Ubuntu 24.04, Debian 13 et Fedora 44
+
+**Limite des essais Linux :** aucune version Linux n'est publiée, donc la mise à jour est essayée depuis la même version. Ce contrôle ne prouve plus le passage d'une version à la suivante.
+
+**Tests :** 341 sous Windows (3 de moins, propres à macOS) et 55 tests d'écrans.
 
 ## Définition de « terminé »
 
